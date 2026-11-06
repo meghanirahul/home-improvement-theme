@@ -46,11 +46,22 @@
 | §12 Device and Browser Compatibility | 08 | QA-013–014 |
 | §13 SEO and Merchant Readiness | 08 | QA-015–016 |
 | §14 Development and Implementation Workflow | 10 | RDM-050 (phase mapping) |
+| §14 Phase 1 — Technical foundation | 10 | RDM-004–007 |
+| §14 Phase 2 — Core storefront | 10 | RDM-013–014 |
+| §14 Phase 3 — Industry functionality | 10 | RDM-020–022 |
+| §14 Phase 4 — Motion design | 10 | RDM-026–028 |
+| §14 Phase 5 — Merchant customisation | 10 | RDM-029–030 |
+| §14 Phase 6 — Technical quality | 10 | RDM-031–033 |
+| §14 Phase 7 — Theme Store readiness | 10 | RDM-037–039 |
 | §15 Testing Requirements | 01, 08 | PRD-028–029 |
+| §15 Performance targets | 08 | QA-001–002 |
+| §15 Cross-browser / device | 08 | QA-013–014 |
+| §15 Accessibility | 08 | QA-007–009 |
 | §16 Demo Preset and Presentation Quality | 01 | PRD-026–027 |
 | §17 Code Quality and Documentation | Deferred → DOCS-MANIFEST | — |
 | §18 Final Quality Gates | 01 | PRD-028–029 |
 | §19 Your Execution Behaviour | 03, 10 | SHP-037, RDM-040–049 |
+| §19 Definition of done | 10 | RDM-047–049 |
 
 ---
 
@@ -104,6 +115,7 @@
 | Phase 11 | 10 | RDM-034–036 |
 | Phase 12 | 10 | RDM-037–039 |
 | Implementation Governance Rules 1–10 | 10 | RDM-040–049 |
+| Final Execution Instruction | 10 | RDM-047–049 |
 
 ---
 
@@ -121,8 +133,14 @@
 | §5 Advanced Predictive Search Experience | 07 | ECM-012–014 |
 | §6 Advanced Collection Filter and Sort Experience | 07 | ECM-015–017 |
 | §7 Recently Viewed Products System | 06, 07 | API-029–031, ECM-018–020 |
+| §7 Data capture | 06 | API-029–030 |
+| §7 Product data hydration | 06 | API-031 |
+| §7 Presentation | 07 | ECM-018–020 |
 | §8 Product Recommendations and Discovery API | 06, 07 | API-005–007, ECM-021–022 |
-| §9 Experimental Product-ID Search Technique | 06 | API-008 |
+| §8 Recommendation use cases | 07 | ECM-021–022 |
+| §9 Experimental Product-ID Search Technique | 06 | API-008, API-008a, API-008b |
+| §9 Required investigation (11 steps) | 06 | API-008a |
+| §9 Preferred fallback strategy | 06 | API-008b |
 | §10 Shopify Ajax and Storefront API Integration Layer | 06 | API-001–003 |
 | §11 Professional API Request Engineering | 06 | API-009–015 |
 | §12 State, Session and Local Storage Architecture | 06 | API-016–028 |
@@ -137,6 +155,7 @@
 | §16 Performance and Request Efficiency | 06, 08 | API-032–033, QA-001 |
 | §17 Required Documentation and Validation | Deferred → DOCS-MANIFEST | — |
 | §17 Final quality gate | 01 | PRD-028 |
+| Final Design and Engineering Directive | 01, 10 | PRD-028, RDM-040–049 |
 
 ---
 
@@ -148,6 +167,8 @@
 | §1 Design critique | 02 | DSN-028 |
 | §2 Visual QA and Design System Validation | 02 | DSN-029–032 |
 | §3 Advanced Form Design and Engineering | 03, 08 | SHP-005, QA-021, QA-024 |
+| §3 Form design | 02, 08 | DSN-022, QA-024 |
+| §3 Form engineering | 08 | QA-021, QA-024 |
 | §4 Shopify Platform-Native Architecture | 03, 09 | SHP-025–032, TS-002–004 |
 | §4 Mandatory Theme Store architecture checks | 03 | SHP-025–026 |
 | §4 Strict platform restrictions | 03, 09 | SHP-029, TS-003 |

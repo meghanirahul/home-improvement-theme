@@ -37,6 +37,19 @@
 ## Product-ID Search (Experimental — ADR-006)
 
 - [API-008] [S4§9] `/search?type=product&q=id:123+OR+id:456` — treat as UNVERIFIED experimental technique. Default architecture: stored product handles + `/products/{handle}.js`. See ADR-006. Must be tested against real dev store before production use.
+- [API-008a] [S4§9 Required investigation] **All 11 steps must be completed against a real dev store before any production use:**
+  1. Test the exact URL format against a genuine development store.
+  2. Use known published product IDs.
+  3. Include an unrelated product ID as a negative control.
+  4. Verify whether results exactly match the requested IDs.
+  5. Verify product ordering.
+  6. Test URL encoding of `OR`.
+  7. Test queries with one ID and multiple IDs.
+  8. Test large and small catalogues.
+  9. Verify pagination and result limits.
+  10. Verify behaviour for deleted and unpublished products.
+  11. Confirm the query cannot silently become an unrestricted product search.
+- [API-008b] [S4§9 Preferred fallback] Use `GET /{locale}/products/{handle}.js`. For larger recently-viewed lists: limit requests, use controlled concurrency, deduplicate, cache public product data temporarily, validate availability, preserve display order. Favour data correctness over unsupported query techniques. Document actual test results and chosen approach in ADR-006 update.
 
 ## Request Layer Engineering
 
