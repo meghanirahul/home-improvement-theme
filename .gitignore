@@ -1,0 +1,33 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.*
+*.log
+
+# Shopify CLI / dev
+.shopify/
+.theme-check.yml.lock
+
+# Build output
+dist/
+build/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Windows
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Do NOT ignore:
+# docs/        — permanent project memory
+# .agents/     — rules, skills, workflows
+# AGENTS.md    — always-on session protocol

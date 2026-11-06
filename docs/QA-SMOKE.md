@@ -1,0 +1,85 @@
+# QA-SMOKE — Regression Checklist
+
+**Purpose:** Critical flows re-verified every batch. Grows as phases complete.
+
+---
+
+## Template — Initial (Phase 0 Baseline)
+
+Each completed phase adds its flows to this list.
+
+### Meta Checks (Every Batch)
+- [ ] `theme-check` runs with no errors (warnings documented)
+- [ ] All Liquid files valid syntax
+- [ ] All JSON files valid (templates, sections, config)
+- [ ] No JS syntax errors in `assets/*.js`
+- [ ] No browser console errors (when dev server available)
+- [ ] Commit message follows `phaseN/batch: summary` convention
+
+---
+
+## Phase 1 Flows (add when Phase 1 complete)
+- [ ] Changing global colour setting updates CSS tokens site-wide
+- [ ] Changing global font setting updates typography site-wide
+- [ ] Changing layout width setting updates responsive layout
+- [ ] CSS variables present in rendered HTML at `:root`
+- [ ] Theme Editor global panel loads without error
+
+---
+
+## Phase 2 Flows (add when Phase 2 complete)
+- [ ] Web Components init without duplicate listeners
+- [ ] Web Components clean up correctly on section unload
+- [ ] `shopify:section:load` event handled without JS error
+- [ ] AbortController cancels stale search requests
+- [ ] localStorage namespace: `theme:{shop}:{locale}:{feature}:v1` pattern used
+
+---
+
+## Phase 3 Flows (add when Phase 3 complete)
+- [ ] Header renders on all required viewport sizes (360px–1920px)
+- [ ] Mobile navigation drawer opens/closes correctly
+- [ ] Mega menu opens/closes on desktop without JS error
+- [ ] Predictive search returns results from Shopify API
+- [ ] Country/language selector changes locale
+- [ ] Sticky header works on scroll
+- [ ] Footer renders with all required elements
+
+---
+
+## Phase 4 Flows (add when Phase 4 complete)
+- [ ] Product page: variant selection updates price
+- [ ] Product page: ATC sends correct variant ID to `/cart/add.js`
+- [ ] Cart drawer opens after ATC with correct item
+- [ ] Cart item quantity update syncs with `/cart/change.js`
+- [ ] Cart item removal sends correct request
+- [ ] Cart drawer shows correct subtotal (from Shopify, not stale client data)
+- [ ] Accelerated checkout buttons visible on product and cart pages
+- [ ] Selling plan selection updates price and sends correct payload
+
+---
+
+## Phase 5 Flows (add when Phase 5 complete)
+- [ ] Collection page renders product grid with real products
+- [ ] Filter activates via URL (?filter.p.availability=1) and Section Rendering API
+- [ ] Sorting changes product order via Section Rendering API
+- [ ] Active filter chips display and can be cleared
+- [ ] Empty collection state renders correctly
+- [ ] Quick add triggers ATC without page reload
+
+---
+
+## Phase 6–12 Flows
+*(Appended after each phase completes)*
+
+---
+
+## Critical Non-Negotiables (All Phases)
+- [ ] No fake cart data, fake prices, or fake availability
+- [ ] No fake product reviews, fake scarcity, fake stock counts
+- [ ] No hard-coded store-specific handles, IDs, or currencies
+- [ ] No external CDN script loads (all assets from Shopify CDN)
+- [ ] Reduced-motion preference respected (CSS `prefers-reduced-motion` and global toggle)
+- [ ] All customer-facing strings use `{{ 'key' | t }}` locale keys
+- [ ] `customElements.define()` always guarded with `customElements.get()` check
+- [ ] No Admin API keys or private credentials in theme JS/Liquid
