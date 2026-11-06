@@ -2,7 +2,7 @@
 
 **Current Phase:** 0 — NOT_STARTED  
 **Last Updated:** 2026-11-06  
-**Last Commit:** (none yet — memory bootstrap in progress)
+**Last Commit:** `62ad0b0` chore: project memory bootstrap (tag: memory-v1)
 
 ---
 
@@ -35,7 +35,7 @@ Also: `BLOCKED` | `UNVERIFIED(reason)`
 
 ## Current Batch INTENT
 
-Memory bootstrap (Session 0): build all documentation, spec, ADR, rule, skill, workflow, progress-tracking, and root AGENTS.md files. No storefront code.
+Session 0 COMPLETE. Bootstrap committed at `62ad0b0` (tag `memory-v1`). 46 files: 10 specs, SPEC-MAP, COVERAGE-MAP, DOCS-MANIFEST, ADRs 001-008, IMPLEMENTATION-STATUS, QA-SMOKE, AGENTS.md, .gitignore, 13 rules, 7 skills, 3 workflows.
 
 ---
 
@@ -80,23 +80,15 @@ Memory bootstrap (Session 0): build all documentation, spec, ADR, rule, skill, w
 
 ## Log (Last 3 Batches)
 
-**Session 0 — Memory Bootstrap (2026-11-06)**
+**Session 0 — Memory Bootstrap COMPLETE (2026-11-06, commit 62ad0b0, tag memory-v1)**
 - All 5 source docs read (S1–S5, confirmed intact)
-- Git repository initialised
-- Created: docs/specs/01-product-requirements.md
-- Created: docs/specs/02-design-visual-identity.md
-- Created: docs/specs/03-shopify-architecture.md
-- Created: docs/specs/04-css-design-tokens.md
-- Created: docs/specs/05-javascript-web-components.md
-- Created: docs/specs/06-api-state-management.md
-- Created: docs/specs/07-ecommerce-interactions.md
-- Created: docs/specs/08-performance-accessibility-seo-privacy.md
-- Created: docs/specs/09-theme-store-compliance.md
-- Created: docs/specs/10-phased-roadmap.md
-- Created: docs/specs/SPEC-MAP.md
-- Created: docs/specs/COVERAGE-MAP.md
-- Created: docs/DOCS-MANIFEST.md
-- Created: docs/ARCHITECTURE-DECISIONS.md (ADRs 001–008)
-- Pending: IMPLEMENTATION-STATUS.md (this file), QA-SMOKE.md, AGENTS.md, .agents/rules/, .agents/skills/, .agents/workflows/, .gitignore, commit
+- 10 spec files written (01-product-requirements through 10-phased-roadmap)
+- SPEC-MAP, COVERAGE-MAP, DOCS-MANIFEST, ADRs 001–008 written
+- AGENTS.md, IMPLEMENTATION-STATUS.md, QA-SMOKE.md written
+- 13 rules written (.agents/rules/ — 00-bootstrap + 12 conditional rules)
+- 7 skills written (.agents/skills/ — session-resume, batch-checkpoint, phase-gate, shopify-section-author, web-component-author, visual-qa, theme-validate)
+- 3 workflows written (.agents/workflows/ — resume, checkpoint, gate)
+- .gitignore written; committed 46 files; tagged memory-v1
+- Step 9 verification: 15/15 spot-checks PASS; AGENTS.md 104 lines/4535 bytes; cold-start simulation PASS
 
 *(Earlier batches: none — first session)*
