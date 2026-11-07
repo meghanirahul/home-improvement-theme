@@ -2,7 +2,7 @@
 
 **Current Phase:** 1 — CODE_WRITTEN
 **Last Updated:** 2026-11-07
-**Last Commit:** `(pending — batches 0, 1a, 1b being committed now)`
+**Last Commit:** `6b7e30c` phase0+1/batch-0-1a-1b: OS2.0 arch, full settings schema, Ironwood base CSS, AGENTS.md rules
 
 ---
 
