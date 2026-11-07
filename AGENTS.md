@@ -16,7 +16,7 @@ Premium Shopify Online Store 2.0 theme for the Home & Improvement industry. Desi
 
 1. **Read `AGENTS.md`** (you are here).
 2. **Read `docs/IMPLEMENTATION-STATUS.md`** — identify current phase, NEXT TASK, and open issues.
-3. **Inspect project state:** `git status`, `git log -5 --oneline`, `git diff --stat HEAD`.
+3. **Inspect project state:** `git -C r:\home-improvement-theme status`, `git log -5 --oneline`, `git diff --stat HEAD` — run each command individually.
 4. **Read only relevant specs** for the next task, via `docs/specs/SPEC-MAP.md`.
 5. **Identify the next unfinished task** from the phase table in `docs/specs/10-phased-roadmap.md`.
 6. **Continue** without repeating completed work.
@@ -25,17 +25,32 @@ Premium Shopify Online Store 2.0 theme for the Home & Improvement industry. Desi
 
 ---
 
+## ENVIRONMENT
+
+- OS: Windows / PowerShell. **Never chain commands with `&&`** — run each command individually.
+- Use `Select-String` or `findstr` for text search, not `grep`.
+- Use `shopify theme check` (Shopify CLI v3+), not the legacy `theme-check` standalone binary.
+- **Never mark an environment check "unverified" because a compound command failed.** Rerun the failing commands individually and record the actual result.
+
+---
+
+## PHASE-START RECONCILIATION
+
+At the start of each phase, re-read **only** the source sections that `docs/specs/COVERAGE-MAP.md` assigns to that phase. Add any missing requirements (with IDs) to the relevant spec files before beginning implementation. This step is mandatory; do not skip.
+
+---
+
 ## BATCH PROTOCOL
 
-(a) Write batch INTENT in `docs/IMPLEMENTATION-STATUS.md` before editing.  
-(b) Implement ONE logical batch (≈12 files max).  
-(c) Validate: `theme-check`, Liquid/JSON validity, JS syntax/lint, console errors.  
-(d) Confirm integration with global settings, design tokens, locales, and JS architecture.  
-(e) Visual inspection at: 360×800, 390×844, 430×932, 768×1024, 1024×768, 1440×900, 1920×1080 — no browser tool → mark UNVERIFIED.  
-(f) Functional tests with real Shopify data.  
-(g) Regression: re-run `docs/QA-SMOKE.md`.  
-(h) Checkpoint: update `docs/IMPLEMENTATION-STATUS.md` with completed/unfinished work, files created/modified, tests run and results, unresolved issues, exact next task. Add new ADRs.  
-(i) Commit: `phaseN/batch: summary`.  
+(a) Write batch INTENT in `docs/IMPLEMENTATION-STATUS.md` before editing.
+(b) Implement ONE logical batch (≈12 files max).
+(c) Validate: `shopify theme check`, Liquid/JSON validity, JS syntax/lint, console errors.
+(d) Confirm integration with global settings, design tokens, locales, and JS architecture.
+(e) Visual inspection at: 360×800, 390×844, 430×932, 768×1024, 1024×768, 1440×900, 1920×1080 — no browser tool → mark UNVERIFIED.
+(f) Functional tests with real Shopify data.
+(g) Regression: re-run `docs/QA-SMOKE.md`.
+(h) Checkpoint: update `docs/IMPLEMENTATION-STATUS.md` with completed/unfinished work, files created/modified, tests run and results, unresolved issues, exact next task. Add new ADRs.
+(i) Commit: `phaseN/batch: summary`.
 (j) Report in ≤10 lines.
 
 ---
@@ -75,6 +90,13 @@ Status ladder: `NOT_STARTED → IN_PROGRESS → CODE_WRITTEN → INTEGRATED → 
 
 ---
 
+## RULE AUTHORING
+
+- `globs` in rule frontmatter must be a **single quoted string** (never a YAML list).
+- After creating or editing any rule file, confirm it loads without errors in Customizations before proceeding.
+
+---
+
 ## NON-NEGOTIABLES
 
 - Native Shopify only (Liquid, OS 2.0, Ajax API, Section Rendering API). No headless, backend, or paid-app dependency.
@@ -100,4 +122,4 @@ Task routing → `docs/specs/SPEC-MAP.md`
 
 ## OPEN QUESTIONS (User Decisions)
 
-See `docs/ARCHITECTURE-DECISIONS.md` — Open Questions table (Q1–Q5). Key pending decisions: theme name, Theme Store vs private, dev store availability, GSAP approval, Shopify MCP connection.
+See `docs/ARCHITECTURE-DECISIONS.md` — Open Questions table (Q1–Q5). Key pending decisions: theme name (Ironwood — verify uniqueness Phase 12), Theme Store submission eligibility (verify Phase 0), dev store: theme-dev-frptbhox, GSAP: native CSS/WAAPI default pending Phase 0 research, asset/photo policy: no photographic assets in theme package (SVG/CSS placeholders only).
