@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["config/**", "locales/**"]
+globs: "config/*.json, locales/*.json"
 description: "settings_schema.json, settings_data.json, translation keys, schema translations, config hierarchy."
 ---
 

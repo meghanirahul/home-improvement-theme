@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["assets/*.js"]
+globs: "assets/*.js"
 description: "Web Component lifecycle, registration guards, AbortController, event communication, editor events — for any .js file."
 ---
 

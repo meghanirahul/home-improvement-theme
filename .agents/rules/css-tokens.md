@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["assets/*.css"]
+globs: "assets/*.css"
 description: "CSS custom properties, BEM naming, token scoping, specificity rules for any .css file."
 ---
 

@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["sections/**/*.liquid", "blocks/**/*.liquid", "snippets/**/*.liquid", "templates/**/*.liquid", "layout/**/*.liquid"]
+globs: "sections/**/*.liquid, blocks/**/*.liquid, snippets/**/*.liquid, templates/**, layout/**/*.liquid"
 description: "Liquid, section schemas, blocks, app blocks, presets, dynamic sources."
 ---
 
