@@ -170,7 +170,51 @@
 
 ---
 
-## Open Questions (≤5, for User Decision)
+## ADR-011 — Architecture Reconciliation: Block-First → OS 2.0 Sections
+
+**Date:** 2026-11-07
+**Decision:** Discard Skeleton v2 block-first architecture. Ironwood uses OS 2.0 section-based architecture throughout.
+
+**Research findings (accessed 2026-11-07):**
+- Source: https://shopify.dev/docs/storefronts/themes/store/requirements
+- JSON templates are **mandatory** for all supported page types (index, product, collection, blog, article, cart, page, search, 404, list-collections). Exceptions: gift_card, password, customer account pages.
+- Sections Everywhere is **required** — merchants must be able to add/remove/reorder sections on all JSON-templated pages via Theme Editor.
+- Header and footer **section groups** are required — declared as `sections/header-group.json` and `sections/footer-group.json`, rendered via `{% sections 'header-group' %}` / `{% sections 'footer-group' %}` in `layout/theme.liquid`.
+- App blocks (`"type": "@app"`) in the main product section and featured product section are **required**.
+- Product info on main product section must be built as individual **blocks** (title, price, vendor, description, quantity, buy_buttons) so merchants and apps can reorder them.
+- Custom Liquid section must be available on all templates.
+- Block-first themes (Skeleton v2 architecture using `{% block %}` tags in layout) do **not** satisfy these requirements. They lack sections/, JSON templates, and section groups.
+
+**Route chosen:** Build sections/, JSON templates, and header/footer section groups ourselves from Shopify documentation (Option B — no usable v2 release includes sections/ + JSON templates).
+
+**Applied in Phase 0 Batch 0 (2026-11-07):**
+- Created `sections/` directory with: header.liquid, footer.liquid, announcement-bar.liquid, custom-liquid.liquid, main-index.liquid, main-product.liquid, main-collection.liquid, main-blog.liquid, main-article.liquid, main-cart.liquid, main-page.liquid, main-search.liquid, main-404.liquid, main-list-collections.liquid
+- Created `sections/header-group.json` and `sections/footer-group.json`
+- Replaced all `.liquid` templates with `.json` templates (10 templates)
+- Rewired `layout/theme.liquid` to use `{% sections 'header-group' %}` / `{% sections 'footer-group' %}`
+- Removed v2 demo files: blocks/hello-world.liquid, blocks/liquid-tips.liquid, assets/liquid-tips.js, assets/shoppy-x-ray.svg
+- Added missing snippets: icon.liquid, price.liquid, product-card.liquid, pagination.liquid
+- Updated locales (en.default.json, en.default.schema.json) with all required keys
+- shopify theme check: **44 files, 0 offenses** ✅
+
+**Rules and specs unaffected:** `03-shopify-architecture.md` already specifies OS 2.0 architecture (SHP-001, SHP-025). No spec updates needed. `blocks/container.liquid`, `blocks/header.liquid`, `blocks/footer.liquid` are retained as they are valid Shopify block files and do not conflict with sections.
+
+**Status:** RESOLVED.
+
+---
+
+## ADR-012 — Screenshot / Visual QA Tool Chain
+
+**Date:** 2026-11-07
+**Decision:** For visual QA screenshots, use the **Antigravity browser subagent** as the primary tool. If unavailable, fall back to the existing Puppeteer v25.16.0 install at `C:\Users\Ashirvad\AppData\Local\Temp\pup-qa` (never add Puppeteer to theme folder or its package files). Record each fallback use in this ADR.
+
+**Reason:** User confirmed Puppeteer is installed and loads. Keeping it outside the theme prevents package contamination and Theme Store policy issues.
+
+**Fallback uses:** *(none yet)*
+
+**Status:** ACCEPTED.
+
+---
 
 All 5 questions answered by user on 2026-11-07:
 

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Section: Custom Liquid
+  Required by Theme Store: provides a flexible code/app-snippet insertion point on any template.
+  Theme Store requirement: must be available across all section-supporting templates.
+{%- endcomment -%}
+
+<div
+  class="custom-liquid"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  {{ section.settings.custom_liquid }}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.custom_liquid.name",
+  "tag": "div",
+  "class": "section-custom-liquid",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "t:sections.custom_liquid.settings.custom_liquid.label",
+      "info": "t:sections.custom_liquid.settings.custom_liquid.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.custom_liquid.name"
+    }
+  ]
+}
+{% endschema %}

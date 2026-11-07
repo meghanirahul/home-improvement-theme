@@ -1,0 +1,36 @@
+{%- comment -%}
+  Snippet: product-card
+  Renders a product card for grids.
+  Usage: {%- render 'product-card', product: product -%}
+{%- endcomment -%}
+
+<article class="product-card" aria-label="{{ product.title | escape }}">
+  <a href="{{ product.url }}" class="product-card__image-link" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 600
+        | image_tag:
+          loading: 'lazy',
+          alt: product.featured_image.alt | default: product.title,
+          class: 'product-card__image',
+          width: 600,
+          height: 600
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__image placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="product-card__info">
+    {%- if product.vendor != blank -%}
+      <p class="product-card__vendor">{{ product.vendor | escape }}</p>
+    {%- endif -%}
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}" class="product-card__title-link">{{ product.title | escape }}</a>
+    </h3>
+    <div class="product-card__price">
+      {%- render 'price', product: product -%}
+    </div>
+  </div>
+</article>

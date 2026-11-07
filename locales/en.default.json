@@ -11,13 +11,28 @@
     "comment_form_email": "Email",
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_title": "Add a comment",
+    "general": {
+      "no_articles": "No articles found."
+    }
   },
   "cart": {
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "quantity": "Quantity for {{ title }}",
+    "subtotal": "Subtotal",
+    "empty": "Your cart is empty.",
+    "continue_shopping": "Continue shopping"
+  },
+  "collection": {
+    "general": {
+      "no_matches": "No products found."
+    }
+  },
+  "collections": {
+    "title": "Collections"
   },
   "customers": {
     "login": {
@@ -27,8 +42,24 @@
       "title": "Login"
     }
   },
-  "collections": {
-    "title": "Collections"
+  "general": {
+    "accessibility": {
+      "nav_primary": "Main navigation",
+      "nav_footer": "Footer navigation",
+      "account": "Account",
+      "cart_count": "Cart ({{ count }} items)",
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search"
+    },
+    "meta": {
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "submit": "Search",
+      "placeholder": "Search products\u2026"
+    }
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -39,16 +70,16 @@
   },
   "hello_world": {
     "title": "Hello, World!",
-    "intro": "The Skeleton theme is a minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.",
-    "description": "Themes shape the online store experience for merchants and their customers. Build fast, flexible themes at scale using Liquid, Shopify's theme templating language, along with HTML, CSS, JavaScript, and JSON.",
+    "intro": "The Ironwood theme is a premium Shopify theme built for the Home \u0026 Improvement industry.",
+    "description": "Modern Industrial Editorial Commerce \u2014 built natively on Shopify OS 2.0.",
     "key_concepts_title": "Key Concepts",
-    "key_concepts_body": "Shopify themes are a package of template files, building blocks, and supporting assets. Use these building blocks to create modular, customizable themes.",
+    "key_concepts_body": "Shopify themes are a package of template files, building blocks, and supporting assets.",
     "key_concepts_link": "Learn more about key concepts",
     "liquid_title": "Liquid",
-    "liquid_body": "The Liquid templating language is the backbone of Shopify themes, and is used to load dynamic content on storefronts. Extend Liquid objects to store and present custom data using metafields.",
+    "liquid_body": "The Liquid templating language is the backbone of Shopify themes.",
     "liquid_link": "View the Liquid reference",
     "best_practices_title": "Best Practices",
-    "best_practices_body": "To optimize your theme development experience, Shopify has established a set of best practices that you can refer to when developing your theme and setting up your toolchains and processes.",
+    "best_practices_body": "Shopify best practices for theme development.",
     "best_practices_link": "Follow best practices",
     "liquid_tips_title": "Liquid tips",
     "liquid_tips_refresh": "Show another tip",
@@ -61,11 +92,32 @@
     "password": "Password",
     "enter": "Enter"
   },
+  "product": {
+    "quantity": {
+      "label": "Quantity"
+    },
+    "buy_buttons": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out"
+    },
+    "general": {
+      "vendor": "Vendor",
+      "sku": "SKU"
+    }
+  },
   "search": {
     "title": "Search",
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "no_results_html": "No results found for \u201c{{ terms }}\u201d",
+    "results_for_html": "{{ count }} results found for \u201c{{ terms }}\u201d"
+  },
+  "sections": {
+    "announcement_bar": {
+      "name": "Announcement bar"
+    },
+    "main_index": {
+      "placeholder_text": "Home \u0026 Improvement. Built for the trade."
+    }
   }
 }

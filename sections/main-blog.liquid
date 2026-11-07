@@ -1,0 +1,62 @@
+{%- comment -%}
+  Section: Main Blog
+  Phase 7 will expand to full editorial article grid.
+{%- endcomment -%}
+
+<section
+  class="main-blog"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <header class="main-blog__header">
+      <h1 class="main-blog__title">{{ blog.title | escape }}</h1>
+    </header>
+
+    {%- if blog.articles_count > 0 -%}
+      <div class="article-grid">
+        {%- for article in blog.articles -%}
+          <article class="article-card">
+            <a href="{{ article.url }}" class="article-card__link">
+              {%- if article.image -%}
+                {{
+                  article.image
+                  | image_url: width: 600
+                  | image_tag: loading: 'lazy', alt: article.image.alt | default: article.title, class: 'article-card__image'
+                }}
+              {%- endif -%}
+              <h2 class="article-card__title">{{ article.title | escape }}</h2>
+            </a>
+            <p class="article-card__meta">
+              <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                {{ article.published_at | date: format: 'date' }}
+              </time>
+            </p>
+            {%- if article.excerpt != blank -%}
+              <p class="article-card__excerpt">{{ article.excerpt | strip_html | truncate: 120 }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p>{{ 'blog.general.no_articles' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "tag": "section",
+  "class": "section-main-blog",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_blog.name"
+    }
+  ]
+}
+{% endschema %}

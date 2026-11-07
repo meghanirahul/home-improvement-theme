@@ -1,0 +1,74 @@
+{%- comment -%}
+  Section: Main Collection
+  Phase 5 will add full filtering, sorting, and product cards.
+  Phase 1 provides the structural stub.
+{%- endcomment -%}
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+<section
+  class="main-collection"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <header class="main-collection__header">
+      <h1 class="main-collection__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="main-collection__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- if collection.products_count == 0 -%}
+      <p class="main-collection__empty">{{ 'collection.general.no_matches' | t }}</p>
+    {%- else -%}
+      <div class="product-grid" data-columns="{{ section.settings.columns_desktop }}">
+        {%- for product in collection.products -%}
+          <div class="product-grid__item">
+            {%- render 'product-card', product: product -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.main_collection.settings.columns_desktop.label",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "t:sections.main_collection.settings.products_per_page.label",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_collection.name"
+    }
+  ]
+}
+{% endschema %}

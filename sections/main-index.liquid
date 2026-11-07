@@ -1,0 +1,32 @@
+{%- comment -%}
+  Section: Main Index (Homepage)
+  Phase 7 will add full homepage sections (hero, featured collection, etc.).
+  Phase 1 provides a placeholder that renders correctly with sections/everywhere.
+{%- endcomment -%}
+
+<div
+  class="main-index"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <div class="main-index__placeholder">
+      <h1 class="main-index__heading">{{ shop.name }}</h1>
+      <p class="main-index__tagline">{{ 'sections.main_index.placeholder_text' | t }}</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_index.name",
+  "tag": "section",
+  "class": "section-main-index",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.main_index.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Section: List Collections
+{%- endcomment -%}
+
+<section
+  class="main-list-collections"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <h1 class="main-list-collections__title">{{ 'collections.title' | t }}</h1>
+    <div class="collections-grid">
+      {%- for collection in collections -%}
+        <div class="collection-card">
+          <a href="{{ collection.url }}" class="collection-card__link">
+            {%- if collection.featured_image -%}
+              {{
+                collection.featured_image
+                | image_url: width: 600
+                | image_tag: loading: 'lazy', alt: collection.featured_image.alt | default: collection.title, class: 'collection-card__image'
+              }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'collection-card__image placeholder-svg' }}
+            {%- endif -%}
+            <h2 class="collection-card__title">{{ collection.title | escape }}</h2>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.main_list_collections.name"
+    }
+  ]
+}
+{% endschema %}

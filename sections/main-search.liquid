@@ -1,0 +1,68 @@
+{%- comment -%}
+  Section: Main Search Results
+{%- endcomment -%}
+
+<section
+  class="main-search"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <h1 class="main-search__title">{{ 'search.title' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="main-search__form">
+      <label for="search-{{ section.id }}" class="visually-hidden">{{ 'search.placeholder' | t }}</label>
+      <input
+        type="search"
+        id="search-{{ section.id }}"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+        class="main-search__input"
+        aria-label="{{ 'search.placeholder' | t }}"
+      >
+      <button type="submit" class="btn btn--primary" aria-label="{{ 'search.submit' | t }}">
+        {{ 'search.submit' | t }}
+      </button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <p class="main-search__no-results">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+      {%- else -%}
+        <p class="main-search__count">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            <div class="product-grid__item">
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {%- render 'product-card', product: item -%}
+                {%- else -%}
+                  <div class="search-result">
+                    <a href="{{ item.url }}" class="search-result__link">{{ item.title | escape }}</a>
+                  </div>
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_search.name"
+    }
+  ]
+}
+{% endschema %}

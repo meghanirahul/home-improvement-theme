@@ -1,0 +1,25 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Free shipping on orders over $75",
+        "link": "",
+        "show_divider": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": "",
+        "logo_width": 150,
+        "logo_height": 40,
+        "menu": "main-menu",
+        "sticky_header": true
+      }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

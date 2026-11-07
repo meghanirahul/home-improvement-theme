@@ -1,0 +1,31 @@
+{%- comment -%}
+  Section: Main Page (generic content page)
+{%- endcomment -%}
+
+<section
+  class="main-page"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container container--narrow">
+    <h1 class="main-page__title">{{ page.title | escape }}</h1>
+    <div class="main-page__content rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_page.name"
+    }
+  ]
+}
+{% endschema %}

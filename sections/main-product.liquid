@@ -1,0 +1,165 @@
+{%- comment -%}
+  Main product section — Phase 4.
+  Phase 1 stub: renders product title, price, description.
+  App blocks via @app type will be added in Phase 4.
+{%- endcomment -%}
+
+<section
+  class="main-product"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <div class="main-product__layout">
+      {%- comment -%} Product media {%- endcomment -%}
+      <div class="main-product__media">
+        {%- if product.selected_or_first_available_variant.featured_media -%}
+          {{
+            product.selected_or_first_available_variant.featured_media
+            | image_url: width: 800
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: product.selected_or_first_available_variant.featured_media.alt | default: product.title,
+              class: 'main-product__image'
+          }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'main-product__image placeholder-svg' }}
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Product info blocks {%- endcomment -%}
+      <div class="main-product__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'title' -%}
+              <h1 class="main-product__title" {{ block.shopify_attributes }}>
+                {{ product.title | escape }}
+              </h1>
+            {%- when 'price' -%}
+              <div class="main-product__price" {{ block.shopify_attributes }}>
+                {%- render 'price', product: product -%}
+              </div>
+            {%- when 'vendor' -%}
+              {%- if product.vendor -%}
+                <p class="main-product__vendor" {{ block.shopify_attributes }}>
+                  {{ product.vendor | escape }}
+                </p>
+              {%- endif -%}
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="main-product__description rte" {{ block.shopify_attributes }}>
+                  {{ product.description }}
+                </div>
+              {%- endif -%}
+            {%- when 'quantity_selector' -%}
+              <div class="main-product__quantity" {{ block.shopify_attributes }}>
+                <label for="quantity-{{ section.id }}" class="visually-hidden">
+                  {{ 'product.quantity.label' | t }}
+                </label>
+                <input
+                  type="number"
+                  id="quantity-{{ section.id }}"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  class="quantity-input"
+                  form="product-form-{{ section.id }}"
+                >
+              </div>
+            {%- when 'buy_buttons' -%}
+              <div class="main-product__buy-buttons" {{ block.shopify_attributes }}>
+                {%- form 'product', product, id: "product-form-{{ section.id }}", novalidate: 'novalidate' -%}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button
+                    type="submit"
+                    name="add"
+                    class="btn btn--primary btn--full-width"
+                    {% unless product.available %} disabled{% endunless %}
+                  >
+                    {%- if product.available -%}
+                      {{ 'product.buy_buttons.add_to_cart' | t }}
+                    {%- else -%}
+                      {{ 'product.buy_buttons.sold_out' | t }}
+                    {%- endif -%}
+                  </button>
+                  {{ form | payment_button }}
+                {%- endform -%}
+              </div>
+            {%- when '@app' -%}
+              {%- render block -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "tag": "section",
+  "class": "section-main-product",
+  "blocks": [
+    {
+      "type": "vendor",
+      "name": "t:sections.main_product.blocks.vendor.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main_product.blocks.title.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main_product.blocks.price.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "quantity_selector",
+      "name": "t:sections.main_product.blocks.quantity_selector.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main_product.blocks.description.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main_product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.show_dynamic_checkout.label"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_product.name",
+      "blocks": [
+        { "type": "vendor" },
+        { "type": "title" },
+        { "type": "price" },
+        { "type": "quantity_selector" },
+        { "type": "description" },
+        { "type": "buy_buttons" }
+      ]
+    }
+  ]
+}
+{% endschema %}

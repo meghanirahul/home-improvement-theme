@@ -1,0 +1,66 @@
+{%- comment -%}
+  Section: Footer (Global Shell)
+  Phase 3 will expand this into full multi-column footer.
+  Phase 1 provides the structural stub with section group support.
+{%- endcomment -%}
+
+<footer
+  class="footer"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container footer__inner">
+    {%- comment -%} Footer navigation {%- endcomment -%}
+    {%- if linklists[section.settings.menu].links.size > 0 -%}
+      <nav class="footer__nav" aria-label="{{ 'general.accessibility.nav_footer' | t }}">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <a href="{{ link.url }}" class="footer__nav-link">{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    {%- comment -%} Payment icons {%- endcomment -%}
+    {%- if section.settings.show_payment_icons -%}
+      <div class="footer__payment">
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Copyright {%- endcomment -%}
+    <div class="footer__copyright">
+      <small>
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}
+        &mdash; {{ powered_by_link }}
+      </small>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "class": "section-footer",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "footer",
+      "label": "t:sections.footer.settings.menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "default": true,
+      "label": "t:sections.footer.settings.show_payment_icons.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.name"
+    }
+  ]
+}
+{% endschema %}

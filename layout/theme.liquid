@@ -1,43 +1,54 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
-    {% # Inlined CSS Variables %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- comment -%} CSS variables from settings (colour schemes, tokens) {%- endcomment -%}
     {% render 'css-variables' %}
 
-    {% comment %}
-      Font preloading:
-      1. Preconnect to font CDN for faster connection
-      2. Preload only the critical font variant (base weight)
-      3. Additional variants load on-demand via @font-face
-    {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
+    {%- comment -%} Font preloading {%- endcomment -%}
+    {%- unless settings.type_heading_font.system? -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {%- endunless -%}
+    {%- unless settings.type_body_font.system? -%}
+      {%- unless settings.type_body_font == settings.type_heading_font -%}
+        {{ settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+      {%- endunless -%}
+    {%- endunless -%}
 
-      {% comment %} Preload the base font variant for initial page render {% endcomment %}
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
-
-    {% # Load and preload the critical CSS %}
+    {%- comment -%} Critical and base CSS {%- endcomment -%}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
-    {% # Social, title, etc. %}
+    {%- comment -%} SEO & social meta {%- endcomment -%}
     {% render 'meta-tags' %}
 
     {{ content_for_header }}
   </head>
 
-  <body>
-    {% block 'container', tag: 'div' %}
-      {% block 'header' -%}{%- endblock %}
-    {% endblock %}
+  <body class="template-{{ template.name | replace: '/', '-' | replace: '_', '-' }}{% if template.suffix %} template-{{ template.name | replace: '/', '-' | replace: '_', '-' }}-{{ template.suffix }}{% endif %}">
+    <a href="#main-content" class="skip-to-content visually-hidden focusable">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
 
-    <main>
+    {%- comment -%} Header section group — renders announcement bar + header {%- endcomment -%}
+    {% sections 'header-group' %}
+
+    <main id="main-content" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
-    {% block 'container', tag: 'div' %}
-      {% block 'footer' -%}{%- endblock %}
-    {% endblock %}
+    {%- comment -%} Footer section group {%- endcomment -%}
+    {% sections 'footer-group' %}
   </body>
 </html>

@@ -31,6 +31,8 @@ Premium Shopify Online Store 2.0 theme for the Home & Improvement industry. Desi
 - Use `Select-String` or `findstr` for text search, not `grep`.
 - Use `shopify theme check` (Shopify CLI v3+), not the legacy `theme-check` standalone binary.
 - **Never mark an environment check "unverified" because a compound command failed.** Rerun the failing commands individually and record the actual result.
+- **Long-running commands:** Never poll more than twice. If a command shows RUNNING with no output for >2 min, stop and tell the user. Run slow installs in a separate terminal.
+- **Screenshots:** Use the Antigravity browser subagent first; fall back to the existing Puppeteer install at `C:\Users\Ashirvad\AppData\Local\Temp\pup-qa` (never add it to theme files); record fallback use in an ADR.
 
 ---
 
@@ -93,7 +95,6 @@ Status ladder: `NOT_STARTED → IN_PROGRESS → CODE_WRITTEN → INTEGRATED → 
 ## RULE AUTHORING
 
 - `globs` in rule frontmatter must be a **single quoted string** (never a YAML list).
-- After creating or editing any rule file, confirm it loads without errors in Customizations before proceeding.
 
 ---
 

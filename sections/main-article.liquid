@@ -1,0 +1,56 @@
+{%- comment -%}
+  Section: Main Article
+  Phase 7 will expand to full article layout with related articles.
+{%- endcomment -%}
+
+<article
+  class="main-article"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+  aria-label="{{ article.title | escape }}"
+>
+  <div class="container container--narrow">
+    <header class="main-article__header">
+      <h1 class="main-article__title">{{ article.title | escape }}</h1>
+      <p class="main-article__meta">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{ article.published_at | date: format: 'date' }}
+        </time>
+        {%- if article.author -%}
+          &middot; {{ article.author }}
+        {%- endif -%}
+      </p>
+    </header>
+
+    {%- if article.image -%}
+      <figure class="main-article__hero">
+        {{
+          article.image
+          | image_url: width: 1200
+          | image_tag: loading: 'eager', fetchpriority: 'high', alt: article.image.alt | default: article.title, class: 'main-article__hero-image'
+        }}
+      </figure>
+    {%- endif -%}
+
+    <div class="main-article__content rte">
+      {{ article.content }}
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "tag": "article",
+  "class": "section-main-article",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_article.name"
+    }
+  ]
+}
+{% endschema %}

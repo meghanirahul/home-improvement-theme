@@ -1,0 +1,82 @@
+{%- comment -%}
+  Section: Main Cart
+  Phase 4 will expand to full cart page with line items, quantities, discounts.
+{%- endcomment -%}
+
+<section
+  class="main-cart"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container">
+    <h1 class="main-cart__title">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      {%- form 'cart', cart -%}
+        <div class="main-cart__items">
+          {%- for line_item in cart.items -%}
+            <div class="cart-item">
+              {%- if line_item.image -%}
+                <a href="{{ line_item.url }}" class="cart-item__image-link">
+                  {{
+                    line_item.image
+                    | image_url: width: 150
+                    | image_tag: loading: 'lazy', alt: line_item.image.alt | default: line_item.title, class: 'cart-item__image'
+                  }}
+                </a>
+              {%- endif -%}
+              <div class="cart-item__details">
+                <a href="{{ line_item.url }}" class="cart-item__name">{{ line_item.product_title | escape }}</a>
+                {%- unless line_item.product.has_only_default_variant -%}
+                  <p class="cart-item__variant">{{ line_item.variant_title | escape }}</p>
+                {%- endunless -%}
+                <div class="cart-item__price">{{ line_item.final_line_price | money }}</div>
+                <div class="cart-item__quantity">
+                  <input
+                    type="number"
+                    name="updates[]"
+                    id="updates_{{ line_item.key }}"
+                    value="{{ line_item.quantity }}"
+                    min="0"
+                    class="quantity-input"
+                    aria-label="{{ 'cart.quantity' | t: title: line_item.title }}"
+                  >
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="main-cart__footer">
+          <div class="main-cart__totals">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.update' | t }}</button>
+          <button type="submit" name="checkout" class="btn btn--primary">{{ 'cart.checkout' | t }}</button>
+          {{ form | payment_button }}
+        </div>
+      {%- endform -%}
+    {%- else -%}
+      <p class="main-cart__empty">{{ 'cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue_shopping' | t }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_cart.name"
+    }
+  ]
+}
+{% endschema %}

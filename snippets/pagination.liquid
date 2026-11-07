@@ -1,0 +1,46 @@
+{%- comment -%}
+  Snippet: pagination
+  Renders pagination links using the paginate object.
+  Must be called inside a {% paginate %} block.
+  Usage: {%- render 'pagination', paginate: paginate -%}
+{%- endcomment -%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="Pagination">
+    <ul class="pagination__list" role="list">
+      {%- if paginate.previous -%}
+        <li class="pagination__item">
+          <a href="{{ paginate.previous.url }}" class="pagination__link pagination__link--prev" aria-label="Previous page">
+            &lsaquo; Previous
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}
+          <li class="pagination__item">
+            <a href="{{ part.url }}" class="pagination__link" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+          </li>
+        {%- else -%}
+          {%- if part.title == paginate.current_page -%}
+            <li class="pagination__item pagination__item--current">
+              <span class="pagination__link pagination__link--active" aria-current="page" aria-label="Current page, page {{ part.title }}">{{ part.title }}</span>
+            </li>
+          {%- else -%}
+            <li class="pagination__item pagination__item--ellipsis">
+              <span class="pagination__ellipsis">&hellip;</span>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if paginate.next -%}
+        <li class="pagination__item">
+          <a href="{{ paginate.next.url }}" class="pagination__link pagination__link--next" aria-label="Next page">
+            Next &rsaquo;
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

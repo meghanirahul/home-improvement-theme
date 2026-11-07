@@ -1,0 +1,29 @@
+{%- comment -%}
+  Section: Main 404 Page
+{%- endcomment -%}
+
+<section
+  class="main-404"
+  id="shopify-section-{{ section.id }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="container container--narrow">
+    <h1 class="main-404__title">{{ '404.title' | t }}</h1>
+    <p class="main-404__message">{{ '404.not_found' | t }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary">{{ '404.back_to_shopping' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "tag": "section",
+  "class": "section-main-404",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.main_404.name"
+    }
+  ]
+}
+{% endschema %}
