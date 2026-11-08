@@ -4,7 +4,7 @@
 
 ---
 
-## ADR-001 — Environment Findings
+## ADR-001 â€” Environment Findings
 
 **Date:** 2026-11-06 | **Updated:** 2026-11-07
 **Decision:** Environment verified individually on 2026-11-07. Results:
@@ -17,19 +17,19 @@
 | Shopify CLI | 5.0.1 | VERIFIED |
 | `shopify theme check` | reports `unknown` version but command runs | VERIFIED (CLI built-in) |
 
-**Note on `shopify theme check --version`:** Returns `unknown` — expected for the CLI-bundled checker (Shopify CLI v3+ bundles Theme Check; the standalone `theme-check` binary is deprecated). Command runs correctly regardless.
+**Note on `shopify theme check --version`:** Returns `unknown` â€” expected for the CLI-bundled checker (Shopify CLI v3+ bundles Theme Check; the standalone `theme-check` binary is deprecated). Command runs correctly regardless.
 
 **Dev store:** theme-dev-frptbhox (user confirmed 2026-11-07).
 
 **Shopify Dev MCP:** Not connected. To add: place `{"mcpServers": {"shopify-dev-mcp": {"command": "npx", "args": ["-y", "@shopify/dev-mcp@latest"]}}}` in `.mcp.json` in workspace root. Do not edit global config via agent.
 
-**Agent directory:** `.agents/` — created in Session 0.
+**Agent directory:** `.agents/` â€” created in Session 0.
 
 **Status:** RESOLVED.
 
 ---
 
-## ADR-002 — Flat Assets/ Naming Scheme
+## ADR-002 â€” Flat Assets/ Naming Scheme
 
 **Date:** 2026-11-06
 **Decision:** Use prefix-based naming for all files in the flat `assets/` directory. Prefixes:
@@ -43,30 +43,30 @@
 
 ---
 
-## ADR-003 — Codebase Origin
+## ADR-003 â€” Codebase Origin
 
 **Date:** 2026-11-06 | **Updated:** 2026-11-07
 **Decision:** Scaffold from Shopify's official Skeleton Theme (`shopify/skeleton-theme`) into the workspace root, preserving `AGENTS.md`, `.agents/`, `docs/`, and `.git`. The Skeleton theme is an approved starting point per official Shopify Theme Store requirements (verified 2026-11-07, source: shopify.dev/docs/storefronts/themes/store/requirements).
 
 **Verified facts (2026-11-07):**
 - Approved bases: Shopify Skeleton Theme OR fully original code.
-- Prohibited: Dawn, Horizon, or any commercial theme derivation — results in immediate rejection.
+- Prohibited: Dawn, Horizon, or any commercial theme derivation â€” results in immediate rejection.
 - Skeleton theme structure uses `blocks/` for reusable components, `layouts/`, `templates/` (Liquid roots, NOT JSON initially), `snippets/`, `assets/`, `config/`, `locales/`.
 - Clone via `shopify theme init` or `git clone https://github.com/Shopify/skeleton-theme.git`.
 
 **Source:** https://shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07)
 
-**Status:** ACCEPTED — scaffold completed in Phase 0 Batch B.
+**Status:** ACCEPTED â€” scaffold completed in Phase 0 Batch B.
 
 ---
 
-## ADR-004 — GSAP / Third-Party Animation Library Policy
+## ADR-004 â€” GSAP / Third-Party Animation Library Policy
 
 **Date:** 2026-11-06 | **Updated:** 2026-11-07
-**Decision:** GSAP is now **APPROVED for use** subject to conditions below. Native CSS/WAAPI remains the default for Phases 1–7; GSAP integration is planned for Phase 8.
+**Decision:** GSAP is now **APPROVED for use** subject to conditions below. Native CSS/WAAPI remains the default for Phases 1â€“7; GSAP integration is planned for Phase 8.
 
 **Verified facts (2026-11-07):**
-1. **Theme Store policy:** Shopify permits third-party JS libraries IF: (a) served from Shopify's CDN via `assets/` — no external CDNs; (b) appropriate licence obtained; (c) does not hurt performance or block rendering. Source: shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07).
+1. **Theme Store policy:** Shopify permits third-party JS libraries IF: (a) served from Shopify's CDN via `assets/` â€” no external CDNs; (b) appropriate licence obtained; (c) does not hurt performance or block rendering. Source: shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07).
 2. **GSAP licence (post-Webflow acquisition, 2024):** Entire GSAP library including all formerly paid plugins (SplitText, MorphSVG, DrawSVG, ScrollSmoother) is free for commercial use under the Standard "No Charge" licence. Themes and templates are explicitly permitted. Only prohibited use: building a competing visual website builder/animation tool. Source: https://gsap.com/standard-license (accessed 2026-11-07, via gsapvault.com summary).
 3. **User decision (2026-11-07):** GSAP not approved until Phase 0 research complete; native CSS/WAAPI is the default. Per verified facts above, GSAP is now cleared.
 
@@ -75,33 +75,33 @@
 - Load only where required; never globally.
 - Kill/recreate ScrollTriggers on `shopify:section:unload`.
 - Avoid duplicate listeners; guard with `customElements.get()` equivalent.
-- Respect `prefers-reduced-motion` — disable or reduce all GSAP animations.
+- Respect `prefers-reduced-motion` â€” disable or reduce all GSAP animations.
 - Do not use ScrollSmoother or any effect that overrides native scroll behaviour by default.
 - Ask user before including any GSAP plugin beyond core.
 
-**Status:** APPROVED — pending Phase 8. Native CSS/WAAPI remains default for Phases 1–7.
+**Status:** APPROVED â€” pending Phase 8. Native CSS/WAAPI remains default for Phases 1â€“7.
 
 ---
 
-## ADR-005 — Canonical Phase Count
+## ADR-005 â€” Canonical Phase Count
 
 **Date:** 2026-11-06
-**Decision:** S3's 13-phase sequence (Phases 0–12) is canonical for this project. S1's 7-phase workflow (§14) is superseded by S3.
+**Decision:** S3's 13-phase sequence (Phases 0â€“12) is canonical for this project. S1's 7-phase workflow (Â§14) is superseded by S3.
 **Reason:** S3 is explicitly the phased implementation roadmap. The user's SESSION-0 instructions also state: "S1 describes a 7-phase workflow; S3 describes 13 phases. S3 is canonical." Phase mapping is recorded in `docs/specs/10-phased-roadmap.md` (RDM-050).
 **Status:** ACCEPTED.
 
 ---
 
-## ADR-006 — Product-ID Search Technique
+## ADR-006 â€” Product-ID Search Technique
 
 **Date:** 2026-11-06
 **Decision:** Default architecture for resolving recently viewed product IDs = stored product handles + `GET /{locale}/products/{handle}.js`. The `/search?type=product&q=id:123+OR+id:456` technique is classified UNVERIFIED EXPERIMENTAL and must not be used in production.
-**Reason:** S4§9 explicitly states this technique is not officially documented, product `id` is not listed as a searchable property, and it must be tested against a real dev store before production use.
-**Status:** UNVERIFIED — test against dev store theme-dev-frptbhox in Phase 6. Document results in ADR-006 update. Default to handle-based product API until verified.
+**Reason:** S4Â§9 explicitly states this technique is not officially documented, product `id` is not listed as a searchable property, and it must be tested against a real dev store before production use.
+**Status:** UNVERIFIED â€” test against dev store theme-dev-frptbhox in Phase 6. Document results in ADR-006 update. Default to handle-based product API until verified.
 
 ---
 
-## ADR-007 — Performance and Accessibility Thresholds
+## ADR-007 â€” Performance and Accessibility Thresholds
 
 **Date:** 2026-11-06 | **Updated:** 2026-11-07
 **Decision:** Shopify mandatory minimum thresholds verified from official docs 2026-11-07:
@@ -114,7 +114,7 @@
 **Verified facts (2026-11-07):**
 - Performance: minimum average Lighthouse score of 60 across homepage, product page, collection page. Source: shopify.dev (accessed 2026-11-07).
 - Accessibility: minimum average Lighthouse accessibility score of 90 averaged across home, product, collection, cart pages. Source: shopify.com/partners theme guidelines (accessed 2026-11-07).
-- Manual accessibility checklist: full keyboard navigation, visible focus states, WCAG AA colour contrast (4.5:1 for normal text), explicit form labels, alt text, touch target minimum 24×24px.
+- Manual accessibility checklist: full keyboard navigation, visible focus states, WCAG AA colour contrast (4.5:1 for normal text), explicit form labels, alt text, touch target minimum 24Ã—24px.
 - WCAG conformance target: Level AA.
 
 **Source:** https://shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07)
@@ -123,7 +123,7 @@
 
 ---
 
-## ADR-008 — S5 Reference URL Correction
+## ADR-008 â€” S5 Reference URL Correction
 
 **Date:** 2026-11-06 | **Updated:** 2026-11-07
 **Decision:** App block documentation URL confirmed. Correct current URL for app blocks:
@@ -138,25 +138,25 @@
 
 **Source:** shopify.dev architecture/app-blocks documentation (accessed 2026-11-07, via multiple sources confirming URL structure).
 
-**Status:** RESOLVED — update `03-shopify-architecture.md` and `09-theme-store-compliance.md` app block references in Phase 1 to use verified URLs.
+**Status:** RESOLVED â€” update `03-shopify-architecture.md` and `09-theme-store-compliance.md` app block references in Phase 1 to use verified URLs.
 
 ---
 
-## ADR-009 — Theme Codename and Name Uniqueness
+## ADR-009 â€” Theme Codename and Name Uniqueness
 
 **Date:** 2026-11-07
 **Decision:** Theme codename is **"Ironwood"** (user confirmed 2026-11-07). Name uniqueness verification is deferred to Phase 12 per user instruction. Do not check or change the name before Phase 12.
 **Reason:** Theme Store requires unique theme names. Verification at Phase 12 is appropriate since the name may be refined during development, and official name registration only happens at submission.
-**Status:** ACCEPTED — uniqueness verification scheduled for Phase 12 (RDM-037).
+**Status:** ACCEPTED â€” uniqueness verification scheduled for Phase 12 (RDM-037).
 
 ---
 
-## ADR-010 — Asset and Photography Policy
+## ADR-010 â€” Asset and Photography Policy
 
 **Date:** 2026-11-07
 **Decision:** The Ironwood theme package ships **NO photographic assets**. All placeholders in the theme itself must be original SVG or CSS-based. Demo photography (for the demo store only) stays in the demo store; it must carry a documented licence and must NOT use Unsplash by default.
 
-**Verified facts (2026-11-07) — Theme Store asset/licence rules:**
+**Verified facts (2026-11-07) â€” Theme Store asset/licence rules:**
 - Shopify requires "appropriate licenses for all third-party plugins and images" bundled in a submitted theme. Source: shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07).
 - Unsplash licence permits commercial use and bundling in themes (not selling raw images as a stock service). However, per user decision: Unsplash is NOT the default.
 - Shopify's own **Burst** platform (burst.shopify.com) offers free commercial-use photography as an alternative.
@@ -170,7 +170,7 @@
 
 ---
 
-## ADR-013 — CSS Architecture: File Split by Responsibility
+## ADR-013 â€” CSS Architecture: File Split by Responsibility
 
 **Date:** 2026-11-08
 
@@ -179,7 +179,7 @@
 | Order | File | Delivery | Responsibility |
 |---|---|---|---|
 | 1 | `snippets/css-variables.liquid` | Inline `<style>` in `<head>` | Settings-driven CSS custom properties (colour, font, layout, spacing, motion) |
-| 2 | `assets/critical.css` | `<link rel="preload">` | Reset, body/media/form defaults, reduced-motion guard — paint-critical only |
+| 2 | `assets/critical.css` | `<link rel="preload">` | Reset, body/media/form defaults, reduced-motion guard â€” paint-critical only |
 | 3 | `assets/tokens.css` | `<link>` (async) | Static non-settings tokens: z-index scale, shadow scale, radius/spacing scales, transition presets |
 | 4 | `assets/base.css` | `<link>` (async) | Typography, links, forms, buttons, layout utils, a11y utilities, icon, reduced-motion belt-and-braces |
 
@@ -187,13 +187,13 @@
 
 **Split trigger:** Extract `typography.css` and/or `layout.css` from `base.css` when any one of these conditions is met: (a) `base.css` exceeds ~400 lines, (b) a Phase 2+ component imports a subset of `base.css` and causes a measurable FOUC or render-blocking issue, or (c) the Phase 10 Lighthouse/bundle audit flags CSS payload as a bottleneck. Record the decision in an ADR-013 update at that time.
 
-**Duplication removed:** `critical.css` and `base.css` both had a `prefers-reduced-motion` guard. This is intentional belt-and-braces (critical.css fires before base.css loads). No true duplication removed — both are needed.
+**Duplication removed:** `critical.css` and `base.css` both had a `prefers-reduced-motion` guard. This is intentional belt-and-braces (critical.css fires before base.css loads). No true duplication removed â€” both are needed.
 
 **Status:** ACCEPTED.
 
 ---
 
-## ADR-011 — Architecture Reconciliation: Block-First → OS 2.0 Sections
+## ADR-011 â€” Architecture Reconciliation: Block-First â†’ OS 2.0 Sections
 
 **Date:** 2026-11-07
 **Decision:** Discard Skeleton v2 block-first architecture. Ironwood uses OS 2.0 section-based architecture throughout.
@@ -201,16 +201,16 @@
 **Research findings (accessed 2026-11-07):**
 - Source: https://shopify.dev/docs/storefronts/themes/store/requirements
 - JSON templates are **mandatory** for all supported page types (index, product, collection, blog, article, cart, page, search, 404, list-collections). Exceptions: gift_card, password, customer account pages.
-- Sections Everywhere is **required** — merchants must be able to add/remove/reorder sections on all JSON-templated pages via Theme Editor.
-- Header and footer **section groups** are required — declared as `sections/header-group.json` and `sections/footer-group.json`, rendered via `{% sections 'header-group' %}` / `{% sections 'footer-group' %}` in `layout/theme.liquid`.
+- Sections Everywhere is **required** â€” merchants must be able to add/remove/reorder sections on all JSON-templated pages via Theme Editor.
+- Header and footer **section groups** are required â€” declared as `sections/header-group.json` and `sections/footer-group.json`, rendered via `{% sections 'header-group' %}` / `{% sections 'footer-group' %}` in `layout/theme.liquid`.
 - App blocks (`"type": "@app"`) in the main product section and featured product section are **required**.
 - Product info on main product section must be built as individual **blocks** (title, price, vendor, description, quantity, buy_buttons) so merchants and apps can reorder them.
 - Custom Liquid section must be available on all templates.
 - Block-first themes (Skeleton v2 architecture using `{% block %}` tags in layout) do **not** satisfy these requirements. They lack sections/, JSON templates, and section groups.
 
-**Route chosen:** Build sections/, JSON templates, and header/footer section groups ourselves from Shopify documentation (Option B — no usable v2 release includes sections/ + JSON templates).
+**Route chosen:** Build sections/, JSON templates, and header/footer section groups ourselves from Shopify documentation (Option B â€” no usable v2 release includes sections/ + JSON templates).
 
-**Baseline route:** Hand-built OS 2.0 architecture (not from an older Skeleton tag). Skeleton v2 scaffolded via `shopify theme init` → then all block-first files replaced with OS 2.0 sections + JSON templates + section groups authored from scratch.
+**Baseline route:** Hand-built OS 2.0 architecture (not from an older Skeleton tag). Skeleton v2 scaffolded via `shopify theme init` â†’ then all block-first files replaced with OS 2.0 sections + JSON templates + section groups authored from scratch.
 
 **Shopify.dev references cited (all accessed 2026-11-07):**
 - Mandatory templates, section groups, OS 2.0 compliance: https://shopify.dev/docs/storefronts/themes/store/requirements
@@ -225,7 +225,7 @@
 - Removed v2 demo files: blocks/hello-world.liquid, blocks/liquid-tips.liquid, assets/liquid-tips.js, assets/shoppy-x-ray.svg
 - Added missing snippets: icon.liquid, price.liquid, product-card.liquid, pagination.liquid
 - Updated locales (en.default.json, en.default.schema.json) with all required keys
-- shopify theme check: **44 files, 0 offenses** ✅
+- shopify theme check: **44 files, 0 offenses** âœ…
 
 **Rules and specs unaffected:** `03-shopify-architecture.md` already specifies OS 2.0 architecture (SHP-001, SHP-025). No spec updates needed. `blocks/container.liquid`, `blocks/header.liquid`, `blocks/footer.liquid` are retained as they are valid Shopify block files and do not conflict with sections.
 
@@ -233,14 +233,15 @@
 
 ---
 
-## ADR-012 — Screenshot / Visual QA Tool Chain
+## ADR-012 â€” Screenshot / Visual QA Tool Chain
 
 **Date:** 2026-11-07
-**Decision:** For visual QA screenshots, use the **Antigravity browser subagent** as the primary tool. If unavailable, fall back to the existing Puppeteer v25.16.0 install at `C:\Users\Ashirvad\AppData\Local\Temp\pup-qa` (never add Puppeteer to theme folder or its package files). Record each fallback use in this ADR.
+**Decision:** For visual QA screenshots, use the **Antigravity browser subagent** as the primary tool. If unavailable, fall back to the existing Puppeteer v25.16.0 install at `C:\Users\Ashirvad\AppData\Local\Temp\pup-qa` (never add Puppeteer to theme folder or its package files). Record each fallback use in this ADR. the browser subagent runs in a separate Chrome profile with no storefront-password cookie, so the owner starts the preview with `shopify theme dev --store theme-dev-frptbhox --store-password <password>`. The password is never written to any file, commit or status entry.
 
 **Reason:** User confirmed Puppeteer is installed and loads. Keeping it outside the theme prevents package contamination and Theme Store policy issues.
 
-**Fallback uses:** *(none yet)*
+**Fallback uses:**
+- Batch 2a (2026-11-08): owner performed browser checks manually; the browser subagent cannot pass the dev store storefront password, so the owner runs all browser/console QA for sessions where the dev server requires --store-password.
 
 **Status:** ACCEPTED.
 
@@ -250,26 +251,26 @@ All 5 questions answered by user on 2026-11-07:
 
 | # | Question | Decision |
 |---|---|---|
-| Q1 | Theme name? | "Ironwood" — verify uniqueness Phase 12 (ADR-009) |
-| Q2 | Theme Store vs private distribution? | Theme Store submission — verify eligibility requirements Phase 0 ✓ verified |
-| Q3 | Dev store available? | YES — theme-dev-frptbhox |
-| Q4 | GSAP approved? | Native CSS/WAAPI default; GSAP approved for Phase 8 pending Phase 0 research ✓ cleared |
+| Q1 | Theme name? | "Ironwood" â€” verify uniqueness Phase 12 (ADR-009) |
+| Q2 | Theme Store vs private distribution? | Theme Store submission â€” verify eligibility requirements Phase 0 âœ“ verified |
+| Q3 | Dev store available? | YES â€” theme-dev-frptbhox |
+| Q4 | GSAP approved? | Native CSS/WAAPI default; GSAP approved for Phase 8 pending Phase 0 research âœ“ cleared |
 | Q5 | Asset/photo policy? | No photographic assets in theme package; SVG/CSS placeholders only; demo photos documented separately (ADR-010) |
 
 ---
 
-## ADR-014 — JavaScript: Flat Asset Naming, Module Loading Strategy, Locale String Bridge
+## ADR-014 â€” JavaScript: Flat Asset Naming, Module Loading Strategy, Locale String Bridge
 
 **Date:** 2026-11-08
 **Status:** Accepted
 **Phase:** 2
-**Sources:** JS-001–019, S2§4, S4§10, ADR-002
+**Sources:** JS-001â€“019, S2Â§4, S4Â§10, ADR-002
 
 ### Decision
 
 #### 1. Flat Asset Naming Scheme
 
-`assets/` is a flat directory (Shopify constraint — no subdirectories). JS file naming conventions:
+`assets/` is a flat directory (Shopify constraint â€” no subdirectories). JS file naming conventions:
 
 | Prefix | Purpose | Example |
 |---|---|---|
@@ -280,15 +281,15 @@ All 5 questions answered by user on 2026-11-07:
 | `util--{name}.js` | Pure utility functions | `util--format-money.js` |
 | `dev--{name}.js` | REMOVE-BEFORE-RELEASE dev tools | `dev--test-harness.js` |
 
-Logical grouping is conceptual only (not directory structure): core/, components/, features/, utils/. See JS-004–005.
+Logical grouping is conceptual only (not directory structure): core/, components/, features/, utils/. See JS-004â€“005.
 
 #### 2. Module Loading Strategy
 
 - All JS files use ES module syntax (`export`/`import`). No CommonJS, no UMD, no IIFE bundles.
-- Entry `theme.js` loaded with `<script type="module">`. ES modules are deferred by specification — no `defer` attribute needed, but harmless if added.
+- Entry `theme.js` loaded with `<script type="module">`. ES modules are deferred by specification â€” no `defer` attribute needed, but harmless if added.
 - Static module graph for all Phase 2 core/component files. No dynamic `import()` in Phase 2 (added only in Phase 3+ where justified by feature laziness).
 - **No external CDN.** All assets served from Shopify CDN via `asset_url`. No `unpkg`, `jsDelivr`, or similar.
-- Critical-path interactions (e.g., skip-to-content) use HTML/CSS progressive enhancement — not JS. JS enhances, never gatekeeps.
+- Critical-path interactions (e.g., skip-to-content) use HTML/CSS progressive enhancement â€” not JS. JS enhances, never gatekeeps.
 - Heavy features (Phase 3+) may use dynamic `import()` on user interaction to avoid loading unused code. Document each usage in the relevant batch checkpoint.
 
 #### 3. Locale String Strategy (JS i18n Bridge)
@@ -318,3 +319,25 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 - Locale strings are always translated via Shopify's native i18n system.
 - Adding a new JS string requires: (1) add to `locales/en.default.json` under `js.*`, (2) add to `snippets/theme-i18n.liquid`, (3) reference via `window.themeI18n`.
 - Zero external dependencies in Phase 2 JS engine.
+
+
+
+---
+
+## ADR-015 — Recently-Viewed Consent Decision (2026-11-08)
+
+**Date:** 2026-11-08
+**Decision:** Recently-viewed product identifiers stored in localStorage are gated behind `canPersistNonEssential()` from `core--privacy.js`, which requires the Shopify Customer Privacy API to be available AND `preferencesProcessingAllowed()` to return true.
+
+**Reasoning:**
+- Recently-viewed stores product handles and timestamps in localStorage (API-029, API-030). These are non-sensitive public identifiers, but storage falls under "preferences" consent in Shopify's consent taxonomy.
+- Safe default: when the Customer Privacy API is absent (dev environment, pre-consent), storage is denied. The recently-viewed section degrades gracefully (shows nothing).
+- We do not gate recently-viewed behind analytics consent because product browsing history is not analytics data; it is a UX preference.
+- We do not implement our own consent prompts. The store's native Shopify Privacy banner manages the consent lifecycle.
+
+**Alternatives considered:**
+- Always persist (rejected: does not meet QA-020 requirements without consent check).
+- Gate behind analyticsConsented() (rejected: incorrect consent category for preference data).
+- Use sessionStorage unconditionally (considered: session-scoped browsing state may be acceptable without consent in some jurisdictions, but to remain conservative and compliant across all Shopify markets we require preferences consent for any persistent or session storage of product browsing data in Phase 2; this can be relaxed per-region in Phase 10 after legal review).
+
+**Status:** ACCEPTED — pending Phase 10 legal/privacy audit.

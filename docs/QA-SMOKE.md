@@ -31,7 +31,17 @@ Evidence: `docs/qa-evidence/phase1/gate-before.png` and `gate-after.png` (Theme 
 
 ---
 
-## Phase 2 Flows (add when Phase 2 complete)
+## Phase 2 / Batch 2a Flows — owner-verified (manual) 2026-11-08
+
+Evidence: manual console inspection on dev store (http://127.0.0.1:9292, theme-dev-frptbhox).
+
+- [x] `window.__ironwoodInitialised === true` — **owner-verified (manual)**
+- [x] `window.themeI18n.accessibility.*` keys present (loading, close, open, quantity_increase, quantity_decrease, error_generic) — **owner-verified (manual)**
+- [x] Zero console errors on storefront load — **owner-verified (manual)**
+- [x] Theme Editor: open, select section, change setting -> `window.__ironwoodEditorBridgeInit === true` — **owner-verified (manual)**
+- [x] Theme Editor `[Violation] Permissions policy violation: unload` — **documented** (browser/Shopify iframe restriction; not a theme error; no theme `unload` handler registered)
+
+## Phase 2 Flows (remaining — add when Phase 2 complete)
 - [ ] Web Components init without duplicate listeners
 - [ ] Web Components clean up correctly on section unload
 - [ ] `shopify:section:load` event handled without JS error
@@ -39,6 +49,42 @@ Evidence: `docs/qa-evidence/phase1/gate-before.png` and `gate-after.png` (Theme 
 - [ ] localStorage namespace: `theme:{shop}:{locale}:{feature}:v1` pattern used
 
 ---
+
+## Phase 2 / Batch 2b — Console Test (copy-paste into F12 console)
+
+> Run on http://127.0.0.1:9292 after theme.js loads. No new globals are created.
+
+```javascript
+// Batch 2b console test — 30 lines. Mark FUNCTIONALLY_VERIFIED after all PASS.
+const base = document.querySelector('script[src*="theme"]')?.src.replace('theme.js','');
+const [req, cache, stor, priv] = await Promise.all([
+  import(base+'core--request.js'), import(base+'core--cache.js'),
+  import(base+'core--storage.js'), import(base+'core--privacy.js')
+]);
+// 1) Abort + stale-response: two GETs same key; first must be aborted
+const p1 = req.get(req.buildUrl('products.json'),'smoke:test');
+const r2 = await req.get(req.buildUrl('products.json'),'smoke:test');
+const r1 = await p1;
+console.assert(r1.aborted===true,'FAIL: first GET not aborted'); console.log('1) abort/stale:', r1.aborted?'PASS':'FAIL');
+// 2) Cache TTL + max-entry eviction
+const c = cache.createCache({ttl:200,maxEntries:2});
+c.set('a',1); c.set('b',2); c.set('c',3);
+console.assert(c.get('a')===undefined,'FAIL: oldest entry not evicted'); console.log('2) eviction:', c.get('a')===undefined?'PASS':'FAIL');
+await new Promise(r=>setTimeout(r,250)); console.log('2) TTL expiry:', c.get('b')===undefined?'PASS':'FAIL');
+// 3) Storage versioned key + corrupted-JSON recovery + blocked-storage fallback
+const st = stor.createStore('smoke-test',{version:99,maxEntries:5});
+st.setItem('x',{v:1}); const hit = st.getItem('x');
+console.log('3) versioned write/read:', hit?.v===1?'PASS':'FAIL');
+localStorage.setItem(st.stats().key,'NOT_JSON');
+console.log('3) corrupt recovery:', st.getItem('x')===null?'PASS':'FAIL');
+console.log('3) fallback flag:', typeof st.stats().usingFallback==='boolean'?'PASS':'FAIL'); st.clear();
+// 4) Privacy safe default (no Customer Privacy API in preview)
+console.log('4) privacy safe default:', priv.canPersistNonEssential()===false?'PASS':'FAIL');
+console.log('4) snapshot:', priv.consentSnapshot());
+```
+
+Expected: 1) abort/stale: PASS, 2) eviction: PASS, 2) TTL expiry: PASS, 3) versioned write/read: PASS, 3) corrupt recovery: PASS, 3) fallback flag: PASS, 4) privacy safe default: PASS.
+Advance Batch 2b to FUNCTIONALLY_VERIFIED once all lines show PASS.
 
 ## Phase 3 Flows (add when Phase 3 complete)
 - [ ] Header renders on all required viewport sizes (360px–1920px)

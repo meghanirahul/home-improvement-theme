@@ -1,0 +1,15 @@
+{
+  "url": "https://theme-dev-frptbhox.myshopify.com",
+  "timestamp": "2026-11-08T08:54:25.916Z",
+  "passwordProtected": true,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "customElementErrors": [],
+  "ironwoodInitialised": null,
+  "themeI18nType": null,
+  "themeI18nAccessibilityClose": null,
+  "screenshotSaved": "C:\\Users\\Ashirvad\\AppData\\Local\\Temp\\pup-qa\\password-page.png",
+  "passed": false
+}

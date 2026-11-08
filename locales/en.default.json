@@ -160,6 +160,13 @@
       "quantity_increase": "Increase quantity",
       "quantity_decrease": "Decrease quantity",
       "error_generic": "An error occurred. Please try again."
+    },
+    "errors": {
+      "network": "A network error occurred. Please check your connection and try again.",
+      "timeout": "The request timed out. Please try again.",
+      "server": "A server error occurred. Please try again later.",
+      "not_found": "The requested resource was not found.",
+      "unavailable": "This item is currently unavailable."
     }
   }
 }
