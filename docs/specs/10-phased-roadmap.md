@@ -57,7 +57,9 @@
 - [RDM-010] [S3§P2] Build foundational reusable components: buttons, drawers, dialogs, accordions, tabs, quantity selectors, product badges, form controls, loading indicators, notification components, responsive media components.
 - [RDM-011] [S3§P2] Deliverables: working modular JS architecture, reusable Web Components, component interaction standards, documented event and lifecycle architecture.
 - [RDM-012] [S3§P2] Gate: components must initialise safely, clean up correctly, survive Theme Editor section reloads without duplicate listeners or registration errors.
-- **Requirements assigned:** JS-001–019, API-001–033 (core layer), QA-019–021 (privacy utilities)
+- **Requirements assigned:** JS-001–019, API-001–033 (core layer), QA-019–021 (privacy utilities), QA-022–024 (failure resilience — request layer must handle all realistic failures), QA-025–026 (security/dependency governance — applies to any dependency added in Phase 2)
+- **[RDM-012a] [S5§9] Added by Phase 2 reconciliation (2026-11-08):** Every request-layer function and Web Component must implement QA-022 failure coverage: network interruptions, invalid HTTP, timeouts, AbortError, invalid JSON, missing properties, empty results, rate limiting. Provide customer-friendly error messages; never expose raw server errors; include dev-only diagnostics.
+- **[RDM-012b] [S5§10] Added by Phase 2 reconciliation (2026-11-08):** Before adding any utility library to the Phase 2 JS engine: satisfy all 8 QA-025 evaluation steps (need rationale, native-browser check, licence, Theme Store compat, maintenance, payload, browser compat, documented usage). No new external dependencies without user approval.
 
 ---
 

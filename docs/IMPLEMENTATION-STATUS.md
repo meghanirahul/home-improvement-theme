@@ -18,7 +18,7 @@
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ✓ Batch B ✓ Batch 0 (ADR-011) ✓ — all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ✓ Sub-batch B ✓. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ✅. Tagged: phase1 |
-| 2 | JS Engine & Reusable Components | NOT_STARTED | — |
+| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batch 2a started — see sub-batch plan below |
 | 3 | Global Shell & Navigation | NOT_STARTED | — |
 | 4 | Commerce Engine | NOT_STARTED | — |
 | 5 | Product Discovery | NOT_STARTED | — |
@@ -34,13 +34,30 @@
 
 ## Current Batch INTENT
 
-**Session 5 — Status reconciliation + locale fix + ADR updates + Phase 1 gate (2026-11-08)**
+**Session 6 — Phase 1 close + Phase 2 start + Batch 2a JS engine core (2026-11-08)**
 
-Task 1: Reconcile Sub-batch B (tokens.css, layout load order, CSS ADR, customer stubs, locale keys) and manual gate evidence in IMPLEMENTATION-STATUS.md.
-Task 2: Fix theme check: 24 `TranslationKeyExists` errors (customer stub sections used `customer.*` prefix; locale has `customers.*`). Re-run → 0 offenses.
-Task 3: ADR-013 — added spec-04 citation and explicit split trigger (~400 lines / Phase 2 FOUC / Phase 10 Lighthouse).
-Task 4: ADR-011 — added baseline route description and all three shopify.dev requirement URLs.
-Task 5: QA-SMOKE.md Phase 1 flows filled in with gate evidence. Phase 1 advanced to VISUALLY_VERIFIED. NEXT TASK set to Phase 2 batch 1.
+Task 0: Close Phase 1 — record owner-verified layout width in QA-SMOKE.md and IMPLEMENTATION-STATUS.md. Advance Phase 1 to DONE. Git tag phase1.
+Task 1: Phase 2 reconciliation — S3§P2, S2§4-5, S4§10-13, S5§8-10 via COVERAGE-MAP. Missing IDs added: RDM-012a (QA-022–024 failure resilience) and RDM-012b (QA-025–026 security/deps). Sub-batch plan written below.
+Task 2: Batch 2a — JS engine core: ADR, base element class, registration helper, safe-init wrapper, event conventions, DOM/a11y/debounce utilities, Theme Editor bridge, locale wiring, layout/theme.liquid integration.
+
+---
+
+## Phase 2 Sub-Batch Plan
+
+### Batch 2a — JS Engine Core (THIS BATCH)
+**Deliverables:** ADR (naming, loading, locale-string strategy), `assets/theme.js` (bootstrap entry), `assets/core--base-element.js` (BaseElement class + registration helper + safe-init), `assets/core--events.js` (custom event names + dispatch helpers), `assets/core--utils.js` (DOM helpers, debounce, throttle, uid, focus trap, live-region announcer), `assets/core--editor.js` (Theme Editor event bridge), locale keys for JS-emitted strings, layout/theme.liquid `<script type="module">` wiring, `docs/JAVASCRIPT-ARCHITECTURE.md`, `docs/WEB-COMPONENTS.md`.
+**Gate sub-check:** theme check 0 offenses; preview loads, 0 console errors; no duplicate registration on section reload.
+
+### Batch 2b — Shared Services (request layer, cache, storage, privacy utility)
+**Deliverables:** `assets/core--request.js` (fetch wrapper, AbortController, error handling per QA-022–023), `assets/core--cache.js` (TTL cache, key/max-entries), `assets/core--storage.js` (namespaced localStorage/sessionStorage wrappers per API-023–025), `assets/core--privacy.js` (Customer Privacy API bridge per QA-017–020).
+**Gate sub-check:** theme check 0 offenses; storage namespace pattern verified; cart mutations never aborted (API-012).
+
+### Batch 2c — UI Primitives: dialog, drawer, accordion, tabs
+**Deliverables:** `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/component--accordion.js`, `assets/component--tabs.js`. Each: extends BaseElement, full lifecycle, focus trap (dialog/drawer), keyboard nav, reduced-motion, editor events, locale keys.
+**Gate sub-check:** theme check 0 offenses; each component survives section reload without duplicate registration.
+
+### Batch 2d — Remaining Components + test harness + Phase 2 gate
+**Deliverables:** `assets/component--quantity-selector.js`, `assets/component--toast.js`, `assets/component--loading-indicator.js`, `assets/component--responsive-media.js`. Dev-only test harness `assets/dev--test-harness.js` — **REMOVE-BEFORE-RELEASE** (listed in `.shopifyignore` and tracked in IMPLEMENTATION-STATUS). Full Phase 2 gate: RDM-012, all QA-019–021, QA-022–024, QA-025–026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
 
 ---
 
@@ -249,14 +266,14 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 ## NEXT TASK
 
-**Phase 2 / Batch 2a — JS Engine & Reusable Components**
+**Phase 2 / Batch 2b — Shared Services**
 
-Read spec `docs/specs/02-js-architecture.md` (and SPEC-MAP.md for routing). First batch per phased roadmap:
-
-1. `assets/core--theme.js` — theme bootstrap: DOM-ready guard, global event bus or simple PubSub, section event helpers (`shopify:section:load/unload`), scroll-lock utility.
-2. `assets/core--utils.js` — shared utilities: debounce, throttle, `fetchWithRetry`, `formatMoney`, `trapFocus`.
-3. `assets/component--modal.js` — base Modal Web Component (accessible, keyboard-managed, reduced-motion aware, editor-event support).
-4. Run theme check. Lint JS (if eslint available). Commit `phase2/batch-2a: JS engine bootstrap and modal component`.
+After Batch 2a is committed and verified:
+1. `assets/core--request.js` — fetch wrapper, AbortController, timeout, error handling, dev diagnostics, never expose raw errors (API-009–015, QA-022–023).
+2. `assets/core--cache.js` — TTL cache (key, max-entries, invalidation, locale-dependence per API-027–028).
+3. `assets/core--storage.js` — namespaced localStorage/sessionStorage per API-023–025 namespace pattern `theme:{shop}:{locale}:{feature}:v1`, versioning, quota, corrupted-JSON fallback.
+4. `assets/core--privacy.js` — Shopify Customer Privacy API bridge; analytics/marketing consent checks before any tracking (QA-017–020).
+5. Run `shopify theme check`. Commit `phase2/batch-2b: shared services request+cache+storage+privacy`.
 
 ---
 
