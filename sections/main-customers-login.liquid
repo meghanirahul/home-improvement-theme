@@ -4,18 +4,18 @@
 {% endcomment %}
 
 <div class="page-width section-padding">
-  <h1>{{ 'customer.login.title' | t }}</h1>
+  <h1>{{ 'customers.login.title' | t }}</h1>
   {%- form 'customer_login' -%}
     {{ form.errors | default_errors }}
     <div>
-      <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+      <label for="CustomerEmail">{{ 'customers.login.email' | t }}</label>
       <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocorrect="off" autocapitalize="off" autofocus>
     </div>
     <div>
-      <label for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+      <label for="CustomerPassword">{{ 'customers.login.password' | t }}</label>
       <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password">
     </div>
-    <button type="submit" class="btn btn--primary">{{ 'customer.login.sign_in' | t }}</button>
+    <button type="submit" class="btn btn--primary">{{ 'customers.login.sign_in' | t }}</button>
   {%- endform -%}
 </div>
 

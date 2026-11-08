@@ -4,26 +4,26 @@
 {% endcomment %}
 
 <div class="page-width section-padding">
-  <h1>{{ 'customer.register.title' | t }}</h1>
+  <h1>{{ 'customers.register.title' | t }}</h1>
   {%- form 'create_customer' -%}
     {{ form.errors | default_errors }}
     <div>
-      <label for="FirstName">{{ 'customer.register.first_name' | t }}</label>
+      <label for="FirstName">{{ 'customers.register.first_name' | t }}</label>
       <input type="text" name="customer[first_name]" id="FirstName" autocomplete="given-name">
     </div>
     <div>
-      <label for="LastName">{{ 'customer.register.last_name' | t }}</label>
+      <label for="LastName">{{ 'customers.register.last_name' | t }}</label>
       <input type="text" name="customer[last_name]" id="LastName" autocomplete="family-name">
     </div>
     <div>
-      <label for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+      <label for="RegisterEmail">{{ 'customers.register.email' | t }}</label>
       <input type="email" name="customer[email]" id="RegisterEmail" autocomplete="email">
     </div>
     <div>
-      <label for="RegisterPassword">{{ 'customer.register.password' | t }}</label>
+      <label for="RegisterPassword">{{ 'customers.register.password' | t }}</label>
       <input type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password">
     </div>
-    <button type="submit" class="btn btn--primary">{{ 'customer.register.submit' | t }}</button>
+    <button type="submit" class="btn btn--primary">{{ 'customers.register.submit' | t }}</button>
   {%- endform -%}
 </div>
 

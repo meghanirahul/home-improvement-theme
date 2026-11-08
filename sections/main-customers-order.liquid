@@ -4,9 +4,9 @@
 {% endcomment %}
 
 <div class="page-width section-padding">
-  <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
+  <h1>{{ 'customers.order.title' | t: name: order.name }}</h1>
   {%- if order -%}
-    <p>{{ 'customer.order.date_html' | t: date: order.created_at | date: '%B %d, %Y' }}</p>
+    <p>{{ 'customers.order.date_html' | t: date: order.created_at | date: '%B %d, %Y' }}</p>
   {%- endif -%}
 </div>
 

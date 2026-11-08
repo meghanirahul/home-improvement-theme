@@ -4,7 +4,7 @@
 {% endcomment %}
 
 <div class="page-width section-padding">
-  <h1>{{ 'customer.addresses.title' | t }}</h1>
+  <h1>{{ 'customers.addresses.title' | t }}</h1>
   {%- if customer -%}
     {%- for address in customer.addresses -%}
       <div>{{ address | format_address }}</div>
