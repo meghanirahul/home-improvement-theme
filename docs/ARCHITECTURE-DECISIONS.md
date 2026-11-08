@@ -183,7 +183,9 @@
 | 3 | `assets/tokens.css` | `<link>` (async) | Static non-settings tokens: z-index scale, shadow scale, radius/spacing scales, transition presets |
 | 4 | `assets/base.css` | `<link>` (async) | Typography, links, forms, buttons, layout utils, a11y utilities, icon, reduced-motion belt-and-braces |
 
-**Not created:** `typography.css` and `layout.css` as separate files. `base.css` is already sectioned by responsibility (TYPOGRAPHY / LINKS / FORM ELEMENTS / BUTTONS / LAYOUT UTILITIES / A11Y / ICON / MOTION). Splitting would add file-round-trips with no architectural benefit at this phase. These can be extracted in Phase 10 (Perf audit) if bundle analysis justifies it.
+**Not created:** `typography.css` and `layout.css` as separate files. `base.css` is already sectioned by responsibility (TYPOGRAPHY / LINKS / FORM ELEMENTS / BUTTONS / LAYOUT UTILITIES / A11Y / ICON / MOTION). Splitting would add file-round-trips with no architectural benefit at this phase. Per spec 04 (CSS architecture boundaries), each responsibility layer is an optional extract, not a mandatory separate file.
+
+**Split trigger:** Extract `typography.css` and/or `layout.css` from `base.css` when any one of these conditions is met: (a) `base.css` exceeds ~400 lines, (b) a Phase 2+ component imports a subset of `base.css` and causes a measurable FOUC or render-blocking issue, or (c) the Phase 10 Lighthouse/bundle audit flags CSS payload as a bottleneck. Record the decision in an ADR-013 update at that time.
 
 **Duplication removed:** `critical.css` and `base.css` both had a `prefers-reduced-motion` guard. This is intentional belt-and-braces (critical.css fires before base.css loads). No true duplication removed — both are needed.
 
@@ -207,6 +209,13 @@
 - Block-first themes (Skeleton v2 architecture using `{% block %}` tags in layout) do **not** satisfy these requirements. They lack sections/, JSON templates, and section groups.
 
 **Route chosen:** Build sections/, JSON templates, and header/footer section groups ourselves from Shopify documentation (Option B — no usable v2 release includes sections/ + JSON templates).
+
+**Baseline route:** Hand-built OS 2.0 architecture (not from an older Skeleton tag). Skeleton v2 scaffolded via `shopify theme init` → then all block-first files replaced with OS 2.0 sections + JSON templates + section groups authored from scratch.
+
+**Shopify.dev references cited (all accessed 2026-11-07):**
+- Mandatory templates, section groups, OS 2.0 compliance: https://shopify.dev/docs/storefronts/themes/store/requirements
+- Section schema, blocks, section groups: https://shopify.dev/docs/storefronts/themes/architecture/sections
+- App blocks (Theme App Extensions): https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/app-blocks
 
 **Applied in Phase 0 Batch 0 (2026-11-07):**
 - Created `sections/` directory with: header.liquid, footer.liquid, announcement-bar.liquid, custom-liquid.liquid, main-index.liquid, main-product.liquid, main-collection.liquid, main-blog.liquid, main-article.liquid, main-cart.liquid, main-page.liquid, main-search.liquid, main-404.liquid, main-list-collections.liquid
