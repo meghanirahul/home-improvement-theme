@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 1 — VISUALLY_VERIFIED
+**Current Phase:** 2 — NOT_STARTED
 **Last Updated:** 2026-11-08
-**Last Commit:** `891d712` docs(adr): ADR-013 add spec-04 citation + split trigger; ADR-011 add baseline route + shopify.dev URLs
+**Last Commit:** phase1/done: advance to DONE, owner-verified layout width, tag phase1
 
 ---
 
@@ -17,7 +17,7 @@
 | Phase | Name | Status | Notes |
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ✓ Batch B ✓ Batch 0 (ADR-011) ✓ — all committed |
-| 1 | Core Architecture & Global Config | VISUALLY_VERIFIED | Sub-batch A ✓ Sub-batch B ✓ (WIP commit + locale fix). Gate: manual Theme Editor colour + font round-trip. 1 flow UNVERIFIED(layout width — no browser tool). theme check: 57 files, 0 offenses ✅ |
+| 1 | Core Architecture & Global Config | DONE | Sub-batch A ✓ Sub-batch B ✓. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ✅. Tagged: phase1 |
 | 2 | JS Engine & Reusable Components | NOT_STARTED | — |
 | 3 | Global Shell & Navigation | NOT_STARTED | — |
 | 4 | Commerce Engine | NOT_STARTED | — |
@@ -44,7 +44,7 @@ Task 5: QA-SMOKE.md Phase 1 flows filled in with gate evidence. Phase 1 advanced
 
 ---
 
-## Phase 1 — VISUALLY_VERIFIED (2026-11-08)
+## Phase 1 — DONE (2026-11-08)
 
 ### Sub-batch B — Completed (WIP commit `1d3a326` + locale fix `7828378`)
 
@@ -67,15 +67,18 @@ Task 5: QA-SMOKE.md Phase 1 flows filled in with gate evidence. Phase 1 advanced
 
 > These sections are minimal stubs to satisfy the required `templates/customers/*.json` template files. They are **not Phase 1 deliverables**. Phase 7 (Page Templates) owns the full customer account flow implementation. Status: PLACEHOLDER, not DONE.
 
-### Phase 1 Gate Evidence
+### Phase 1 Gate Evidence — PASSED (all flows VERIFIED)
 
 | Flow | Status | Evidence |
 |---|---|---|
 | Colour setting → CSS tokens site-wide | VERIFIED | gate-before.png / gate-after.png (page background change) |
 | Font setting → typography site-wide | VERIFIED | gate-before.png / gate-after.png (heading font change) |
-| Layout width setting → responsive layout | UNVERIFIED(no-browser-tool) | Defer to Phase 2 visual QA |
+| Layout width setting → responsive layout | **owner-verified (manual)** | Theme Editor → Layout → all width options tested by owner, 2026-11-08 |
 | CSS variables at `:root` | VERIFIED | Preview updated → css-variables.liquid inline style confirmed |
 | Theme Editor global panel loads | VERIFIED | Manual — no errors reported |
+| `shopify theme check` 0 offenses | VERIFIED | 57 files, 0 offenses (2026-11-08) |
+
+### Git Tag: `phase1`
 
 ### ADR-013 — CSS Architecture Updates (2026-11-08)
 
@@ -259,7 +262,7 @@ Read spec `docs/specs/02-js-architecture.md` (and SPEC-MAP.md for routing). Firs
 
 ## Open Issues
 
-- Phase 1: "Changing layout width setting updates responsive layout" — UNVERIFIED(no-browser-tool); verify at Phase 2 visual QA.
+- Phase 1: layout width — owner-verified (manual) 2026-11-08. Phase 1 advanced to DONE.
 - Phase 1 gate screenshots (`gate-before.png`, `gate-after.png`) — untracked in git; commit separately or add to `.shopifyignore` exclusion review.
 - ADR-006 (product-ID search) — deferred to Phase 6.
 - Theme name uniqueness ("Ironwood") — deferred to Phase 12.
@@ -271,7 +274,6 @@ Read spec `docs/specs/02-js-architecture.md` (and SPEC-MAP.md for routing). Firs
 
 | Item | Reason | Resolve When |
 |---|---|---|
-| Phase 1: layout width responsive layout flow | No browser tool this session | Phase 2 visual QA |
 | Product-ID search `/search?type=product&q=id:...` | Requires real dev store | Phase 6 |
 | Theme name "Ironwood" uniqueness | Deferred per user instruction | Phase 12 |
 

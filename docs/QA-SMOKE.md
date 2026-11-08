@@ -1,4 +1,4 @@
-# QA-SMOKE â€” Regression Checklist
+ï»¿# QA-SMOKE â€” Regression Checklist
 
 **Purpose:** Critical flows re-verified every batch. Grows as phases complete.
 
@@ -18,15 +18,15 @@ Each completed phase adds its flows to this list.
 
 ---
 
-## Phase 1 Flows — VISUALLY_VERIFIED (manual, 2026-11-08)
+## Phase 1 Flows ï¿½ VISUALLY_VERIFIED (manual, 2026-11-08)
 
 Evidence: `docs/qa-evidence/phase1/gate-before.png` and `gate-after.png` (Theme Editor manual round-trip; typography heading + page background colour changed and preview updated).
 
-- [x] Changing global colour setting updates CSS tokens site-wide — **VERIFIED** (manual Theme Editor)
-- [x] Changing global font setting updates typography site-wide — **VERIFIED** (manual Theme Editor)
-- [ ] Changing layout width setting updates responsive layout — UNVERIFIED(no-browser-tool this session; defer Phase 2 visual QA)
-- [x] CSS variables present in rendered HTML at `:root` — **VERIFIED** (css-variables.liquid inline style confirmed by preview update)
-- [x] Theme Editor global panel loads without error — **VERIFIED** (manual)
+- [x] Changing global colour setting updates CSS tokens site-wide ï¿½ **VERIFIED** (manual Theme Editor)
+- [x] Changing global font setting updates typography site-wide ï¿½ **VERIFIED** (manual Theme Editor)
+- [ ] Changing layout width setting updates responsive layout ï¿½ UNVERIFIED(no-browser-tool this session; defer Phase 2 visual QA)
+- [x] CSS variables present in rendered HTML at `:root` ï¿½ **VERIFIED** (css-variables.liquid inline style confirmed by preview update)
+- [x] Theme Editor global panel loads without error ï¿½ **VERIFIED** (manual)
 
 
 ---
@@ -87,3 +87,4 @@ Evidence: `docs/qa-evidence/phase1/gate-before.png` and `gate-after.png` (Theme 
 - [ ] All customer-facing strings use `{{ 'key' | t }}` locale keys
 - [ ] `customElements.define()` always guarded with `customElements.get()` check
 - [ ] No Admin API keys or private credentials in theme JS/Liquid
+
