@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 2 — NOT_STARTED
+**Current Phase:** 2 — IN_PROGRESS
 **Last Updated:** 2026-11-08
-**Last Commit:** phase1/done: advance to DONE, owner-verified layout width, tag phase1
+**Last Commit:** phase2/batch-2a: JS engine core (complete)
 
 ---
 
@@ -18,7 +18,7 @@
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ✓ Batch B ✓ Batch 0 (ADR-011) ✓ — all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ✓ Sub-batch B ✓. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ✅. Tagged: phase1 |
-| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batch 2a started — see sub-batch plan below |
+| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batch 2a CODE_WRITTEN+INTEGRATED — console/editor QA pending (browser subagent) |
 | 3 | Global Shell & Navigation | NOT_STARTED | — |
 | 4 | Commerce Engine | NOT_STARTED | — |
 | 5 | Product Discovery | NOT_STARTED | — |
@@ -58,6 +58,36 @@ Task 2: Batch 2a — JS engine core: ADR, base element class, registration helpe
 
 ### Batch 2d — Remaining Components + test harness + Phase 2 gate
 **Deliverables:** `assets/component--quantity-selector.js`, `assets/component--toast.js`, `assets/component--loading-indicator.js`, `assets/component--responsive-media.js`. Dev-only test harness `assets/dev--test-harness.js` — **REMOVE-BEFORE-RELEASE** (listed in `.shopifyignore` and tracked in IMPLEMENTATION-STATUS). Full Phase 2 gate: RDM-012, all QA-019–021, QA-022–024, QA-025–026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
+
+---
+
+## Phase 2 / Batch 2a — INTEGRATED (2026-11-08)
+
+### Files Created / Modified
+
+| File | Action | Notes |
+|---|---|---|
+| `assets/theme.js` | CREATED | Entry point: double-init guard, i18n bridge read, safeInit() wrapper, EditorBridge boot |
+| `assets/core--base-element.js` | CREATED | BaseElement class + registerElement() guard |
+| `assets/core--events.js` | CREATED | EVENTS constants + dispatch() helper |
+| `assets/core--utils.js` | CREATED | debounce, throttle, uid, qs, qsa, trapFocus, announce |
+| `assets/core--editor.js` | CREATED | Theme Editor bridge: section:load/unload/reorder, block:select/deselect |
+| `snippets/theme-i18n.liquid` | CREATED | JSON locale bridge snippet |
+| `locales/en.default.json` | UPDATED | Added `js.accessibility.*` keys (6 keys) |
+| `layout/theme.liquid` | UPDATED | Added `{% render 'theme-i18n' %}` + `theme.js` module script before </body> |
+| `docs/JAVASCRIPT-ARCHITECTURE.md` | CREATED | Full JS architecture reference |
+| `docs/WEB-COMPONENTS.md` | CREATED | Web Component authoring guide |
+| `docs/ARCHITECTURE-DECISIONS.md` | UPDATED | ADR-014 added (naming, loading, locale strategy) |
+
+### Validation
+
+- `shopify theme check`: **58 files, 0 offenses** ✅ (2026-11-08)
+- Locale JSON valid ✅ — `js.accessibility` namespace: loading, close, open, quantity_increase, quantity_decrease, error_generic
+- `layout/theme.liquid` wired: `theme-i18n` snippet + `theme.js` module script ✅
+- No duplicate `customElements.define()` — all registration via `registerElement()` guard ✅
+- Browser console / editor reload: PENDING browser subagent
+
+### Batch 2a Status: INTEGRATED (console QA pending → will advance to FUNCTIONALLY_VERIFIED on browser confirmation)
 
 ---
 
@@ -268,7 +298,7 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 **Phase 2 / Batch 2b — Shared Services**
 
-After Batch 2a is committed and verified:
+After Batch 2a browser QA is confirmed:
 1. `assets/core--request.js` — fetch wrapper, AbortController, timeout, error handling, dev diagnostics, never expose raw errors (API-009–015, QA-022–023).
 2. `assets/core--cache.js` — TTL cache (key, max-entries, invalidation, locale-dependence per API-027–028).
 3. `assets/core--storage.js` — namespaced localStorage/sessionStorage per API-023–025 namespace pattern `theme:{shop}:{locale}:{feature}:v1`, versioning, quota, corrupted-JSON fallback.

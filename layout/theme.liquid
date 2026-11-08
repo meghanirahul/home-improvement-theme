@@ -57,5 +57,11 @@
 
     {%- comment -%} Footer section group {%- endcomment -%}
     {% sections 'footer-group' %}
+
+    {%- comment -%} JS locale bridge — must appear before theme.js (JS-017, ADR-014) {%- endcomment -%}
+    {% render 'theme-i18n' %}
+
+    {%- comment -%} Theme JS entry point — ES module, deferred by spec (JS-001, ADR-014) {%- endcomment -%}
+    <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
   </body>
 </html>

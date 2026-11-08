@@ -90,7 +90,7 @@
     },
     "search": {
       "submit": "Search",
-      "placeholder": "Search products\u2026"
+      "placeholder": "Search products…"
     }
   },
   "gift_card": {
@@ -102,8 +102,8 @@
   },
   "hello_world": {
     "title": "Hello, World!",
-    "intro": "The Ironwood theme is a premium Shopify theme built for the Home \u0026 Improvement industry.",
-    "description": "Modern Industrial Editorial Commerce \u2014 built natively on Shopify OS 2.0.",
+    "intro": "The Ironwood theme is a premium Shopify theme built for the Home & Improvement industry.",
+    "description": "Modern Industrial Editorial Commerce — built natively on Shopify OS 2.0.",
     "key_concepts_title": "Key Concepts",
     "key_concepts_body": "Shopify themes are a package of template files, building blocks, and supporting assets.",
     "key_concepts_link": "Learn more about key concepts",
@@ -141,15 +141,25 @@
     "title": "Search",
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
-    "no_results_html": "No results found for \u201c{{ terms }}\u201d",
-    "results_for_html": "{{ count }} results found for \u201c{{ terms }}\u201d"
+    "no_results_html": "No results found for “{{ terms }}”",
+    "results_for_html": "{{ count }} results found for “{{ terms }}”"
   },
   "sections": {
     "announcement_bar": {
       "name": "Announcement bar"
     },
     "main_index": {
-      "placeholder_text": "Home \u0026 Improvement. Built for the trade."
+      "placeholder_text": "Home & Improvement. Built for the trade."
+    }
+  },
+  "js": {
+    "accessibility": {
+      "loading": "Loading…",
+      "close": "Close",
+      "open": "Open",
+      "quantity_increase": "Increase quantity",
+      "quantity_decrease": "Decrease quantity",
+      "error_generic": "An error occurred. Please try again."
     }
   }
 }
