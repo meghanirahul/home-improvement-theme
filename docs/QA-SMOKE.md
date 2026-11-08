@@ -36,7 +36,21 @@ Evidence: `docs/qa-evidence/phase1/gate-before.png` and `gate-after.png` (Theme 
 Evidence: manual console inspection on dev store (http://127.0.0.1:9292, theme-dev-frptbhox).
 
 - [x] `window.__ironwoodInitialised === true` — **owner-verified (manual)**
-- [x] `window.themeI18n.accessibility.*` keys present (loading, close, open, quantity_increase, quantity_decrease, error_generic) — **owner-verified (manual)**
+- [x] `window.themeI18n` exact F12 output (owner-verified 2026-11-08):
+  ```
+  window.__ironwoodInitialised = true
+  window.themeI18n = {
+    "accessibility": {
+      "loading": "Loading…",
+      "close": "Close",
+      "open": "Open",
+      "quantity_increase": "Increase quantity",
+      "quantity_decrease": "Decrease quantity",
+      "error_generic": "An error occurred. Please try again."
+    }
+  }
+  console errors: none
+  ```
 - [x] Zero console errors on storefront load — **owner-verified (manual)**
 - [x] Theme Editor: open, select section, change setting -> `window.__ironwoodEditorBridgeInit === true` — **owner-verified (manual)**
 - [x] Theme Editor `[Violation] Permissions policy violation: unload` — **documented** (browser/Shopify iframe restriction; not a theme error; no theme `unload` handler registered)

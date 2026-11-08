@@ -294,60 +294,21 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 ---
 
+## Phase 2 / Batch 2b-1 — INTEGRATED (2026-11-08)
+
+### core--request.js (Node-tested)
+
+| File | Action | Notes |
+|---|---|---|
+| `assets/core--request.js` | FIXED + INTEGRATED | Bug fixed: catch block deleted newer GET entry; guarded by seq-check. Node tests: 4/4 PASS. theme check: 59 files, 0 offenses. |
+
+---
+
 ## NEXT TASK
 
-**Phase 2 / Batch 2b â€” Shared Services**
+**Phase 2 / Batch 2b-2 — cache, storage, privacy**
 
-After Batch 2a browser QA is confirmed:
-1. `assets/core--request.js` â€” fetch wrapper, AbortController, timeout, error handling, dev diagnostics, never expose raw errors (API-009â€“015, QA-022â€“023).
-2. `assets/core--cache.js` â€” TTL cache (key, max-entries, invalidation, locale-dependence per API-027â€“028).
-3. `assets/core--storage.js` â€” namespaced localStorage/sessionStorage per API-023â€“025 namespace pattern `theme:{shop}:{locale}:{feature}:v1`, versioning, quota, corrupted-JSON fallback.
-4. `assets/core--privacy.js` â€” Shopify Customer Privacy API bridge; analytics/marketing consent checks before any tracking (QA-017â€“020).
-5. Run `shopify theme check`. Commit `phase2/batch-2b: shared services request+cache+storage+privacy`.
-
----
-
-## Open Issues
-
-- Phase 1: layout width â€” owner-verified (manual) 2026-11-08. Phase 1 advanced to DONE.
-- Phase 1 gate screenshots (`gate-before.png`, `gate-after.png`) â€” untracked in git; commit separately or add to `.shopifyignore` exclusion review.
-- ADR-006 (product-ID search) â€” deferred to Phase 6.
-- Theme name uniqueness ("Ironwood") â€” deferred to Phase 12.
-- `shopify theme check --version` returns `unknown` â€” not an error; works correctly.
-
----
-
-## Unverified Items
-
-| Item | Reason | Resolve When |
-|---|---|---|
-| Product-ID search `/search?type=product&q=id:...` | Requires real dev store | Phase 6 |
-| Theme name "Ironwood" uniqueness | Deferred per user instruction | Phase 12 |
-
----
-
-## Log (Last 3 Batches)
-
-**Session 5 â€” Status + locale fix + ADR updates (2026-11-08)**
-- Locale namespace: 7 customer stub sections fixed `customer.*` â†’ `customers.*`; 24 errors â†’ 0 offenses âœ…
-- ADR-013: added spec-04 citation + explicit split trigger (~400 lines / Phase 2 FOUC / Phase 10 Lighthouse)
-- ADR-011: added baseline route + all 3 shopify.dev URLs
-- QA-SMOKE.md: Phase 1 flows filled in with gate evidence (4/5 VERIFIED, 1 UNVERIFIED)
-- Phase 1 advanced: IN_PROGRESS â†’ VISUALLY_VERIFIED
-- NEXT TASK: Phase 2 / Batch 2a
-
-**Phase 1 / Sub-batch B (WIP commit `1d3a326`) â€” CODE_WRITTEN (2026-11-08)**
-- `assets/tokens.css` created (z-index, shadows, radii, transitions)
-- `layout/theme.liquid` load order defined
-- ADR-013 added (CSS architecture)
-- 7 customer stub sections created (PLACEHOLDER, owned by Phase 7)
-- Locale keys added for all customer stubs
-- shopify theme check: 24 errors (locale namespace mismatch â€” fixed this session)
-
-**Phase 1 / Batch 1b (partial) â€” CODE_WRITTEN (2026-11-07)**
-- `assets/base.css` replaced with full Ironwood base styles
-- shopify theme check: 44 files, 0 offenses âœ…
-
-
-
-
+1. `assets/core--cache.js` — TTL cache (key, max-entries, invalidation, locale-dependence per API-027–028).
+2. `assets/core--storage.js` — namespaced localStorage/sessionStorage, namespace pattern `theme:{shop}:{locale}:{feature}:v1`, versioning, quota, corrupted-JSON fallback (API-023–025).
+3. `assets/core--privacy.js` — Shopify Customer Privacy API bridge; analytics/marketing consent checks before any tracking (QA-017–020).
+4. Run `shopify theme check`. Commit `phase2/batch-2b-2: cache+storage+privacy`.

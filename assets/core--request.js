@@ -231,7 +231,11 @@ export async function get(url, key = url, { timeout = DEFAULT_TIMEOUT_MS, fetchO
     return _ok(data);
   } catch (err) {
     clear();
-    _activeGets.delete(key);
+    // Only remove our own entry — a newer GET may have already replaced it.
+    const current = _activeGets.get(key);
+    if (current && current.seq === mySeq) {
+      _activeGets.delete(key);
+    }
 
     if (err.name === 'AbortError' || err.name === 'TimeoutError') {
       return _fail(null, true);
