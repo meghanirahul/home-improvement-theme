@@ -255,3 +255,66 @@ All 5 questions answered by user on 2026-11-07:
 | Q3 | Dev store available? | YES — theme-dev-frptbhox |
 | Q4 | GSAP approved? | Native CSS/WAAPI default; GSAP approved for Phase 8 pending Phase 0 research ✓ cleared |
 | Q5 | Asset/photo policy? | No photographic assets in theme package; SVG/CSS placeholders only; demo photos documented separately (ADR-010) |
+
+---
+
+## ADR-014 — JavaScript: Flat Asset Naming, Module Loading Strategy, Locale String Bridge
+
+**Date:** 2026-11-08
+**Status:** Accepted
+**Phase:** 2
+**Sources:** JS-001–019, S2§4, S4§10, ADR-002
+
+### Decision
+
+#### 1. Flat Asset Naming Scheme
+
+`assets/` is a flat directory (Shopify constraint — no subdirectories). JS file naming conventions:
+
+| Prefix | Purpose | Example |
+|---|---|---|
+| `theme.js` | Global entry point (single file) | `theme.js` |
+| `core--{name}.js` | Foundation modules (non-component) | `core--base-element.js`, `core--events.js` |
+| `component--{name}.js` | Web Components (extend HTMLElement) | `component--drawer.js` |
+| `feature--{name}.js` | Complex multi-component features | `feature--predictive-search.js` |
+| `util--{name}.js` | Pure utility functions | `util--format-money.js` |
+| `dev--{name}.js` | REMOVE-BEFORE-RELEASE dev tools | `dev--test-harness.js` |
+
+Logical grouping is conceptual only (not directory structure): core/, components/, features/, utils/. See JS-004–005.
+
+#### 2. Module Loading Strategy
+
+- All JS files use ES module syntax (`export`/`import`). No CommonJS, no UMD, no IIFE bundles.
+- Entry `theme.js` loaded with `<script type="module">`. ES modules are deferred by specification — no `defer` attribute needed, but harmless if added.
+- Static module graph for all Phase 2 core/component files. No dynamic `import()` in Phase 2 (added only in Phase 3+ where justified by feature laziness).
+- **No external CDN.** All assets served from Shopify CDN via `asset_url`. No `unpkg`, `jsDelivr`, or similar.
+- Critical-path interactions (e.g., skip-to-content) use HTML/CSS progressive enhancement — not JS. JS enhances, never gatekeeps.
+- Heavy features (Phase 3+) may use dynamic `import()` on user interaction to avoid loading unused code. Document each usage in the relevant batch checkpoint.
+
+#### 3. Locale String Strategy (JS i18n Bridge)
+
+**Problem:** JS must never hard-code customer-facing UI strings. Liquid `{{ 'key' | t }}` is unavailable inside `.js` files.
+
+**Solution:** `snippets/theme-i18n.liquid` renders a `<script type="application/json" id="theme-i18n">` block containing Liquid-translated strings as a JSON object. `theme.js` reads this once at bootstrap:
+
+```js
+const i18nEl = document.getElementById('theme-i18n');
+window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
+```
+
+- All JS locale keys live under `js.*` namespace in `locales/en.default.json`.
+- JS components access strings via `window.themeI18n.accessibility.close` etc.
+- The snippet is rendered once per page load in `layout/theme.liquid` before `theme.js`.
+- No JS string is ever hard-coded in English. If a key is missing, components fall back to an empty string or omit the label gracefully.
+
+### Alternatives Considered
+
+- **Liquid `{% javascript %}` blocks in sections:** Only available within section files; not suitable for shared utilities.
+- **Data attributes on elements:** More verbose, harder to maintain for many strings.
+- **Global Liquid variable assignment:** Cannot be accessed in external `.js` files.
+
+### Consequences
+
+- Locale strings are always translated via Shopify's native i18n system.
+- Adding a new JS string requires: (1) add to `locales/en.default.json` under `js.*`, (2) add to `snippets/theme-i18n.liquid`, (3) reference via `window.themeI18n`.
+- Zero external dependencies in Phase 2 JS engine.

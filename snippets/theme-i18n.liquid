@@ -1,0 +1,17 @@
+{%- comment -%}
+  Theme i18n bridge — JS reads translated strings from this JSON block.
+  Add keys under the `js` namespace in locales/en.default.json.
+  JS-017, ADR-014.
+{%- endcomment -%}
+<script type="application/json" id="theme-i18n">
+  {
+    "accessibility": {
+      "loading": {{ 'js.accessibility.loading' | t | json }},
+      "close": {{ 'js.accessibility.close' | t | json }},
+      "open": {{ 'js.accessibility.open' | t | json }},
+      "quantity_increase": {{ 'js.accessibility.quantity_increase' | t | json }},
+      "quantity_decrease": {{ 'js.accessibility.quantity_decrease' | t | json }},
+      "error_generic": {{ 'js.accessibility.error_generic' | t | json }}
+    }
+  }
+</script>
