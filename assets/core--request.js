@@ -309,7 +309,9 @@ export function post(url, body, queueKey = url, { timeout = DEFAULT_TIMEOUT_MS, 
 export function abort(key) {
   const entry = _activeGets.get(key);
   if (entry) {
+    // Abort the controller only. The map entry is deleted by the catch block
+    // in get(), which owns the guard (seq check). Deleting here would race
+    // against a newer GET that may have already replaced this entry.
     entry.controller.abort();
-    _activeGets.delete(key);
   }
 }
