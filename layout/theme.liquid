@@ -26,8 +26,15 @@
       {%- endunless -%}
     {%- endunless -%}
 
-    {%- comment -%} Critical and base CSS {%- endcomment -%}
+    {%- comment -%}
+      CSS load order:
+      1. critical.css  — reset + paint-critical rules (preloaded)
+      2. tokens.css    — static non-settings design tokens (z-index, shadow, spacing, radius scale)
+      3. base.css      — typography, links, forms, buttons, layout utils, a11y, reduced-motion
+      Settings-driven tokens (colour, font, layout) are emitted inline by css-variables.liquid above.
+    {%- endcomment -%}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'tokens.css' | asset_url | stylesheet_tag }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%} SEO & social meta {%- endcomment -%}

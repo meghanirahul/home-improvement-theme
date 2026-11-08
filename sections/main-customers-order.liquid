@@ -1,0 +1,20 @@
+{% comment %}
+  Section: main-customers-order
+  Minimal stub — customer order detail. Full implementation in Phase 7.
+{% endcomment %}
+
+<div class="page-width section-padding">
+  <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
+  {%- if order -%}
+    <p>{{ 'customer.order.date_html' | t: date: order.created_at | date: '%B %d, %Y' }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-customers-order.name",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}

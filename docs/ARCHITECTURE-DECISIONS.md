@@ -170,6 +170,27 @@
 
 ---
 
+## ADR-013 — CSS Architecture: File Split by Responsibility
+
+**Date:** 2026-11-08
+
+**Decision:** Three CSS files in the following load order:
+
+| Order | File | Delivery | Responsibility |
+|---|---|---|---|
+| 1 | `snippets/css-variables.liquid` | Inline `<style>` in `<head>` | Settings-driven CSS custom properties (colour, font, layout, spacing, motion) |
+| 2 | `assets/critical.css` | `<link rel="preload">` | Reset, body/media/form defaults, reduced-motion guard — paint-critical only |
+| 3 | `assets/tokens.css` | `<link>` (async) | Static non-settings tokens: z-index scale, shadow scale, radius/spacing scales, transition presets |
+| 4 | `assets/base.css` | `<link>` (async) | Typography, links, forms, buttons, layout utils, a11y utilities, icon, reduced-motion belt-and-braces |
+
+**Not created:** `typography.css` and `layout.css` as separate files. `base.css` is already sectioned by responsibility (TYPOGRAPHY / LINKS / FORM ELEMENTS / BUTTONS / LAYOUT UTILITIES / A11Y / ICON / MOTION). Splitting would add file-round-trips with no architectural benefit at this phase. These can be extracted in Phase 10 (Perf audit) if bundle analysis justifies it.
+
+**Duplication removed:** `critical.css` and `base.css` both had a `prefers-reduced-motion` guard. This is intentional belt-and-braces (critical.css fires before base.css loads). No true duplication removed — both are needed.
+
+**Status:** ACCEPTED.
+
+---
+
 ## ADR-011 — Architecture Reconciliation: Block-First → OS 2.0 Sections
 
 **Date:** 2026-11-07

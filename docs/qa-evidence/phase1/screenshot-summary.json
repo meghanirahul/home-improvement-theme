@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "page": "home",
+      "viewport": "390x844",
+      "path": "r:\\home-improvement-theme\\docs\\qa-evidence\\phase1\\home-390x844.png",
+      "success": true,
+      "errors": []
+    },
+    {
+      "page": "home",
+      "viewport": "1440x900",
+      "path": "r:\\home-improvement-theme\\docs\\qa-evidence\\phase1\\home-1440x900.png",
+      "success": true,
+      "errors": []
+    },
+    {
+      "page": "collection",
+      "viewport": "390x844",
+      "path": "r:\\home-improvement-theme\\docs\\qa-evidence\\phase1\\collection-390x844.png",
+      "success": true,
+      "errors": []
+    },
+    {
+      "page": "collection",
+      "viewport": "1440x900",
+      "path": "r:\\home-improvement-theme\\docs\\qa-evidence\\phase1\\collection-1440x900.png",
+      "success": true,
+      "errors": []
+    },
+    {
+      "page": "product",
+      "viewport": "390x844",
+      "path": "r:\\home-improvement-theme\\docs\\qa-evidence\\phase1\\product-390x844.png",
+      "success": true,
+      "errors": []
+    },
+    {
+      "page": "product",
+      "viewport": "1440x900",
+      "path": "r:\\home-improvement-theme\\docs\\qa-evidence\\phase1\\product-1440x900.png",
+      "success": true,
+      "errors": []
+    }
+  ],
+  "consoleErrors": {
+    "home": [],
+    "collection": [],
+    "product": []
+  }
+}

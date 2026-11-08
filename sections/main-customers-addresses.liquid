@@ -1,0 +1,22 @@
+{% comment %}
+  Section: main-customers-addresses
+  Minimal stub — customer addresses. Full implementation in Phase 7.
+{% endcomment %}
+
+<div class="page-width section-padding">
+  <h1>{{ 'customer.addresses.title' | t }}</h1>
+  {%- if customer -%}
+    {%- for address in customer.addresses -%}
+      <div>{{ address | format_address }}</div>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-customers-addresses.name",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}

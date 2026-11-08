@@ -356,6 +356,27 @@
     },
     "main_search": {
       "name": "Search results"
+    },
+    "main-customers-account": {
+      "name": "Account"
+    },
+    "main-customers-login": {
+      "name": "Login"
+    },
+    "main-customers-register": {
+      "name": "Register"
+    },
+    "main-customers-addresses": {
+      "name": "Addresses"
+    },
+    "main-customers-order": {
+      "name": "Order"
+    },
+    "main-customers-reset-password": {
+      "name": "Reset password"
+    },
+    "main-customers-activate-account": {
+      "name": "Activate account"
     }
   }
 }

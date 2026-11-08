@@ -19,7 +19,12 @@ body {
   color: var(--color-foreground);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading-family);
   font-style: var(--font-heading-style);
   font-weight: var(--font-heading-weight-override, var(--font-heading-weight));
@@ -27,12 +32,29 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
 }
 
-h1 { font-size: calc(2.5rem * var(--font-heading-scale, 1)); }
-h2 { font-size: calc(2rem   * var(--font-heading-scale, 1)); }
-h3 { font-size: calc(1.5rem * var(--font-heading-scale, 1)); }
-h4 { font-size: calc(1.25rem * var(--font-heading-scale, 1)); }
-h5 { font-size: calc(1rem   * var(--font-heading-scale, 1)); }
-h6 { font-size: calc(0.875rem * var(--font-heading-scale, 1)); }
+h1 {
+  font-size: calc(2.5rem * var(--font-heading-scale, 1));
+}
+
+h2 {
+  font-size: calc(2rem * var(--font-heading-scale, 1));
+}
+
+h3 {
+  font-size: calc(1.5rem * var(--font-heading-scale, 1));
+}
+
+h4 {
+  font-size: calc(1.25rem * var(--font-heading-scale, 1));
+}
+
+h5 {
+  font-size: calc(1rem * var(--font-heading-scale, 1));
+}
+
+h6 {
+  font-size: calc(0.875rem * var(--font-heading-scale, 1));
+}
 
 /* ─────────────────────────────────────────────
    LINKS
@@ -259,6 +281,7 @@ button:disabled,
    ───────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

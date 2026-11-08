@@ -1,0 +1,23 @@
+{% comment %}
+  Section: main-customers-account
+  Minimal stub — customer account section. Full implementation in Phase 7 (Page Templates).
+  Requires: customer must be logged in (Shopify enforces via template routing).
+{% endcomment %}
+
+<div class="page-width section-padding">
+  <h1>{{ 'customer.account.title' | t }}</h1>
+  {%- if customer -%}
+    <p>{{ 'customer.account.details' | t }}</p>
+  {%- else -%}
+    <p>{{ 'customer.login.title' | t }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-customers-account.name",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}
