@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 1 — CODE_WRITTEN
+**Current Phase:** 1 — IN_PROGRESS
 **Last Updated:** 2026-11-07
-**Last Commit:** `6b7e30c` phase0+1/batch-0-1a-1b: OS2.0 arch, full settings schema, Ironwood base CSS, AGENTS.md rules
+**Last Commit:** `c22db25` docs: record commit hash 6b7e30c in status
 
 ---
 
@@ -17,7 +17,7 @@
 | Phase | Name | Status | Notes |
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ✓ Batch B ✓ Batch 0 (ADR-011) ✓ — all committed |
-| 1 | Core Architecture & Global Config | CODE_WRITTEN | Batch 1a ✓ Batch 1b ✓ — committed; visual screenshots UNVERIFIED(no-browser) |
+| 1 | Core Architecture & Global Config | IN_PROGRESS | Batch 1a ✓ Batch 1b PARTIAL — base.css only; tokens/typography/layout CSS + visual checks outstanding |
 | 2 | JS Engine & Reusable Components | NOT_STARTED | — |
 | 3 | Global Shell & Navigation | NOT_STARTED | — |
 | 4 | Commerce Engine | NOT_STARTED | — |
@@ -34,7 +34,80 @@
 
 ## Current Batch INTENT
 
-**Session 2 — Batch 0 + 1a + 1b (committed together 2026-11-07)**
+**Session 4 — Sub-batch A recovery commit + B + C (2026-11-08)**
+
+Sub-batch A (recovery commit): Commit uncommitted work from last session — blocks/ Skeleton v2 deletion (container.liquid, footer.liquid, header.liquid), critical.css Skeleton cleanup, page.contact.json untracked template. Screenshots already in docs/qa-evidence/phase1/ (0 console errors, success: true for home/collection/product at 390×844 and 1440×900). ADR-011 follow-up: hand-built OS 2.0 architecture (not from Skeleton tag), shopify.dev URLs cited below.
+Sub-batch B: CSS architecture — create tokens.css (static non-settings tokens: z-index, shadows, breakpoints), typography.css (type-scale helpers), layout.css (grid/container helpers); define load order in theme.liquid; confirm no duplicated resets; run theme check.
+Sub-batch C: Phase 1 gate — settings_data.json round-trip colour + heading font change, screenshot before/after at 1440×900, advance status ladder INTEGRATED → VISUALLY_VERIFIED, add Phase 1 critical flows to QA-SMOKE.md.
+
+---
+
+## Phase 1 / Sub-batch A Recovery — CODE_WRITTEN (2026-11-08)
+
+### Recovery Commit — Uncommitted Work from Session 3
+
+| File | Action | Notes |
+|---|---|---|
+| `blocks/container.liquid` | DELETED | Skeleton v2 block-first leftover — uses `{% block %}` tag and `.block-container` class, incompatible with OS 2.0 |
+| `blocks/footer.liquid` | DELETED | Skeleton v2 leftover |
+| `blocks/header.liquid` | DELETED | Skeleton v2 leftover |
+| `assets/critical.css` | UPDATED | Removed `.block-container` grid; added scroll-lock, text-wrap, comment documenting removal |
+| `templates/page.contact.json` | ADDED (untracked) | Contact page template |
+| `templates/customers/account.json` | CREATED | Minimal — section stub disabled (section not yet built) |
+| `templates/customers/login.json` | CREATED | Minimal stub |
+| `templates/customers/register.json` | CREATED | Minimal stub |
+| `templates/customers/addresses.json` | CREATED | Minimal stub |
+| `templates/customers/order.json` | CREATED | Minimal stub |
+| `templates/customers/reset_password.json` | CREATED | Minimal stub |
+| `templates/customers/activate_account.json` | CREATED | Minimal stub |
+
+### ADR-011 Follow-up
+
+- **Baseline route used:** Hand-built OS 2.0 architecture (not from an older Skeleton tag). Skeleton v2 scaffolded via `shopify theme init` → then all block-first files replaced with OS 2.0 sections + JSON templates + section groups.
+- **Shopify.dev Theme Store requirement pages cited:**
+  - https://shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07) — mandatory templates, section groups, OS 2.0 compliance
+  - https://shopify.dev/docs/storefronts/themes/architecture/sections (accessed 2026-11-07) — section schema, blocks, section groups
+  - https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/app-blocks (accessed 2026-11-07) — app blocks support
+
+### Visual QA Evidence (from session 3, Puppeteer fallback per ADR-012)
+
+- Screenshots in `docs/qa-evidence/phase1/`: home, collection, product at 390×844 and 1440×900 — all success: true, 0 console errors
+- User confirmed: home loads ✓, product loads ✓, collection loads ✓, Theme Editor opens ✓, Add section works ✓
+
+### Template Inventory
+
+| Required Template | Status |
+|---|---|
+| `templates/index.json` | ✓ present |
+| `templates/product.json` | ✓ present |
+| `templates/collection.json` | ✓ present |
+| `templates/list-collections.json` | ✓ present |
+| `templates/cart.json` | ✓ present |
+| `templates/search.json` | ✓ present |
+| `templates/page.json` | ✓ present |
+| `templates/page.contact.json` | ✓ present (was untracked) |
+| `templates/blog.json` | ✓ present |
+| `templates/article.json` | ✓ present |
+| `templates/404.json` | ✓ present |
+| `templates/password.liquid` | ✓ present |
+| `templates/gift_card.liquid` | ✓ present |
+| `templates/customers/account.json` | ✓ created |
+| `templates/customers/login.json` | ✓ created |
+| `templates/customers/register.json` | ✓ created |
+| `templates/customers/addresses.json` | ✓ created |
+| `templates/customers/order.json` | ✓ created |
+| `templates/customers/reset_password.json` | ✓ created |
+| `templates/customers/activate_account.json` | ✓ created |
+
+### Skeleton v2 Sweep Results
+
+| Pattern | Locations checked | Result |
+|---|---|---|
+| `.block-container` | layout/, snippets/, assets/ | CLEAN (comment only in critical.css) |
+| `{% block` / `{% partial` | layout/, snippets/, sections/ | CLEAN |
+| `liquid-tips`, `hello-world` | all source dirs | CLEAN |
+| `.welcome`, `.highlight` | all source dirs | CLEAN |
+| `blocks/*.liquid` | blocks/ dir | DELETED (dir removed) |
 
 ---
 

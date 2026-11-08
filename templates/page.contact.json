@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": false,
+      "settings": {}
+    },
+    "custom-liquid": {
+      "type": "custom-liquid",
+      "disabled": false,
+      "settings": {
+        "custom_liquid": ""
+      }
+    }
+  },
+  "order": ["main", "custom-liquid"]
+}

@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-customers-order",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

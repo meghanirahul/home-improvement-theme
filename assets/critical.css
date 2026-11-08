@@ -1,22 +1,36 @@
-/** Critical CSS for the theme. This file is included on every page. */
+/** Critical CSS — Ironwood Theme.
+ * Loaded on every page with preload. Keep this file minimal: reset + paint-critical rules only.
+ * Design tokens (CSS custom properties) come from snippets/css-variables.liquid → :root.
+ * Layout utilities, typography, components → base.css (deferred).
+ *
+ * Removed in Phase 1 Sub-batch A (2026-11-07): .block-container grid (Skeleton v2 leftover —
+ * superseded by Ironwood .page-width / .section-padding utilities in base.css).
+ */
 
-/* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
-* {
+/* ─── Box-sizing reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
 }
 
+/* ─── Body base ─────────────────────────────────────────────────────────── */
 body {
   display: flex;
   flex-direction: column;
   margin: 0;
   min-height: 100svh;
+  font-family: var(--font-body-family);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }
 
+/* Scroll-lock (dialog / details overlay) */
 html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
   overflow: hidden;
 }
 
+/* ─── Media defaults ────────────────────────────────────────────────────── */
 img,
 picture,
 video,
@@ -27,11 +41,12 @@ svg {
   height: auto;
 }
 
+/* ─── Form element inheritance ──────────────────────────────────────────── */
 input,
 textarea,
 select {
   font: inherit;
-  border-radius: var(--style-border-radius-inputs);
+  border-radius: var(--input-radius, 4px);
 }
 
 select {
@@ -44,9 +59,11 @@ dialog {
   color: var(--color-foreground);
 }
 
+/* ─── Text overflow and wrapping ────────────────────────────────────────── */
 p {
   text-wrap: pretty;
 }
+
 p,
 h1,
 h2,
@@ -55,64 +72,21 @@ h4,
 h5,
 h6 {
   overflow-wrap: break-word;
+  margin-block: 0;
 }
 
 p:empty {
   display: none;
 }
 
-:is(p, h1, h2, h3, h4, h5, h6):first-child,
-:empty:first-child + :where(p, h1, h2, h3, h4, h5, h6) {
-  margin-block-start: 0;
-}
-
-:is(p, h1, h2, h3, h4, h5, h6):last-child,
-:where(p, h1, h2, h3, h4, h5, h6) + :has(+ :empty:last-child) {
-  margin-block-end: 0;
-}
-
-/** Theme styles below */
-body {
-  font-family: var(--font-primary--family);
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-}
-
-/** Block container layout utilities */
-
-/**
- * Setup a grid that enables both full-width and constrained layouts
- * depending on the class of the child elements.
- *
- * By default, a minimum content margin is set on the left and right
- * sides of the container and the content is centered in the viewport
- * to not exceed the maximum page width.
- *
- * When a child element is given the `full-width` class, it will span
- * the entire viewport.
- */
-.block-container {
-  --content-width: min(
-    calc(var(--page-width) - var(--page-margin) * 2),
-    calc(100% - var(--page-margin) * 2)
-  );
-  --content-margin: minmax(var(--page-margin), 1fr);
-  --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
-
-  /* This is required to make <img> elements work as background images */
-  position: relative;
-  grid-template-columns: var(--content-grid);
-  display: grid;
-  text-align: var(--text-align, left);
-  width: 100%;
-}
-
-/* Child elements, by default, are constrained to the central column of the grid. */
-.block-container > * {
-  grid-column: 2;
-}
-
-/* Child elements that use the full-width utility class span the entire viewport. */
-.block-container > .full-width {
-  grid-column: 1 / -1;
+/* ─── Reduced-motion (belt-and-braces; full guard also in base.css) ─────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
