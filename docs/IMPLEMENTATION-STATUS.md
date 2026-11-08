@@ -304,11 +304,28 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 ---
 
+## Phase 2 / Batch 2b-2 - INTEGRATED (2026-11-08)
+
+### core--cache.js, core--storage.js, core--privacy.js (all Node-tested)
+
+| File | Action | Notes |
+|---|---|---|
+| `assets/core--request.js` | FIX (Step 2 guard) | abort() unguarded delete removed - catch block in get() owns cleanup via seq guard. |
+| `assets/core--cache.js` | VERIFIED existing | TTL, max-entry eviction, validator, in-flight dedup. Node: 8/8 PASS. |
+| `assets/core--storage.js` | VERIFIED existing | Namespace key shape, corrupted-JSON recovery, quota fallback, entry limit. Node: 6/6 PASS. |
+| `assets/core--privacy.js` | VERIFIED existing | Safe default absent API, consent gates, throws safe default. Node: 12/12 PASS. ADR-015: recently-viewed gated behind preferencesConsented. |
+
+**theme check:** 59 files, 0 offenses
+
+**Untested in Node (require browser/network):** timeout path, HTTP error status codes, invalid JSON response body, customer-safe error message rendering.
+
+---
+
 ## NEXT TASK
 
-**Phase 2 / Batch 2b-2 — cache, storage, privacy**
+**Phase 2 / Batch 2b-3 - docs + QA console test**
 
-1. `assets/core--cache.js` — TTL cache (key, max-entries, invalidation, locale-dependence per API-027–028).
-2. `assets/core--storage.js` — namespaced localStorage/sessionStorage, namespace pattern `theme:{shop}:{locale}:{feature}:v1`, versioning, quota, corrupted-JSON fallback (API-023–025).
-3. `assets/core--privacy.js` — Shopify Customer Privacy API bridge; analytics/marketing consent checks before any tracking (QA-017–020).
-4. Run `shopify theme check`. Commit `phase2/batch-2b-2: cache+storage+privacy`.
+1. docs/REQUEST-LIFECYCLE.md - document request flow, dedup, abort, timeout, error paths.
+2. docs/STORAGE-STRATEGY.md - namespace pattern, TTL cache vs storage, migration hook, privacy gate.
+3. docs/API-ERROR-HANDLING.md - error taxonomy, customer messages, dev diagnostics.
+4. docs/QA-SMOKE.md - add <=30-line F12 console test covering: cache TTL, storage key shape, privacy safe default, timeout, HTTP error, invalid JSON.
