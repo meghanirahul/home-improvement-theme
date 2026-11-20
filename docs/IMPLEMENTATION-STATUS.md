@@ -330,11 +330,20 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 ---
 
+## Phase 2 / Batch 2b-3 — DONE (committed in e77a89e, 2026-11-08)
+
+All 4 deliverables were completed and committed in the wip(phase2) commit:
+- docs/REQUEST-LIFECYCLE.md ✅
+- docs/STORAGE-STRATEGY.md ✅
+- docs/API-ERROR-HANDLING.md ✅
+- docs/QA-SMOKE.md — Batch 2b console test section added ✅
+
+---
+
 ## NEXT TASK
 
-**Phase 2 / Batch 2b-3 - docs + QA console test**
+**Phase 2 / Batch 2c — UI Primitives**
 
-1. docs/REQUEST-LIFECYCLE.md - document request flow, dedup, abort, timeout, error paths.
-2. docs/STORAGE-STRATEGY.md - namespace pattern, TTL cache vs storage, migration hook, privacy gate.
-3. docs/API-ERROR-HANDLING.md - error taxonomy, customer messages, dev diagnostics.
-4. docs/QA-SMOKE.md - add <=30-line F12 console test covering: cache TTL, storage key shape, privacy safe default, timeout, HTTP error, invalid JSON.
+Per sub-batch plan: `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/component--accordion.js`, `assets/component--tabs.js`. Each extends BaseElement, full lifecycle, focus trap (dialog/drawer), keyboard nav, reduced-motion, editor events, locale keys.
+
+Gate sub-check: theme check 0 offenses; each component survives section reload without duplicate registration.
