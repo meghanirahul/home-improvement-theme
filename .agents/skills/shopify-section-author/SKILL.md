@@ -1,6 +1,6 @@
----
+﻿---
 name: shopify-section-author
-description: "Author a Shopify OS 2.0 section correctly: schema, blocks, settings, Liquid, locale keys, app block support."
+description: "Author a Shopify OS 2.0 section correctly: schema, blocks, settings, Liquid, locale keys, app block support. Scope: structure and schema only — defer to shopify-liquid-expert for Liquid platform facts."
 ---
 
 # Shopify Section Author Skill

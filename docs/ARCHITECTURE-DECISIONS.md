@@ -341,3 +341,34 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 - Use sessionStorage unconditionally (considered: session-scoped browsing state may be acceptable without consent in some jurisdictions, but to remain conservative and compliant across all Shopify markets we require preferences consent for any persistent or session storage of product browsing data in Phase 2; this can be relaxed per-region in Phase 10 after legal review).
 
 **Status:** ACCEPTED — pending Phase 10 legal/privacy audit.
+
+---
+
+## ADR-016 — Agent Knowledge Upgrade: Shopify Platform Reference Skills (2026-11-08)
+
+**Context:** Ironwood theme development requires reliable, structured Shopify platform knowledge covering Liquid, the Ajax API, and data flow. Prior to this ADR, no skill held verified platform facts; agents relied on general knowledge which risks hallucinated properties, filter signatures, and API shapes.
+
+**Decision:** Create three agent skills containing verified Shopify platform reference material sourced directly from shopify.dev official documentation (accessed 2026-11-08 via .md endpoints):
+
+- **`shopify-liquid-expert`** — Liquid syntax, all Tier-1 objects (product, variant, collection, cart, line_item, image, section, block, request, routes, shop, customer, paginate, filter), Tier-1 tags/filters (render, paginate, form, schema, image_url, image_tag, json, money, t, url_for_type, within), forms reference, metafields/metaobjects/dynamic sources.
+- **`shopify-ajax-api-expert`** — All Ajax API endpoints, cart payload/response shapes (add.js, change.js, update.js, clear.js, cart.js), product JSON, predictive search, recommendations, section rendering API, request engineering patterns (locale routing, AbortController, JSON vs FormData, race conditions, reconciliation).
+- **`shopify-data-flow-state-expert`** — 15-stage data pipeline (Liquid → HTML → JS → Ajax → state → UI), form/FormData comparison, serialisation and null handling, metafield type-to-JS mapping, storage rules, worked examples.
+
+**Precedence order:**
+1. Official shopify.dev documentation (overrides everything)
+2. Skill reference files (verified facts, with source URL and date)
+3. Project specs/ADRs (design decisions — not restated in skills)
+4. General model knowledge (use only when nothing above covers it; mark UNVERIFIED)
+
+**Coverage tiers:**
+- **Tier 0** (names only): Complete name index of all Liquid objects, filters, and tags in `liquid-index.md`.
+- **Tier 1** (verified depth): All objects and APIs Ironwood phases 3–7 require — documented with types, nil behaviour, and gotchas.
+- **Tier 2** (not covered): `order`, `transaction`, `gift_card`, `fulfillment`, `company` (B2B), `brand` detail, cart shipping rate API details, `tablerow` tag, HTML output tags (`{% style %}`, `{% javascript %}`), all Color filters depth, all Math filter edge cases, Admin API, Storefront GraphQL API.
+
+**How to refresh:**
+- Each reference file carries its `Date verified` header.
+- Re-verify any reference file before beginning a phase that depends on it (e.g. re-verify `liquid-metafields.md` before Phase 6; re-verify `cart-api.md` and `section-rendering.md` before Phase 4).
+- When Shopify announces a Liquid or Ajax API change, re-fetch the affected doc page and update the relevant reference file, noting new verification date.
+- Verification method: fetch `https://shopify.dev/docs/api/liquid/...` or `https://shopify.dev/docs/api/ajax/...` — try `.md` endpoint first (cheaper). Record the URL and date in the reference file header.
+
+**Status:** ACCEPTED

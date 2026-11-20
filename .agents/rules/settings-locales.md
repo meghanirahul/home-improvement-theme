@@ -34,3 +34,7 @@ description: "settings_schema.json, settings_data.json, translation keys, schema
 ## International / Markets
 - Use Shopify `localization` Liquid object and native localization form [SHP-034]
 - Do not assume merchant has enabled all available markets or languages [SHP-035]
+
+## Skill Reference
+For metafield access syntax, type mapping, and dynamic sources: activate `shopify-liquid-expert` (references/liquid-metafields.md).
+For metafield-to-UI pipeline and type conversion: activate `shopify-data-flow-state-expert`.

@@ -1,4 +1,4 @@
-# SPEC-MAP — Routing Table
+﻿# SPEC-MAP — Routing Table
 
 **Max 60 lines. Task type → spec file(s), rule, skill.**
 
@@ -6,14 +6,14 @@
 |---|---|---|---|
 | What the theme must be / scope | `01-product-requirements.md` | — | — |
 | Colour / typography / layout design | `02-design-visual-identity.md` | `design-art-direction.md` | — |
-| Liquid / section / snippet / block | `03-shopify-architecture.md` | `liquid-sections-blocks.md` | `shopify-section-author` |
+| Liquid / section / snippet / block | `03-shopify-architecture.md` | `liquid-sections-blocks.md` | `shopify-section-author` + `shopify-liquid-expert` |
 | Theme settings / locales | `03-shopify-architecture.md` | `settings-locales.md` | — |
 | CSS custom properties / tokens | `04-css-design-tokens.md` | `css-tokens.md` | — |
 | Writing any .css file | `04-css-design-tokens.md` | `css-tokens.md` | — |
 | Writing any .js file | `05-javascript-web-components.md` | `web-components.md` | `web-component-author` |
 | Web Component lifecycle / editor events | `05-javascript-web-components.md` | `web-components.md` | `web-component-author` |
-| Ajax API / cart mutations / request layer | `06-api-state-management.md` | `api-state-storage.md` | — |
-| Storage / caching / state | `06-api-state-management.md` | `api-state-storage.md` | — |
+| Ajax API / cart mutations / request layer | `06-api-state-management.md` | `api-state-storage.md` | `shopify-ajax-api-expert` |
+| Storage / caching / state | `06-api-state-management.md` | `api-state-storage.md` | `shopify-data-flow-state-expert` |
 | Cart drawer / quick view / quick shop | `07-ecommerce-interactions.md` | `commerce-interactions.md` | — |
 | Predictive search / filtering / sorting | `07-ecommerce-interactions.md` | `commerce-interactions.md` | — |
 | Recently viewed / recommendations | `06-api-state-management.md` + `07-ecommerce-interactions.md` | `api-state-storage.md` + `commerce-interactions.md` | — |

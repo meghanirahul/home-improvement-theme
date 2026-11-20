@@ -32,6 +32,15 @@
 
 ---
 
+## KNOWLEDGE UPGRADE (2026-11-08)
+
+Skill A shopify-liquid-expert: DONE — SKILL.md + 6 refs (index, core, objects, tags-filters, forms, metafields). Commit 27a1bae.
+Skill B shopify-ajax-api-expert: DONE — SKILL.md + 5 refs (index, cart-api, product-search, section-rendering, request-patterns). Commit de56f0c.
+Skill C shopify-data-flow-state-expert: DONE — SKILL.md + 4 refs (data-flow-chain, form-formdata, serialization, worked-examples). Commit f08c46f.
+Routing edits: DONE — liquid-sections-blocks.md, api-state-storage.md, settings-locales.md, SPEC-MAP.md, shopify-section-author description. ADR-016 added.
+Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before Phase 3 (Liquid), Phase 4 (Ajax API), Phase 6 (metafields).
+---
+
 ## Current Batch INTENT
 
 **Session 6 â€” Phase 1 close + Phase 2 start + Batch 2a JS engine core (2026-11-08)**

@@ -44,3 +44,7 @@ description: "Apply when writing or reviewing any code that makes API requests, 
 ## Product-ID Search: UNVERIFIED EXPERIMENTAL
 - Default: stored handles + `/products/{handle}.js` [API-008, ADR-006]
 - Do not use `/search?type=product&q=id:...` in production until tested against real dev store
+
+## Skill Reference
+For Ajax API platform facts (endpoints, payloads, responses): activate `shopify-ajax-api-expert`.
+For data mapping, FormData, storage, and serialisation: activate `shopify-data-flow-state-expert`.

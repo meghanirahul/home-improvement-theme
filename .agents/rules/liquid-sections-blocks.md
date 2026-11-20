@@ -37,3 +37,6 @@ description: "Liquid, section schemas, blocks, app blocks, presets, dynamic sour
 - `include` tag [SHP-003]
 - `config/markets.json` in Theme Store package [TS-003]
 - Checkout modification via unsupported theme code [SHP-029]
+
+## Skill Reference
+For Liquid platform facts (objects, filters, tags, forms, metafields): activate `shopify-liquid-expert`.
