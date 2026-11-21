@@ -167,6 +167,19 @@
       "server": "A server error occurred. Please try again later.",
       "not_found": "The requested resource was not found.",
       "unavailable": "This item is currently unavailable."
+    },
+    "dialog": {
+      "close": "Close dialog"
+    },
+    "drawer": {
+      "close": "Close"
+    },
+    "accordion": {
+      "expand": "Expand",
+      "collapse": "Collapse"
+    },
+    "tabs": {
+      "label": "Tabs"
     }
   }
 }

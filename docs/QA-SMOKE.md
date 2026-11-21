@@ -100,6 +100,24 @@ console.log('4) snapshot:', priv.consentSnapshot());
 Expected: 1) abort/stale: PASS, 2) eviction: PASS, 2) TTL expiry: PASS, 3) versioned write/read: PASS, 3) corrupt recovery: PASS, 3) fallback flag: PASS, 4) privacy safe default: PASS.
 Advance Batch 2b to FUNCTIONALLY_VERIFIED once all lines show PASS.
 
+### Batch 2b — Owner-Verified Console Evidence (2026-11-20)
+
+Regression script run on dev store theme-dev-frptbhox. Theme asset base: `https://theme-dev-frptbhox.myshopify.com/cdn/shop/t/4/assets/`
+
+| # | Test | Result |
+|---|---|---|
+| 1 | abort/stale response | **PASS** |
+| 2 | oldest-entry eviction | **PASS** |
+| 3 | TTL expiration | **PASS** |
+| 4 | versioned storage write/read | **PASS** |
+| 5 | corrupted-JSON recovery | **PASS** |
+| 6 | fallback status flag | **PASS** |
+| 7 | privacy safe default | **PASS** |
+
+Privacy snapshot: `{apiAvailable: false, analytics: false, marketing: false, preferences: false, canPersist: false}`
+
+**BATCH 2b: ALL 7 CHECKS PASS** — owner-verified, manual, 2026-11-20. **Status: FUNCTIONALLY_VERIFIED**
+
 ## Phase 3 Flows (add when Phase 3 complete)
 - [ ] Header renders on all required viewport sizes (360px–1920px)
 - [ ] Mobile navigation drawer opens/closes correctly
