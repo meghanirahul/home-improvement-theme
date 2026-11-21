@@ -291,3 +291,11 @@ button:disabled,
     scroll-behavior: auto !important;
   }
 }
+/* ─── Scroll lock ─────────────────────────────────────────────────────────── */
+/* Applied by lockScroll() / unlockScroll() in core--utils.js.                */
+/* --scroll-lock-gap compensates for the scrollbar width so layout does not   */
+/* shift when overflow:hidden removes the scrollbar.                           */
+html[data-scroll-locked] {
+  overflow: hidden;
+  padding-inline-end: var(--scroll-lock-gap, 0px);
+}

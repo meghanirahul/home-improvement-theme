@@ -1,0 +1,94 @@
+/**
+ * component--dialog.css
+ *
+ * Styles for <ironwood-dialog> and its inner <dialog> + .dialog__panel.
+ * Loaded by consuming sections:
+ *   {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+ *
+ * Motion: transform + opacity only. Instant when data-reduced-motion present.
+ * Logical properties used throughout (RTL-safe).
+ * No !important. No hard-coded colours — CSS vars only.
+ */
+
+/* ── Host element ──────────────────────────────────────────────────────────── */
+ironwood-dialog {
+  display: contents; /* transparent wrapper */
+}
+
+/* ── Native <dialog> reset + base ─────────────────────────────────────────── */
+ironwood-dialog dialog {
+  /* Reset UA dialog styles */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-inline-size: 100dvw;
+  max-block-size: 100dvh;
+  overflow: visible;
+
+  /* z-index from token */
+  z-index: var(--z-modal, 500);
+
+  /* Hidden by default */
+  display: none;
+  opacity: 0;
+}
+
+ironwood-dialog dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Backdrop ─────────────────────────────────────────────────────────────── */
+ironwood-dialog dialog::backdrop {
+  background-color: var(--color-overlay, rgb(0 0 0 / 0.5));
+  opacity: 0;
+  transition: opacity var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+ironwood-dialog[data-state="opening"] dialog::backdrop,
+ironwood-dialog[data-state="open"] dialog::backdrop {
+  opacity: 1;
+}
+
+/* ── Panel ─────────────────────────────────────────────────────────────────── */
+ironwood-dialog .dialog__panel {
+  position: relative;
+  background-color: var(--color-background, #fff);
+  color: var(--color-foreground, #111);
+  border-radius: var(--radius-lg, 0.5rem);
+  padding: var(--spacing-6, 1.5rem);
+  inline-size: min(90dvw, var(--dialog-width, 32rem));
+  max-block-size: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  /* Opening transform */
+  transform: translateY(var(--dialog-enter-y, 1rem));
+  opacity: 0;
+  transition:
+    transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out),
+    opacity   var(--motion-duration-short,  200ms) var(--motion-easing-default,  ease);
+}
+
+ironwood-dialog[data-state="opening"] .dialog__panel,
+ironwood-dialog[data-state="open"]    .dialog__panel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+ironwood-dialog[data-state="closing"] .dialog__panel {
+  transform: translateY(var(--dialog-enter-y, 1rem));
+  opacity: 0;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  ironwood-dialog .dialog__panel,
+  ironwood-dialog dialog::backdrop {
+    transition: none;
+  }
+}

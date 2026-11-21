@@ -1,0 +1,80 @@
+/**
+ * component--tabs.css
+ *
+ * Styles for <ironwood-tabs>. The .tabs__list is hidden without JS
+ * (so server-rendered panels with headings display normally).
+ * JS upgrade removes hidden and shows the tab UI.
+ *
+ * Load via consuming section:
+ *   {{ 'component--tabs.css' | asset_url | stylesheet_tag }}
+ *
+ * No !important. CSS vars only. Logical properties.
+ */
+
+ironwood-tabs {
+  display: block;
+}
+
+/* Tablist: hidden without JS; JS removes hidden attribute */
+.tabs__list[hidden] {
+  display: none;
+}
+
+.tabs__list[role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1, 0.25rem);
+  border-block-end: 1px solid var(--color-border, currentColor);
+  margin-block-end: var(--spacing-4, 1rem);
+}
+
+/* Tab buttons */
+.tabs__list [role="tab"] {
+  position: relative;
+  padding-block: var(--spacing-2, 0.5rem);
+  padding-inline: var(--spacing-4, 1rem);
+  background: none;
+  border: none;
+  border-block-end: 2px solid transparent;
+  cursor: pointer;
+  color: var(--color-foreground-muted, inherit);
+  font-size: inherit;
+  line-height: inherit;
+  transition:
+    color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease),
+    border-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.tabs__list [role="tab"][aria-selected="true"] {
+  color: var(--color-foreground, inherit);
+  border-block-end-color: var(--color-primary, currentColor);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.tabs__list [role="tab"]:focus-visible {
+  outline: 2px solid var(--color-focus, var(--color-primary, currentColor));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 0.125rem);
+}
+
+.tabs__list [role="tab"][disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Panels */
+.tabs__panel[hidden] {
+  display: none;
+}
+
+/* Panel headings are for no-JS only; JS adds visually-hidden */
+.tabs__panel-heading.visually-hidden {
+  /* inherits from base.css .visually-hidden */
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tabs__list [role="tab"] {
+    transition: none;
+  }
+}

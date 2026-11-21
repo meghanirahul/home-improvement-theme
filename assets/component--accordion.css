@@ -1,0 +1,69 @@
+/**
+ * component--accordion.css
+ *
+ * Minimal styles for <ironwood-accordion> wrapping <details>/<summary>.
+ * No height animation (instant). Optional opacity on content.
+ * Load via consuming section:
+ *   {{ 'component--accordion.css' | asset_url | stylesheet_tag }}
+ *
+ * No !important. CSS vars only. Logical properties.
+ */
+
+ironwood-accordion {
+  display: block;
+}
+
+ironwood-accordion details {
+  border-block-end: 1px solid var(--color-border, currentColor);
+}
+
+ironwood-accordion details:first-of-type {
+  border-block-start: 1px solid var(--color-border, currentColor);
+}
+
+ironwood-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3, 0.75rem);
+  padding-block: var(--spacing-4, 1rem);
+  cursor: pointer;
+  list-style: none; /* remove default marker */
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-foreground, inherit);
+}
+
+/* Remove default disclosure triangle across browsers */
+ironwood-accordion summary::-webkit-details-marker { display: none; }
+
+/* Optional indicator icon — consumers add their own via ::after */
+ironwood-accordion summary::after {
+  content: '';
+  flex-shrink: 0;
+  inline-size: 1em;
+  block-size: 1em;
+  background-image: var(--accordion-indicator-icon,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"));
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+ironwood-accordion details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+ironwood-accordion .accordion__content {
+  padding-block-end: var(--spacing-4, 1rem);
+  /* Optional opacity fade */
+  opacity: 1;
+  transition: opacity var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ironwood-accordion summary::after,
+  ironwood-accordion .accordion__content {
+    transition: none;
+  }
+}

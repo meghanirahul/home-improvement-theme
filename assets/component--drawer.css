@@ -1,0 +1,151 @@
+/**
+ * component--drawer.css
+ *
+ * Extends dialog styles for slide-in drawer behaviour.
+ * Load alongside component--dialog.css in consuming sections.
+ *
+ * data-side="start"  — slides from inline-start (left in LTR, right in RTL)
+ * data-side="end"    — slides from inline-end (default: right in LTR)
+ * data-side="bottom" — slides from block-end (bottom)
+ *
+ * --drawer-size:     inline-size (start/end) or block-size (bottom). Default 24rem.
+ * --drawer-max-size: cap. Default: 100%.
+ *
+ * Motion: translate only. Instant when prefers-reduced-motion.
+ * Logical properties throughout (RTL-safe).
+ * No !important.
+ */
+
+/* ── Host ──────────────────────────────────────────────────────────────────── */
+ironwood-drawer {
+  display: contents;
+}
+
+/* ── Shared drawer dialog overrides ────────────────────────────────────────── */
+ironwood-drawer dialog {
+  /* Fill full viewport block-size; panel handles its own inline-size */
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+
+  /* Allow full-height content */
+  align-items: stretch;
+  justify-content: flex-start; /* will be overridden per side */
+}
+
+/* ── Drawer panel base ─────────────────────────────────────────────────────── */
+ironwood-drawer .drawer__panel {
+  position: relative;
+  block-size: 100%;
+  inline-size: min(var(--drawer-size, 24rem), var(--drawer-max-size, 100%));
+  border-radius: 0;
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-background, #fff);
+  color: var(--color-foreground, #111);
+  padding: var(--spacing-6, 1.5rem);
+
+  /* Will be overridden per-side for slide direction */
+  opacity: 1; /* drawer uses translate-only; dialog panel opacity applies too */
+}
+
+/* ── Slide-from-end (default) ──────────────────────────────────────────────── */
+ironwood-drawer:not([data-side]),
+ironwood-drawer[data-side="end"] {
+  dialog {
+    justify-content: flex-end;
+  }
+  .drawer__panel {
+    transform: translateX(100%);
+    /* Logical: use translate() with 100% when RTL is handled by dir attribute */
+    transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
+  }
+}
+
+ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="opening"] .drawer__panel,
+ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="open"]    .drawer__panel {
+  transform: translateX(0);
+}
+
+ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="closing"] .drawer__panel {
+  transform: translateX(100%);
+}
+
+/* ── Slide-from-start ──────────────────────────────────────────────────────── */
+ironwood-drawer[data-side="start"] {
+  dialog {
+    justify-content: flex-start;
+  }
+  .drawer__panel {
+    transform: translateX(-100%);
+    transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
+  }
+}
+
+ironwood-drawer[data-side="start"][data-state="opening"] .drawer__panel,
+ironwood-drawer[data-side="start"][data-state="open"]    .drawer__panel {
+  transform: translateX(0);
+}
+
+ironwood-drawer[data-side="start"][data-state="closing"] .drawer__panel {
+  transform: translateX(-100%);
+}
+
+/* ── Slide-from-bottom ─────────────────────────────────────────────────────── */
+ironwood-drawer[data-side="bottom"] {
+  dialog {
+    block-size: auto;
+    max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+    align-self: flex-end;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .drawer__panel {
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+    padding-block-end: calc(var(--spacing-6, 1.5rem) + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-lg, 0.5rem) var(--radius-lg, 0.5rem) 0 0;
+    transform: translateY(100%);
+    transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
+  }
+}
+
+ironwood-drawer[data-side="bottom"][data-state="opening"] .drawer__panel,
+ironwood-drawer[data-side="bottom"][data-state="open"]    .drawer__panel {
+  transform: translateY(0);
+}
+
+ironwood-drawer[data-side="bottom"][data-state="closing"] .drawer__panel {
+  transform: translateY(100%);
+}
+
+/* ── RTL override for start/end ───────────────────────────────────────────── */
+/* When dir=rtl, end is visually on the left — translateX(-100%) for "end" */
+[dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"]) .drawer__panel {
+  transform: translateX(-100%);
+}
+[dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="opening"] .drawer__panel,
+[dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="open"]    .drawer__panel {
+  transform: translateX(0);
+}
+[dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="closing"] .drawer__panel {
+  transform: translateX(-100%);
+}
+[dir="rtl"] ironwood-drawer[data-side="start"] .drawer__panel {
+  transform: translateX(100%);
+}
+[dir="rtl"] ironwood-drawer[data-side="start"][data-state="opening"] .drawer__panel,
+[dir="rtl"] ironwood-drawer[data-side="start"][data-state="open"]    .drawer__panel {
+  transform: translateX(0);
+}
+[dir="rtl"] ironwood-drawer[data-side="start"][data-state="closing"] .drawer__panel {
+  transform: translateX(100%);
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  ironwood-drawer .drawer__panel {
+    transition: none;
+  }
+}

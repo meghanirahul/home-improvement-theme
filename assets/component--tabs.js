@@ -1,98 +1,236 @@
 /**
- * component--tabs.js — IronwoodTabs web component.
+ * component--tabs.js — IronwoodTabs
  *
- * A ARIA tabs pattern. Supports:
- *  - Arrow Left/Right navigation between tabs
- *  - Home / End keys
- *  - Automatic panel show/hide with aria-selected + aria-hidden
- *  - prefers-reduced-motion (disables CSS transitions via attribute)
- *  - Survives Shopify Theme Editor section reloads
+ * Server-rendered panels are all visible without JS (each has its own heading).
+ * JS upgrade: tablist + ARIA roles + roving tabindex + keyboard navigation.
  *
- * Requirements: JS-006, JS-007, JS-008, JS-011, JS-015, JS-016.
+ * Requirements: JS-006 – JS-008, JS-011, JS-015, JS-016.
  *
- * Markup convention:
- *   <ironwood-tabs>
- *     <div role="tablist" aria-label="{{ 'js.tabs.label' | t }}">
- *       <button role="tab" aria-selected="true"  aria-controls="panel-a" id="tab-a">Tab A</button>
- *       <button role="tab" aria-selected="false" aria-controls="panel-b" id="tab-b" tabindex="-1">Tab B</button>
+ * Usage (server markup — all panels visible without JS):
+ *   <ironwood-tabs id="product-tabs" data-activation="automatic">
+ *     <div class="tabs__list" aria-label="{{ 'js.tabs.label' | t }}">
+ *       <!-- JS will add role="tablist"; tabs rendered as <button> -->
+ *       <button data-tab-target="panel-a">Tab A</button>
+ *       <button data-tab-target="panel-b">Tab B</button>
  *     </div>
- *     <div id="panel-a" role="tabpanel" aria-labelledby="tab-a">...</div>
- *     <div id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>...</div>
+ *     <!-- Each panel has its own heading (visible without JS) -->
+ *     <div id="panel-a" class="tabs__panel">
+ *       <h3 class="tabs__panel-heading">Tab A</h3>
+ *       <!-- content -->
+ *     </div>
+ *     <div id="panel-b" class="tabs__panel">
+ *       <h3 class="tabs__panel-heading">Tab B</h3>
+ *       <!-- content -->
+ *     </div>
  *   </ironwood-tabs>
+ *
+ * Attributes:
+ *   data-activation="manual"   — Enter/Space activates; default is automatic.
+ *   data-orientation="vertical" — Up/Down keys; flips on RTL.
+ *
+ * Events (bubbles on <ironwood-tabs>):
+ *   theme:tabs:change — detail: { id, index, tab, panel }
  *
  * @module component--tabs
  */
 
 import { BaseElement, registerElement } from './core--base-element.js';
 
+/**
+ * Pure helper — returns next roving tab index.
+ *
+ * @param {number}  current     - Current active index.
+ * @param {string}  key         - Keyboard key (ArrowLeft/Right/Up/Down/Home/End).
+ * @param {object}  opts
+ * @param {number}  opts.length      - Total number of tabs.
+ * @param {string}  [opts.orientation='horizontal'] - 'horizontal' | 'vertical'.
+ * @param {boolean} [opts.rtl=false]       - True when dir=rtl.
+ * @param {boolean[]} [opts.disabled=[]]   - Disabled state per tab.
+ * @param {boolean} [opts.loop=true]       - Wrap around at ends.
+ * @returns {number} New index, or -1 if length is 0.
+ */
+export function nextRovingIndex(current, key, opts = {}) {
+  const { length, orientation = 'horizontal', rtl = false, disabled = [], loop = true } = opts;
+  if (length === 0) return -1;
+
+  const isHorizontal = orientation !== 'vertical';
+  const isVertical = !isHorizontal;
+
+  // Map keys to logical direction (+1 / -1)
+  let delta = 0;
+  if (key === 'Home') return _firstEnabled(0, length, disabled);
+  if (key === 'End')  return _firstEnabled(length - 1, length, disabled, -1);
+
+  if (isHorizontal) {
+    if (key === 'ArrowRight') delta = rtl ? -1 : +1;
+    else if (key === 'ArrowLeft') delta = rtl ? +1 : -1;
+    // Up/Down ignored in horizontal
+  }
+  if (isVertical) {
+    if (key === 'ArrowDown') delta = +1;
+    else if (key === 'ArrowUp') delta = -1;
+    // Left/Right ignored in vertical
+  }
+  if (delta === 0) return current; // key not applicable
+
+  return _walk(current, delta, length, disabled, loop);
+}
+
+function _walk(start, delta, length, disabled, loop) {
+  let idx = start;
+  for (let i = 0; i < length; i++) {
+    idx += delta;
+    if (loop) {
+      idx = ((idx % length) + length) % length;
+    } else {
+      idx = Math.max(0, Math.min(length - 1, idx));
+    }
+    if (!disabled[idx]) return idx;
+    if (!loop && idx === 0 && delta < 0) break;
+    if (!loop && idx === length - 1 && delta > 0) break;
+  }
+  return start; // no non-disabled tab found
+}
+
+function _firstEnabled(start, length, disabled, delta = +1) {
+  let idx = start;
+  for (let i = 0; i < length; i++) {
+    if (!disabled[idx]) return idx;
+    idx += delta;
+  }
+  return start;
+}
+
 class IronwoodTabs extends BaseElement {
   init() {
-    this._setupMotion();
+    this._listEl = this.qs('.tabs__list');
+    if (!this._listEl) return;
 
-    this._tabs().forEach((tab, index) => {
-      this.on(tab, 'click', () => this._activate(tab));
-      this.on(tab, 'keydown', (e) => this._handleKey(e, index));
-    });
-  }
+    this._manual = this.dataset.activation === 'manual';
+    this._orientation = this.dataset.orientation || 'horizontal';
+    this._rtl = document.documentElement.dir === 'rtl';
 
-  /** Returns all tab buttons within the tablist. */
-  _tabs() {
-    return this.qsa('[role="tablist"] [role="tab"]');
-  }
+    // Upgrade: add ARIA roles to list
+    this._listEl.setAttribute('role', 'tablist');
+    if (this._orientation === 'vertical') {
+      this._listEl.setAttribute('aria-orientation', 'vertical');
+    }
 
-  /** Activate a tab and show its panel. */
-  _activate(selectedTab) {
-    const tabs = this._tabs();
-    tabs.forEach((tab) => {
-      const isSelected = tab === selectedTab;
-      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+    // Show tablist (hidden without JS so server-rendered panels show)
+    this._listEl.hidden = false;
 
-      const panelId = tab.getAttribute('aria-controls');
-      const panel = panelId ? document.getElementById(panelId) : null;
+    // Collect tabs and panels
+    this._tabEls = this.qsa('[data-tab-target]', this._listEl);
+    if (this._tabEls.length === 0) return;
+
+    this._panelEls = this._tabEls.map((t) =>
+      document.getElementById(t.dataset.tabTarget)
+    ).filter(Boolean);
+
+    // Wire ARIA and IDs
+    this._tabEls.forEach((tab, i) => {
+      const panelId = tab.dataset.tabTarget;
+      const id = tab.id || `${this.id || 'tabs'}-tab-${i}`;
+      tab.id = id;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panelId);
+
+      const panel = this._panelEls[i];
       if (panel) {
-        if (isSelected) {
-          panel.removeAttribute('hidden');
-        } else {
-          panel.setAttribute('hidden', '');
-        }
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', id);
+        // Visually hide panel headings (they're for no-JS only)
+        panel.querySelectorAll('.tabs__panel-heading').forEach((h) => {
+          h.classList.add('visually-hidden');
+        });
       }
     });
 
-    selectedTab.focus();
+    // Find initial active tab
+    const initialIdx = this._tabEls.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    this._activeIdx = initialIdx >= 0 ? initialIdx : 0;
+    this._applyActive(this._activeIdx, false); // no event on init
+
+    // Keyboard + click
+    this._tabEls.forEach((tab, i) => {
+      this.on(tab, 'click', () => this._activate(i));
+      this.on(tab, 'keydown', (e) => this._handleKey(e, i));
+    });
+
+    // Editor block select: activate tab matching selected block
+    this.on(document, 'shopify:block:select', (e) => {
+      const blockEl = e.target;
+      const panelIdx = this._panelEls.findIndex((p) => p?.contains(blockEl));
+      if (panelIdx >= 0) this._activate(panelIdx);
+    });
   }
 
-  /** Arrow key navigation between tabs. */
-  _handleKey(e, currentIndex) {
-    const tabs = this._tabs();
-    let targetIndex = currentIndex;
+  _disabled(i) {
+    return this._tabEls[i]?.hasAttribute('disabled') || false;
+  }
 
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      targetIndex = (currentIndex + 1) % tabs.length;
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      targetIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      targetIndex = 0;
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      targetIndex = tabs.length - 1;
-    } else {
-      return;
+  _disabledArray() {
+    return this._tabEls.map((_, i) => this._disabled(i));
+  }
+
+  _activate(index, dispatchEvent = true) {
+    if (this._disabled(index)) return;
+    this._applyActive(index, dispatchEvent);
+  }
+
+  _applyActive(index, dispatchEvent = true) {
+    this._activeIdx = index;
+    this._tabEls.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    this._panelEls.forEach((panel, i) => {
+      if (!panel) return;
+      if (i === index) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    });
+
+    if (dispatchEvent) {
+      this.dispatchEvent(new CustomEvent('theme:tabs:change', {
+        bubbles: true,
+        cancelable: false,
+        detail: {
+          id: this.id,
+          index,
+          tab: this._tabEls[index],
+          panel: this._panelEls[index],
+        },
+      }));
     }
-
-    this._activate(tabs[targetIndex]);
   }
 
-  _setupMotion() {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => {
-      this.toggleAttribute('data-reduced-motion', mq.matches);
-    };
-    apply();
-    mq.addEventListener('change', apply, { signal: this.signal });
+  _handleKey(e, currentIdx) {
+    const next = nextRovingIndex(currentIdx, e.key, {
+      length: this._tabEls.length,
+      orientation: this._orientation,
+      rtl: this._rtl,
+      disabled: this._disabledArray(),
+      loop: true,
+    });
+
+    if (next === currentIdx && e.key !== 'Enter' && e.key !== ' ') return;
+
+    if (e.key === 'Home' || e.key === 'End' ||
+        e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+        e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (this._manual) {
+        // Focus only — activation on Enter/Space
+        this._tabEls[next]?.focus();
+      } else {
+        this._activate(next);
+        this._tabEls[next]?.focus();
+      }
+    } else if (this._manual && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      this._activate(currentIdx);
+    }
   }
 }
 

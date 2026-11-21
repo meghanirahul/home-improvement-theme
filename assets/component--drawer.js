@@ -1,130 +1,62 @@
 /**
- * component--drawer.js — IronwoodDrawer web component.
+ * component--drawer.js — IronwoodDrawer
  *
- * A slide-in drawer panel (side sheet). Traps focus, handles Escape to close,
- * manages scroll-lock, dispatches open/close events, and survives Shopify
- * Theme Editor section reloads.
+ * Extends IronwoodDialog for a slide-in drawer (side sheet).
+ * Inherits all dialog behaviour: focus management, scroll-lock,
+ * dismissable, Escape, backdrop, transition, editor events.
  *
- * Requirements: JS-006, JS-007, JS-008, JS-011, JS-015, JS-016,
+ * Requirements: JS-006 – JS-008, JS-011, JS-015, JS-016,
  *               EVENTS.DRAWER_OPENED / DRAWER_CLOSED.
  *
- * Markup convention:
- *   <ironwood-drawer id="cart-drawer" data-drawer-side="right">
- *     <div class="drawer__inner">
- *       <button data-drawer-close>Close</button>
- *       <!-- content -->
- *     </div>
+ * Usage:
+ *   <ironwood-drawer id="cart-drawer" data-side="end">
+ *     <dialog aria-labelledby="cart-drawer-title">
+ *       <div class="drawer__panel">
+ *         <h2 id="cart-drawer-title">Cart</h2>
+ *         <button data-dialog-close>Close</button>
+ *         <!-- content -->
+ *       </div>
+ *     </dialog>
  *   </ironwood-drawer>
- *   <div data-drawer-overlay="cart-drawer"></div>
+ *   <button data-dialog-open="cart-drawer">Open Cart</button>
  *
- *   <!-- Trigger (anywhere on page) -->
- *   <button data-drawer-open="cart-drawer">Open Cart</button>
+ * Attributes (on <ironwood-drawer>):
+ *   data-side="start|end|bottom"  — logical side. Default: end (inline-end).
+ *   data-drawer-size              — sets --drawer-size CSS var (default: 24rem).
+ *   data-dismissable="false"      — inherited: disables Escape + backdrop.
  *
  * @module component--drawer
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
+import { IronwoodDialog } from './component--dialog.js';
+import { registerElement } from './core--base-element.js';
 import { dispatch, EVENTS } from './core--events.js';
-import { trapFocus } from './core--utils.js';
 
-class IronwoodDrawer extends BaseElement {
+class IronwoodDrawer extends IronwoodDialog {
   init() {
-    this._releaseFocus = null;
-    this._previousFocus = null;
-    this._isOpen = false;
-
-    // Close buttons inside drawer
-    this.qsa('[data-drawer-close]').forEach((btn) => {
-      this.on(btn, 'click', () => this.close());
-    });
-
-    // Overlay click closes
-    if (this.id) {
-      const overlay = document.querySelector(`[data-drawer-overlay="${this.id}"]`);
-      if (overlay) {
-        overlay.addEventListener('click', () => this.close(), { signal: this.signal });
-      }
-    }
-
-    // Escape key
-    this.on(document, 'keydown', (e) => {
-      if (e.key === 'Escape' && this._isOpen) this.close();
-    });
-
-    // Global triggers
-    this._bindTriggers();
-
-    // Re-bind after editor section reload
-    this.on(document, 'theme:section:reinit', () => this._bindTriggers());
+    super.init();
+    // Apply drawer size var if data-drawer-size attribute present
+    const size = this.dataset.drawerSize;
+    if (size) this.style.setProperty('--drawer-size', size);
   }
 
-  _bindTriggers() {
-    if (!this.id) return;
-    document.querySelectorAll(`[data-drawer-open="${this.id}"]`).forEach((btn) => {
-      if (btn.__ironwoodDrawerBound) return;
-      btn.__ironwoodDrawerBound = true;
-      btn.addEventListener('click', () => this.open(), { signal: this.signal });
+  // Override open/close to dispatch drawer-specific events
+  open(trigger = null) {
+    super.open(trigger);
+    // Drawer event dispatched after dialog event (on next tick to preserve order)
+    requestAnimationFrame(() => {
+      dispatch(EVENTS.DRAWER_OPENED, { id: this.id, kind: 'drawer', trigger });
     });
   }
 
-  /** Open the drawer. */
-  open() {
-    if (this._isOpen) return;
-    this._isOpen = true;
-
-    this._previousFocus = document.activeElement;
-    this.setAttribute('open', '');
-    this.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('scroll-locked');
-
-    // Activate overlay
-    if (this.id) {
-      document.querySelector(`[data-drawer-overlay="${this.id}"]`)
-        ?.setAttribute('data-active', '');
-    }
-
-    this._releaseFocus = trapFocus(this);
-
-    dispatch(EVENTS.DRAWER_OPENED, { drawerId: this.id });
-  }
-
-  /** Close the drawer. */
   close() {
-    if (!this._isOpen) return;
-    this._isOpen = false;
-
-    this.removeAttribute('open');
-    this.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('scroll-locked');
-
-    // Deactivate overlay
-    if (this.id) {
-      document.querySelector(`[data-drawer-overlay="${this.id}"]`)
-        ?.removeAttribute('data-active');
-    }
-
-    this._releaseFocus?.();
-    this._releaseFocus = null;
-
-    if (this._previousFocus && typeof this._previousFocus.focus === 'function') {
-      this._previousFocus.focus();
-    }
-    this._previousFocus = null;
-
-    dispatch(EVENTS.DRAWER_CLOSED, { drawerId: this.id });
-  }
-
-  disconnectedCallback() {
-    if (this._isOpen) {
-      this._releaseFocus?.();
-      document.documentElement.classList.remove('scroll-locked');
-      if (this.id) {
-        document.querySelector(`[data-drawer-overlay="${this.id}"]`)
-          ?.removeAttribute('data-active');
-      }
-    }
-    super.disconnectedCallback();
+    super.close();
+    requestAnimationFrame(() => {
+      dispatch(EVENTS.DRAWER_CLOSED, { id: this.id, kind: 'drawer', trigger: null });
+    });
   }
 }
 
+// Named export so component--dialog.js can remain the base import
+export { IronwoodDrawer };
 registerElement('ironwood-drawer', IronwoodDrawer);

@@ -43,12 +43,9 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 8 - Phase 2 / Batch 2b evidence + Batch 2c full rebuild (2026-11-21)**
+**Session 9 - Phase 2 / Batch 2c finish + commit (2026-11-21)**
 
-Task 0: Step 1 git/doc checks (tests/ missing - report only; shopifyignore tests/ added; ADR-011/015/016 verified present; bcd1f91 scope verified).
-Task 1: Step 2 - Record owner 7/7 F12 PASS evidence; fix QA-SMOKE.md 2b script (base detection + async IIFE + console.table); add known gaps.
-Task 2: Step 3 - Rebuild Batch 2c: scroll-lock in core--utils.js + 4 components (dialog+css, drawer+css, accordion+css, tabs+css) + Node tests + docs.
-Task 3: Final gate - node --test all, shopify theme check, commit.
+TODO: create BATCH-2C-SPEC.md; fix 2b FUNCTIONALLY_VERIFIED in status; extend 3.6 docs (WEB-COMPONENTS.md, events table, QA-SMOKE 2d behaviours); commit all; final gate.
 
 ---
 
@@ -311,6 +308,12 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 | File | Action | Notes |
 |---|---|---|
 | `assets/core--request.js` | FIXED + INTEGRATED | Bug fixed: catch block deleted newer GET entry; guarded by seq-check. Node tests: 4/4 PASS. theme check: 59 files, 0 offenses. |
+
+---
+
+## Phase 2 / Batch 2b — FUNCTIONALLY_VERIFIED (2026-11-21, owner-verified manual)
+
+Owner ran 7/7 F12 console checks PASS: abort/stale, oldest-entry eviction, TTL expiry, versioned write/read, corrupted-JSON recovery, fallback flag, privacy safe default. Snapshot: apiAvailable:false, all categories false. Scope: those 7 checks only. Not REGRESSION_VERIFIED. See QA-SMOKE.md § Batch 2b for evidence and known gaps.
 
 ---
 

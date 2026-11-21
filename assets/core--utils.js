@@ -202,3 +202,42 @@ export function announcePolitely(message, delay = 50) {
     // Never throw from an accessibility helper.
   }
 }
+
+
+// ─── Scroll lock (DOM wrappers) ───────────────────────────────────────────────
+// Pure counter lives in core--ui-logic.js (Node-safe). These wrappers handle
+// the DOM side-effects: data-scroll-locked attribute + scrollbar gap variable.
+
+import { acquireScrollLock, releaseScrollLock } from './core--ui-logic.js';
+
+/**
+ * Lock page scroll on behalf of `owner`.
+ * Idempotent: calling twice with the same owner only locks once.
+ * Sets `data-scroll-locked` on <html> and `--scroll-lock-gap` to the
+ * current scrollbar width so layout does not shift.
+ *
+ * @param {string} owner - Unique token (e.g. element id or component name).
+ */
+export function lockScroll(owner) {
+  const firstLock = acquireScrollLock(owner);
+  if (firstLock) {
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--scroll-lock-gap', `${gap}px`);
+    document.documentElement.setAttribute('data-scroll-locked', '');
+  }
+}
+
+/**
+ * Release a scroll lock held by `owner`.
+ * Idempotent: calling with an unknown owner is a silent no-op.
+ * Removes `data-scroll-locked` only when no other owner holds a lock.
+ *
+ * @param {string} owner - Token passed to lockScroll.
+ */
+export function unlockScroll(owner) {
+  const lastLock = releaseScrollLock(owner);
+  if (lastLock) {
+    document.documentElement.removeAttribute('data-scroll-locked');
+    document.documentElement.style.removeProperty('--scroll-lock-gap');
+  }
+}

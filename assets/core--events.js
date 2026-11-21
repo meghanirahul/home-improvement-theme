@@ -6,6 +6,24 @@
  *
  * Requirements: JS-009 (custom event constants), JS-010 (dispatch helper).
  *
+ * ## Event Table
+ *
+ * | Constant            | Event name                | Phase | Detail payload                                      |
+ * |---------------------|---------------------------|-------|-----------------------------------------------------|
+ * | CART_UPDATED        | theme:cart:updated        | 4     | { cart }                                            |
+ * | CART_ERROR          | theme:cart:error          | 4     | { message, status }                                 |
+ * | DRAWER_OPENED       | theme:drawer:opened       | 2c    | { id, kind: 'drawer', trigger }                     |
+ * | DRAWER_CLOSED       | theme:drawer:closed       | 2c    | { id, kind: 'drawer', trigger: null }               |
+ * | DIALOG_OPENED       | theme:dialog:opened       | 2c    | { id, kind: 'dialog', trigger }                     |
+ * | DIALOG_CLOSED       | theme:dialog:closed       | 2c    | { id, kind: 'dialog', trigger: null }               |
+ * | VARIANT_CHANGED     | theme:variant:changed     | 4     | { variantId, productId, available }                 |
+ * | SEARCH_OPENED       | theme:search:opened       | 3     | {}                                                  |
+ * | SEARCH_CLOSED       | theme:search:closed       | 3     | {}                                                  |
+ * | SECTION_REINIT      | theme:section:reinit      | 2a    | { sectionId }                                       |
+ * | QUANTITY_CHANGED    | theme:quantity:changed    | 2d    | { value, lineItemKey }                              |
+ *
+ * All events: `bubbles: true`, `cancelable: false`, dispatched on `document`.
+ *
  * @module core--events
  */
 
@@ -25,16 +43,16 @@ export const EVENTS = {
   /** Cart mutation failed. payload: { message, status } */
   CART_ERROR: 'theme:cart:error',
 
-  /** A drawer was opened. payload: { drawerId } */
+  /** A drawer was opened. payload: { id, kind: 'drawer', trigger } */
   DRAWER_OPENED: 'theme:drawer:opened',
 
-  /** A drawer was closed. payload: { drawerId } */
+  /** A drawer was closed. payload: { id, kind: 'drawer', trigger: null } */
   DRAWER_CLOSED: 'theme:drawer:closed',
 
-  /** A dialog was opened. payload: { dialogId } */
+  /** A dialog was opened. payload: { id, kind: 'dialog', trigger } */
   DIALOG_OPENED: 'theme:dialog:opened',
 
-  /** A dialog was closed. payload: { dialogId } */
+  /** A dialog was closed. payload: { id, kind: 'dialog', trigger: null } */
   DIALOG_CLOSED: 'theme:dialog:closed',
 
   /** Product variant selection changed. payload: { variantId, productId, available } */

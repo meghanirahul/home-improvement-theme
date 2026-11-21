@@ -154,6 +154,63 @@ Privacy snapshot: `{apiAvailable: false, analytics: false, marketing: false, pre
 
 **BATCH 2b: ALL 7 CHECKS PASS** — owner-verified, manual, 2026-11-20. **Status: FUNCTIONALLY_VERIFIED**
 
+---
+
+## Phase 2 / Batch 2c — DOM Behaviours for 2d Harness
+
+> These checks require a live browser or test harness (Puppeteer/Playwright).
+> Status: **UNVERIFIED** — carry to Batch 2d harness.
+
+### Dialog (ironwood-dialog)
+
+- [ ] `open(triggerEl)` → `data-state` transitions opening→open; `<dialog>` is modal (inert backdrop)
+- [ ] Focus moves inside dialog on open; returns to trigger on close (trigger connected)
+- [ ] Focus returns to `document.body` when trigger is disconnected at close time
+- [ ] Escape key: `cancel` event intercepted → closing transition runs → dialog closes
+- [ ] Backdrop click (pointerdown + click on `<dialog>` element): closes if dismissable
+- [ ] Backdrop click does not close if `data-dismissable="false"`
+- [ ] `[data-dialog-close]` button closes dialog
+- [ ] Scroll lock: `<html data-scroll-locked>` added on open; removed on close
+- [ ] Nested scroll lock: two dialogs open — `data-scroll-locked` persists until both closed
+- [ ] `disconnectedCallback` while open: scroll lock released, no console error
+- [ ] Editor section reload: dialog closes, lock released, trigger listeners re-bound
+
+### Drawer (ironwood-drawer)
+
+- [ ] `data-side="start"` slides from inline-start
+- [ ] `data-side="end"` slides from inline-end
+- [ ] `data-side="bottom"` slides from bottom; respects `env(safe-area-inset-bottom)`
+- [ ] `dir="rtl"` on `<html>`: start/end sides flip correctly
+- [ ] `--drawer-size` CSS var controls panel size
+- [ ] `theme:drawer:opened` / `theme:drawer:closed` events fire with correct `kind: 'drawer'`
+- [ ] Inherits all dialog behaviours (Escape, backdrop, focus return, scroll lock)
+
+### Accordion (ironwood-accordion)
+
+- [ ] No JS: `<details>`/`<summary>` open/close natively
+- [ ] `data-single-open`: opening one item closes others
+- [ ] Without `data-single-open`: multiple items can be open simultaneously
+- [ ] `theme:accordion:toggle` event fires with `{ id, item, open }`
+- [ ] Editor `shopify:block:select` → owning `<details>` opens; deselect → state restored
+- [ ] No ARIA attributes added by component (native semantics only)
+- [ ] `prefers-reduced-motion`: no transition delay on content
+
+### Tabs (ironwood-tabs)
+
+- [ ] No JS: all panels + headings visible; tablist element hidden
+- [ ] After upgrade: tablist visible; inactive panels `hidden`; panel headings visually hidden
+- [ ] `role=tablist` on list; `role=tab` on buttons; `role=tabpanel` on panels
+- [ ] `aria-selected="true"` on active tab; `tabindex=0` active / `-1` inactive
+- [ ] `aria-controls` → panel id; `aria-labelledby` → tab id
+- [ ] ArrowLeft/ArrowRight navigate tabs (horizontal); ArrowUp/ArrowDown (vertical)
+- [ ] `dir="rtl"`: Left/Right keys flip
+- [ ] Home/End jump to first/last enabled tab
+- [ ] Disabled tab (`[disabled]`) skipped by keyboard nav and click
+- [ ] `data-activation="manual"`: arrow keys move focus only; Enter/Space activates
+- [ ] `theme:tabs:change` event fires with `{ id, index, tab, panel }`
+- [ ] Editor `shopify:block:select` → activates tab containing the block
+- [ ] `prefers-reduced-motion`: no transition between panels
+
 ## Phase 3 Flows (add when Phase 3 complete)
 - [ ] Header renders on all required viewport sizes (360px–1920px)
 - [ ] Mobile navigation drawer opens/closes correctly
