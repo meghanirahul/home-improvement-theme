@@ -43,11 +43,12 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 6 â€” Phase 1 close + Phase 2 start + Batch 2a JS engine core (2026-11-08)**
+**Session 8 - Phase 2 / Batch 2b evidence + Batch 2c full rebuild (2026-11-21)**
 
-Task 0: Close Phase 1 â€” record owner-verified layout width in QA-SMOKE.md and IMPLEMENTATION-STATUS.md. Advance Phase 1 to DONE. Git tag phase1.
-Task 1: Phase 2 reconciliation â€” S3Â§P2, S2Â§4-5, S4Â§10-13, S5Â§8-10 via COVERAGE-MAP. Missing IDs added: RDM-012a (QA-022â€“024 failure resilience) and RDM-012b (QA-025â€“026 security/deps). Sub-batch plan written below.
-Task 2: Batch 2a â€” JS engine core: ADR, base element class, registration helper, safe-init wrapper, event conventions, DOM/a11y/debounce utilities, Theme Editor bridge, locale wiring, layout/theme.liquid integration.
+Task 0: Step 1 git/doc checks (tests/ missing - report only; shopifyignore tests/ added; ADR-011/015/016 verified present; bcd1f91 scope verified).
+Task 1: Step 2 - Record owner 7/7 F12 PASS evidence; fix QA-SMOKE.md 2b script (base detection + async IIFE + console.table); add known gaps.
+Task 2: Step 3 - Rebuild Batch 2c: scroll-lock in core--utils.js + 4 components (dialog+css, drawer+css, accordion+css, tabs+css) + Node tests + docs.
+Task 3: Final gate - node --test all, shopify theme check, commit.
 
 ---
 

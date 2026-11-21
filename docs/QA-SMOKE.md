@@ -67,42 +67,78 @@ Evidence: manual console inspection on dev store (http://127.0.0.1:9292, theme-d
 ## Phase 2 / Batch 2b — Console Test (copy-paste into F12 console)
 
 > Run on http://127.0.0.1:9292 after theme.js loads. No new globals are created.
+> **Base detection:** uses regex match on `theme.js` filename to avoid matching `theme-hot-reload.js` under `shopify theme dev`.
 
 ```javascript
-// Batch 2b console test — 30 lines. Mark FUNCTIONALLY_VERIFIED after all PASS.
-const base = document.querySelector('script[src*="theme"]')?.src.replace('theme.js','');
-const [req, cache, stor, priv] = await Promise.all([
-  import(base+'core--request.js'), import(base+'core--cache.js'),
-  import(base+'core--storage.js'), import(base+'core--privacy.js')
-]);
-// 1) Abort + stale-response: two GETs same key; first must be aborted
-const p1 = req.get(req.buildUrl('products.json'),'smoke:test');
-const r2 = await req.get(req.buildUrl('products.json'),'smoke:test');
-const r1 = await p1;
-console.assert(r1.aborted===true,'FAIL: first GET not aborted'); console.log('1) abort/stale:', r1.aborted?'PASS':'FAIL');
-// 2) Cache TTL + max-entry eviction
-const c = cache.createCache({ttl:200,maxEntries:2});
-c.set('a',1); c.set('b',2); c.set('c',3);
-console.assert(c.get('a')===undefined,'FAIL: oldest entry not evicted'); console.log('2) eviction:', c.get('a')===undefined?'PASS':'FAIL');
-await new Promise(r=>setTimeout(r,250)); console.log('2) TTL expiry:', c.get('b')===undefined?'PASS':'FAIL');
-// 3) Storage versioned key + corrupted-JSON recovery + blocked-storage fallback
-const st = stor.createStore('smoke-test',{version:99,maxEntries:5});
-st.setItem('x',{v:1}); const hit = st.getItem('x');
-console.log('3) versioned write/read:', hit?.v===1?'PASS':'FAIL');
-localStorage.setItem(st.stats().key,'NOT_JSON');
-console.log('3) corrupt recovery:', st.getItem('x')===null?'PASS':'FAIL');
-console.log('3) fallback flag:', typeof st.stats().usingFallback==='boolean'?'PASS':'FAIL'); st.clear();
-// 4) Privacy safe default (no Customer Privacy API in preview)
-console.log('4) privacy safe default:', priv.canPersistNonEssential()===false?'PASS':'FAIL');
-console.log('4) snapshot:', priv.consentSnapshot());
+// Batch 2b console test — hardened. Collect rows; console.table at end.
+(async () => {
+  // --- Base URL detection (must match theme.js, not theme-hot-reload.js) ---
+  const themeScript = [...document.scripts].find(s =>
+    s.src && /\/theme(?:\.min)?\.js$/.test(new URL(s.src, location.href).pathname)
+  );
+  if (!themeScript) {
+    console.table([...document.scripts].map(s => ({ src: s.src })));
+    throw new Error('theme.js not found — ensure shopify theme dev is running and theme.js has loaded');
+  }
+  const base = new URL('.', themeScript.src).href;
+
+  const [req, cache, stor, priv] = await Promise.all([
+    import(base+'core--request.js'), import(base+'core--cache.js'),
+    import(base+'core--storage.js'), import(base+'core--privacy.js')
+  ]);
+
+  const rows = [];
+  const check = (test, pass) => { rows.push({ test, status: pass ? 'PASS' : 'FAIL' }); return pass; };
+
+  // 1) Abort + stale-response: two GETs same key; first must be aborted
+  const p1 = req.get(req.buildUrl('products.json'), 'smoke:test');
+  const r2 = await req.get(req.buildUrl('products.json'), 'smoke:test');
+  const r1 = await p1;
+  check('1) abort/stale (1st GET aborted)', r1.aborted === true);
+  // Note: check does not assert 2nd GET succeeded — carry to 2d harness.
+
+  // 2) Cache TTL + max-entry eviction
+  const c = cache.createCache({ ttl: 200, maxEntries: 2 });
+  c.set('a', 1); c.set('b', 2); c.set('c', 3);
+  check('2) oldest-entry eviction (a gone)', c.get('a') === undefined);
+  await new Promise(r => setTimeout(r, 250));
+  check('2) TTL expiry (b expired)', c.get('b') === undefined);
+
+  // 3) Storage versioned key + corrupted-JSON recovery + blocked-storage fallback
+  const st = stor.createStore('smoke-test', { version: 99, maxEntries: 5 });
+  st.setItem('x', { v: 1 });
+  const hit = st.getItem('x');
+  check('3) versioned write/read', hit?.v === 1);
+  localStorage.setItem(st.stats().key, 'NOT_JSON');
+  check('3) corrupted-JSON recovery', st.getItem('x') === null);
+  check('3) fallback flag (type=boolean)', typeof st.stats().usingFallback === 'boolean');
+  st.clear();
+  // Note: blocked-storage path not forced here — carry to 2d harness.
+
+  // 4) Privacy safe default (Customer Privacy API absent in local preview)
+  check('4) privacy safe default (canPersist=false)', priv.canPersistNonEssential() === false);
+  console.log('4) snapshot:', priv.consentSnapshot());
+  // Note: only tests API-unavailable path — carry to 2d harness.
+
+  const pass = rows.filter(r => r.status === 'PASS').length;
+  const fail = rows.filter(r => r.status === 'FAIL').length;
+  console.table(rows);
+  console.log(fail === 0
+    ? `BATCH 2b: ALL ${pass} CHECKS PASS`
+    : `BATCH 2b: ${pass} PASS / ${fail} FAIL`);
+}).catch(console.error);
 ```
 
-Expected: 1) abort/stale: PASS, 2) eviction: PASS, 2) TTL expiry: PASS, 3) versioned write/read: PASS, 3) corrupt recovery: PASS, 3) fallback flag: PASS, 4) privacy safe default: PASS.
-Advance Batch 2b to FUNCTIONALLY_VERIFIED once all lines show PASS.
+### Known 2b gaps (carry to Batch 2d harness)
 
-### Batch 2b — Owner-Verified Console Evidence (2026-11-20)
+- Check 1 does not assert 2nd GET succeeded (only asserts 1st aborted).
+- Privacy: only the API-unavailable path is tested; real consent-granted path requires live store with banner.
+- Fallback flag is type-checked only; blocked-storage condition is not forced in test.
+- `core--request.js` timeout path, HTTP error status codes, invalid JSON response body, and customer-safe error message rendering are unexercised in browser.
 
-Regression script run on dev store theme-dev-frptbhox. Theme asset base: `https://theme-dev-frptbhox.myshopify.com/cdn/shop/t/4/assets/`
+### Batch 2b — Owner-Verified Console Evidence (2026-11-21, hardened script)
+
+Run via hardened script on shopify theme dev local server. Base: `http://127.0.0.1:9292/cdn/shop/t/5/assets/`. Script detects base via regex `/\/theme(?:\.min)?\.js$/` (avoids matching theme-hot-reload.js). Scope: 7 manual checks only — not REGRESSION_VERIFIED.
 
 | # | Test | Result |
 |---|---|---|
