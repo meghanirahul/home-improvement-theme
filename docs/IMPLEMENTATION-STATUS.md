@@ -347,3 +347,41 @@ All 4 deliverables were completed and committed in the wip(phase2) commit:
 Per sub-batch plan: `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/component--accordion.js`, `assets/component--tabs.js`. Each extends BaseElement, full lifecycle, focus trap (dialog/drawer), keyboard nav, reduced-motion, editor events, locale keys.
 
 Gate sub-check: theme check 0 offenses; each component survives section reload without duplicate registration.
+
+
+## Phase 2 / Batch 2c - CODE_WRITTEN+INTEGRATED (2026-11-21)
+
+### Files Created / Modified
+
+| File | Action | Notes |
+|---|---|---|
+| `assets/component--dialog.js` | CREATED | IronwoodDialog: modal dialog, focus trap, scroll-lock, Escape key, trigger binding, DIALOG_OPENED/CLOSED events |
+| `assets/component--drawer.js` | CREATED | IronwoodDrawer: slide-in drawer, focus trap, scroll-lock, overlay click, DRAWER_OPENED/CLOSED events |
+| `assets/component--accordion.js` | CREATED | IronwoodAccordion: disclosure/accordion, exclusive mode, Arrow/Home/End keys, prefers-reduced-motion |
+| `assets/component--tabs.js` | CREATED | IronwoodTabs: ARIA tabs, Arrow Left/Right/Home/End, panel show/hide, prefers-reduced-motion |
+| `locales/en.default.json` | UPDATED | js.dialog.close, js.drawer.close, js.accordion.expand/collapse, js.tabs.label (committed in batch-2c-prep) |
+| `snippets/theme-i18n.liquid` | UPDATED | Matching i18n bridge keys (committed in batch-2c-prep) |
+
+### Validation
+
+- `shopify theme check`: **59 files, 0 offenses** (2026-11-21)
+- All imports resolve: core--base-element.js, core--events.js, core--utils.js - FOUND
+- Brace balance: all 4 files OK
+- Registration guard: `registerElement()` used in all 4 (no raw `customElements.define()`)
+- BaseElement extended: all 4 use `init()` lifecycle hook + `signal` for AbortController
+- Focus trap: dialog and drawer use `trapFocus()` from core--utils.js
+- Keyboard nav: accordion (Up/Down/Home/End), tabs (Left/Right/Home/End)
+- prefers-reduced-motion: accordion + tabs set `data-reduced-motion` attribute on match
+- Scroll-lock: dialog + drawer add/remove `.scroll-locked` on `<html>`
+- Editor events: triggers re-bound on `theme:section:reinit`; disconnectedCallback releases trap/scroll-lock
+- Browser console / editor reload: **UNVERIFIED** - pending browser subagent QA
+
+### Batch 2c Status: CODE_WRITTEN+INTEGRATED (browser QA pending)
+
+---
+
+## NEXT TASK
+
+**Phase 2 / Batch 2d - Remaining Components + test harness + Phase 2 gate**
+
+Per sub-batch plan: `component--quantity-selector.js`, `component--toast.js`, `component--loading-indicator.js`, `component--responsive-media.js`, dev-only `dev--test-harness.js` (REMOVE-BEFORE-RELEASE). Full Phase 2 gate.
