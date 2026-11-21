@@ -43,9 +43,9 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 9 - Phase 2 / Batch 2c finish + commit (2026-11-21)**
+**Session 9 — Phase 2 / Batch 2c COMPLETE (2026-11-21)**
 
-TODO: create BATCH-2C-SPEC.md; fix 2b FUNCTIONALLY_VERIFIED in status; extend 3.6 docs (WEB-COMPONENTS.md, events table, QA-SMOKE 2d behaviours); commit all; final gate.
+NEXT TODO: Batch 2d — quantity-selector, toast, loading-indicator, responsive-media, dev test harness, Phase 2 gate.
 
 ---
 
@@ -353,7 +353,7 @@ Per sub-batch plan: `assets/component--dialog.js`, `assets/component--drawer.js`
 Gate sub-check: theme check 0 offenses; each component survives section reload without duplicate registration.
 
 
-## Phase 2 / Batch 2c - CODE_WRITTEN+INTEGRATED (2026-11-21)
+## Phase 2 / Batch 2c — CODE_WRITTEN (2026-11-21)
 
 ### Files Created / Modified
 
@@ -380,12 +380,14 @@ Gate sub-check: theme check 0 offenses; each component survives section reload w
 - Editor events: triggers re-bound on `theme:section:reinit`; disconnectedCallback releases trap/scroll-lock
 - Browser console / editor reload: **UNVERIFIED** - pending browser subagent QA
 
-### Batch 2c Status: CODE_WRITTEN+INTEGRATED (browser QA pending)
+### Batch 2c Status: CODE_WRITTEN (DOM behaviour UNVERIFIED — pending 2d harness; browser QA pending)
+
+Commit: `fdce9d7` phase2/batch-2c
 
 ---
 
 ## NEXT TASK
 
-**Phase 2 / Batch 2d - Remaining Components + test harness + Phase 2 gate**
+**Phase 2 / Batch 2d — Remaining Components + test harness + Phase 2 gate**
 
-Per sub-batch plan: `component--quantity-selector.js`, `component--toast.js`, `component--loading-indicator.js`, `component--responsive-media.js`, dev-only `dev--test-harness.js` (REMOVE-BEFORE-RELEASE). Full Phase 2 gate.
+Per sub-batch plan: `component--quantity-selector.js`, `component--toast.js`, `component--loading-indicator.js`, `component--responsive-media.js`, dev-only `dev--test-harness.js` (REMOVE-BEFORE-RELEASE, listed in `.shopifyignore`). Full Phase 2 gate: RDM-012, all QA-019–021, QA-022–024, QA-025–026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
