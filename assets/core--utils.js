@@ -241,3 +241,54 @@ export function unlockScroll(owner) {
     document.documentElement.style.removeProperty('--scroll-lock-gap');
   }
 }
+
+// ─── Busy state (aria-busy ref-counted per element) ──────────────────────────
+
+import { createOwnerCounter } from './core--ui-logic.js';
+
+/**
+ * WeakMap<Element, { counter: ReturnType<createOwnerCounter> }>
+ * Tracks active busy-owners per DOM element.
+ */
+const _busyMap = new WeakMap();
+
+function _ensureBusyEntry(el) {
+  if (!_busyMap.has(el)) {
+    _busyMap.set(el, { counter: createOwnerCounter() });
+  }
+  return _busyMap.get(el);
+}
+
+/**
+ * Mark `el` as busy on behalf of `owner`.
+ * Ref-counted: aria-busy and data-loading set only while any owner is active.
+ * Callers should release via clearBusy(el, owner) in their AbortSignal cleanup.
+ *
+ * @param {Element} el    - Target DOM element.
+ * @param {string}  owner - Unique token (e.g. uid() result).
+ */
+export function setBusy(el, owner) {
+  if (!el) return;
+  const entry = _ensureBusyEntry(el);
+  entry.counter.acquire(owner);
+  el.setAttribute('aria-busy', 'true');
+  el.setAttribute('data-loading', '');
+}
+
+/**
+ * Release a busy claim on `el` held by `owner`.
+ * Removes aria-busy and data-loading only when no other owners remain.
+ *
+ * @param {Element} el    - Target DOM element.
+ * @param {string}  owner - Token passed to setBusy.
+ */
+export function clearBusy(el, owner) {
+  if (!el) return;
+  const entry = _busyMap.get(el);
+  if (!entry) return;
+  const wasLast = entry.counter.release(owner);
+  if (wasLast) {
+    el.removeAttribute('aria-busy');
+    el.removeAttribute('data-loading');
+  }
+}
