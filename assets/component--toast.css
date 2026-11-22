@@ -1,0 +1,139 @@
+/*
+ * component--toast.css
+ *
+ * Styles for <toast-region> and individual toast items.
+ * Tokens: --color-*, --space-*, --radius-*, --z-*
+ * Motion: transform + opacity; prefers-reduced-motion = no animation.
+ * No !important; scoped to toast-region and .toast.
+ *
+ * Batch: 2d
+ */
+
+/* ── Region ──────────────────────────────────────────────────────────────────── */
+
+toast-region {
+  position: fixed;
+  inset-block-end: var(--space-6, 1.5rem);
+  inset-inline-end: var(--space-6, 1.5rem);
+  z-index: var(--z-toast, 900);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  pointer-events: none; /* region itself is click-through */
+  max-inline-size: min(calc(100vw - var(--space-12, 3rem)), 400px);
+}
+
+toast-region [aria-live] {
+  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Individual toast ────────────────────────────────────────────────────────── */
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface-elevated, #1f2937);
+  color: var(--color-text-inverse, #f9fafb);
+  box-shadow: var(--shadow-lg, 0 10px 25px -5px rgb(0 0 0 / 0.3));
+  pointer-events: auto;
+
+  /* Enter state: hidden below */
+  opacity: 0;
+  transform: translateY(var(--space-4, 1rem));
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--hiding {
+  opacity: 0;
+  transform: translateY(var(--space-4, 1rem));
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+/* Type variants */
+.toast--success {
+  background: var(--color-success-surface, #064e3b);
+  color: var(--color-success-text, #d1fae5);
+}
+
+.toast--error {
+  background: var(--color-error-surface, #7f1d1d);
+  color: var(--color-error-text, #fee2e2);
+}
+
+.toast--info {
+  background: var(--color-surface-elevated, #1f2937);
+  color: var(--color-text-inverse, #f9fafb);
+}
+
+/* ── Message ─────────────────────────────────────────────────────────────────── */
+
+.toast__message {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: 1.5;
+}
+
+/* ── Dismiss button ──────────────────────────────────────────────────────────── */
+
+.toast__dismiss {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.75;
+  border-radius: var(--radius-sm, 4px);
+  transition: opacity 150ms ease;
+}
+
+.toast__dismiss:hover {
+  opacity: 1;
+}
+
+.toast__dismiss:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast--hiding {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ── Mobile: full-width at small viewport ────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  toast-region {
+    inset-inline: var(--space-3, 0.75rem);
+    inset-block-end: var(--space-4, 1rem);
+    max-inline-size: none;
+  }
+}
