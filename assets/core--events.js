@@ -21,6 +21,9 @@
  * | SEARCH_CLOSED       | theme:search:closed       | 3     | {}                                                  |
  * | SECTION_REINIT      | theme:section:reinit      | 2a    | { sectionId }                                       |
  * | QUANTITY_CHANGED    | theme:quantity:changed    | 2d    | { value, lineItemKey }                              |
+ * | TOAST_SHOWN        | theme:toast:shown         | 2d    | { id, type, key }                                   |
+ * | TOAST_DISMISSED    | theme:toast:dismissed     | 2d    | { id, type, key }                                   |
+ * | BUSY_CHANGED       | theme:busy:changed        | 2d    | { element, busy: boolean }                          |
  *
  * All events: `bubbles: true`, `cancelable: false`, dispatched on `document`.
  *
@@ -73,6 +76,15 @@ export const EVENTS = {
 
   /** Quantity input value changed. payload: { value, lineItemKey } */
   QUANTITY_CHANGED: 'theme:quantity:changed',
+
+  /** A toast notification was shown. payload: { id, type, key } */
+  TOAST_SHOWN: 'theme:toast:shown',
+
+  /** A toast notification was dismissed. payload: { id, type, key } */
+  TOAST_DISMISSED: 'theme:toast:dismissed',
+
+  /** An element's aria-busy state changed. payload: { element, busy } */
+  BUSY_CHANGED: 'theme:busy:changed',
 };
 
 /**

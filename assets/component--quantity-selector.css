@@ -1,0 +1,97 @@
+/*
+ * component--quantity-selector.css
+ *
+ * Stepper layout for <quantity-selector>.
+ * No styles injected until JS upgrade (progressive enhancement).
+ * Tokens: --color-*, --space-*, --radius-*, --font-*
+ * Logical properties throughout (RTL-safe).
+ * 44px minimum touch target on buttons (WCAG 2.5.5).
+ * No !important; scoped to quantity-selector.
+ *
+ * Batch: 2d
+ */
+
+/* ── Layout ──────────────────────────────────────────────────────────────────── */
+
+quantity-selector {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-sm, 4px);
+  overflow: hidden;
+  background: var(--color-surface, #fff);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────────── */
+
+quantity-selector [data-quantity-action] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: var(--space-2, 0.5rem);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text, #111827);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background-color 150ms ease;
+}
+
+quantity-selector [data-quantity-action]:hover {
+  background: var(--color-surface-hover, #f3f4f6);
+}
+
+/* Focus-visible ring */
+quantity-selector [data-quantity-action]:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #2563eb);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* aria-disabled: style as disabled but keep focusable */
+quantity-selector [data-quantity-action][aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── Input ───────────────────────────────────────────────────────────────────── */
+
+quantity-selector input[type="number"] {
+  /* Base (no-JS) */
+  min-inline-size: 56px;
+  block-size: 44px;
+  padding-inline: var(--space-2, 0.5rem);
+  border: none;
+  border-inline: 1px solid var(--color-border, #d1d5db);
+  text-align: center;
+  font-size: var(--font-size-base, 1rem);
+  color: var(--color-text, #111827);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+
+/* Hide native spin buttons when upgraded (JS present) */
+quantity-selector input[type="number"].quantity-selector__input--upgraded::-webkit-inner-spin-button,
+quantity-selector input[type="number"].quantity-selector__input--upgraded::-webkit-outer-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+quantity-selector input[type="number"]:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #2563eb);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  quantity-selector [data-quantity-action] {
+    transition: none;
+  }
+}

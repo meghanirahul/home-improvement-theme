@@ -180,6 +180,20 @@
     },
     "tabs": {
       "label": "Tabs"
+    },
+    "quantity": {
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "value_updated": "Quantity updated to {{ value }}",
+      "max_reached": "Maximum quantity {{ max }} reached",
+      "min_reached": "Minimum quantity {{ min }} reached"
+    },
+    "toast": {
+      "region_label": "Notifications",
+      "dismiss": "Dismiss notification"
+    },
+    "loading": {
+      "label": "Loading…"
     }
   }
 }
