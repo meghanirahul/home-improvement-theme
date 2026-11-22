@@ -7,6 +7,9 @@
  * Requirements: JS-003 (predictable init/cleanup), JS-013 (no long-running
  *               main-thread work).
  *
+ * Batch 2d additions: clampQuantity, stepQuantity, createToastQueue,
+ * createOwnerCounter.
+ *
  * @module core--ui-logic
  */
 
@@ -52,4 +55,188 @@ export function releaseScrollLock(owner) {
  */
 export function scrollLockCount() {
   return _scrollLockOwners.size;
+}
+
+// ─── Quantity helpers ─────────────────────────────────────────────────────────
+
+/**
+ * Clamp a raw quantity value to a valid step-aligned value within [min, max].
+ *
+ * Rules:
+ *  - NaN / '' / null / undefined → fallback ?? min
+ *  - Non-integer inputs are floored before clamping.
+ *  - Below min → min.
+ *  - Above max → largest value on the (min + N*step) grid that is ≤ max.
+ *
+ * @param {any}    raw                     - Raw input (may be string, number, etc.)
+ * @param {Object} [opts={}]
+ * @param {number} [opts.min=1]
+ * @param {number} [opts.max=Infinity]
+ * @param {number} [opts.step=1]
+ * @param {number} [opts.fallback]         - Returned for invalid inputs; defaults to min.
+ * @returns {number}
+ */
+export function clampQuantity(raw, { min = 1, max = Infinity, step = 1, fallback } = {}) {
+  const fb = fallback !== undefined ? fallback : min;
+  let n = typeof raw === 'string' ? raw.trim() : raw;
+  // Convert to number; treat empty string / null / undefined as NaN
+  if (n === '' || n === null || n === undefined) return fb;
+  n = Number(n);
+  if (!Number.isFinite(n)) return fb;
+  // Floor non-integer
+  n = Math.floor(n);
+  if (n < min) return min;
+  if (n > max) {
+    // Largest step-grid value <= max
+    const steps = Math.floor((max - min) / step);
+    return min + steps * step;
+  }
+  // Snap to step grid: round down to nearest step
+  const steps = Math.floor((n - min) / step);
+  return min + steps * step;
+}
+
+/**
+ * Increment or decrement a quantity value by one step within [min, max].
+ *
+ * @param {number} current            - Current value (assumed valid).
+ * @param {1|-1}   dir               - Direction: +1 = increase, -1 = decrease.
+ * @param {Object} [opts={}]
+ * @param {number} [opts.min=1]
+ * @param {number} [opts.max=Infinity]
+ * @param {number} [opts.step=1]
+ * @returns {{ value: number, atMin: boolean, atMax: boolean }}
+ */
+export function stepQuantity(current, dir, { min = 1, max = Infinity, step = 1 } = {}) {
+  const next = clampQuantity(current + dir * step, { min, max, step });
+  return { value: next, atMin: next <= min, atMax: next >= max };
+}
+
+// ─── Toast queue ──────────────────────────────────────────────────────────────
+
+/**
+ * Create a toast queue with a maximum number of simultaneously visible toasts.
+ *
+ * @param {Object} [opts={}]
+ * @param {number} [opts.max=3]  - Max simultaneously visible toasts.
+ * @returns {{
+ *   add: (item: { key?: string, [k: string]: any }) => { id: string, visible: boolean, queued: boolean, deduped: boolean },
+ *   remove: (id: string) => void,
+ *   clear: () => void,
+ *   getVisible: () => Array,
+ *   getQueued:  () => Array,
+ * }}
+ */
+export function createToastQueue({ max = 3 } = {}) {
+  /** @type {Array<{ id: string, key?: string, [k: string]: any }>} */
+  let visible = [];
+  /** @type {Array<{ id: string, key?: string, [k: string]: any }>} */
+  let queued = [];
+  let _seq = 0;
+
+  function _genId() {
+    return `toast-${++_seq}`;
+  }
+
+  /**
+   * Add a toast item to the queue.
+   * - If the same key is already visible or queued → deduped (no duplicate added).
+   * - If visible count < max → visible immediately.
+   * - Otherwise → queued.
+   *
+   * @param {{ key?: string, [k: string]: any }} item
+   * @returns {{ id: string, visible: boolean, queued: boolean, deduped: boolean }}
+   */
+  function add(item) {
+    const { key } = item;
+    // Dedupe by key
+    if (key !== undefined && key !== null) {
+      const inVisible = visible.find((t) => t.key === key);
+      const inQueued = queued.find((t) => t.key === key);
+      if (inVisible || inQueued) {
+        const existing = inVisible || inQueued;
+        return { id: existing.id, visible: !!inVisible, queued: !!inQueued, deduped: true };
+      }
+    }
+    const id = _genId();
+    const entry = { ...item, id };
+    if (visible.length < max) {
+      visible.push(entry);
+      return { id, visible: true, queued: false, deduped: false };
+    }
+    queued.push(entry);
+    return { id, visible: false, queued: true, deduped: false };
+  }
+
+  /**
+   * Remove a toast by id. If a queued toast exists, promotes the first one to visible.
+   * @param {string} id
+   */
+  function remove(id) {
+    const vi = visible.findIndex((t) => t.id === id);
+    if (vi !== -1) {
+      visible.splice(vi, 1);
+      // Promote first queued
+      if (queued.length > 0) {
+        visible.push(queued.shift());
+      }
+      return;
+    }
+    const qi = queued.findIndex((t) => t.id === id);
+    if (qi !== -1) queued.splice(qi, 1);
+  }
+
+  /** Remove all visible and queued toasts. */
+  function clear() {
+    visible = [];
+    queued = [];
+  }
+
+  return {
+    add,
+    remove,
+    clear,
+    getVisible: () => [...visible],
+    getQueued: () => [...queued],
+  };
+}
+
+// ─── Generic owner counter ────────────────────────────────────────────────────
+
+/**
+ * Creates a standalone owner-counter (a Set-based ref-count) independent of
+ * the scroll-lock counter. Used by core--utils.js setBusy/clearBusy.
+ *
+ * @returns {{
+ *   acquire: (owner: string) => boolean,
+ *   release: (owner: string) => boolean,
+ *   count:   () => number,
+ * }}
+ */
+export function createOwnerCounter() {
+  const owners = new Set();
+  return {
+    /**
+     * Acquire on behalf of `owner`.
+     * @returns {boolean} true if this is the FIRST owner (count went from 0→1).
+     */
+    acquire(owner) {
+      if (owners.has(owner)) return false;
+      owners.add(owner);
+      return owners.size === 1;
+    },
+    /**
+     * Release on behalf of `owner`.
+     * @returns {boolean} true if this was the LAST owner (count reached 0).
+     */
+    release(owner) {
+      if (!owners.has(owner)) return false;
+      owners.delete(owner);
+      return owners.size === 0;
+    },
+    /** Current number of active owners. */
+    count() {
+      return owners.size;
+    },
+  };
 }
