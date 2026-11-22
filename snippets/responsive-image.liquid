@@ -1,0 +1,118 @@
+{% doc %}
+  Renders a responsive image with an optional fixed-ratio wrapper.
+
+  Falls back to placeholder_svg_tag when no image is supplied (ADR-010).
+  Prevents CLS by outputting width/height attributes on the img tag.
+
+  LCP callers: pass loading:"eager" and fetchpriority:"high".
+
+  @param {image}  image          - Required. Shopify image object. If blank, renders placeholder.
+  @param {string} [ratio]        - "adaptive" (uses intrinsic ratio) | "1/1" | "4/5" | "3/4" | "4/3" | "16/9". Default: "adaptive".
+  @param {string} [sizes]        - HTML sizes attribute. Default: "100vw".
+  @param {string} [widths]       - Comma-separated list of widths for srcset. Defaults: 360,540,720,900,1080,1350,1620,1920 filtered to ≤ image.width.
+  @param {string} [loading]      - "lazy" (default) | "eager".
+  @param {string} [fetchpriority]- "auto" | "high" | "low". Pass "high" for LCP images.
+  @param {string} [fit]          - "cover" (default) | "contain".
+  @param {string} [class]        - Additional CSS classes on the .media wrapper.
+  @param {string} [alt]          - Override alt text. Pass blank string "" for decorative images (alt="").
+
+  @example
+  {%- render 'responsive-image', image: product.featured_image -%}
+  {%- render 'responsive-image', image: section.settings.hero_image, ratio: "16/9", loading: "eager", fetchpriority: "high" -%}
+  {%- render 'responsive-image', image: nil, ratio: "1/1" -%}
+{% enddoc %}
+
+{%- liquid
+  assign _loading      = loading      | default: 'lazy'
+  assign _fetchpriority = fetchpriority | default: 'auto'
+  assign _fit          = fit          | default: 'cover'
+  assign _ratio        = ratio        | default: 'adaptive'
+  assign _sizes        = sizes        | default: '100vw'
+
+  # Build wrapper CSS class
+  assign _fit_class    = 'media--fit-cover'
+  if _fit == 'contain'
+    assign _fit_class  = 'media--fit-contain'
+  endif
+
+  case _ratio
+    when '1/1'
+      assign _ratio_class = 'media--ratio-1-1'
+    when '4/5'
+      assign _ratio_class = 'media--ratio-4-5'
+    when '3/4'
+      assign _ratio_class = 'media--ratio-3-4'
+    when '4/3'
+      assign _ratio_class = 'media--ratio-4-3'
+    when '16/9'
+      assign _ratio_class = 'media--ratio-16-9'
+    else
+      assign _ratio_class = 'media--ratio-adaptive'
+  endcase
+
+  assign _extra_class  = class | default: ''
+  assign _wrapper_class = 'media ' | append: _ratio_class | append: ' ' | append: _fit_class | append: ' ' | append: _extra_class | strip
+
+  # Determine alt text
+  if alt == blank
+    if alt == ''
+      assign _alt = ''
+    else
+      assign _alt = image.alt | default: ''
+    endif
+  else
+    assign _alt = alt
+  endif
+-%}
+
+{%- if _ratio == 'adaptive' and image != blank -%}
+  {%- liquid
+    assign _w = image.width  | default: 1
+    assign _h = image.height | default: 1
+    assign _ratio_val = _w | times: 1.0 | divided_by: _h
+    assign _ratio_pct = 100.0 | divided_by: _ratio_val
+  -%}
+  <div class="{{ _wrapper_class }}" style="--media-ratio: {{ _ratio_val | round: 4 }}">
+{%- else -%}
+  <div class="{{ _wrapper_class }}">
+{%- endif -%}
+
+  {%- if image != blank -%}
+    {%- liquid
+      # Build widths array: defaults filtered to <= image.width
+      assign _default_widths = '360,540,720,900,1080,1350,1620,1920'
+      assign _widths_source  = widths | default: _default_widths
+      assign _widths_array   = _widths_source | split: ','
+      assign _filtered_widths = ''
+      for _w_str in _widths_array
+        assign _w_num = _w_str | strip | plus: 0
+        if _w_num <= image.width or forloop.first
+          if _filtered_widths == ''
+            assign _filtered_widths = _w_str | strip
+          else
+            assign _filtered_widths = _filtered_widths | append: ',' | append: _w_str | strip
+          endif
+        endif
+      endfor
+      if _filtered_widths == ''
+        assign _filtered_widths = image.width | append: ''
+      endif
+    -%}
+    {{-
+      image
+      | image_url: width: 1920
+      | image_tag:
+        loading: _loading,
+        fetchpriority: _fetchpriority,
+        alt: _alt,
+        sizes: _sizes,
+        widths: _filtered_widths,
+        class: 'media__img'
+    -}}
+  {%- else -%}
+    <div class="media__placeholder" aria-hidden="true">
+      {{- 'image' | placeholder_svg_tag: 'media__placeholder-svg' -}}
+    </div>
+  {%- endif -%}
+
+</div>

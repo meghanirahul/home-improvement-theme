@@ -1,0 +1,122 @@
+/*
+ * component--media.css
+ *
+ * Shared media wrapper styles used by responsive-image.liquid and future
+ * media components (video, 3D model, etc.).
+ *
+ * Usage:
+ *   <div class="media media--ratio-16-9">
+ *     <img ...>
+ *   </div>
+ *
+ *   <div class="media media--ratio-adaptive" style="--media-ratio: 1.333">
+ *     <img ...>
+ *   </div>
+ *
+ * Ratio classes: media--ratio-1-1, media--ratio-4-5, media--ratio-3-4,
+ *                media--ratio-4-3, media--ratio-16-9
+ * Fit classes:   media--fit-cover (default), media--fit-contain
+ *
+ * Tokens: none required; extends naturally with --color-surface-muted placeholder.
+ * No !important; logical properties; RTL-safe.
+ *
+ * Batch: 2d
+ */
+
+/* ── Base wrapper ────────────────────────────────────────────────────────────── */
+
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-surface-muted, #f3f4f6);
+}
+
+/* Children fill the wrapper */
+.media > img,
+.media > video,
+.media > iframe,
+.media > svg,
+.media > .media__placeholder {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ── Fit variants ────────────────────────────────────────────────────────────── */
+
+.media--fit-contain > img,
+.media--fit-contain > video {
+  object-fit: contain;
+}
+
+/* ── Fixed-ratio classes (padding-block-start trick) ─────────────────────────── */
+
+/* 1:1 */
+.media--ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+/* 4:5 (portrait) */
+.media--ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+/* 3:4 (portrait) */
+.media--ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+/* 4:3 (landscape) */
+.media--ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+/* 16:9 (widescreen) */
+.media--ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+/* ── Adaptive ratio (from inline --media-ratio CSS custom property) ───────────── */
+
+/*
+ * Set via inline style: style="--media-ratio: 1.5"
+ * This maps to aspect-ratio: var(--media-ratio) which CSS supports as
+ * a numeric value (unitless number treated as width/1 is NOT valid).
+ * Instead we use padding-block-start fallback for broader compat.
+ *
+ * We use a grid trick: grid with 0px row-gap so the padding-trick child
+ * fills the computed height.
+ */
+.media--ratio-adaptive {
+  /* Modern: aspect-ratio with the custom property directly won't work since
+     aspect-ratio requires <ratio> syntax. Use padding trick as the universal
+     approach for adaptive ratios. */
+  position: relative;
+  display: block;
+}
+
+.media--ratio-adaptive::before {
+  content: '';
+  display: block;
+  /* padding-block-start as percentage of inline-size creates the aspect box */
+  padding-block-start: calc(1 / var(--media-ratio, 1) * 100%);
+}
+
+/* ── Placeholder ─────────────────────────────────────────────────────────────── */
+
+.media__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted, #9ca3af);
+}
+
+.media__placeholder svg {
+  inline-size: 40%;
+  block-size: 40%;
+  max-inline-size: 80px;
+  max-block-size: 80px;
+}
