@@ -1,0 +1,36 @@
+{
+  "name": "Ironwood Dev Harness",
+  "sections": {
+    "harness": {
+      "type": "dev-harness",
+      "settings": {
+        "marker": "initial"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "item",
+          "settings": {
+            "title": "Block One",
+            "body": "Content for the first accordion item and tab panel."
+          }
+        },
+        "block-2": {
+          "type": "item",
+          "settings": {
+            "title": "Block Two",
+            "body": "Content for the second accordion item and tab panel."
+          }
+        },
+        "block-3": {
+          "type": "item",
+          "settings": {
+            "title": "Block Three",
+            "body": "Content for the third accordion item and tab panel."
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3"]
+    }
+  },
+  "order": ["harness"]
+}

@@ -1,0 +1,32 @@
+# REMOVE-BEFORE-RELEASE
+
+Files in this list must be removed before Theme Store submission (Phase 12 gate).
+
+Each file begins with the comment `/* REMOVE-BEFORE-RELEASE */` or `{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}`.
+
+## Dev-only files (Batch 2d)
+
+| File | Purpose | Added |
+|------|---------|-------|
+| `templates/page.ironwood-harness.json` | Dev-only page template for harness | Batch 2d |
+| `sections/dev-harness.liquid`          | Dev-only harness section            | Batch 2d |
+| `assets/dev--harness.js`               | Automated harness checks            | Batch 2d |
+| `assets/dev--harness.css`              | Harness-only styles                 | Batch 2d |
+
+## Phase 12 Gate Row
+
+Add to Phase 12 gate checklist:
+
+```
+- [ ] Run: Get-ChildItem r:\home-improvement-theme\assets,r:\home-improvement-theme\sections,r:\home-improvement-theme\templates | Where-Object { Select-String -Path $_.FullName -Pattern "REMOVE-BEFORE-RELEASE" -Quiet } | Select-Object FullName
+      → Must return 0 results.
+```
+
+## Removal Commands (Phase 12)
+
+```powershell
+Remove-Item "r:\home-improvement-theme\templates\page.ironwood-harness.json"
+Remove-Item "r:\home-improvement-theme\sections\dev-harness.liquid"
+Remove-Item "r:\home-improvement-theme\assets\dev--harness.js"
+Remove-Item "r:\home-improvement-theme\assets\dev--harness.css"
+```

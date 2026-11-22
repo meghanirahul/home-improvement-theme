@@ -1,0 +1,320 @@
+{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}
+{%- comment -%}
+  dev-harness.liquid
+  DEV ONLY — renders only when template.suffix == 'ironwood-harness'.
+  Loads no assets on production pages.
+  REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
+{%- endcomment -%}
+
+{%- if template.suffix != 'ironwood-harness' -%}
+  {%- comment -%} Safety guard: render nothing outside the harness template. {%- endcomment -%}
+  {%- break -%}
+{%- endif -%}
+
+{{ 'component--dialog.css'            | asset_url | stylesheet_tag }}
+{{ 'component--drawer.css'            | asset_url | stylesheet_tag }}
+{{ 'component--accordion.css'         | asset_url | stylesheet_tag }}
+{{ 'component--tabs.css'              | asset_url | stylesheet_tag }}
+{{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+{{ 'component--toast.css'             | asset_url | stylesheet_tag }}
+{{ 'component--loading-indicator.css' | asset_url | stylesheet_tag }}
+{{ 'component--media.css'             | asset_url | stylesheet_tag }}
+{{ 'dev--harness.css'                 | asset_url | stylesheet_tag }}
+
+<div class="harness" id="ironwood-harness">
+  <h1>Ironwood Dev Harness — Phase 2 Components</h1>
+
+  {%- comment -%}── RTL toggle ───────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-rtl">
+    <h2>RTL Toggle</h2>
+    <button type="button" id="rtl-toggle" onclick="document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'">
+      Toggle dir (currently <span id="rtl-current">ltr</span>)
+    </button>
+  </section>
+
+  {%- comment -%}── Dialogs ──────────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-dialog">
+    <h2>Dialog</h2>
+    <button type="button" data-dialog-open="dialog-basic">Open basic dialog</button>
+    <button type="button" data-dialog-open="dialog-nested-outer">Open nested outer dialog</button>
+    <button type="button" data-dialog-open="dialog-nodismiss">Open non-dismissable dialog</button>
+
+    <ironwood-dialog id="dialog-basic">
+      <dialog aria-labelledby="dialog-basic-title">
+        <div class="dialog__panel">
+          <h2 id="dialog-basic-title">Basic Dialog</h2>
+          <p>Press Escape or click backdrop to close.</p>
+          <button type="button" data-dialog-close>Close</button>
+        </div>
+      </dialog>
+    </ironwood-dialog>
+
+    <ironwood-dialog id="dialog-nested-outer">
+      <dialog aria-labelledby="dialog-nested-outer-title">
+        <div class="dialog__panel">
+          <h2 id="dialog-nested-outer-title">Outer Dialog</h2>
+          <button type="button" data-dialog-open="dialog-nested-inner">Open inner dialog</button>
+          <button type="button" data-dialog-close>Close outer</button>
+          <ironwood-dialog id="dialog-nested-inner">
+            <dialog aria-labelledby="dialog-nested-inner-title">
+              <div class="dialog__panel">
+                <h2 id="dialog-nested-inner-title">Inner Dialog</h2>
+                <button type="button" data-dialog-close>Close inner</button>
+              </div>
+            </dialog>
+          </ironwood-dialog>
+        </div>
+      </dialog>
+    </ironwood-dialog>
+
+    <ironwood-dialog id="dialog-nodismiss" data-dismissable="false">
+      <dialog aria-labelledby="dialog-nodismiss-title">
+        <div class="dialog__panel">
+          <h2 id="dialog-nodismiss-title">Non-dismissable Dialog</h2>
+          <p>Escape and backdrop click do nothing here.</p>
+          <button type="button" data-dialog-close>Explicit close only</button>
+        </div>
+      </dialog>
+    </ironwood-dialog>
+  </section>
+
+  {%- comment -%}── Drawers ──────────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-drawer">
+    <h2>Drawers</h2>
+    <button type="button" data-drawer-open="drawer-start">Open start drawer</button>
+    <button type="button" data-drawer-open="drawer-end">Open end drawer</button>
+    <button type="button" data-drawer-open="drawer-bottom">Open bottom drawer</button>
+
+    <ironwood-drawer id="drawer-start" data-side="start">
+      <div class="drawer__panel">
+        <h2>Start Drawer</h2>
+        <p>Slides in from the start (left in LTR, right in RTL).</p>
+        <button type="button" data-drawer-close>Close</button>
+      </div>
+    </ironwood-drawer>
+
+    <ironwood-drawer id="drawer-end" data-side="end">
+      <div class="drawer__panel">
+        <h2>End Drawer</h2>
+        <p>Slides in from the end (right in LTR, left in RTL).</p>
+        <button type="button" data-drawer-close>Close</button>
+      </div>
+    </ironwood-drawer>
+
+    <ironwood-drawer id="drawer-bottom" data-side="bottom">
+      <div class="drawer__panel">
+        <h2>Bottom Drawer</h2>
+        <p>Slides up from the bottom.</p>
+        <button type="button" data-drawer-close>Close</button>
+      </div>
+    </ironwood-drawer>
+  </section>
+
+  {%- comment -%}── Accordion ────────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-accordion">
+    <h2>Accordion</h2>
+    <h3>Single-open</h3>
+    <ironwood-accordion data-allow-multiple="false">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.title | default: 'Item' }}</summary>
+          <div>{{ block.settings.body | default: 'Content' }}</div>
+        </details>
+      {%- endfor -%}
+    </ironwood-accordion>
+    <h3>Multi-open</h3>
+    <ironwood-accordion data-allow-multiple="true">
+      {%- for block in section.blocks -%}
+        <details>
+          <summary>{{ block.settings.title | default: 'Item' }} (multi)</summary>
+          <div>{{ block.settings.body | default: 'Content' }}</div>
+        </details>
+      {%- endfor -%}
+    </ironwood-accordion>
+  </section>
+
+  {%- comment -%}── Tabs ─────────────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-tabs">
+    <h2>Tabs</h2>
+    <h3>Horizontal auto (roving tabindex)</h3>
+    <ironwood-tabs>
+      <div role="tablist">
+        {%- for block in section.blocks -%}
+          <button role="tab" {{ block.shopify_attributes }}>{{ block.settings.title | default: 'Tab' }}</button>
+        {%- endfor -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <div role="tabpanel">{{ block.settings.body | default: 'Panel content' }}</div>
+      {%- endfor -%}
+    </ironwood-tabs>
+    <h3>Vertical manual</h3>
+    <ironwood-tabs data-orientation="vertical" data-activation="manual">
+      <div role="tablist" aria-orientation="vertical">
+        <button role="tab">Alpha</button>
+        <button role="tab">Beta</button>
+        <button role="tab" disabled>Disabled</button>
+        <button role="tab">Gamma</button>
+      </div>
+      <div role="tabpanel">Alpha panel — press Enter/Space to activate.</div>
+      <div role="tabpanel">Beta panel</div>
+      <div role="tabpanel">Disabled (skipped)</div>
+      <div role="tabpanel">Gamma panel</div>
+    </ironwood-tabs>
+  </section>
+
+  {%- comment -%}── Quantity selector ────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-quantity">
+    <h2>Quantity Selector</h2>
+    <p>Min 1, Max 5, Step 1:</p>
+    <quantity-selector id="qty-1">
+      <button type="button" hidden data-quantity-action="decrease">−</button>
+      <input type="number" min="1" max="5" step="1" value="1" aria-label="Quantity">
+      <button type="button" hidden data-quantity-action="increase">+</button>
+    </quantity-selector>
+    <p>Min 0, no max:</p>
+    <quantity-selector id="qty-2">
+      <button type="button" hidden data-quantity-action="decrease">−</button>
+      <input type="number" min="0" step="1" value="0" aria-label="Quantity (unbounded)">
+      <button type="button" hidden data-quantity-action="increase">+</button>
+    </quantity-selector>
+  </section>
+
+  {%- comment -%}── Toast region ─────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-toast">
+    <h2>Toast Notifications</h2>
+    <toast-region id="main-toast-region">
+      <ul aria-live="polite" aria-atomic="false" aria-relevant="additions removals"></ul>
+    </toast-region>
+    <button type="button" id="toast-info">Show info toast</button>
+    <button type="button" id="toast-success">Show success toast</button>
+    <button type="button" id="toast-error">Show error toast (persists)</button>
+    <button type="button" id="toast-dedupe">Show/dedupe keyed toast</button>
+    <button type="button" id="toast-spam">Spam 6 toasts (max 3 visible)</button>
+    <button type="button" id="toast-short">Short timeout (1s)</button>
+  </section>
+
+  {%- comment -%}── Loading indicator ────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-loading">
+    <h2>Loading Indicator + setBusy</h2>
+    <loading-indicator id="demo-spinner" delay="200"></loading-indicator>
+    <div id="busy-target" style="padding: 1rem; border: 1px solid #ccc; display:inline-block;">
+      Busy target element
+    </div>
+    <br><br>
+    <button type="button" id="busy-owner-a">setBusy owner A</button>
+    <button type="button" id="busy-owner-b">setBusy owner B</button>
+    <button type="button" id="clear-owner-a">clearBusy owner A</button>
+    <button type="button" id="clear-owner-b">clearBusy owner B</button>
+    <button type="button" id="spinner-show">Show spinner</button>
+    <button type="button" id="spinner-hide">Hide spinner</button>
+  </section>
+
+  {%- comment -%}── Responsive image ─────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-image">
+    <h2>Responsive Image</h2>
+    {%- assign _first_product = collections.all.products.first -%}
+    {%- if _first_product and _first_product.featured_image -%}
+      <p>Real product image (4:3):</p>
+      {%- render 'responsive-image',
+          image: _first_product.featured_image,
+          ratio: '4/3',
+          sizes: '(min-width: 768px) 50vw, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high'
+      -%}
+    {%- endif -%}
+    <p>Placeholder (1:1):</p>
+    {%- render 'responsive-image', image: nil, ratio: '1/1' -%}
+    <p>16:9 aspect:</p>
+    {%- render 'responsive-image',
+        image: _first_product.featured_image,
+        ratio: '16/9',
+        sizes: '100vw'
+    -%}
+  </section>
+
+  {%- comment -%}── Event log ───────────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-events">
+    <h2>Event Log</h2>
+    <button type="button" id="event-log-clear">Clear log</button>
+    <pre id="event-log" aria-live="polite" style="max-height:200px;overflow:auto;background:#111;color:#0f0;padding:1rem;font-size:0.75rem;"></pre>
+  </section>
+
+  {%- comment -%}── Manual checklist ─────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-manual">
+    <h2>Manual Checklist</h2>
+    <ul>
+      <li>Tab / Shift+Tab inside open dialog — focus must stay within panel</li>
+      <li>Esc closes dialog (unless data-dismissable="false")</li>
+      <li>Focus returns to trigger after dialog closes</li>
+      <li>Drawer sides in RTL: start drawer on the right, end drawer on the left</li>
+      <li>Tab arrow keys: ArrowRight/Left navigate tabs; End/Home jump</li>
+      <li>Vertical tabs: ArrowDown/Up navigate; manual mode needs Enter/Space to activate</li>
+      <li>Disabled tab is skipped by arrow keys</li>
+      <li>Reduced-motion emulation (DevTools): no animations, static spinner</li>
+      <li>320px viewport / 200% zoom: no overflow or clipped controls</li>
+      <li>No-JS fallback (disable JS): tabs panels all visible, accordion works as native details, quantity shows native input with spin buttons</li>
+      <li>Editor block select: selecting a block should open/focus its accordion item or activate its tab</li>
+    </ul>
+  </section>
+
+  {%- comment -%}── Harness run button ────────────────────────────────────────{%- endcomment -%}
+  <section class="harness-section" id="h-run">
+    <h2>Automated Checks</h2>
+    <button type="button" id="harness-run">Run IronwoodHarness.run()</button>
+    <p>Or open console and call <code>IronwoodHarness.run()</code></p>
+  </section>
+</div>
+
+<script type="module" src="{{ 'core--base-element.js' | asset_url }}"></script>
+<script type="module" src="{{ 'core--events.js' | asset_url }}"></script>
+<script type="module" src="{{ 'core--utils.js' | asset_url }}"></script>
+<script type="module" src="{{ 'core--ui-logic.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--dialog.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--drawer.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--accordion.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--tabs.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--quantity-selector.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--toast.js' | asset_url }}"></script>
+<script type="module" src="{{ 'component--loading-indicator.js' | asset_url }}"></script>
+<script type="module" src="{{ 'dev--harness.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "Dev Harness",
+  "settings": [
+    {
+      "type": "text",
+      "id": "marker",
+      "label": "Reload marker",
+      "info": "Change this value to trigger a section reload for editor-reload testing.",
+      "default": "initial"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Harness Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Item Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Item body content."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dev Harness"
+    }
+  ]
+}
+{% endschema %}
