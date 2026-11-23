@@ -4,10 +4,11 @@
  *
  * REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
  *
- * Exposes window.IronwoodHarness.run() for automated checks H1–H14.
+ * Exposes window.IronwoodHarness.run() for automated checks H0–H15.
  * English literals allowed (dev-only).
  *
  * Checks summary:
+ *   H0  — every custom element on the page has its 2c/2d upgrade marker
  *   H1  — dialog open/close returns focus to trigger
  *   H2  — nested scroll-lock: d1+d2 open, close d2 → still locked, close d1 → unlocked
  *   H3  — remove open dialog from DOM → lock released
@@ -22,9 +23,10 @@
  *   H12 — request: GET ok; 404 ok:false; HTML body where JSON expected; tiny timeout; no jargon
  *   H13 — storage: stub setItem to throw → usingFallback true + memory read works
  *   H14 — privacy: mock consent → consentSnapshot reflects; SKIP if caches at import
+ *   H15 — detach and re-append ironwood-dialog; trigger still opens it after reconnect
  *
  * Listener-leak proxy:
- *   Wraps document.addEventListener/removeEventListener to count tracked listeners.
+ *   Moved to assets/dev--instrument.js (classic script, loaded before modules).
  *   IronwoodHarness.snapshot() / IronwoodHarness.compare() — editor-reload leak check.
  *
  * @module dev--harness
@@ -36,32 +38,6 @@ import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
 import { setBusy, clearBusy } from './core--utils.js';
 import { EVENTS } from './core--events.js';
 
-// ─── Listener-leak proxy ──────────────────────────────────────────────────────
-
-let _trackedCount = 0;
-let _proxyInstalled = false;
-
-function _installListenerProxy() {
-  if (_proxyInstalled) return;
-  _proxyInstalled = true;
-
-  const _orig_add    = document.addEventListener.bind(document);
-  const _orig_remove = document.removeEventListener.bind(document);
-
-  document.addEventListener = function (type, fn, opts) {
-    // Don't count signal-aborted listeners; they self-remove
-    if (!opts?.signal) _trackedCount++;
-    return _orig_add(type, fn, opts);
-  };
-
-  document.removeEventListener = function (type, fn, opts) {
-    _trackedCount = Math.max(0, _trackedCount - 1);
-    return _orig_remove(type, fn, opts);
-  };
-
-  console.info('[IronwoodHarness] Listener-leak proxy installed (approximate).');
-}
-
 // ─── Helper utilities ─────────────────────────────────────────────────────────
 
 function _sleep(ms) {
@@ -72,24 +48,76 @@ function _raf() {
   return new Promise((r) => requestAnimationFrame(r));
 }
 
-function _waitFor(predicate, { timeout = 1000, interval = 50 } = {}) {
-  return new Promise((resolve, reject) => {
-    const start = Date.now();
-    const check = () => {
-      if (predicate()) return resolve(true);
-      if (Date.now() - start > timeout) return reject(new Error('waitFor timeout'));
-      setTimeout(check, interval);
-    };
-    check();
-  });
-}
-
 /** Returns PASS / FAIL / SKIP result row */
 function _row(test, status, note = '') {
   return { test, status, note };
 }
 
+/**
+ * Wraps a check function with a 5-second timeout and try/catch.
+ * Returns FAIL("threw: msg") or FAIL("timeout") on error.
+ */
+async function _run(label, fn) {
+  console.info(`[${label}] start`);
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(_row(label, 'FAIL', 'timeout')), 5000);
+    Promise.resolve()
+      .then(() => fn())
+      .then((result) => {
+        clearTimeout(timer);
+        resolve(result);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        resolve(_row(label, 'FAIL', `threw: ${err.message}`));
+      });
+  });
+}
+
+// ─── Upgrade markers ─────────────────────────────────────────────────────────
+
+/** Upgrade markers set by each component on successful init. */
+const UPGRADE_MARKERS = {
+  'ironwood-dialog':          'data-dialog-upgraded',
+  'ironwood-drawer':          'data-drawer-upgraded',
+  'ironwood-accordion':       'data-accordion-upgraded',
+  'ironwood-tabs':            'data-tabs-upgraded',
+  'quantity-selector':        '--upgraded',   // class on input, not el attr — special case
+  'toast-region':             'data-toast-upgraded',
+  'loading-indicator':        'data-loading-indicator-upgraded',
+};
+
 // ─── Automated checks ─────────────────────────────────────────────────────────
+
+async function _h0_upgradeMarkers() {
+  const failures = [];
+
+  for (const [tag, marker] of Object.entries(UPGRADE_MARKERS)) {
+    const els = Array.from(document.querySelectorAll(tag));
+    if (els.length === 0) {
+      failures.push(`${tag}: not found on page`);
+      continue;
+    }
+    for (const el of els) {
+      let hasMarker = false;
+      if (marker === '--upgraded') {
+        // quantity-selector: check input has the CSS class
+        const input = el.querySelector('input');
+        hasMarker = input ? input.classList.contains('quantity-selector__input--upgraded') : false;
+      } else {
+        hasMarker = el.hasAttribute(marker);
+      }
+      if (!hasMarker) {
+        failures.push(`${tag}#${el.id || '(no-id)'}: missing ${marker}`);
+      }
+    }
+  }
+
+  if (failures.length === 0) {
+    return _row('H0 upgrade markers', 'PASS', 'all elements upgraded');
+  }
+  return _row('H0 upgrade markers', 'FAIL', failures.join('; '));
+}
 
 async function _h1_dialogFocusReturn() {
   const btn = document.querySelector('[data-dialog-open="dialog-basic"]');
@@ -243,7 +271,7 @@ async function _h6_drawerSideEnd() {
   const drawerEl = document.getElementById('drawer-end');
   if (!drawerEl) return _row('H6 drawer side=end', 'SKIP', 'drawer-end not found');
 
-  const btn = document.querySelector('[data-drawer-open="drawer-end"]');
+  const btn = document.querySelector('[data-dialog-open="drawer-end"]');
   if (!btn) return _row('H6 drawer side=end', 'SKIP', 'drawer-end trigger not found');
 
   const origDir = document.documentElement.dir || 'ltr';
@@ -261,7 +289,7 @@ async function _h6_drawerSideEnd() {
     ltrRight = rect.left >= vw / 2;
   }
 
-  const closeBtn = drawerEl.querySelector('[data-drawer-close]');
+  const closeBtn = drawerEl.querySelector('[data-dialog-close]');
   if (closeBtn) closeBtn.click();
   await _sleep(400);
 
@@ -288,7 +316,7 @@ async function _h6_drawerSideEnd() {
 }
 
 async function _h7_accordionSingleOpen() {
-  const acc = document.querySelector('#h-accordion ironwood-accordion[data-allow-multiple="false"]');
+  const acc = document.querySelector('#h-accordion ironwood-accordion[data-single-open]');
   if (!acc) return _row('H7 accordion single-open', 'SKIP', 'single-open accordion not found');
 
   const details = Array.from(acc.querySelectorAll('details'));
@@ -313,8 +341,8 @@ async function _h7_accordionSingleOpen() {
 }
 
 async function _h8_tabsKeyboard() {
-  const tabs = document.querySelector('#h-tabs ironwood-tabs:not([data-orientation])');
-  if (!tabs) return _row('H8 tabs keyboard', 'SKIP', 'horizontal tabs not found');
+  const tabs = document.getElementById('tabs-h');
+  if (!tabs) return _row('H8 tabs keyboard', 'SKIP', 'tabs-h not found');
 
   const tabEls = Array.from(tabs.querySelectorAll('[role="tab"]:not([disabled])'));
   if (tabEls.length < 2) return _row('H8 tabs keyboard', 'SKIP', 'need ≥2 tabs');
@@ -543,37 +571,86 @@ async function _h14_privacy() {
   }
 }
 
+async function _h15_dialogRebind() {
+  // Detach and re-append an ironwood-dialog, verify its trigger still opens it.
+  const dlgEl = document.getElementById('dialog-basic');
+  const trigger = document.querySelector('[data-dialog-open="dialog-basic"]');
+  if (!dlgEl || !trigger) return _row('H15 dialog rebind', 'SKIP', 'dialog-basic or trigger not found');
+
+  // Detach
+  const parent = dlgEl.parentNode;
+  const nextSib = dlgEl.nextSibling;
+  parent.removeChild(dlgEl);
+  await _raf();
+
+  // Re-append (simulates section reload)
+  if (nextSib) parent.insertBefore(dlgEl, nextSib);
+  else parent.appendChild(dlgEl);
+  await _raf(); await _sleep(50);
+
+  // Trigger click
+  trigger.focus();
+  trigger.click();
+  await _raf(); await _sleep(100);
+
+  const nativeDialog = dlgEl.querySelector('dialog');
+  const opened = nativeDialog?.open === true;
+
+  // Cleanup: close if open
+  if (opened) {
+    const closeBtn = dlgEl.querySelector('[data-dialog-close]');
+    if (closeBtn) closeBtn.click();
+    await _sleep(400);
+  }
+
+  const released = !document.documentElement.hasAttribute('data-scroll-locked');
+
+  const pass = opened && released;
+  return _row('H15 dialog rebind', pass ? 'PASS' : 'FAIL',
+    `reopened after detach+reappend: ${opened}, lock released: ${released}`);
+}
+
 // ─── Listener snapshot ────────────────────────────────────────────────────────
 
-let _snapshot = null;
-
 function _takeSnapshot() {
-  _snapshot = {
-    trackedListeners: _trackedCount,
-    openDialogs: document.querySelectorAll('dialog[open]').length,
-    scrollLocked: document.documentElement.hasAttribute('data-scroll-locked'),
-  };
-  console.info('[IronwoodHarness] snapshot()', _snapshot);
-  return _snapshot;
+  const instr = window.__ironwoodInstrument;
+  const snap = instr
+    ? instr.snapshot()
+    : { trackedListeners: 0, openDialogs: 0, scrollLocked: false, _noInstrument: true };
+  console.info('[IronwoodHarness] snapshot()', snap);
+  return snap;
 }
 
 function _compareSnapshot() {
-  if (!_snapshot) {
+  const instr = window.__ironwoodInstrument;
+  const baseline = instr?.getSnapshot() ?? null;
+
+  if (!baseline) {
     console.warn('[IronwoodHarness] compare() called before snapshot()');
     return { status: 'FAIL', reason: 'No snapshot taken' };
   }
+
+  // E6 fix: if baseline tracked count is 0 and instrumentation installed after modules loaded,
+  // the proxy captured nothing — return SKIP instead of a vacuous PASS.
+  if (baseline.trackedListeners === 0 && !baseline._noInstrument) {
+    return {
+      status: 'SKIP',
+      reason: 'baseline 0 tracked listeners: instrumentation not capturing (dev--instrument.js loaded after modules?)',
+    };
+  }
+
   const current = {
-    trackedListeners: _trackedCount,
+    trackedListeners: instr ? instr.trackedCount : 0,
     openDialogs: document.querySelectorAll('dialog[open]').length,
     scrollLocked: document.documentElement.hasAttribute('data-scroll-locked'),
   };
-  const listenerOk = current.trackedListeners <= _snapshot.trackedListeners + 2; // +2 tolerance for proxy
+  const listenerOk = current.trackedListeners <= baseline.trackedListeners + 2; // +2 tolerance
   const dialogsOk  = current.openDialogs === 0;
   const lockOk     = !current.scrollLocked;
   const pass = listenerOk && dialogsOk && lockOk;
   const result = {
     status: pass ? 'PASS' : 'FAIL',
-    snapshot: _snapshot,
+    snapshot: baseline,
     current,
     listenerOk,
     dialogsOk,
@@ -587,33 +664,30 @@ function _compareSnapshot() {
 
 async function run() {
   console.info('=== IronwoodHarness.run() ===');
-  _installListenerProxy();
 
-  const checks = [
-    _h1_dialogFocusReturn,
-    _h2_nestedScrollLock,
-    _h3_removeOpenDialog,
-    _h4_nonDismissable,
-    _h5_backdropClick,
-    _h6_drawerSideEnd,
-    _h7_accordionSingleOpen,
-    _h8_tabsKeyboard,
-    _h9_quantity,
-    _h10_toast,
-    _h11_busy,
-    _h12_request,
-    _h13_storageFallback,
-    _h14_privacy,
+  const checkPairs = [
+    ['H0',  _h0_upgradeMarkers],
+    ['H1',  _h1_dialogFocusReturn],
+    ['H2',  _h2_nestedScrollLock],
+    ['H3',  _h3_removeOpenDialog],
+    ['H4',  _h4_nonDismissable],
+    ['H5',  _h5_backdropClick],
+    ['H6',  _h6_drawerSideEnd],
+    ['H7',  _h7_accordionSingleOpen],
+    ['H8',  _h8_tabsKeyboard],
+    ['H9',  _h9_quantity],
+    ['H10', _h10_toast],
+    ['H11', _h11_busy],
+    ['H12', _h12_request],
+    ['H13', _h13_storageFallback],
+    ['H14', _h14_privacy],
+    ['H15', _h15_dialogRebind],
   ];
 
   const rows = [];
-  for (const check of checks) {
-    try {
-      const row = await check();
-      rows.push(row);
-    } catch (e) {
-      rows.push(_row(check.name.replace('_', '').toUpperCase(), 'FAIL', `uncaught: ${e.message}`));
-    }
+  for (const [label, fn] of checkPairs) {
+    const row = await _run(label, fn);
+    rows.push(row);
   }
 
   console.table(rows);
@@ -623,11 +697,33 @@ async function run() {
   const skip  = rows.filter((r) => r.status === 'SKIP').length;
 
   const summary = fail === 0
-    ? `PHASE 2 HARNESS: ALL ${pass} CHECKS PASS`
+    ? `PHASE 2 HARNESS: ALL ${pass} CHECKS PASS (${skip} SKIP)`
     : `PHASE 2 HARNESS: ${pass} PASS / ${fail} FAIL / ${skip} SKIP`;
 
   console.info(summary);
-  return { rows, pass, fail, skip, summary };
+
+  // Render into page UI (beside Run button) so owner sees results without F12
+  _renderResults(rows, summary);
+
+  // Store for programmatic access
+  IronwoodHarness.last = { rows, pass, fail, skip, summary };
+
+  return IronwoodHarness.last;
+}
+
+function _renderResults(rows, summary) {
+  const pre = document.getElementById('harness-results');
+  if (!pre) return;
+
+  const statusIcon = (s) => s === 'PASS' ? '✅' : s === 'FAIL' ? '❌' : '⏭';
+
+  const lines = rows.map((r) =>
+    `${statusIcon(r.status)} ${r.status.padEnd(4)} ${r.test}${r.note ? ' — ' + r.note : ''}`
+  );
+  lines.push('');
+  lines.push(summary);
+
+  pre.textContent = lines.join('\n');
 }
 
 // ─── Event log wiring ─────────────────────────────────────────────────────────
@@ -700,16 +796,45 @@ function _wireButtons() {
   document.getElementById('harness-run')?.addEventListener('click', () => run());
 }
 
+// ─── Loading indicator readout (dev-only MutationObserver) ───────────────────
+
+function _wireLoadingReadout() {
+  const readout = document.getElementById('loading-readout');
+  const spinner = document.getElementById('demo-spinner');
+  const busyTarget = document.getElementById('busy-target');
+  if (!readout) return;
+
+  function _update() {
+    const spinnerHidden = spinner ? spinner.hidden : '—';
+    const ariaBusy = busyTarget ? busyTarget.getAttribute('aria-busy') : '—';
+    const dataLoading = busyTarget ? busyTarget.hasAttribute('data-loading') : '—';
+    readout.textContent =
+      `aria-busy="${ariaBusy}" | data-loading=${dataLoading} | spinner.hidden=${spinnerHidden}`;
+  }
+
+  if (spinner) {
+    new MutationObserver(_update).observe(spinner, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  if (busyTarget) {
+    new MutationObserver(_update).observe(busyTarget, { attributes: true });
+  }
+  _update();
+}
+
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 
 _wireEventLog();
 _wireButtons();
+_wireLoadingReadout();
 
-// Expose public API
-window.IronwoodHarness = {
+// Public API
+const IronwoodHarness = {
   run,
   snapshot: _takeSnapshot,
   compare:  _compareSnapshot,
+  last:     null,
 };
+
+window.IronwoodHarness = IronwoodHarness;
 
 console.info('[IronwoodHarness] Ready — call IronwoodHarness.run() to execute checks.');

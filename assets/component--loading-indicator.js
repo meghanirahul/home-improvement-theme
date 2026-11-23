@@ -35,6 +35,7 @@ function t(key) {
 
 export class IronwoodLoadingIndicator extends BaseElement {
   init() {
+    this.dataset.loadingIndicatorUpgraded = '';
     this._delay    = parseInt(this.getAttribute('delay') ?? '200', 10) || 200;
     this._visible  = false;
     this._timerId  = null;

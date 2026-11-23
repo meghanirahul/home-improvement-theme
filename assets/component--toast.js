@@ -51,6 +51,7 @@ function t(key) {
 
 export class IronwoodToastRegion extends BaseElement {
   init() {
+    this.dataset.toastUpgraded = '';
     this._list = this.querySelector('[aria-live]');
     if (!this._list) {
       this._list = document.createElement('ul');

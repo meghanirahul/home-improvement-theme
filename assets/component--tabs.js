@@ -105,6 +105,7 @@ class IronwoodTabs extends BaseElement {
   init() {
     this._listEl = this.qs('.tabs__list');
     if (!this._listEl) return;
+    this.dataset.tabsUpgraded = '';
 
     this._manual = this.dataset.activation === 'manual';
     this._orientation = this.dataset.orientation || 'horizontal';

@@ -372,3 +372,39 @@ Update `docs/IMPLEMENTATION-STATUS.md`:
 - Phase 2 → `FUNCTIONALLY_VERIFIED` → `REGRESSION_VERIFIED`
 - Run `git tag phase2`
 - NEXT TASK: Phase 3 — Global Shell & Navigation
+
+
+---
+
+## Phase 2 / Gate Attempt 1 — FAIL (2026-11-24)
+
+Owner ran harness; defects E1–E6 found. Status: PHASE 2 GATE ATTEMPT 1 = FAIL.
+
+| # | Defect | Root Cause | Fix |
+|---|--------|-----------|-----|
+| E1 | TypeError: el?.addEventListener is not a function (qty-selector) | on('click') missing 	his as first arg | 5.1 component fix (commit 9b4267e) |
+| E2 | Tabs: no aria-selected/tabindex/hidden; wrong panel order | Harness used ole="tablist" not class="tabs__list", no data-tab-target, panels from Liquid block order | 5.2 harness markup fix |
+| E3 | Drawers permanently visible; triggers data-drawer-open ignored | Harness had no <dialog> child; triggers used data-drawer-open not data-dialog-open | 5.3 harness markup fix |
+| E4 | Single-open accordion rendered two <details open> | Harness used data-allow-multiple="false"; component reads data-single-open; Liquid blocks open by default | 5.4 harness markup fix |
+| E5 | 	heme:toast:dismissed fired twice per id | 	ransitionend + setTimeout(400) both called cleanup() with no idempotency guard | 5.5 component fix |
+| E6 | Harness run() showed only header + "pending"; proxy installed inside run() after connect | Listener proxy installed after modules connected → 0→0 vacuous PASS; no table/final line rendered | 5.8 harness rewrites |
+
+### Harness results <pre> checklist (gate attempt 2)
+
+Owner re-runs IronwoodHarness.run() after batch 2e fixes — results appear in <pre id="harness-results"> beside Run button, also in console table.
+
+Expected H0–H15: all PASS or SKIP (no FAIL).
+
+### Loading Indicator — Owner Steps (gate attempt 2)
+
+1. Open harness page → observe Loading Indicator + setBusy section.
+2. loading-readout line shows: ria-busy="null" | data-loading=false | spinner.hidden=true (idle state).
+3. Click **setBusy owner A** → readout updates to ria-busy="true".
+4. Click **setBusy owner B** → still ria-busy="true".
+5. Click **clearBusy owner A** → still ria-busy="true" (B still holds).
+6. Click **clearBusy owner B** → readout returns to idle (ria-busy="null").
+7. Click **Show spinner** → spinner.hidden=false.
+8. Click **Hide spinner** → spinner.hidden=true.
+
+Result: — (pending gate attempt 2)
+

@@ -35,6 +35,7 @@ import { dispatch, EVENTS } from './core--events.js';
 class IronwoodDrawer extends IronwoodDialog {
   init() {
     super.init();
+    this.dataset.drawerUpgraded = '';
     // Apply drawer size var if data-drawer-size attribute present
     const size = this.dataset.drawerSize;
     if (size) this.style.setProperty('--drawer-size', size);

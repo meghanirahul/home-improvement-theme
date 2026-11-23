@@ -49,6 +49,7 @@ export class IronwoodDialog extends BaseElement {
     }
 
     this._checkAccessibleName();
+    this.dataset.dialogUpgraded = '';
 
     // Close buttons inside this dialog
     this.on(this, 'click', (e) => {

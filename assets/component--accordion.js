@@ -46,6 +46,7 @@ export function itemsToClose(openedIndex, openStates) {
 
 class IronwoodAccordion extends BaseElement {
   init() {
+    this.dataset.accordionUpgraded = '';
     this._items().forEach((details, index) => {
       this.on(details, 'toggle', () => this._onToggle(details, index));
     });

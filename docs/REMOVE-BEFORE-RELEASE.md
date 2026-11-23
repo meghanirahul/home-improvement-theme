@@ -12,6 +12,7 @@ Each file begins with the comment `/* REMOVE-BEFORE-RELEASE */` or `{%- comment 
 | `sections/dev-harness.liquid`          | Dev-only harness section            | Batch 2d |
 | `assets/dev--harness.js`               | Automated harness checks            | Batch 2d |
 | `assets/dev--harness.css`              | Harness-only styles                 | Batch 2d |
+| `assets/dev--instrument.js`           | Listener-leak proxy (classic script) | Batch 2e |
 
 ## Phase 12 Gate Row
 
@@ -29,4 +30,5 @@ Remove-Item "r:\home-improvement-theme\templates\page.ironwood-harness.json"
 Remove-Item "r:\home-improvement-theme\sections\dev-harness.liquid"
 Remove-Item "r:\home-improvement-theme\assets\dev--harness.js"
 Remove-Item "r:\home-improvement-theme\assets\dev--harness.css"
+Remove-Item "r:\home-improvement-theme\assets\dev--instrument.js"
 ```
