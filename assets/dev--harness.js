@@ -113,6 +113,14 @@ async function _h0_upgradeMarkers() {
     }
   }
 
+  // 5.6: any element that set data-init-failed during connectedCallback is a hard failure
+  const initFailed = Array.from(
+    document.querySelectorAll('[data-init-failed]')
+  ).map((el) => `${el.tagName.toLowerCase()}#${el.id || '(no-id)'}`);
+  if (initFailed.length) {
+    failures.push(`data-init-failed on: ${initFailed.join(', ')}`);
+  }
+
   if (failures.length === 0) {
     return _row('H0 upgrade markers', 'PASS', 'all elements upgraded');
   }
