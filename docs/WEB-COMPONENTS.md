@@ -352,3 +352,224 @@ Returns next index or -1 for empty list. No DOM access — Node-safe.
 - Panel headings (`.tabs__panel-heading`) are `visually-hidden` after JS upgrade.
 - Editor block select activates the tab containing the selected block.
 
+
+
+---
+
+## quantity-selector
+
+Custom element: `quantity-selector`. Extends `BaseElement`.
+
+Progressive enhancement — without JS, the native `<input type="number">` with its spin buttons works as-is.
+
+### Markup contract
+
+```html
+<quantity-selector>
+  <button type="button" hidden data-quantity-action="decrease">−</button>
+  <input type="number" min="1" max="10" step="1" value="1" aria-label="Quantity">
+  <button type="button" hidden data-quantity-action="increase">+</button>
+</quantity-selector>
+```
+
+No-JS fallback: buttons remain hidden; native spin buttons visible. With JS: buttons unhidden; native spin buttons hidden via `.quantity-selector__input--upgraded` CSS class.
+
+### Attributes
+
+Reads `min`, `max`, `step`, `value` from the `<input>` attributes. No element-level attributes.
+
+### API
+
+None — controlled entirely by user interaction.
+
+### Events
+
+| Event | Constant | Trigger | Detail |
+|-------|----------|---------|--------|
+| `theme:quantity:changed` | `EVENTS.QUANTITY_CHANGED` | On real value change | `{ id, value, previous, min, max }` |
+
+Buttons also dispatch native `input` + `change` events on the `<input>` so cart code can listen without imports.
+
+### No-JS fallback
+
+Native `<input type="number">` works. Buttons are `hidden` and play no role. No CSS class overrides spin buttons.
+
+### Known limits
+
+- Clamp and restore are deferred to `change`/`blur` — mid-typing is not interrupted.
+- `max=Infinity` (omitted `max` attribute) means increase button is never `aria-disabled`.
+
+---
+
+## toast-region
+
+Custom element: `toast-region`. Extends `BaseElement`.
+
+### Markup contract (server-rendered, starts empty)
+
+```html
+<toast-region aria-label="Notifications">
+  <ul aria-live="polite" aria-atomic="false" aria-relevant="additions removals"></ul>
+</toast-region>
+```
+
+If the `<ul aria-live>` is absent, the component creates one on first `init()`.
+
+### API
+
+```js
+const region = document.querySelector('toast-region');
+region.show({ message: 'Hello', type: 'info', timeout: 5000, key: 'unique' });
+region.dismiss(id);
+```
+
+| Method | Args | Returns |
+|--------|------|---------|
+| `show(opts)` | `{ message, type: 'info'\|'success'\|'error', timeout?, key? }` | `string` toast id |
+| `dismiss(id)` | `string` | — |
+
+### Document event
+
+```js
+document.dispatchEvent(new CustomEvent('theme:toast', { detail: { message, type, timeout, key } }));
+```
+
+Only the first region in the DOM handles document events; subsequent regions log a one-time warning.
+
+### Events
+
+| Event | Constant | Trigger | Detail |
+|-------|----------|---------|--------|
+| `theme:toast:shown` | `EVENTS.TOAST_SHOWN` | Toast made visible | `{ id, type, key }` |
+| `theme:toast:dismissed` | `EVENTS.TOAST_DISMISSED` | Toast removed | `{ id, type, key }` |
+
+### No-JS fallback
+
+No auto-injected UI. Without JS, the region renders empty. Server-side Liquid messages must be rendered separately.
+
+### Known limits
+
+- Max 3 visible toasts at once; excess queued and promoted on dismiss.
+- Error toasts persist unless `timeout` is explicitly provided.
+- Timer pauses on `pointerenter` / `focusin` and resumes on `pointerleave` / `focusout` (WCAG 2.2.1).
+
+---
+
+## loading-indicator
+
+Custom element: `loading-indicator`. Extends `BaseElement`.
+
+Visual-only. Never blocks input, focus, or purchase actions.
+
+### Markup contract
+
+```html
+<loading-indicator delay="200"></loading-indicator>
+```
+
+Internals (status label + spinner span) are built lazily on first `show()` call.
+
+### Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `delay` | number (ms) | 200 | Delay before spinner appears (avoids flash for fast operations) |
+
+### API
+
+```js
+const spinner = document.querySelector('loading-indicator');
+spinner.show(); // Shows after delay
+spinner.hide(); // Hides immediately, cancels pending show
+```
+
+### No-JS fallback
+
+Hidden by default; no visible content. No JS = invisible (graceful degradation).
+
+### Known limits
+
+- `delay` read once at `init()`. Attribute changes after connect have no effect.
+
+---
+
+## setBusy / clearBusy utility
+
+Exported from `core--utils.js`. Ref-counted per element via `WeakMap` + `createOwnerCounter()`.
+
+```js
+import { setBusy, clearBusy } from './core--utils.js';
+
+setBusy(el, 'my-owner');   // sets aria-busy="true" + data-loading
+clearBusy(el, 'my-owner'); // removes attributes only when last owner releases
+```
+
+Callers should release on `AbortSignal` abort (via `signal.addEventListener('abort', ...)`) to avoid leaks.
+
+---
+
+## responsive-image snippet
+
+Liquid snippet: `snippets/responsive-image.liquid`. No JS.
+
+### Usage
+
+```liquid
+{%- render 'responsive-image',
+    image: product.featured_image,
+    ratio: '16/9',
+    sizes: '(min-width: 768px) 50vw, 100vw',
+    loading: 'eager',
+    fetchpriority: 'high'
+-%}
+```
+
+### Parameters
+
+| Param | Type | Default | Description |
+|-------|------|---------|-------------|
+| `image` | image object | — | Required. Shopify image object. `nil` → placeholder. |
+| `ratio` | string | `'adaptive'` | `'adaptive'\|'1/1'\|'4/5'\|'3/4'\|'4/3'\|'16/9'` |
+| `sizes` | string | `'100vw'` | HTML `sizes` attribute |
+| `widths` | string | `'360,540,720,900,1080,1350,1620,1920'` | srcset widths (CSV); filtered to ≤ `image.width` |
+| `loading` | string | `'lazy'` | `'lazy'\|'eager'` |
+| `fetchpriority` | string | `'auto'` | `'auto'\|'high'\|'low'` |
+| `fit` | string | `'cover'` | `'cover'\|'contain'` |
+| `class` | string | — | Extra CSS classes on the `.media` wrapper |
+| `alt` | string | `image.alt` | Override alt text. Pass `""` for decorative. |
+
+### Output
+
+A `.media` wrapper div with ratio CSS class + `<img>` with `width`/`height` attrs (CLS prevention). Falls back to `placeholder_svg_tag` for `nil` images (ADR-010).
+
+> **LCP images:** always pass `loading: 'eager'` and `fetchpriority: 'high'`.
+
+### No-JS fallback
+
+Pure Liquid/HTML — works without JS.
+
+### Known limits
+
+- Adaptive ratio uses `--media-ratio` CSS custom property + `::before` padding trick.
+- `widths` are filtered to `≤ image.width`; at minimum the image's own width is included.
+
+---
+
+## core--events.js — Extended Event Table
+
+| Constant | Event name | Phase | Detail payload |
+|----------|-----------|-------|----------------|
+| `CART_UPDATED` | `theme:cart:updated` | 4 | `{ cart }` |
+| `CART_ERROR` | `theme:cart:error` | 4 | `{ message, status }` |
+| `DRAWER_OPENED` | `theme:drawer:opened` | 2c | `{ id, kind: 'drawer', trigger }` |
+| `DRAWER_CLOSED` | `theme:drawer:closed` | 2c | `{ id, kind: 'drawer', trigger: null }` |
+| `DIALOG_OPENED` | `theme:dialog:opened` | 2c | `{ id, kind: 'dialog', trigger }` |
+| `DIALOG_CLOSED` | `theme:dialog:closed` | 2c | `{ id, kind: 'dialog', trigger: null }` |
+| `VARIANT_CHANGED` | `theme:variant:changed` | 4 | `{ variantId, productId, available }` |
+| `SEARCH_OPENED` | `theme:search:opened` | 3 | `{}` |
+| `SEARCH_CLOSED` | `theme:search:closed` | 3 | `{}` |
+| `SECTION_REINIT` | `theme:section:reinit` | 2a | `{ sectionId }` |
+| `QUANTITY_CHANGED` | `theme:quantity:changed` | 2d | `{ id, value, previous, min, max }` |
+| `TOAST_SHOWN` | `theme:toast:shown` | 2d | `{ id, type, key }` |
+| `TOAST_DISMISSED` | `theme:toast:dismissed` | 2d | `{ id, type, key }` |
+| `BUSY_CHANGED` | `theme:busy:changed` | 2d | `{ element, busy: boolean }` |

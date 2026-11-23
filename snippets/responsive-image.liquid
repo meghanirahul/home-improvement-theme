@@ -65,17 +65,17 @@
   endif
 -%}
 
-{%- if _ratio == 'adaptive' and image != blank -%}
-  {%- liquid
+{%- liquid
+  assign _style_attr = ''
+  if _ratio == 'adaptive' and image != blank
     assign _w = image.width  | default: 1
     assign _h = image.height | default: 1
     assign _ratio_val = _w | times: 1.0 | divided_by: _h
-    assign _ratio_pct = 100.0 | divided_by: _ratio_val
-  -%}
-  <div class="{{ _wrapper_class }}" style="--media-ratio: {{ _ratio_val | round: 4 }}">
-{%- else -%}
-  <div class="{{ _wrapper_class }}">
-{%- endif -%}
+    assign _style_attr = '--media-ratio: ' | append: _ratio_val | round: 4
+  endif
+-%}
+
+<div class="{{ _wrapper_class }}"{% if _style_attr != '' %} style="{{ _style_attr }}"{% endif %}>
 
   {%- if image != blank -%}
     {%- liquid

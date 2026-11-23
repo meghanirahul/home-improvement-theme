@@ -1,4 +1,4 @@
-﻿# QA-SMOKE — Regression Checklist
+# QA-SMOKE — Regression Checklist
 
 **Purpose:** Critical flows re-verified every batch. Grows as phases complete.
 
@@ -259,3 +259,116 @@ Privacy snapshot: `{apiAvailable: false, analytics: false, marketing: false, pre
 - [ ] `customElements.define()` always guarded with `customElements.get()` check
 - [ ] No Admin API keys or private credentials in theme JS/Liquid
 
+
+---
+
+## Phase 2 Gate Checklist (Batch 2d — owner runs before tagging phase2)
+
+### Owner Setup Steps
+
+1. In Shopify Admin → Online Store → Pages → **Add page**
+   - Title: `Ironwood Harness`
+   - Theme template: `page.ironwood-harness`
+   - Save.
+
+2. Start dev server: `shopify theme dev --store theme-dev-frptbhox`
+
+3. Open `http://127.0.0.1:9292/pages/ironwood-harness` in Chrome.
+
+### Automated Checks
+
+Open browser console and run:
+
+```js
+await IronwoodHarness.run()
+```
+
+Expected: `PHASE 2 HARNESS: ALL 14 CHECKS PASS` (or acceptable SKIP for H14 when privacy API absent in dev).
+
+Result:
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| H1 dialog focus return | — | — |
+| H2 nested scroll-lock | — | — |
+| H3 remove open dialog | — | — |
+| H4 non-dismissable | — | — |
+| H5 backdrop click | — | — |
+| H6 drawer side=end | — | — |
+| H7 accordion single-open | — | — |
+| H8 tabs keyboard | — | — |
+| H9 quantity clamp | — | — |
+| H10 toast queue/dedupe | — | — |
+| H11 busy ref-count | — | — |
+| H12 request errors | — | — |
+| H13 storage fallback | — | — |
+| H14 privacy consent | — | — |
+
+### Editor-Reload Leak Check
+
+```js
+// 1. Warm-up edit: change the "marker" setting in Customizer
+// 2. After reload:
+IronwoodHarness.snapshot()
+// 3. Make three more marker edits in Customizer (wait for reload each time)
+// 4. After third reload:
+IronwoodHarness.compare()   // → { status: 'PASS' }
+```
+
+| Step | Status | Evidence |
+|------|--------|---------|
+| snapshot() taken | — | — |
+| 3 edits made | — | — |
+| compare() → PASS | — | — |
+
+### Manual Checklist
+
+| Check | PASS/FAIL | Evidence |
+|-------|-----------|---------|
+| Tab/Shift+Tab inside dialog stays within panel | — | — |
+| Esc closes dialog | — | — |
+| Focus returns to trigger after dialog close | — | — |
+| Drawer sides correct in RTL | — | — |
+| Tab ArrowRight/Left navigates tabs | — | — |
+| Vertical manual tabs need Enter/Space | — | — |
+| Disabled tab skipped by arrow keys | — | — |
+| Reduced-motion (DevTools emulation): no animations, static spinner | — | — |
+| 320px / 200% zoom: no overflow or clipped controls | — | — |
+| No-JS (disable JS): tabs panels all visible, accordion native details, quantity native input | — | — |
+| Editor block select: accordion item opens / tab activates | — | — |
+
+### 2b Gaps Closed
+
+| Gap | Status |
+|-----|--------|
+| H12 HTML body where JSON expected → invalid-JSON error | ✅ Covered in H12 |
+| H12 tiny timeout → timeout error | ✅ Covered in H12 |
+| H12 customer message no jargon | ✅ Covered in H12 |
+| H13 storage fallback usingFallback | ✅ Covered in H13 |
+
+### theme check
+
+```powershell
+shopify theme check
+```
+
+Expected: 0 offenses.
+
+Result: —
+
+### Node tests
+
+```powershell
+node --test "tests/node/*.test.mjs"
+```
+
+Expected: 53 pass, 0 fail (21 scroll-lock + 32 ui-logic-2d).
+
+Result: —
+
+### Status Update (after gate passes)
+
+Update `docs/IMPLEMENTATION-STATUS.md`:
+- Phase 2 → `FUNCTIONALLY_VERIFIED` → `REGRESSION_VERIFIED`
+- Run `git tag phase2`
+- NEXT TASK: Phase 3 — Global Shell & Navigation
