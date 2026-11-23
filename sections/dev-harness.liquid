@@ -1,4 +1,4 @@
-{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}
+﻿{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}
 {%- comment -%}
   dev-harness.liquid
   DEV ONLY — renders only when template.suffix == 'ironwood-harness'.
@@ -79,86 +79,141 @@
   </section>
 
   {%- comment -%}── Drawers ──────────────────────────────────────────────────{%- endcomment -%}
+  {%- comment -%}
+    Contract: ironwood-drawer extends ironwood-dialog — must have <dialog> child.
+    Triggers use data-dialog-open="<id>" (inherited from IronwoodDialog._bindTriggers).
+    Close buttons use data-dialog-close (inherited).
+    data-side="start|end|bottom" on the custom element.
+  {%- endcomment -%}
   <section class="harness-section" id="h-drawer">
     <h2>Drawers</h2>
-    <button type="button" data-drawer-open="drawer-start">Open start drawer</button>
-    <button type="button" data-drawer-open="drawer-end">Open end drawer</button>
-    <button type="button" data-drawer-open="drawer-bottom">Open bottom drawer</button>
+    <button type="button" data-dialog-open="drawer-start">Open start drawer</button>
+    <button type="button" data-dialog-open="drawer-end">Open end drawer</button>
+    <button type="button" data-dialog-open="drawer-bottom">Open bottom drawer</button>
 
     <ironwood-drawer id="drawer-start" data-side="start">
-      <div class="drawer__panel">
-        <h2>Start Drawer</h2>
-        <p>Slides in from the start (left in LTR, right in RTL).</p>
-        <button type="button" data-drawer-close>Close</button>
-      </div>
+      <dialog aria-labelledby="drawer-start-title">
+        <div class="drawer__panel">
+          <h2 id="drawer-start-title">Start Drawer</h2>
+          <p>Slides in from the start (left in LTR, right in RTL).</p>
+          <button type="button" data-dialog-close>Close</button>
+        </div>
+      </dialog>
     </ironwood-drawer>
 
     <ironwood-drawer id="drawer-end" data-side="end">
-      <div class="drawer__panel">
-        <h2>End Drawer</h2>
-        <p>Slides in from the end (right in LTR, left in RTL).</p>
-        <button type="button" data-drawer-close>Close</button>
-      </div>
+      <dialog aria-labelledby="drawer-end-title">
+        <div class="drawer__panel">
+          <h2 id="drawer-end-title">End Drawer</h2>
+          <p>Slides in from the end (right in LTR, left in RTL).</p>
+          <button type="button" data-dialog-close>Close</button>
+        </div>
+      </dialog>
     </ironwood-drawer>
 
     <ironwood-drawer id="drawer-bottom" data-side="bottom">
-      <div class="drawer__panel">
-        <h2>Bottom Drawer</h2>
-        <p>Slides up from the bottom.</p>
-        <button type="button" data-drawer-close>Close</button>
-      </div>
+      <dialog aria-labelledby="drawer-bottom-title">
+        <div class="drawer__panel">
+          <h2 id="drawer-bottom-title">Bottom Drawer</h2>
+          <p>Slides up from the bottom.</p>
+          <button type="button" data-dialog-close>Close</button>
+        </div>
+      </dialog>
     </ironwood-drawer>
   </section>
 
   {%- comment -%}── Accordion ────────────────────────────────────────────────{%- endcomment -%}
+  {%- comment -%}
+    Contract: data-single-open (presence attribute, no value) enables exclusive mode.
+    Initial state: at most one <details open> in a single-open group.
+    Static markup used here so order is deterministic regardless of Liquid block order.
+  {%- endcomment -%}
   <section class="harness-section" id="h-accordion">
     <h2>Accordion</h2>
     <h3>Single-open</h3>
-    <ironwood-accordion data-allow-multiple="false">
-      {%- for block in section.blocks -%}
-        <details {{ block.shopify_attributes }}>
-          <summary>{{ block.settings.title | default: 'Item' }}</summary>
-          <div>{{ block.settings.body | default: 'Content' }}</div>
-        </details>
-      {%- endfor -%}
+    <ironwood-accordion data-single-open>
+      <details>
+        <summary>Item A</summary>
+        <div class="accordion__content">Content for item A.</div>
+      </details>
+      <details>
+        <summary>Item B</summary>
+        <div class="accordion__content">Content for item B.</div>
+      </details>
+      <details>
+        <summary>Item C</summary>
+        <div class="accordion__content">Content for item C.</div>
+      </details>
     </ironwood-accordion>
     <h3>Multi-open</h3>
-    <ironwood-accordion data-allow-multiple="true">
-      {%- for block in section.blocks -%}
-        <details>
-          <summary>{{ block.settings.title | default: 'Item' }} (multi)</summary>
-          <div>{{ block.settings.body | default: 'Content' }}</div>
-        </details>
-      {%- endfor -%}
+    <ironwood-accordion>
+      <details open>
+        <summary>Multi A (starts open)</summary>
+        <div class="accordion__content">Multi content A.</div>
+      </details>
+      <details open>
+        <summary>Multi B (starts open)</summary>
+        <div class="accordion__content">Multi content B.</div>
+      </details>
+      <details>
+        <summary>Multi C</summary>
+        <div class="accordion__content">Multi content C.</div>
+      </details>
     </ironwood-accordion>
   </section>
 
   {%- comment -%}── Tabs ─────────────────────────────────────────────────────{%- endcomment -%}
+  {%- comment -%}
+    Contract: class="tabs__list" (hidden, JS shows); buttons with data-tab-target="<panel-id>";
+    panels with matching id and own heading (no-JS fallback). JS adds role/aria/tabindex.
+    Harness uses static markup so panel order always matches tab order.
+  {%- endcomment -%}
   <section class="harness-section" id="h-tabs">
     <h2>Tabs</h2>
     <h3>Horizontal auto (roving tabindex)</h3>
-    <ironwood-tabs>
-      <div role="tablist">
-        {%- for block in section.blocks -%}
-          <button role="tab" {{ block.shopify_attributes }}>{{ block.settings.title | default: 'Tab' }}</button>
-        {%- endfor -%}
+    <ironwood-tabs id="tabs-h">
+      <div class="tabs__list" hidden aria-label="Demo tabs">
+        <button data-tab-target="tabs-h-panel-one">One</button>
+        <button data-tab-target="tabs-h-panel-two">Two</button>
+        <button data-tab-target="tabs-h-panel-three">Three</button>
       </div>
-      {%- for block in section.blocks -%}
-        <div role="tabpanel">{{ block.settings.body | default: 'Panel content' }}</div>
-      {%- endfor -%}
+      <div id="tabs-h-panel-one" class="tabs__panel">
+        <h3 class="tabs__panel-heading">One</h3>
+        <p>Panel content: first</p>
+      </div>
+      <div id="tabs-h-panel-two" class="tabs__panel">
+        <h3 class="tabs__panel-heading">Two</h3>
+        <p>Panel content: second</p>
+      </div>
+      <div id="tabs-h-panel-three" class="tabs__panel">
+        <h3 class="tabs__panel-heading">Three</h3>
+        <p>Panel content: third</p>
+      </div>
     </ironwood-tabs>
     <h3>Vertical manual</h3>
-    <ironwood-tabs data-orientation="vertical" data-activation="manual">
-      <div role="tablist" aria-orientation="vertical">
-        <button role="tab">Alpha</button>
-        <button role="tab">Beta</button>
-        <button role="tab" disabled>Disabled</button>
-        <button role="tab">Gamma</button>
+    <ironwood-tabs id="tabs-v" data-orientation="vertical" data-activation="manual">
+      <div class="tabs__list" hidden aria-label="Vertical demo tabs">
+        <button data-tab-target="tabs-v-panel-alpha">Alpha</button>
+        <button data-tab-target="tabs-v-panel-beta">Beta</button>
+        <button data-tab-target="tabs-v-panel-disabled" disabled>Disabled</button>
+        <button data-tab-target="tabs-v-panel-gamma">Gamma</button>
       </div>
-      <div role="tabpanel">Alpha panel — press Enter/Space to activate.</div>
-      <div role="tabpanel">Beta panel</div>
-      <div role="tabpanel">Disabled (skipped)</div>
-      <div role="tabpanel">Gamma panel</div>
+      <div id="tabs-v-panel-alpha" class="tabs__panel">
+        <h3 class="tabs__panel-heading">Alpha</h3>
+        <p>Alpha panel — press Enter/Space to activate.</p>
+      </div>
+      <div id="tabs-v-panel-beta" class="tabs__panel">
+        <h3 class="tabs__panel-heading">Beta</h3>
+        <p>Beta panel</p>
+      </div>
+      <div id="tabs-v-panel-disabled" class="tabs__panel">
+        <h3 class="tabs__panel-heading">Disabled</h3>
+        <p>Disabled tab panel (skipped by keyboard)</p>
+      </div>
+      <div id="tabs-v-panel-gamma" class="tabs__panel">
+        <h3 class="tabs__panel-heading">Gamma</h3>
+        <p>Gamma panel</p>
+      </div>
     </ironwood-tabs>
   </section>
 
