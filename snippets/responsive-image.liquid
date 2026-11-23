@@ -1,4 +1,4 @@
-{% doc %}
+﻿{% doc %}
   Renders a responsive image with an optional fixed-ratio wrapper.
 
   Falls back to placeholder_svg_tag when no image is supplied (ADR-010).
@@ -79,36 +79,58 @@
 
   {%- if image != blank -%}
     {%- liquid
-      # Build widths array: defaults filtered to <= image.width
+      # Build widths array: filtered to <= image.width only (5.9 fix: forloop.first override removed).
       assign _default_widths = '360,540,720,900,1080,1350,1620,1920'
       assign _widths_source  = widths | default: _default_widths
       assign _widths_array   = _widths_source | split: ','
       assign _filtered_widths = ''
+      assign _src_width = 360
       for _w_str in _widths_array
         assign _w_num = _w_str | strip | plus: 0
-        if _w_num <= image.width or forloop.first
+        if _w_num <= image.width
           if _filtered_widths == ''
             assign _filtered_widths = _w_str | strip
           else
             assign _filtered_widths = _filtered_widths | append: ',' | append: _w_str | strip
           endif
+          # Track largest width <= image.width for src (5.9 fix: was hardcoded 1920)
+          assign _src_width = _w_num
         endif
       endfor
       if _filtered_widths == ''
+        # All candidate widths are larger than image; use image's own width
         assign _filtered_widths = image.width | append: ''
+        assign _src_width = image.width
       endif
     -%}
-    {{-
-      image
-      | image_url: width: 1920
-      | image_tag:
-        loading: _loading,
-        fetchpriority: _fetchpriority,
-        alt: _alt,
-        sizes: _sizes,
-        widths: _filtered_widths,
-        class: 'media__img'
-    -}}
+    {%- comment -%}
+      5.9 fix: src uses largest filtered width (not hardcoded 1920).
+      fetchpriority omitted when "auto" (browser default; emitting it triggers a Lighthouse hint).
+    {%- endcomment -%}
+    {%- if _fetchpriority == 'auto' or _fetchpriority == blank -%}
+      {{-
+        image
+        | image_url: width: _src_width
+        | image_tag:
+          loading: _loading,
+          alt: _alt,
+          sizes: _sizes,
+          widths: _filtered_widths,
+          class: 'media__img'
+      -}}
+    {%- else -%}
+      {{-
+        image
+        | image_url: width: _src_width
+        | image_tag:
+          loading: _loading,
+          fetchpriority: _fetchpriority,
+          alt: _alt,
+          sizes: _sizes,
+          widths: _filtered_widths,
+          class: 'media__img'
+      -}}
+    {%- endif -%}
   {%- else -%}
     <div class="media__placeholder" aria-hidden="true">
       {{- 'image' | placeholder_svg_tag: 'media__placeholder-svg' -}}
