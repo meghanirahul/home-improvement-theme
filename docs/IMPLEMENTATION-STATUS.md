@@ -47,6 +47,9 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 NEXT TASK = owner runs Phase 2 gate checklist (docs/QA-SMOKE.md), then phase2 gate prompt.
 
+**Core unit tests restored (session 12, 2026-11-23):** core-cache (12), core-privacy (15), core-request (9), core-storage (12) tests created — never committed in prior session.
+Total: 101 node tests, 101 pass. .shopifyignore excludes tests/ from Shopify deploy. No bugs found in core modules.
+
 ---
 
 ## Phase 2 Sub-Batch Plan
