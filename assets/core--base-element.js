@@ -1,4 +1,4 @@
-/**
+﻿/**
  * core--base-element.js — BaseElement: shared lifecycle base for all Ironwood
  * Web Components.
  *
@@ -31,7 +31,13 @@ export class BaseElement extends HTMLElement {
     this._ac = new AbortController();
     if (!this._initialised) {
       this._initialised = true;
-      this.init();
+      try {
+        this.init();
+      } catch (err) {
+        // Surface init errors without crashing the page (5.6 — E6 fix).
+        this.dataset.initFailed = '';
+        console.error(`[${this.tagName.toLowerCase()}] init() threw:`, err);
+      }
     }
   }
 

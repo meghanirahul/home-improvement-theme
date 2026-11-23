@@ -1,4 +1,4 @@
-/**
+﻿/**
  * component--dialog.js — IronwoodDialog
  *
  * Wraps native <dialog> with Ironwood lifecycle conventions.
@@ -98,6 +98,8 @@ export class IronwoodDialog extends BaseElement {
     document.querySelectorAll(`[data-dialog-open="${this.id}"]`).forEach((btn) => {
       if (btn.__ironwoodDialogBound === this.id) return;
       btn.__ironwoodDialogBound = this.id;
+      // Listener auto-removed when this.signal aborts (disconnect).
+      // On reconnect disconnectedCallback clears the flag so rebind always fires (5.7 — E7 fix).
       btn.addEventListener('click', (e) => this.open(e.currentTarget), { signal: this.signal });
     });
   }
@@ -211,6 +213,16 @@ export class IronwoodDialog extends BaseElement {
   disconnectedCallback() {
     // Release scroll lock idempotently if removed while open
     unlockScroll(this._scrollLockKey());
+
+    // Clear trigger flags so _bindTriggers() re-attaches on reconnect (5.7 — E7 fix).
+    // The AbortController signal (aborted in super.disconnectedCallback) auto-removes
+    // the click listeners; clearing the expando ensures the guard does not block rebind.
+    if (this.id) {
+      document.querySelectorAll(`[data-dialog-open="${this.id}"]`).forEach((btn) => {
+        delete btn.__ironwoodDialogBound;
+      });
+    }
+
     super.disconnectedCallback();
   }
 }

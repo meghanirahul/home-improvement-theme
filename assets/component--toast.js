@@ -1,4 +1,4 @@
-/**
+﻿/**
  * component--toast.js — IronwoodToastRegion
  *
  * Manages a live-region notification area.
@@ -197,13 +197,19 @@ export class IronwoodToastRegion extends BaseElement {
     el.classList.remove('toast--visible');
     el.classList.add('toast--hiding');
 
+    // Guard: exactly one TOAST_DISMISSED per remove call (transitionend + setTimeout fallback
+    // would otherwise both fire when a CSS transition is present — E5 fix).
+    let _cleanupDone = false;
+    let _fallbackTimer = null;
     const cleanup = () => {
+      if (_cleanupDone) return;
+      _cleanupDone = true;
+      if (_fallbackTimer !== null) clearTimeout(_fallbackTimer);
+
       el.remove();
       this._items.delete(id);
       this._queue.remove(id);
 
-      // Promote queued toasts
-      const queued = this._queue.getQueued();
       // After remove, queue auto-promotes; re-render any newly visible
       this._queue.getVisible().forEach((qEntry) => {
         if (!this._items.has(qEntry.id)) {
@@ -220,8 +226,8 @@ export class IronwoodToastRegion extends BaseElement {
       cleanup();
     } else {
       el.addEventListener('transitionend', cleanup, { once: true });
-      // Fallback if no transition
-      setTimeout(cleanup, 400);
+      // Fallback if no transition fires
+      _fallbackTimer = setTimeout(cleanup, 400);
     }
   }
 
