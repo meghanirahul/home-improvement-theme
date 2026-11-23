@@ -133,7 +133,7 @@ export class IronwoodQuantitySelector extends BaseElement {
     const { signal } = this;
 
     // Button clicks
-    this.on('click', (e) => {
+    this.on(this, 'click', (e) => {
       const btn = e.target.closest('[data-quantity-action]');
       if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
       const action = btn.dataset.quantityAction;
@@ -144,10 +144,10 @@ export class IronwoodQuantitySelector extends BaseElement {
         step: this._readStep(),
       });
       this._applyValue(value);
-    }, { signal });
+    });
 
     // Native change/blur: clamp and restore on empty
-    this._input.addEventListener('change', (e) => {
+    this.on(this._input, 'change', (e) => {
       if (this._programmatic) return;
       const raw = this._input.value;
       if (raw === '' || raw === null) {
@@ -165,9 +165,9 @@ export class IronwoodQuantitySelector extends BaseElement {
         fallback: this._lastValid,
       });
       this._applyValue(clamped);
-    }, { signal });
+    });
 
-    this._input.addEventListener('blur', (e) => {
+    this.on(this._input, 'blur', (e) => {
       if (this._programmatic) return;
       const raw = this._input.value;
       if (raw === '' || raw === null) {
@@ -176,7 +176,7 @@ export class IronwoodQuantitySelector extends BaseElement {
         this._programmatic = false;
         this._syncButtonStates();
       }
-    }, { signal });
+    });
   }
 
   disconnectedCallback() {
