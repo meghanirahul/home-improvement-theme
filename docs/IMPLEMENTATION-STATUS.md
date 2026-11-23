@@ -1,4 +1,4 @@
-# IMPLEMENTATION STATUS
+ï»¿# IMPLEMENTATION STATUS
 
 **Current Phase:** 2 â€” IN_PROGRESS
 **Last Updated:** 2026-11-08
@@ -34,18 +34,18 @@
 
 ## KNOWLEDGE UPGRADE (2026-11-08)
 
-Skill A shopify-liquid-expert: DONE — SKILL.md + 6 refs (index, core, objects, tags-filters, forms, metafields). Commit 27a1bae.
-Skill B shopify-ajax-api-expert: DONE — SKILL.md + 5 refs (index, cart-api, product-search, section-rendering, request-patterns). Commit de56f0c.
-Skill C shopify-data-flow-state-expert: DONE — SKILL.md + 4 refs (data-flow-chain, form-formdata, serialization, worked-examples). Commit f08c46f.
-Routing edits: DONE — liquid-sections-blocks.md, api-state-storage.md, settings-locales.md, SPEC-MAP.md, shopify-section-author description. ADR-016 added.
+Skill A shopify-liquid-expert: DONE ï¿½ SKILL.md + 6 refs (index, core, objects, tags-filters, forms, metafields). Commit 27a1bae.
+Skill B shopify-ajax-api-expert: DONE ï¿½ SKILL.md + 5 refs (index, cart-api, product-search, section-rendering, request-patterns). Commit de56f0c.
+Skill C shopify-data-flow-state-expert: DONE ï¿½ SKILL.md + 4 refs (data-flow-chain, form-formdata, serialization, worked-examples). Commit f08c46f.
+Routing edits: DONE ï¿½ liquid-sections-blocks.md, api-state-storage.md, settings-locales.md, SPEC-MAP.md, shopify-section-author description. ADR-016 added.
 Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before Phase 3 (Liquid), Phase 4 (Ajax API), Phase 6 (metafields).
 ---
 
 ## Current Batch INTENT
 
-**Session 9 — Phase 2 / Batch 2c COMPLETE (2026-11-21)**
+**Session 11 - Phase 2 / Batch 2d CODE_WRITTEN (2026-11-23)**
 
-NEXT TODO: Batch 2d — quantity-selector, toast, loading-indicator, responsive-media, dev test harness, Phase 2 gate.
+NEXT TASK = owner runs Phase 2 gate checklist (docs/QA-SMOKE.md), then phase2 gate prompt.
 
 ---
 
@@ -92,7 +92,7 @@ NEXT TODO: Batch 2d — quantity-selector, toast, loading-indicator, responsive-me
 - Locale JSON valid âœ… â€” `js.accessibility` namespace: loading, close, open, quantity_increase, quantity_decrease, error_generic
 - `layout/theme.liquid` wired: `theme-i18n` snippet + `theme.js` module script âœ…
 - No duplicate `customElements.define()` â€” all registration via `registerElement()` guard âœ…
-- Browser console / editor reload: **VERIFIED** owner-verified (manual) 2026-11-08 — see QA-SMOKE.md Phase 2 / Batch 2a Flows
+- Browser console / editor reload: **VERIFIED** owner-verified (manual) 2026-11-08 ï¿½ see QA-SMOKE.md Phase 2 / Batch 2a Flows
 
 ### Batch 2a Status: INTEGRATED (console QA pending â†’ will advance to FUNCTIONALLY_VERIFIED on browser confirmation)
 
@@ -301,7 +301,7 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 ---
 
-## Phase 2 / Batch 2b-1 — INTEGRATED (2026-11-08)
+## Phase 2 / Batch 2b-1 ï¿½ INTEGRATED (2026-11-08)
 
 ### core--request.js (Node-tested)
 
@@ -311,9 +311,9 @@ Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
 ---
 
-## Phase 2 / Batch 2b — FUNCTIONALLY_VERIFIED (2026-11-21, owner-verified manual)
+## Phase 2 / Batch 2b ï¿½ FUNCTIONALLY_VERIFIED (2026-11-21, owner-verified manual)
 
-Owner ran 7/7 F12 console checks PASS: abort/stale, oldest-entry eviction, TTL expiry, versioned write/read, corrupted-JSON recovery, fallback flag, privacy safe default. Snapshot: apiAvailable:false, all categories false. Scope: those 7 checks only. Not REGRESSION_VERIFIED. See QA-SMOKE.md § Batch 2b for evidence and known gaps.
+Owner ran 7/7 F12 console checks PASS: abort/stale, oldest-entry eviction, TTL expiry, versioned write/read, corrupted-JSON recovery, fallback flag, privacy safe default. Snapshot: apiAvailable:false, all categories false. Scope: those 7 checks only. Not REGRESSION_VERIFIED. See QA-SMOKE.md ï¿½ Batch 2b for evidence and known gaps.
 
 ---
 
@@ -334,26 +334,26 @@ Owner ran 7/7 F12 console checks PASS: abort/stale, oldest-entry eviction, TTL e
 
 ---
 
-## Phase 2 / Batch 2b-3 — DONE (committed in e77a89e, 2026-11-08)
+## Phase 2 / Batch 2b-3 ï¿½ DONE (committed in e77a89e, 2026-11-08)
 
 All 4 deliverables were completed and committed in the wip(phase2) commit:
 - docs/REQUEST-LIFECYCLE.md ?
 - docs/STORAGE-STRATEGY.md ?
 - docs/API-ERROR-HANDLING.md ?
-- docs/QA-SMOKE.md — Batch 2b console test section added ?
+- docs/QA-SMOKE.md ï¿½ Batch 2b console test section added ?
 
 ---
 
 ## NEXT TASK
 
-**Phase 2 / Batch 2c — UI Primitives**
+**Phase 2 / Batch 2c ï¿½ UI Primitives**
 
 Per sub-batch plan: `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/component--accordion.js`, `assets/component--tabs.js`. Each extends BaseElement, full lifecycle, focus trap (dialog/drawer), keyboard nav, reduced-motion, editor events, locale keys.
 
 Gate sub-check: theme check 0 offenses; each component survives section reload without duplicate registration.
 
 
-## Phase 2 / Batch 2c — CODE_WRITTEN (2026-11-21)
+## Phase 2 / Batch 2c ï¿½ CODE_WRITTEN (2026-11-21)
 
 ### Files Created / Modified
 
@@ -380,7 +380,7 @@ Gate sub-check: theme check 0 offenses; each component survives section reload w
 - Editor events: triggers re-bound on `theme:section:reinit`; disconnectedCallback releases trap/scroll-lock
 - Browser console / editor reload: **UNVERIFIED** - pending browser subagent QA
 
-### Batch 2c Status: CODE_WRITTEN (DOM behaviour UNVERIFIED — pending 2d harness; browser QA pending)
+### Batch 2c Status: CODE_WRITTEN (DOM behaviour UNVERIFIED ï¿½ pending 2d harness; browser QA pending)
 
 Commit: `fdce9d7` phase2/batch-2c
 
@@ -388,6 +388,7 @@ Commit: `fdce9d7` phase2/batch-2c
 
 ## NEXT TASK
 
-**Phase 2 / Batch 2d — Remaining Components + test harness + Phase 2 gate**
+**Phase 2 / Batch 2d ï¿½ Remaining Components + test harness + Phase 2 gate**
 
-Per sub-batch plan: `component--quantity-selector.js`, `component--toast.js`, `component--loading-indicator.js`, `component--responsive-media.js`, dev-only `dev--test-harness.js` (REMOVE-BEFORE-RELEASE, listed in `.shopifyignore`). Full Phase 2 gate: RDM-012, all QA-019–021, QA-022–024, QA-025–026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
+Per sub-batch plan: `component--quantity-selector.js`, `component--toast.js`, `component--loading-indicator.js`, `component--responsive-media.js`, dev-only `dev--test-harness.js` (REMOVE-BEFORE-RELEASE, listed in `.shopifyignore`). Full Phase 2 gate: RDM-012, all QA-019ï¿½021, QA-022ï¿½024, QA-025ï¿½026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
+
