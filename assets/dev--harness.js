@@ -4,7 +4,7 @@
  *
  * REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
  *
- * Exposes window.IronwoodHarness.run() for automated checks H0–H15.
+ * Exposes window.IronwoodHarness.run() for automated checks H0–H16.
  * English literals allowed (dev-only).
  *
  * Checks summary:
@@ -579,6 +579,29 @@ async function _h14_privacy() {
   }
 }
 
+async function _h16_toastDismissedOnce() {
+  // E5 regression: toast must emit exactly ONE theme:toast:dismissed per toast removal.
+  const region = document.getElementById('main-toast-region');
+  if (!region) return _row('H16 toast dismissed once', 'SKIP', 'main-toast-region not found');
+
+  let count = 0;
+  const handler = () => { count++; };
+  document.addEventListener('theme:toast:dismissed', handler);
+
+  try {
+    // Show a toast with a short timeout (200ms) so it auto-dismisses
+    region.show({ message: 'H16 test', type: 'info', timeout: 200 });
+    // Wait past the 400ms fallback guard to ensure dismissal is complete
+    await _sleep(700);
+  } finally {
+    document.removeEventListener('theme:toast:dismissed', handler);
+  }
+
+  const pass = count === 1;
+  return _row('H16 toast dismissed once', pass ? 'PASS' : 'FAIL',
+    `theme:toast:dismissed fired ${count} time(s) for 1 toast (expected 1)`);
+}
+
 async function _h15_dialogRebind() {
   // Detach and re-append an ironwood-dialog, verify its trigger still opens it.
   const dlgEl = document.getElementById('dialog-basic');
@@ -690,6 +713,7 @@ async function run() {
     ['H13', _h13_storageFallback],
     ['H14', _h14_privacy],
     ['H15', _h15_dialogRebind],
+    ['H16', _h16_toastDismissedOnce],
   ];
 
   const rows = [];
