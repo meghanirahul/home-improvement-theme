@@ -383,7 +383,8 @@ Owner ran harness; defects E1–E6 found. Status: PHASE 2 GATE ATTEMPT 1 = FAIL.
 | # | Defect | Root Cause | Fix |
 |---|--------|-----------|-----|
 | E1 | TypeError: el?.addEventListener is not a function (qty-selector) | on('click') missing 	his as first arg | 5.1 component fix (commit 9b4267e) |
-| E2 | Tabs: no aria-selected/tabindex/hidden; wrong panel order | Harness used ole="tablist" not class="tabs__list", no data-tab-target, panels from Liquid block order | 5.2 harness markup fix |
+| E2 | Tabs: no aria-selected/tabindex/hidden; wrong panel order | Harness used 
+ole="tablist" not class="tabs__list", no data-tab-target, panels from Liquid block order | 5.2 harness markup fix |
 | E3 | Drawers permanently visible; triggers data-drawer-open ignored | Harness had no <dialog> child; triggers used data-drawer-open not data-dialog-open | 5.3 harness markup fix |
 | E4 | Single-open accordion rendered two <details open> | Harness used data-allow-multiple="false"; component reads data-single-open; Liquid blocks open by default | 5.4 harness markup fix |
 | E5 | 	heme:toast:dismissed fired twice per id | 	ransitionend + setTimeout(400) both called cleanup() with no idempotency guard | 5.5 component fix |

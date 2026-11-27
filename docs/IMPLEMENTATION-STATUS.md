@@ -43,12 +43,15 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 14 - Phase 2 / Batch 2e IN_PROGRESS (2026-11-24)**
+**Session 15 - Phase 2 / Gate Attempt 3 — AWAITING BROWSER QA (2026-11-27)**
 
-NEXT TODO = 5.2 harness tabs markup; 5.3 drawer markup; 5.4 accordion attr; 5.5 toast double-dismissed; 5.6 base try/catch; 5.7 dialog rebind; 5.8 harness rewrites; 5.9 responsive-image. 5.1 DONE (commit 9b4267e).
+All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate Attempt 3 checklist written in QA-SMOKE.md. Node tests: 101/101 PASS. theme check: 62 files, 0 offenses.
 
-**Core unit tests restored (session 12, 2026-11-23):** core-cache (12), core-privacy (15), core-request (9), core-storage (12) tests created � never committed in prior session.
-Total: 101 node tests, 101 pass. .shopifyignore excludes tests/ from Shopify deploy. No bugs found in core modules.
+**BLOCKED on browser QA:** Owner must run IronwoodHarness.run() on the harness page (H0-H17), execute compare() leak-check, and verify Manual Checklist in QA-SMOKE.md § Gate Attempt 3. Only then can Phase 2 advance to REGRESSION_VERIFIED and be tagged phase2.
+
+**Next task after gate passes:** Phase 3 — Global Shell & Navigation.
+
+**Core unit tests (session 15):** 101 node tests, 101 pass. .shopifyignore excludes tests/ from Shopify deploy.
 
 ---
 
