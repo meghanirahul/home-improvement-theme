@@ -94,14 +94,17 @@ export class IronwoodQuantitySelector extends BaseElement {
     const min  = this._readMin();
     const max  = this._readMax();
 
+    // Always sync the DOM so a user-typed value that clamps to \previous\ is visually corrected.
+    this._programmatic = true;
+    this._input.value = String(newVal);
+    this._programmatic = false;
+
     if (newVal === previous) {
+      // No real change — sync DOM (done above) and button states, skip events + announce.
       this._syncButtonStates();
       return;
     }
 
-    this._programmatic = true;
-    this._input.value = newVal;
-    this._programmatic = false;
     this._lastValid = newVal;
     this._syncButtonStates();
 
