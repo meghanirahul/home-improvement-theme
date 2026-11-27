@@ -81,9 +81,9 @@ export class IronwoodDialog extends BaseElement {
       }
     });
 
-    // Trigger buttons: [data-dialog-open="<id>"]
-    this._bindTriggers();
-    this.on(document, 'theme:section:reinit', () => this._bindTriggers());
+    // Trigger buttons: one delegated document listener per instance (7.2 fix):
+    // catches triggers inserted after connectedCallback or re-rendered by a section reload.
+    this._bindDelegatedTrigger();
   }
 
   get isOpen() {
@@ -94,14 +94,15 @@ export class IronwoodDialog extends BaseElement {
     return this.dataset.dismissable !== 'false';
   }
 
-  _bindTriggers() {
+  _bindDelegatedTrigger() {
     if (!this.id) return;
-    document.querySelectorAll(`[data-dialog-open="${this.id}"]`).forEach((btn) => {
-      if (btn.__ironwoodDialogBound === this.id) return;
-      btn.__ironwoodDialogBound = this.id;
-      // Listener auto-removed when this.signal aborts (disconnect).
-      // On reconnect disconnectedCallback clears the flag so rebind always fires (5.7 — E7 fix).
-      btn.addEventListener('click', (e) => this.open(e.currentTarget), { signal: this.signal });
+    // Single delegated click listener on document, bound to this.signal (auto-removed on
+    // disconnect). Handles triggers inserted at any time -- no per-button expando needed.
+    this.on(document, 'click', (e) => {
+      const trigger = e.target.closest('[data-dialog-open]');
+      if (trigger && trigger.dataset.dialogOpen === this.id) {
+        this.open(trigger);
+      }
     });
   }
 
@@ -214,15 +215,6 @@ export class IronwoodDialog extends BaseElement {
   disconnectedCallback() {
     // Release scroll lock idempotently if removed while open
     unlockScroll(this._scrollLockKey());
-
-    // Clear trigger flags so _bindTriggers() re-attaches on reconnect (5.7 — E7 fix).
-    // The AbortController signal (aborted in super.disconnectedCallback) auto-removes
-    // the click listeners; clearing the expando ensures the guard does not block rebind.
-    if (this.id) {
-      document.querySelectorAll(`[data-dialog-open="${this.id}"]`).forEach((btn) => {
-        delete btn.__ironwoodDialogBound;
-      });
-    }
 
     super.disconnectedCallback();
   }
