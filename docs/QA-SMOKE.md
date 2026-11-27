@@ -408,3 +408,159 @@ Expected H0–H15: all PASS or SKIP (no FAIL).
 
 Result: — (pending gate attempt 2)
 
+
+
+---
+
+## Phase 2 / Gate Attempt 3 — TODO (after batch 2f2 fixes)
+
+Fixes applied: H9 (component _applyValue DOM-sync), H10 (dismiss-first), H12 (real error shape),
+H13 (real storage API), H3 (isolated fixture), H6 (MutationObserver + tolerance), H7.2 (delegated
+trigger binding), H17 (new: delegated re-render check), H18 (instrument self-test), compare()
+rewritten (per-key, zero-tolerance).
+
+### Automated Harness — Gate Attempt 3
+
+Owner steps:
+1. Hard-reload the harness page (Ctrl+Shift+R).
+2. Click **Run** → results appear in `<pre id="harness-results">` and console table.
+3. Expected: all checks PASS or SKIP; zero FAIL.
+
+| Check | Status | Evidence |
+|-------|--------|----------|
+| H0 upgrade markers | — | — |
+| H1 dialog focus return | — | — |
+| H2 nested scroll-lock | — | — |
+| H3 remove open dialog (isolated fixture) | — | — |
+| H4 non-dismissable | — | — |
+| H5 backdrop click | — | — |
+| H6 drawer side=end (MutationObserver) | — | — |
+| H7 accordion single-open | — | — |
+| H8 tabs keyboard | — | — |
+| H9 quantity clamp (DOM-sync fix) | — | — |
+| H10 toast queue/dedupe (dismiss-first) | — | — |
+| H11 busy ref-count | — | — |
+| H12 request errors (real shape) | — | — |
+| H13 storage fallback (real API) | — | — |
+| H14 privacy consent | — | — |
+| H15 dialog rebind | — | — |
+| H16 toast dismissed once | — | — |
+| H17 delegated trigger re-render | — | — |
+
+### compare() Procedure (Listener-Leak Check)
+
+```js
+// 1. Hard-reload the harness page.
+// 2. Make ONE warm-up "marker" edit in Customizer; wait for section reload.
+//    (This warms up the component event listeners so they are counted in baseline.)
+// 3. Take baseline snapshot:
+IronwoodHarness.snapshot()   // → { trackedListeners: N, _byKey: {...}, ... }
+// 4. Make THREE more "marker" edits in Customizer (wait for reload each time).
+//    Do NOT click Run in between.
+// 5. After third reload, compare:
+IronwoodHarness.compare()
+//    Expected: { status: 'PASS', rows: [] (no positive-delta keys) }
+//    console.table shows per-key before/after/delta.
+```
+
+| Step | Status | Evidence |
+|------|--------|----------|
+| snapshot() taken after 1 warm-up edit | — | — |
+| 3 more edits made | — | — |
+| compare() → PASS (no positive-delta keys) | — | — |
+
+### H17 Scenario (Delegated Trigger Re-render)
+
+H17 is automated and runs as part of `IronwoodHarness.run()`. It:
+1. Creates a fresh `<button data-dialog-open="dialog-basic">` appended after the dialog.
+2. Clicks it → dialog must open.
+3. Closes → scroll lock released.
+
+| Step | Status | Evidence |
+|------|--------|----------|
+| H17 delegated trigger re-render | — | — |
+
+### H18 Self-Test (Instrument Signal-Abort Decrement)
+
+Run from console (not part of automated run):
+```js
+const instr = window.__ironwoodInstrument;
+const before = instr.trackedCount;
+// Signal path: add with abort signal, then abort
+const ac = new AbortController();
+document.addEventListener('click', () => {}, { signal: ac.signal });
+console.assert(instr.trackedCount === before + 1, 'H18a: signal listener counted');
+ac.abort();
+// Wait one microtask for abort handler
+await Promise.resolve();
+console.assert(instr.trackedCount === before, 'H18b: signal abort decremented count back to baseline');
+// Manual remove path
+const fn = () => {};
+document.addEventListener('click', fn);
+console.assert(instr.trackedCount === before + 1, 'H18c: manual listener counted');
+document.removeEventListener('click', fn);
+console.assert(instr.trackedCount === before, 'H18d: manual removeEventListener decremented');
+console.info('H18 self-test PASS');
+```
+
+| Step | Status | Evidence |
+|------|--------|----------|
+| H18 signal-abort decrement | — | — |
+| H18 manual removeEventListener decrement | — | — |
+
+### No-JS Owner Checks (disable JavaScript in DevTools)
+
+1. Open harness page with JS disabled (DevTools → Settings → Debugger → Disable JavaScript).
+2. Verify:
+
+| Check | Expected | Status |
+|-------|----------|--------|
+| Tab panels all visible (no hidden attribute) | All panel content visible | — |
+| Accordion `<details>`/`<summary>` toggle natively | Browser-native expand/collapse | — |
+| Quantity `<input type="number">` usable natively | Native spin buttons present | — |
+
+### Manual Checklist (Gate Attempt 3)
+
+| Check | PASS/FAIL | Evidence |
+|-------|-----------|---------:|
+| Tab/Shift+Tab inside dialog stays within panel | — | — |
+| Esc closes dialog | — | — |
+| Focus returns to trigger after dialog close | — | — |
+| Drawer sides correct in RTL | — | — |
+| Tab ArrowRight/Left navigates tabs | — | — |
+| Vertical manual tabs need Enter/Space | — | — |
+| Disabled tab skipped by arrow keys | — | — |
+| Reduced-motion (DevTools emulation): no animations | — | — |
+| 320px / 200% zoom: no overflow or clipped controls | — | — |
+| No-JS: tabs panels all visible | — | — |
+| No-JS: accordion native details toggle | — | — |
+| No-JS: quantity native input | — | — |
+| Editor block select: accordion item opens / tab activates | — | — |
+| 2a/2b F12 rerun (base-element changed in 5.6): `window.__ironwoodInitialised` | — | — |
+
+### 2b Gaps Closed (Gate Attempt 3)
+
+| Gap | Status |
+|-----|--------|
+| H3 isolated fixture (never detaches page dialogs) | ✅ H3 rewritten |
+| H6 MutationObserver wait for data-state=open | ✅ H6 rewritten |
+| H9 _applyValue always syncs input.value=String(newVal) | ✅ component fix |
+| H10 dismiss all toasts before error toast test | ✅ H10 rewritten |
+| H12 real core--request.js result shape (no .error.type) | ✅ H12 rewritten |
+| H13 real .stats()/.setItem()/.getItem() API names | ✅ H13 rewritten |
+| H17 delegated trigger re-render | ✅ new check |
+| H18 instrument signal-abort decrement self-test | ✅ documented |
+| compare() per-key zero-tolerance | ✅ compare() rewritten |
+| Dialog delegated trigger (triggers inserted after connect) | ✅ 7.2 component fix |
+
+### REMOVE-BEFORE-RELEASE
+
+The following dev-only files must be removed before Theme Store submission:
+
+| File | Description |
+|------|-------------|
+| `assets/dev--harness.js` | Automated harness checks |
+| `assets/dev--harness.css` | Harness-only styles |
+| `assets/dev--instrument.js` | Listener-leak proxy (classic script) |
+
+Listed in `docs/REMOVE-BEFORE-RELEASE.md`.
