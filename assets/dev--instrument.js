@@ -1,6 +1,6 @@
 /* REMOVE-BEFORE-RELEASE */
 /**
- * dev--instrument.js — Ironwood listener-leak proxy.
+ * dev--instrument.js -- Ironwood listener-leak proxy.
  *
  * CLASSIC (non-module) script. Must load synchronously BEFORE all module scripts
  * so that document.addEventListener is already wrapped when components connect.
@@ -8,9 +8,29 @@
  * REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
  *
  * Exposes window.__ironwoodInstrument:
- *   .trackedCount     — running count of non-signal document listeners
- *   .snapshot()       — record baseline
- *   .getSnapshot()    — return recorded baseline (or null)
+ *   .trackedCount     -- running count of tracked document listeners
+ *   .snapshot()       -- record baseline { trackedListeners, _byKey, openDialogs, scrollLocked }
+ *   .getSnapshot()    -- return recorded baseline (or null)
+ *   .getByKey()       -- return current per-key count map
+ *
+ * Key format: "targetDesc|type" where targetDesc is one of:
+ *   document, window, body, tag#id, tag.firstClass
+ *
+ * Signal-abort tracking: when addEventListener is called with options.signal,
+ * an abort handler is registered on the signal (via NATIVE addEventListener,
+ * uncounted) that decrements the tracked entry when the signal fires.
+ *
+ * H18 self-test (call from console):
+ *   const instr = window.__ironwoodInstrument;
+ *   const before = instr.trackedCount;
+ *   const ac = new AbortController();
+ *   document.addEventListener('click', ()=>{}, {signal: ac.signal}); // signal path
+ *   document.addEventListener('click', ()=>{}); // counted
+ *   const f = ()=>{};
+ *   document.addEventListener('click', f); // counted
+ *   document.removeEventListener('click', f); // decremented
+ *   ac.abort(); // signal path decremented
+ *   console.assert(instr.trackedCount === before + 1, 'H18: 1 non-removed listener remains');
  */
 (function () {
   'use strict';
@@ -19,35 +39,92 @@
   if (window.__ironwoodInstrument && window.__ironwoodInstrument._installed) return;
 
   var _trackedCount = 0;
+  var _byKey = {};  // key -> count
   var _snapshot = null;
 
-  var _origAdd    = document.addEventListener.bind(document);
-  var _origRemove = document.removeEventListener.bind(document);
+  var _origDocAdd    = document.addEventListener.bind(document);
+  var _origDocRemove = document.removeEventListener.bind(document);
+
+  /** Compute a stable descriptor for a target element. */
+  function _desc(target) {
+    if (target === document) return 'document';
+    if (target === window)   return 'window';
+    if (target === document.body) return 'body';
+    if (target && target.tagName) {
+      var tag = target.tagName.toLowerCase();
+      if (target.id) return tag + '#' + target.id;
+      var cls = target.className && typeof target.className === 'string'
+        ? target.className.trim().split(/\s+/)[0]
+        : '';
+      return cls ? tag + '.' + cls : tag;
+    }
+    return 'unknown';
+  }
+
+  function _key(target, type) {
+    return _desc(target) + '|' + type;
+  }
+
+  function _inc(k) {
+    _byKey[k] = (_byKey[k] || 0) + 1;
+    _trackedCount++;
+  }
+
+  function _dec(k) {
+    if (_byKey[k] > 0) {
+      _byKey[k]--;
+      if (_byKey[k] === 0) delete _byKey[k];
+    }
+    _trackedCount = Math.max(0, _trackedCount - 1);
+  }
 
   document.addEventListener = function (type, fn, opts) {
-    // Don't count signal-aborted listeners; they self-remove and do not leak.
-    if (!opts || !opts.signal) _trackedCount++;
-    return _origAdd(type, fn, opts);
+    var k = _key(document, type);
+    var signal = opts && opts.signal;
+    if (signal) {
+      // Signal-aborted listeners self-remove; track them and decrement via abort handler.
+      _inc(k);
+      // Register abort handler via NATIVE addEventListener on the signal (uncounted).
+      _origDocAdd.call ? void 0 : void 0;  // noop, just reference check
+      signal.addEventListener('abort', function () { _dec(k); }, { once: true });
+    } else {
+      _inc(k);
+    }
+    return _origDocAdd(type, fn, opts);
   };
 
   document.removeEventListener = function (type, fn, opts) {
-    _trackedCount = Math.max(0, _trackedCount - 1);
-    return _origRemove(type, fn, opts);
+    var k = _key(document, type);
+    _dec(k);
+    return _origDocRemove(type, fn, opts);
   };
+
+  /** Return a shallow copy of current per-key counts. */
+  function _getByKey() {
+    var copy = {};
+    for (var k in _byKey) {
+      if (Object.prototype.hasOwnProperty.call(_byKey, k)) copy[k] = _byKey[k];
+    }
+    return copy;
+  }
 
   window.__ironwoodInstrument = {
     _installed: true,
     get trackedCount() { return _trackedCount; },
+
     snapshot: function () {
       _snapshot = {
         trackedListeners: _trackedCount,
+        _byKey: _getByKey(),
         openDialogs: document.querySelectorAll('dialog[open]').length,
         scrollLocked: document.documentElement.hasAttribute('data-scroll-locked'),
       };
       return _snapshot;
     },
+
     getSnapshot: function () { return _snapshot; },
+    getByKey:    function () { return _getByKey(); },
   };
 
-  console.info('[IronwoodInstrument] Listener-leak proxy installed (approximate).');
+  console.info('[IronwoodInstrument] Listener-leak proxy installed (per-key tracking, signal-abort decrement).');
 }());
