@@ -32,10 +32,10 @@
  * @module dev--harness
  */
 
-import { get as coreGet } from './core--request.js';
+import { get as coreGet, buildUrl as coreBuildUrl } from './core--request.js';
 import { createStore } from './core--storage.js';
 import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
-import { setBusy, clearBusy } from './core--utils.js';
+import { setBusy, clearBusy, unlockScroll } from './core--utils.js';
 import { EVENTS } from './core--events.js';
 
 // ─── Helper utilities ─────────────────────────────────────────────────────────
@@ -185,29 +185,36 @@ async function _h2_nestedScrollLock() {
 }
 
 async function _h3_removeOpenDialog() {
-  // Create a temporary dialog, open it, remove from DOM, check lock released
-  const tmp = document.createElement('ironwood-dialog');
-  tmp.id = 'tmp-dialog-h3';
-  tmp.innerHTML = `<dialog aria-label="tmp"><div class="dialog__panel"><button data-dialog-close>X</button></div></dialog>`;
-  document.body.appendChild(tmp);
-  await _raf();
+  // Use dialog-nodismiss (already bound) — open it, then remove() while open.
+  // After remove, disconnectedCallback must release the scroll lock.
+  // Uses a different dialog from H15 (which uses dialog-basic) to avoid double-reconnect.
+  const dlgEl = document.getElementById('dialog-nodismiss');
+  const trigger = document.querySelector('[data-dialog-open="dialog-nodismiss"]');
+  if (!dlgEl || !trigger) return _row('H3 remove open dialog', 'SKIP', 'dialog-nodismiss or trigger not found');
 
-  const trigBtn = document.createElement('button');
-  trigBtn.dataset.dialogOpen = 'tmp-dialog-h3';
-  document.body.appendChild(trigBtn);
-  await _raf();
-  trigBtn.click();
-  await _sleep(100);
+  const parent = dlgEl.parentNode;
+  const nextSib = dlgEl.nextSibling;
+
+  // Open via trigger
+  trigger.click();
+  await _sleep(150);
 
   const wasLocked = document.documentElement.hasAttribute('data-scroll-locked');
-  tmp.remove();
-  trigBtn.remove();
+
+  // Remove from DOM while open — disconnectedCallback should release lock
+  dlgEl.remove();
   await _sleep(400);
 
   const released = !document.documentElement.hasAttribute('data-scroll-locked');
+
+  // Re-insert so the page is not broken for subsequent checks
+  if (nextSib) parent.insertBefore(dlgEl, nextSib);
+  else parent.appendChild(dlgEl);
+  await _raf();
+
   const pass = wasLocked && released;
   return _row('H3 remove open dialog', pass ? 'PASS' : 'FAIL',
-    `was locked: ${wasLocked}, released after remove: ${released}`);
+    `observed wasLocked: ${wasLocked}, released after remove: ${released}`);
 }
 
 async function _h4_nonDismissable() {
@@ -414,34 +421,38 @@ async function _h10_toast() {
   const region = document.getElementById('main-toast-region');
   if (!region) return _row('H10 toast', 'SKIP', 'main-toast-region not found');
 
-  // Show 5 toasts
+  // Show 5 toasts (max visible = 3)
   for (let i = 0; i < 5; i++) {
     region.show({ message: `Toast ${i + 1}`, type: 'info', timeout: 60000 });
   }
   await _raf();
 
-  const visibleCount = region.querySelectorAll('.toast.toast--visible, .toast').length;
+  const visibleCount = region.querySelectorAll('.toast').length;
   const maxOk = visibleCount <= 3;
 
   // Dedupe: show same key twice
   region.show({ key: 'dedup-k', message: 'First', type: 'info', timeout: 60000 });
   const r2 = region.show({ key: 'dedup-k', message: 'Second', type: 'info', timeout: 60000 });
-  const deduped = r2.id !== undefined; // If deduped, returns existing id — no extra toast added
-  // Check the actual toast count didn't add one more
   const countAfterDedupe = region.querySelectorAll('.toast').length;
-  const dedupeOk = countAfterDedupe <= 4; // was ≤3 visible + possibly 1 from dedup queue
+  const dedupeOk = countAfterDedupe <= 4;
 
   // Short timeout toast
   const shortId = region.show({ message: 'Short', type: 'info', timeout: 100 });
   await _sleep(500);
   const shortGone = !region.querySelector(`[data-toast-id="${shortId}"]`);
 
-  // Error persists
+  // Dismiss all current toasts so the error toast is visible (not queued)
+  region.querySelectorAll('[data-toast-id]').forEach((el) => {
+    try { region.dismiss?.(el.dataset.toastId); } catch (_) { el.remove(); }
+  });
+  await _sleep(500); // wait for dismiss transitions
+
+  // Error toast — no timeout → persists
   const errId = region.show({ message: 'Error persists', type: 'error' });
   await _sleep(600);
   const errorPersists = !!region.querySelector(`[data-toast-id="${errId}"]`);
 
-  // Cleanup errors
+  // Cleanup
   region.querySelector(`[data-toast-id="${errId}"] [data-toast-dismiss]`)?.click();
 
   const pass = maxOk && dedupeOk && shortGone && errorPersists;
@@ -471,13 +482,13 @@ async function _h11_busy() {
 async function _h12_request() {
   const results = [];
 
-  // GET ok
+  // GET a valid JSON endpoint (products.json returns JSON in Shopify theme dev)
   try {
-    const r = await coreGet('/');
-    results.push(`GET /: ok=${r.ok}`);
-    if (!r.ok) return _row('H12 request', 'FAIL', `GET / returned ok:false`);
+    const r = await coreGet(coreBuildUrl('products.json'), 'h12-products');
+    if (!r.ok) return _row('H12 request', 'FAIL', `observed: products.json ok:false (expected ok:true); error: ${r.error}`);
+    results.push(`GET products.json: ok=${r.ok}`);
   } catch (e) {
-    return _row('H12 request', 'FAIL', `GET / threw: ${e.message}`);
+    return _row('H12 request', 'FAIL', `GET products.json threw: ${e.message}`);
   }
 
   // 404 → ok:false typed error
@@ -531,12 +542,12 @@ async function _h13_storageFallback() {
     };
 
     store = createStore('harness-test-h13', { type: 'local', version: 99 });
-    const meta = store.meta();
+    const meta = store.stats();
     usingFallback = meta.usingFallback;
 
-    // Write and read in memory fallback
-    store.set('h13key', 'h13value');
-    const val = store.get('h13key');
+    // Write and read in memory fallback (real API: setItem/getItem)
+    store.setItem('h13key', 'h13value');
+    const val = store.getItem('h13key');
     readWorks = val === 'h13value';
   } catch (e) {
     return _row('H13 storage fallback', 'FAIL', `threw: ${e.message}`);
@@ -675,7 +686,30 @@ function _compareSnapshot() {
     openDialogs: document.querySelectorAll('dialog[open]').length,
     scrollLocked: document.documentElement.hasAttribute('data-scroll-locked'),
   };
-  const listenerOk = current.trackedListeners <= baseline.trackedListeners + 2; // +2 tolerance
+
+  // 6.2: build per-key delta table from instrument if available
+  const baseKeys = baseline._byKey ?? null;
+  const currKeys = instr?.getByKey?.() ?? null;
+  if (baseKeys && currKeys) {
+    const deltaRows = [];
+    const allKeys = new Set([...Object.keys(baseKeys), ...Object.keys(currKeys)]);
+    for (const k of allKeys) {
+      const b = baseKeys[k] ?? 0;
+      const c = currKeys[k] ?? 0;
+      const delta = c - b;
+      if (delta !== 0) deltaRows.push({ key: k, baseline: b, current: c, delta });
+    }
+    if (deltaRows.length) {
+      console.info('[IronwoodHarness] compare() delta by key:');
+      console.table(deltaRows);
+    }
+  }
+
+  const delta = current.trackedListeners - baseline.trackedListeners;
+  // Note: instrument counts adds but not signal-based removals. After run(),
+  // reconnected dialogs (H3, H15) add new listeners whose old signal-removed ones
+  // are not decremented. Tolerance of 0 (strict) so owner sees the real delta.
+  const listenerOk = delta <= 0;
   const dialogsOk  = current.openDialogs === 0;
   const lockOk     = !current.scrollLocked;
   const pass = listenerOk && dialogsOk && lockOk;
@@ -686,9 +720,70 @@ function _compareSnapshot() {
     listenerOk,
     dialogsOk,
     lockOk,
+    listenerDelta: delta,
   };
   console.table([result]);
   return result;
+}
+
+// ─── State reset between checks ───────────────────────────────────────────────
+
+/**
+ * Close every open ironwood dialog/drawer, release any scroll lock,
+ * restore dir=ltr, dismiss all toasts, clearBusy on test owners,
+ * remove any stray harness fixtures.
+ * Records dirty preconditions in the returned string (empty = clean).
+ */
+async function _resetState() {
+  const dirty = [];
+
+  // Close all open dialogs/drawers via their component API
+  document.querySelectorAll('ironwood-dialog[data-state], ironwood-drawer[data-state]').forEach((el) => {
+    dirty.push(`open ${el.tagName.toLowerCase()}#${el.id || '?'}`);
+    try { el.close?.(); } catch (_) { /* ignore */ }
+  });
+
+  // Release scroll lock if orphaned
+  if (document.documentElement.hasAttribute('data-scroll-locked')) {
+    dirty.push('data-scroll-locked set');
+    document.documentElement.removeAttribute('data-scroll-locked');
+    document.documentElement.style.removeProperty('--scroll-lock-gap');
+    // Also nuke any internal counter by releasing all known dialog IDs
+    document.querySelectorAll('ironwood-dialog, ironwood-drawer').forEach((el) => {
+      try { unlockScroll(`dialog:${el.id || el.__uid || ''}`); } catch (_) { /* ignore */ }
+    });
+  }
+
+  // Restore dir=ltr
+  if (document.documentElement.dir && document.documentElement.dir !== 'ltr') {
+    dirty.push(`dir=${document.documentElement.dir}`);
+    document.documentElement.dir = 'ltr';
+  }
+
+  // Dismiss all toasts
+  const region = document.getElementById('main-toast-region');
+  if (region) {
+    region.querySelectorAll('[data-toast-id]').forEach((el) => {
+      const id = el.dataset.toastId;
+      dirty.push(`toast#${id}`);
+      try { region.dismiss?.(id); } catch (_) { el.remove(); }
+    });
+  }
+
+  // Clear busy on test owners
+  try {
+    const bt = document.getElementById('busy-target');
+    if (bt) { clearBusy(bt, 'owner-a'); clearBusy(bt, 'owner-b'); }
+  } catch (_) { /* ignore */ }
+
+  // Remove stray H3 fixture if left over from a failed run
+  document.getElementById('tmp-dialog-h3')?.remove();
+  document.getElementById('tmp-trigger-h3')?.remove();
+
+  // Wait one frame for DOM to settle
+  await _raf();
+
+  return dirty.join(', ');
 }
 
 // ─── Main run() ───────────────────────────────────────────────────────────────
@@ -718,7 +813,12 @@ async function run() {
 
   const rows = [];
   for (const [label, fn] of checkPairs) {
+    const dirty = await _resetState();
     const row = await _run(label, fn);
+    // Annotate note with dirty precondition if detected
+    if (dirty && row.status !== 'SKIP') {
+      row.note = `dirty precondition: ${dirty}${row.note ? ' | ' + row.note : ''}`;
+    }
     rows.push(row);
   }
 
