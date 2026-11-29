@@ -1,4 +1,4 @@
-﻿/**
+/**
  * core--base-element.js — BaseElement: shared lifecycle base for all Ironwood
  * Web Components.
  *
@@ -26,8 +26,13 @@ export class BaseElement extends HTMLElement {
   /**
    * Called by the browser when the element is inserted into the DOM.
    * Creates a fresh AbortController and calls init() once per connection.
+   * Aborts any existing AC first so signal-bound listeners from a previous
+   * connection (e.g. from reinitSectionComponents) are removed before new
+   * ones are registered. Without this abort, each reconnect leaks a full
+   * set of document listeners onto the old signal (compare() totalDelta leak).
    */
   connectedCallback() {
+    this._ac?.abort(); // abort previous signal before creating a fresh one
     this._ac = new AbortController();
     if (!this._initialised) {
       this._initialised = true;
