@@ -1,6 +1,6 @@
 ﻿# IMPLEMENTATION STATUS
 
-**Current Phase:** 2 � IN_PROGRESS
+**Current Phase:** 2 ? IN_PROGRESS
 **Last Updated:** 2026-11-08
 **Last Commit:** phase2/batch-2a: JS engine core (complete)
 
@@ -16,19 +16,19 @@
 
 | Phase | Name | Status | Notes |
 |---|---|---|---|
-| 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? � all committed |
+| 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
-| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batch 2a CODE_WRITTEN+INTEGRATED � console/editor QA pending (browser subagent) |
-| 3 | Global Shell & Navigation | NOT_STARTED | � |
-| 4 | Commerce Engine | NOT_STARTED | � |
-| 5 | Product Discovery | NOT_STARTED | � |
-| 6 | Industry-Specific System | NOT_STARTED | � |
-| 7 | Page Templates | NOT_STARTED | Customer stub sections are PLACEHOLDER � full implementation here |
-| 8 | Advanced Visual Design & Motion | NOT_STARTED | � |
-| 9 | Merchant Customisation & Locales | NOT_STARTED | � |
-| 10 | Perf / A11y / SEO / Privacy Audit | NOT_STARTED | � |
-| 11 | Functional & Cross-Browser Testing | NOT_STARTED | � |
-| 12 | Theme Store Submission Prep | NOT_STARTED | � |
+| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batch 2a CODE_WRITTEN+INTEGRATED ? console/editor QA pending (browser subagent) |
+| 3 | Global Shell & Navigation | NOT_STARTED | ? |
+| 4 | Commerce Engine | NOT_STARTED | ? |
+| 5 | Product Discovery | NOT_STARTED | ? |
+| 6 | Industry-Specific System | NOT_STARTED | ? |
+| 7 | Page Templates | NOT_STARTED | Customer stub sections are PLACEHOLDER ? full implementation here |
+| 8 | Advanced Visual Design & Motion | NOT_STARTED | ? |
+| 9 | Merchant Customisation & Locales | NOT_STARTED | ? |
+| 10 | Perf / A11y / SEO / Privacy Audit | NOT_STARTED | ? |
+| 11 | Functional & Cross-Browser Testing | NOT_STARTED | ? |
+| 12 | Theme Store Submission Prep | NOT_STARTED | ? |
 
 ---
 
@@ -43,38 +43,48 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 15 - Phase 2 / Gate Attempt 3 — AWAITING BROWSER QA (2026-11-27)**
+**Session 16 - Batch 2g / Gate Attempt 4 Fixes -- CODE_WRITTEN (2026-11-29)**
 
-All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate Attempt 3 checklist written in QA-SMOKE.md. Node tests: 101/101 PASS. theme check: 62 files, 0 offenses.
+ALL session-16 fixes committed (HEAD = 55b0a6a). Node: 101/101 PASS. theme check: 62 files, 0 offenses.
 
-**BLOCKED on browser QA:** Owner must run IronwoodHarness.run() on the harness page (H0-H17), execute compare() leak-check, and verify Manual Checklist in QA-SMOKE.md § Gate Attempt 3. Only then can Phase 2 advance to REGRESSION_VERIFIED and be tagged phase2.
+| Fix | Commit | Status |
+|-----|--------|--------|
+| 9.2a drawer CSS (reset dialog margin/inline-size) | 64c4970 | DONE |
+| 9.2b base-element abort prev AC before new one | 5d454ec | DONE |
+| 9.1a H18 wired into run() | 824029b | DONE |
+| 9.1b H8 rewrite (ArrowLeft/RTL/manual-mode) | 824029b | DONE |
+| 9.1c H19 block-select accordion+tabs | 824029b | DONE |
+| 9.1d H10 poll-wait + detail-dump | 824029b | DONE |
+| 9.1e L1 leak-sim 3-cycle | 824029b | DONE |
+| 9.2c H10 poll-wait (harness-components wrapper) | 824029b | DONE |
+| 9.3 VERIFICATION-LEDGER.md (staleness table) | dc412eb | DONE |
+| 9.4 component-contract.md rule | 55b0a6a | DONE |
 
-**Next task after gate passes:** Phase 3 — Global Shell & Navigation.
+**BLOCKED on browser QA (Gate Attempt 4):** Owner must run IronwoodHarness.run() (H0-L1), IronwoodHarness.compare(), and manual M-checks (M-DrawerRTL, M-ReducedMotion, M-Zoom) on the harness page after hard-reload. See VERIFICATION-LEDGER.md Gate 4 Re-Run List.
 
-**Core unit tests (session 15):** 101 node tests, 101 pass. .shopifyignore excludes tests/ from Shopify deploy.
-
+**Next task after gate passes:** Phase 3 -- Global Shell and Navigation.
 ---
 
 ## Phase 2 Sub-Batch Plan
 
-### Batch 2a � JS Engine Core (THIS BATCH)
+### Batch 2a ? JS Engine Core (THIS BATCH)
 **Deliverables:** ADR (naming, loading, locale-string strategy), `assets/theme.js` (bootstrap entry), `assets/core--base-element.js` (BaseElement class + registration helper + safe-init), `assets/core--events.js` (custom event names + dispatch helpers), `assets/core--utils.js` (DOM helpers, debounce, throttle, uid, focus trap, live-region announcer), `assets/core--editor.js` (Theme Editor event bridge), locale keys for JS-emitted strings, layout/theme.liquid `<script type="module">` wiring, `docs/JAVASCRIPT-ARCHITECTURE.md`, `docs/WEB-COMPONENTS.md`.
 **Gate sub-check:** theme check 0 offenses; preview loads, 0 console errors; no duplicate registration on section reload.
 
-### Batch 2b � Shared Services (request layer, cache, storage, privacy utility)
-**Deliverables:** `assets/core--request.js` (fetch wrapper, AbortController, error handling per QA-022�023), `assets/core--cache.js` (TTL cache, key/max-entries), `assets/core--storage.js` (namespaced localStorage/sessionStorage wrappers per API-023�025), `assets/core--privacy.js` (Customer Privacy API bridge per QA-017�020).
+### Batch 2b ? Shared Services (request layer, cache, storage, privacy utility)
+**Deliverables:** `assets/core--request.js` (fetch wrapper, AbortController, error handling per QA-022?023), `assets/core--cache.js` (TTL cache, key/max-entries), `assets/core--storage.js` (namespaced localStorage/sessionStorage wrappers per API-023?025), `assets/core--privacy.js` (Customer Privacy API bridge per QA-017?020).
 **Gate sub-check:** theme check 0 offenses; storage namespace pattern verified; cart mutations never aborted (API-012).
 
-### Batch 2c � UI Primitives: dialog, drawer, accordion, tabs
+### Batch 2c ? UI Primitives: dialog, drawer, accordion, tabs
 **Deliverables:** `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/component--accordion.js`, `assets/component--tabs.js`. Each: extends BaseElement, full lifecycle, focus trap (dialog/drawer), keyboard nav, reduced-motion, editor events, locale keys.
 **Gate sub-check:** theme check 0 offenses; each component survives section reload without duplicate registration.
 
-### Batch 2d � Remaining Components + test harness + Phase 2 gate
-**Deliverables:** `assets/component--quantity-selector.js`, `assets/component--toast.js`, `assets/component--loading-indicator.js`, `assets/component--responsive-media.js`. Dev-only test harness `assets/dev--test-harness.js` � **REMOVE-BEFORE-RELEASE** (listed in `.shopifyignore` and tracked in IMPLEMENTATION-STATUS). Full Phase 2 gate: RDM-012, all QA-019�021, QA-022�024, QA-025�026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
+### Batch 2d ? Remaining Components + test harness + Phase 2 gate
+**Deliverables:** `assets/component--quantity-selector.js`, `assets/component--toast.js`, `assets/component--loading-indicator.js`, `assets/component--responsive-media.js`. Dev-only test harness `assets/dev--test-harness.js` ? **REMOVE-BEFORE-RELEASE** (listed in `.shopifyignore` and tracked in IMPLEMENTATION-STATUS). Full Phase 2 gate: RDM-012, all QA-019?021, QA-022?024, QA-025?026 checks. Update QA-SMOKE.md Phase 2 flows. Commit `phase2/done`.
 
 ---
 
-## Phase 2 / Batch 2a � INTEGRATED (2026-11-08)
+## Phase 2 / Batch 2a ? INTEGRATED (2026-11-08)
 
 ### Files Created / Modified
 
@@ -95,18 +105,18 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 ### Validation
 
 - `shopify theme check`: **58 files, 0 offenses** ? (2026-11-08)
-- Locale JSON valid ? � `js.accessibility` namespace: loading, close, open, quantity_increase, quantity_decrease, error_generic
+- Locale JSON valid ? ? `js.accessibility` namespace: loading, close, open, quantity_increase, quantity_decrease, error_generic
 - `layout/theme.liquid` wired: `theme-i18n` snippet + `theme.js` module script ?
-- No duplicate `customElements.define()` � all registration via `registerElement()` guard ?
+- No duplicate `customElements.define()` ? all registration via `registerElement()` guard ?
 - Browser console / editor reload: **VERIFIED** owner-verified (manual) 2026-11-08 ? see QA-SMOKE.md Phase 2 / Batch 2a Flows
 
 ### Batch 2a Status: INTEGRATED (console QA pending ? will advance to FUNCTIONALLY_VERIFIED on browser confirmation)
 
 ---
 
-## Phase 1 � DONE (2026-11-08)
+## Phase 1 ? DONE (2026-11-08)
 
-### Sub-batch B � Completed (WIP commit `1d3a326` + locale fix `7828378`)
+### Sub-batch B ? Completed (WIP commit `1d3a326` + locale fix `7828378`)
 
 | File | Action | Notes |
 |---|---|---|
@@ -114,20 +124,20 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 | `assets/base.css` | UPDATED | Minor additions from Sub-batch B session |
 | `layout/theme.liquid` | UPDATED | Load order: css-variables.liquid (inline) ? critical.css (preload) ? tokens.css ? base.css |
 | `docs/ARCHITECTURE-DECISIONS.md` | ADDED ADR-013 | CSS architecture: file split by responsibility; load order; why base.css not split |
-| `sections/main-customers-*.liquid` (�7) | CREATED | **PLACEHOLDER stubs** � owned by Phase 7 (Page Templates). NOT DONE. |
+| `sections/main-customers-*.liquid` (?7) | CREATED | **PLACEHOLDER stubs** ? owned by Phase 7 (Page Templates). NOT DONE. |
 | `locales/en.default.json` | UPDATED | `customers.*` namespace keys for all 7 customer stubs |
 | `locales/en.default.schema.json` | UPDATED | Schema t: keys for all customer sections |
-| `docs/qa-evidence/phase1/` | SCREENSHOTS | home/collection/product at 390�844 and 1440�900 (Puppeteer ADR-012 fallback, session 3) |
+| `docs/qa-evidence/phase1/` | SCREENSHOTS | home/collection/product at 390?844 and 1440?900 (Puppeteer ADR-012 fallback, session 3) |
 | `docs/qa-evidence/phase1/gate-before.png` | ADDED (untracked) | Phase 1 gate: Theme Editor before colour+font change |
-| `docs/qa-evidence/phase1/gate-after.png` | ADDED (untracked) | Phase 1 gate: Theme Editor after colour+font change � preview updated ? |
+| `docs/qa-evidence/phase1/gate-after.png` | ADDED (untracked) | Phase 1 gate: Theme Editor after colour+font change ? preview updated ? |
 
-**typography.css and layout.css:** NOT created � ADR-013 decision: `base.css` already sectioned by responsibility; splitting deferred to Phase 10 or when trigger conditions met.
+**typography.css and layout.css:** NOT created ? ADR-013 decision: `base.css` already sectioned by responsibility; splitting deferred to Phase 10 or when trigger conditions met.
 
-### Customer Stub Sections � PLACEHOLDER
+### Customer Stub Sections ? PLACEHOLDER
 
 > These sections are minimal stubs to satisfy the required `templates/customers/*.json` template files. They are **not Phase 1 deliverables**. Phase 7 (Page Templates) owns the full customer account flow implementation. Status: PLACEHOLDER, not DONE.
 
-### Phase 1 Gate Evidence � PASSED (all flows VERIFIED)
+### Phase 1 Gate Evidence ? PASSED (all flows VERIFIED)
 
 | Flow | Status | Evidence |
 |---|---|---|
@@ -135,20 +145,20 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 | Font setting ? typography site-wide | VERIFIED | gate-before.png / gate-after.png (heading font change) |
 | Layout width setting ? responsive layout | **owner-verified (manual)** | Theme Editor ? Layout ? all width options tested by owner, 2026-11-08 |
 | CSS variables at `:root` | VERIFIED | Preview updated ? css-variables.liquid inline style confirmed |
-| Theme Editor global panel loads | VERIFIED | Manual � no errors reported |
+| Theme Editor global panel loads | VERIFIED | Manual ? no errors reported |
 | `shopify theme check` 0 offenses | VERIFIED | 57 files, 0 offenses (2026-11-08) |
 
 ### Git Tag: `phase1`
 
-### ADR-013 � CSS Architecture Updates (2026-11-08)
+### ADR-013 ? CSS Architecture Updates (2026-11-08)
 
 - Added: cite spec 04 CSS architecture boundaries (each responsibility layer is an optional extract, not mandatory separate file)
-- Added: explicit split trigger � extract when: (a) base.css > ~400 lines, OR (b) Phase 2+ component causes measurable FOUC/render-blocking, OR (c) Phase 10 Lighthouse flags CSS payload as bottleneck
+- Added: explicit split trigger ? extract when: (a) base.css > ~400 lines, OR (b) Phase 2+ component causes measurable FOUC/render-blocking, OR (c) Phase 10 Lighthouse flags CSS payload as bottleneck
 
-### ADR-011 � OS 2.0 Baseline Route + URLs (2026-11-08)
+### ADR-011 ? OS 2.0 Baseline Route + URLs (2026-11-08)
 
-- Added: baseline route description � hand-built from scratch after Skeleton v2 init; not from an older Skeleton tag
-- Added: all three shopify.dev reference URLs � requirements, sections architecture, app-blocks
+- Added: baseline route description ? hand-built from scratch after Skeleton v2 init; not from an older Skeleton tag
+- Added: all three shopify.dev reference URLs ? requirements, sections architecture, app-blocks
 
 ### Validation
 
@@ -157,7 +167,7 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 
 ---
 
-## Phase 1 Batch 1b � CODE_WRITTEN (2026-11-07)
+## Phase 1 Batch 1b ? CODE_WRITTEN (2026-11-07)
 
 ### Files Created/Modified
 
@@ -171,18 +181,18 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 
 ---
 
-## Phase 1 / Sub-batch A Recovery � CODE_WRITTEN (2026-11-08)
+## Phase 1 / Sub-batch A Recovery ? CODE_WRITTEN (2026-11-08)
 
-### Recovery Commit � Uncommitted Work from Session 3
+### Recovery Commit ? Uncommitted Work from Session 3
 
 | File | Action | Notes |
 |---|---|---|
-| `blocks/container.liquid` | DELETED | Skeleton v2 block-first leftover � uses `{% block %}` tag and `.block-container` class, incompatible with OS 2.0 |
+| `blocks/container.liquid` | DELETED | Skeleton v2 block-first leftover ? uses `{% block %}` tag and `.block-container` class, incompatible with OS 2.0 |
 | `blocks/footer.liquid` | DELETED | Skeleton v2 leftover |
 | `blocks/header.liquid` | DELETED | Skeleton v2 leftover |
 | `assets/critical.css` | UPDATED | Removed `.block-container` grid; added scroll-lock, text-wrap, comment documenting removal |
 | `templates/page.contact.json` | ADDED (untracked) | Contact page template |
-| `templates/customers/account.json` | CREATED | Minimal � section stub disabled (section not yet built) |
+| `templates/customers/account.json` | CREATED | Minimal ? section stub disabled (section not yet built) |
 | `templates/customers/login.json` | CREATED | Minimal stub |
 | `templates/customers/register.json` | CREATED | Minimal stub |
 | `templates/customers/addresses.json` | CREATED | Minimal stub |
@@ -194,13 +204,13 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 
 - **Baseline route used:** Hand-built OS 2.0 architecture (not from an older Skeleton tag). Skeleton v2 scaffolded via `shopify theme init` ? then all block-first files replaced with OS 2.0 sections + JSON templates + section groups.
 - **Shopify.dev Theme Store requirement pages cited:**
-  - https://shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07) � mandatory templates, section groups, OS 2.0 compliance
-  - https://shopify.dev/docs/storefronts/themes/architecture/sections (accessed 2026-11-07) � section schema, blocks, section groups
-  - https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/app-blocks (accessed 2026-11-07) � app blocks support
+  - https://shopify.dev/docs/storefronts/themes/store/requirements (accessed 2026-11-07) ? mandatory templates, section groups, OS 2.0 compliance
+  - https://shopify.dev/docs/storefronts/themes/architecture/sections (accessed 2026-11-07) ? section schema, blocks, section groups
+  - https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/app-blocks (accessed 2026-11-07) ? app blocks support
 
 ### Visual QA Evidence (from session 3, Puppeteer fallback per ADR-012)
 
-- Screenshots in `docs/qa-evidence/phase1/`: home, collection, product at 390�844 and 1440�900 � all success: true, 0 console errors
+- Screenshots in `docs/qa-evidence/phase1/`: home, collection, product at 390?844 and 1440?900 ? all success: true, 0 console errors
 - User confirmed: home loads ?, product loads ?, collection loads ?, Theme Editor opens ?, Add section works ?
 
 ### Template Inventory
@@ -240,20 +250,20 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 
 ---
 
-## Phase 1 Batch 1a � CODE_WRITTEN (2026-11-07)
+## Phase 1 Batch 1a ? CODE_WRITTEN (2026-11-07)
 
 ### Files Created/Modified
 
 | File | Action |
 |---|---|
-| `config/settings_schema.json` | REPLACED � Full Ironwood schema (562 lines): colours, dark scheme, status, typography, layout, spacing, buttons, inputs, cards, header, footer, cart, product, motion, social |
-| `config/settings_data.json` | REPLACED � Ironwood defaults (all schema IDs present) |
-| `locales/en.default.json` | EXPANDED � full locale keys: 404, blog, cart, collection, general, product, pagination, sections |
-| `locales/en.default.schema.json` | REPLACED � full schema translation strings |
+| `config/settings_schema.json` | REPLACED ? Full Ironwood schema (562 lines): colours, dark scheme, status, typography, layout, spacing, buttons, inputs, cards, header, footer, cart, product, motion, social |
+| `config/settings_data.json` | REPLACED ? Ironwood defaults (all schema IDs present) |
+| `locales/en.default.json` | EXPANDED ? full locale keys: 404, blog, cart, collection, general, product, pagination, sections |
+| `locales/en.default.schema.json` | REPLACED ? full schema translation strings |
 
 ---
 
-## Phase 0 Batch 0 (ADR-011) � CODE_WRITTEN (2026-11-07)
+## Phase 0 Batch 0 (ADR-011) ? CODE_WRITTEN (2026-11-07)
 
 ### Architecture Reconciliation: Block-First ? OS 2.0
 
@@ -275,15 +285,15 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 | `sections/main-list-collections.liquid` | CREATED |
 | `sections/header-group.json` | CREATED |
 | `sections/footer-group.json` | CREATED |
-| `templates/*.json` (10) | CREATED � replaced all .liquid templates |
+| `templates/*.json` (10) | CREATED ? replaced all .liquid templates |
 | `snippets/icon.liquid` | CREATED |
 | `snippets/price.liquid` | CREATED |
 | `snippets/product-card.liquid` | CREATED |
 | `snippets/pagination.liquid` | CREATED |
 | `snippets/meta-tags.liquid` | CREATED |
 | `snippets/image.liquid` | CREATED |
-| `snippets/css-variables.liquid` | REPLACED � full Ironwood CSS token output |
-| `layout/theme.liquid` | REPLACED � OS 2.0 layout with section groups |
+| `snippets/css-variables.liquid` | REPLACED ? full Ironwood CSS token output |
+| `layout/theme.liquid` | REPLACED ? OS 2.0 layout with section groups |
 | `blocks/hello-world.liquid` | DELETED |
 | `blocks/liquid-tips.liquid` | DELETED |
 | `assets/liquid-tips.js` | DELETED |
@@ -295,13 +305,13 @@ All batch 2e/2f/2f2 code fixes committed (commits 7.1-7.5, HEAD=15a9967). Gate A
 
 ---
 
-## Phase 0 Batch B � COMPLETED (2026-11-07, commit e612f21)
+## Phase 0 Batch B ? COMPLETED (2026-11-07, commit e612f21)
 
 Shopify Skeleton Theme scaffolded into workspace. 26 files, 0 offenses.
 
 ---
 
-## Phase 0 Batch A � COMPLETED (2026-11-07, commit 1b5660c)
+## Phase 0 Batch A ? COMPLETED (2026-11-07, commit 1b5660c)
 
 Environment verified, ADRs resolved, open questions answered, AGENTS.md updated.
 
