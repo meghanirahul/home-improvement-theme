@@ -43,27 +43,26 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 16 - Batch 2g / Gate Attempt 4 Fixes -- CODE_WRITTEN (2026-11-29)**
+**Session 17 - Batch 2h / Gate Attempt 5 Fixes -- IN_PROGRESS (2026-11-29)**
 
-ALL session-16 fixes committed (HEAD = 55b0a6a). Node: 101/101 PASS. theme check: 62 files, 0 offenses.
+Gate attempt 4 = FAIL (H6 CSS specificity; real-editor block select). Spec: docs/BATCH-2H-SPEC.md.
+NEXT TODO: 10.1 (H6 runtime probe commit).
 
 | Fix | Commit | Status |
 |-----|--------|--------|
-| 9.2a drawer CSS (reset dialog margin/inline-size) | 64c4970 | DONE |
-| 9.2b base-element abort prev AC before new one | 5d454ec | DONE |
-| 9.1a H18 wired into run() | 824029b | DONE |
-| 9.1b H8 rewrite (ArrowLeft/RTL/manual-mode) | 824029b | DONE |
-| 9.1c H19 block-select accordion+tabs | 824029b | DONE |
-| 9.1d H10 poll-wait + detail-dump | 824029b | DONE |
-| 9.1e L1 leak-sim 3-cycle | 824029b | DONE |
-| 9.2c H10 poll-wait (harness-components wrapper) | 824029b | DONE |
-| 9.3 VERIFICATION-LEDGER.md (staleness table) | dc412eb | DONE |
-| 9.4 component-contract.md rule | 55b0a6a | DONE |
-
-**BLOCKED on browser QA (Gate Attempt 4):** Owner must run IronwoodHarness.run() (H0-L1), IronwoodHarness.compare(), and manual M-checks (M-DrawerRTL, M-ReducedMotion, M-Zoom) on the harness page after hard-reload. See VERIFICATION-LEDGER.md Gate 4 Re-Run List.
-
-**Next task after gate passes:** Phase 3 -- Global Shell and Navigation.
----
+| TODO-0 gate-attempt-4 owner evidence | 7dc21a8 | DONE |
+| BATCH-2H-SPEC.md created | 6077b45 | DONE |
+| 10.0 H6 static diagnosis | (this doc) | DONE |
+| 11.0 block-select static diagnosis | (this doc) | DONE |
+| 10.1 H6 runtime probe | pending | TODO |
+| 10.2 H6 CSS fix (specificity) | pending | TODO |
+| 10.3 contract-attrs.test.mjs | pending | TODO |
+| 11.1 design-mode probe | pending | TODO |
+| 11.2 shopify_attributes in harness Liquid | pending | TODO |
+| 11.3 H19 rewrite (HARNESS-WEAK) | pending | TODO |
+| 12a H10 toast cleanup in finally | pending | TODO |
+| 12b H14 SKIP reason | pending | TODO |
+| 13 LEDGER + STATUS | pending | TODO |---
 
 ## Phase 2 Sub-Batch Plan
 
