@@ -1,0 +1,15 @@
+---
+description: "model_decision: enforce markup contract, attribute registry, pure-logic-first, and ledger staleness rule for Web Components."
+---
+# Component Contract
+
+Markup contract source: `docs/WEB-COMPONENTS.md` (selectors, attributes, slot structure).
+Any attribute a component reads MUST be listed in that doc; add it before implementing.
+
+**Harness fixture markup must match WEB-COMPONENTS.md contract.** Harness deviates → fix harness. Component deviates → fix component. Docs ambiguous → report and skip.
+
+**Pure-logic-first:** Any decision a fix changes that can be a pure function goes in `assets/core--ui-logic.js` with a node test BEFORE the DOM edit.
+
+**Staleness rule (replaces blanket reruns):** A gate row is STALE iff `git diff --name-only <verified-at>..HEAD -- <source files>` is non-empty. Only STALE or FAILED rows are re-run. See `docs/qa-evidence/VERIFICATION-LEDGER.md`.
+
+**Registration guard:** Always use `registerElement()` from `core--base-element.js`. Never call `customElements.define()` directly.
