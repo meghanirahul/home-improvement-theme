@@ -23,7 +23,12 @@ ironwood-drawer {
 
 /* ── Shared drawer dialog overrides ────────────────────────────────────────── */
 ironwood-drawer dialog {
-  /* Fill full viewport block-size; panel handles its own inline-size */
+  /* Fill the full viewport so flex justify-content controls panel alignment.
+     base dialog.css sets margin:auto (centering). Override to 0 here so the
+     flex container spans inset:0 fully and side positioning (justify-content)
+     works correctly. Without this, the panel always appears centred. */
+  margin: 0;
+  inline-size: 100dvw;
   block-size: 100dvh;
   max-block-size: 100dvh;
 
