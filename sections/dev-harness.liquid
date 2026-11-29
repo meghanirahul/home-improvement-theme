@@ -1,4 +1,4 @@
-﻿{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}
+{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}
 {%- comment -%}
   dev-harness.liquid
   DEV ONLY — renders only when template.suffix == 'ironwood-harness'.
@@ -31,6 +31,16 @@
       Toggle dir (currently <span id="rtl-current">ltr</span>)
     </button>
   </section>
+
+  {%- comment -%}── Component wrapper (L1 leak-simulation target) ─────────────{%- endcomment -%}
+  {%- comment -%}
+    #harness-components wraps the 7 component fixture sections.
+    L1 simulates section-reload by replacing innerHTML and re-dispatching
+    shopify:section:load. Run button, event log, and results box are OUTSIDE
+    this wrapper so they survive the innerHTML swap.
+    REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
+  {%- endcomment -%}
+  <div id="harness-components">
 
   {%- comment -%}── Dialogs ──────────────────────────────────────────────────{%- endcomment -%}
   <section class="harness-section" id="h-dialog">
@@ -290,6 +300,8 @@
     -%}
   </section>
 
+  </div>{%- comment -%}end #harness-components{%- endcomment -%}
+
   {%- comment -%}── Event log ───────────────────────────────────────────────{%- endcomment -%}
   <section class="harness-section" id="h-events">
     <h2>Event Log</h2>
@@ -300,18 +312,19 @@
   {%- comment -%}── Manual checklist ─────────────────────────────────────────{%- endcomment -%}
   <section class="harness-section" id="h-manual">
     <h2>Manual Checklist</h2>
+    <p><em>Items marked [AUTO] are now covered by automated harness rows (H8/H19); verify via Run button. Remaining items require real-browser or viewport inspection.</em></p>
     <ul>
       <li>Tab / Shift+Tab inside open dialog — focus must stay within panel</li>
       <li>Esc closes dialog (unless data-dismissable="false")</li>
       <li>Focus returns to trigger after dialog closes</li>
       <li>Drawer sides in RTL: start drawer on the right, end drawer on the left</li>
-      <li>Tab arrow keys: ArrowRight/Left navigate tabs; End/Home jump</li>
-      <li>Vertical tabs: ArrowDown/Up navigate; manual mode needs Enter/Space to activate</li>
-      <li>Disabled tab is skipped by arrow keys</li>
+      <li>[AUTO H8] Tab arrow keys: ArrowRight/Left navigate tabs; End/Home jump</li>
+      <li>[AUTO H8] Vertical tabs: ArrowDown/Up navigate; manual mode needs Enter/Space to activate</li>
+      <li>[AUTO H8] Disabled tab is skipped by arrow keys</li>
       <li>Reduced-motion emulation (DevTools): no animations, static spinner</li>
       <li>320px viewport / 200% zoom: no overflow or clipped controls</li>
       <li>No-JS fallback (disable JS): tabs panels all visible, accordion works as native details, quantity shows native input with spin buttons</li>
-      <li>Editor block select: selecting a block should open/focus its accordion item or activate its tab</li>
+      <li>[AUTO H19] Editor block select: selecting a block should open/focus its accordion item or activate its tab</li>
     </ul>
   </section>
 

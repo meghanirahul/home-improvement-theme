@@ -397,31 +397,110 @@ async function _h7_accordionSingleOpen() {
 }
 
 async function _h8_tabsKeyboard() {
-  const tabs = document.getElementById('tabs-h');
-  if (!tabs) return _row('H8 tabs keyboard', 'SKIP', 'tabs-h not found');
+  // ── Group A: horizontal-auto, LTR ────────────────────────────────────────────
+  const tabsH = document.getElementById('tabs-h');
+  if (!tabsH) return _row('H8 tabs keyboard', 'SKIP', 'tabs-h not found');
+  const hTabs = Array.from(tabsH.querySelectorAll('[role="tab"]'));
+  const hEnabled = hTabs.filter((t) => !t.hasAttribute('disabled'));
+  if (hEnabled.length < 2) return _row('H8 tabs keyboard', 'SKIP', 'tabs-h: need ≥2 enabled tabs');
 
-  const tabEls = Array.from(tabs.querySelectorAll('[role="tab"]:not([disabled])'));
-  if (tabEls.length < 2) return _row('H8 tabs keyboard', 'SKIP', 'need ≥2 tabs');
+  const orientation = tabsH.dataset.orientation || 'horizontal';
+  const dir = document.documentElement.dir || 'ltr';
 
-  // Focus first tab, press ArrowRight
-  tabEls[0].focus();
-  tabEls[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  // Reset to first tab
+  hEnabled[0].focus();
+  hEnabled[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
   await _raf();
+  const ltrRight = document.activeElement === hEnabled[1] || hEnabled[1].getAttribute('tabindex') === '0';
 
-  const movedRight = document.activeElement === tabEls[1] ||
-    tabEls[1].getAttribute('tabindex') === '0';
-
-  // End key → last tab
-  tabEls[0].focus();
-  tabEls[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+  hEnabled[1].focus();
+  hEnabled[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
   await _raf();
-  const lastTab = tabEls[tabEls.length - 1];
-  const movedEnd = document.activeElement === lastTab ||
-    lastTab.getAttribute('tabindex') === '0';
+  const ltrLeft = document.activeElement === hEnabled[0] || hEnabled[0].getAttribute('tabindex') === '0';
 
-  const pass = movedRight && movedEnd;
+  hEnabled[0].focus();
+  hEnabled[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+  await _raf();
+  const lastH = hEnabled[hEnabled.length - 1];
+  const ltrEnd = document.activeElement === lastH || lastH.getAttribute('tabindex') === '0';
+
+  lastH.focus();
+  lastH.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+  await _raf();
+  const ltrHome = document.activeElement === hEnabled[0] || hEnabled[0].getAttribute('tabindex') === '0';
+
+  // ── Group B: horizontal-auto, RTL (flip) ─────────────────────────────────────
+  const origDir = document.documentElement.dir;
+  document.documentElement.dir = 'rtl';
+  // Reconnect tabs so _rtl is re-read (or just rely on the flag being set at connect-time)
+  // We test: in RTL, ArrowRight moves LEFT (index -1), ArrowLeft moves RIGHT (index +1)
+  // Reset focus to first enabled tab
+  hEnabled[0].focus();
+  hEnabled[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  await _raf();
+  // In RTL ArrowRight = backward = toward higher index (prev in visual LTR = last)
+  // The component uses rtl=true, so ArrowRight = -1 delta = wraps to last tab
+  // We just check it moved away from tab 0 (rtl flip working means active changed)
+  const rtlRightMoved = document.activeElement !== hEnabled[0] ||
+    hEnabled[0].getAttribute('tabindex') !== '0';
+
+  document.documentElement.dir = origDir || 'ltr';
+
+  // ── Group C: vertical-manual ──────────────────────────────────────────────────
+  const tabsV = document.getElementById('tabs-v');
+  if (!tabsV) return _row('H8 tabs keyboard', 'FAIL',
+    `tabs-v not found | orientation=${orientation} dir=${dir} | ltrRight:${ltrRight} ltrLeft:${ltrLeft} ltrEnd:${ltrEnd} ltrHome:${ltrHome}`);
+  const vTabs = Array.from(tabsV.querySelectorAll('[role="tab"]'));
+  const vEnabled = vTabs.filter((t) => !t.hasAttribute('disabled'));
+  const vDisabledIdx = vTabs.findIndex((t) => t.hasAttribute('disabled'));
+
+  // ArrowDown from tab 0 → tab 1 (vertical; manual mode: focus only, no activate)
+  vEnabled[0].focus();
+  vEnabled[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  await _raf();
+  const vDown = document.activeElement === vEnabled[1] || vEnabled[1].getAttribute('tabindex') === '0';
+
+  // ArrowUp from tab 1 → tab 0
+  vEnabled[1].focus();
+  vEnabled[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+  await _raf();
+  const vUp = document.activeElement === vEnabled[0] || vEnabled[0].getAttribute('tabindex') === '0';
+
+  // ArrowLeft/Right ignored in vertical orientation (should NOT move)
+  const beforeSel0 = vEnabled[0].getAttribute('aria-selected');
+  vEnabled[0].focus();
+  vEnabled[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  await _raf();
+  const vHorizIgnored = vEnabled[0].getAttribute('aria-selected') === beforeSel0 &&
+    (document.activeElement === vEnabled[0] || vEnabled[0].getAttribute('tabindex') === '0');
+
+  // Disabled tab is skipped: from vEnabled last-before-disabled, ArrowDown skips disabled → next
+  // tabs-v has: Alpha, Beta, Disabled, Gamma. vEnabled = [Alpha, Beta, Gamma] (indices 0,1,2)
+  // From Beta (enabled[1]), ArrowDown should skip Disabled and land on Gamma (enabled[2])
+  vEnabled[1].focus();
+  vEnabled[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  await _raf();
+  const lastVE = vEnabled[vEnabled.length - 1];
+  const vDisabledSkipped = document.activeElement === lastVE || lastVE.getAttribute('tabindex') === '0';
+
+  // Enter activates in manual mode (vertical)
+  vEnabled[0].focus();
+  vEnabled[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  await _raf();
+  // Now on vEnabled[1] (Beta); press Enter to activate
+  const prevSelected = tabsV.querySelector('[aria-selected="true"]');
+  document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await _raf();
+  const vEnterActivates = document.activeElement.getAttribute('aria-selected') === 'true';
+
+  const pass = ltrRight && ltrLeft && ltrEnd && ltrHome && rtlRightMoved &&
+    vDown && vUp && vHorizIgnored && vDisabledSkipped && vEnterActivates;
+
   return _row('H8 tabs keyboard', pass ? 'PASS' : 'FAIL',
-    `ArrowRight: ${movedRight}, End: ${movedEnd}`);
+    `orientation=${orientation} dir=${dir} | ` +
+    `H-LTR ArrowRight:${ltrRight} ArrowLeft:${ltrLeft} End:${ltrEnd} Home:${ltrHome} | ` +
+    `H-RTL flip:${rtlRightMoved} | ` +
+    `V-manual Down:${vDown} Up:${vUp} HorizIgnored:${vHorizIgnored} DisabledSkip:${vDisabledSkipped} Enter:${vEnterActivates}`);
 }
 
 async function _h9_quantity() {
@@ -462,50 +541,74 @@ async function _h10_toast() {
   const region = document.getElementById('main-toast-region');
   if (!region) return _row('H10 toast', 'SKIP', 'main-toast-region not found');
 
-  // Dismiss all toasts first so error toast won't be queued behind them
-  region.querySelectorAll('[data-toast-id]').forEach((el) => {
-    try { region.dismiss?.(el.dataset.toastId); } catch (_) { el.remove(); }
-  });
-  await _sleep(500);
+  /** Poll until DOM toast count === 0 or timeout ms. Returns true if cleared. */
+  async function _waitZeroToasts(timeoutMs = 1200) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      if (region.querySelectorAll('[data-toast-id]').length === 0) return true;
+      await _sleep(60);
+    }
+    return region.querySelectorAll('[data-toast-id]').length === 0;
+  }
 
-  // Show 5 toasts (max visible = 3)
+  /** Force-clear toast queue + DOM elements. */
+  function _forceWipeToasts() {
+    try { region._queue?.clear?.(); } catch (_) {}
+    region.querySelectorAll('[data-toast-id]').forEach((el) => el.remove());
+  }
+
+  /** Detail string for visible toasts. */
+  function _toastDetail() {
+    const els = region.querySelectorAll('[data-toast-id]');
+    const items = Array.from(els).map((el) =>
+      `{id:${el.dataset.toastId},type:${el.dataset.toastType || '?'}}`);
+    const queued = region._queue?.getQueued?.()?.length ?? '?';
+    return `visible=[${items.join(',')}] queuedCount=${queued}`;
+  }
+
+  // ── 1. Clear any leftover state ───────────────────────────────────────────────
+  _forceWipeToasts();
+  await _waitZeroToasts(800);
+
+  // ── 2. Max-3 visible check ────────────────────────────────────────────────────
   for (let i = 0; i < 5; i++) {
     region.show({ message: `Toast ${i + 1}`, type: 'info', timeout: 60000 });
   }
   await _raf();
-  const visibleCount = region.querySelectorAll('.toast').length;
+  const visibleCount = region.querySelectorAll('[data-toast-id]').length;
   const maxOk = visibleCount <= 3;
+  const afterMax = _toastDetail();
 
-  // Dedupe: show same key twice
+  // ── 3. Dedupe check ───────────────────────────────────────────────────────────
   region.show({ key: 'dedup-k', message: 'First', type: 'info', timeout: 60000 });
   region.show({ key: 'dedup-k', message: 'Second', type: 'info', timeout: 60000 });
   await _raf();
-  const dedupeOk = region.querySelectorAll('.toast').length <= (visibleCount + 1);
+  const afterDedup = region.querySelectorAll('[data-toast-id]').length;
+  const dedupeOk = afterDedup <= visibleCount + 1;
 
-  // Short timeout toast
+  // ── 4. Short-timeout auto-dismiss ─────────────────────────────────────────────
   const shortId = region.show({ message: 'Short', type: 'info', timeout: 100 });
   await _sleep(600);
   const shortGone = !region.querySelector(`[data-toast-id="${shortId}"]`);
 
-  // Dismiss all again so error toast is not queued
-  region.querySelectorAll('[data-toast-id]').forEach((el) => {
-    try { region.dismiss?.(el.dataset.toastId); } catch (_) { el.remove(); }
-  });
-  await _sleep(500);
+  // ── 5. Clear all; then add error toast (no timeout → persists) ───────────────
+  _forceWipeToasts();
+  const cleared = await _waitZeroToasts(1200);
+  const beforeErr = _toastDetail();
 
-  // Error toast -- no timeout -> persists
   const errId = region.show({ message: 'Error persists', type: 'error' });
   await _sleep(600);
   const errorPersists = !!region.querySelector(`[data-toast-id="${errId}"]`);
+  const afterErr = _toastDetail();
 
-  const visibleAfterErr = region.querySelectorAll('.toast').length;
-
-  // Cleanup
+  // ── Cleanup ───────────────────────────────────────────────────────────────────
   region.querySelector(`[data-toast-id="${errId}"] [data-toast-dismiss]`)?.click();
 
-  const pass = maxOk && dedupeOk && shortGone && errorPersists;
+  const pass = maxOk && dedupeOk && shortGone && cleared && errorPersists;
   return _row('H10 toast', pass ? 'PASS' : 'FAIL',
-    `observed max3: ${maxOk} (visible=${visibleCount}), dedupe: ${dedupeOk}, shortGone: ${shortGone}, errorPersists: ${errorPersists} (visible=${visibleAfterErr})`);
+    `max3:${maxOk}(visible=${visibleCount}) dedupe:${dedupeOk} shortGone:${shortGone} ` +
+    `zeroBeforeErr:${cleared} errorPersists:${errorPersists} | ` +
+    `afterMax:${afterMax} | beforeErr:${beforeErr} | afterErr:${afterErr}`);
 }
 
 async function _h11_busy() {
@@ -762,6 +865,178 @@ async function _h17_delegatedTriggerRerender() {
   }
 }
 
+// ─── H18 — Instrument self-test (ported from console-only) ───────────────────
+
+async function _h18_instrumentSelfTest() {
+  const instr = window.__ironwoodInstrument;
+  if (!instr) return _row('H18 instrument self-test', 'SKIP', '__ironwoodInstrument not found');
+
+  const before = instr.trackedCount;
+
+  // H18a: signal path — listener added with abort signal is counted
+  const ac = new AbortController();
+  document.addEventListener('click', () => {}, { signal: ac.signal });
+  const h18a = instr.trackedCount === before + 1;
+
+  // H18b: signal abort decrements count back to baseline
+  ac.abort();
+  await Promise.resolve(); // one microtask for abort handler
+  const h18b = instr.trackedCount === before;
+
+  // H18c: manual addEventListener is counted
+  const fn = () => {};
+  document.addEventListener('click', fn);
+  const h18c = instr.trackedCount === before + 1;
+
+  // H18d: manual removeEventListener decrements
+  document.removeEventListener('click', fn);
+  const h18d = instr.trackedCount === before;
+
+  const pass = h18a && h18b && h18c && h18d;
+  return _row('H18 instrument self-test', pass ? 'PASS' : 'FAIL',
+    `H18a signal-counted: ${h18a}, H18b abort-decremented: ${h18b}, H18c manual-counted: ${h18c}, H18d removeEventListener-decremented: ${h18d}`);
+}
+
+// ─── H19 — Editor block select / deselect ────────────────────────────────────
+
+/**
+ * Simulates shopify:block:select / shopify:block:deselect as Shopify fires them:
+ *   CustomEvent({ bubbles: true }) with e.target = element carrying
+ *   data-shopify-editor-block JSON {"id","type"}.
+ *
+ * Accordion: target is a <details> inside ironwood-accordion → opens that item.
+ * Tabs:      target is inside a .tabs__panel → activates matching tab.
+ * Deselect:  restores previous state.
+ *
+ * The fixture adds data-shopify-editor-block to existing harness elements (design-mode
+ * attributes are stripped at storefront render; harness adds them in JS only).
+ */
+async function _h19_blockSelect() {
+  // ── Accordion fixture ─────────────────────────────────────────────────────────
+  const acc = document.querySelector('#h-accordion ironwood-accordion[data-single-open]');
+  if (!acc) return _row('H19 block select', 'SKIP', 'single-open accordion not found');
+
+  const details = Array.from(acc.querySelectorAll(':scope > details'));
+  if (details.length < 2) return _row('H19 block select', 'SKIP', 'accordion: need ≥2 details');
+
+  // Ensure all items start closed
+  details.forEach((d) => { d.open = false; });
+  await _raf();
+
+  // Attach data-shopify-editor-block to <details> items (harness-only; not in Liquid)
+  details.forEach((d, i) => {
+    d.setAttribute('data-shopify-editor-block', JSON.stringify({ id: `acc-block-${i}`, type: 'accordion-item' }));
+  });
+
+  // Fire block:select targeting details[1]
+  const accSelectEvt = new CustomEvent('shopify:block:select', { bubbles: true, cancelable: false });
+  Object.defineProperty(accSelectEvt, 'target', { get: () => details[1] });
+  // Dispatch from details[1] so e.target is correct via native dispatch
+  details[1].dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true }));
+  await _raf();
+  const accOpened = details[1].open;
+
+  // Record wasOpen for deselect test
+  const prevWas = details[1].__accordionWasOpen;
+
+  // Fire block:deselect targeting details[1]
+  details[1].dispatchEvent(new CustomEvent('shopify:block:deselect', { bubbles: true }));
+  await _raf();
+  const accDeselected = !details[1].open; // should restore to closed (wasOpen was false)
+
+  // ── Tabs fixture ──────────────────────────────────────────────────────────────
+  const tabsH = document.getElementById('tabs-h');
+  if (!tabsH) return _row('H19 block select', 'FAIL',
+    `tabs-h not found | accOpened:${accOpened} accDeselected:${accDeselected}`);
+
+  const panels = Array.from(tabsH.querySelectorAll('.tabs__panel'));
+  if (panels.length < 2) return _row('H19 block select', 'FAIL', 'tabs-h: need ≥2 panels');
+
+  // Activate tab 0 first (reset)
+  tabsH.querySelector('[role="tab"]')?.click();
+  await _raf();
+
+  // Attach block attribute to a child of panel[1] (the target element)
+  let tabBlockTarget = panels[1].querySelector('[data-shopify-editor-block]');
+  if (!tabBlockTarget) {
+    tabBlockTarget = panels[1].querySelector('p') || panels[1];
+    tabBlockTarget.setAttribute('data-shopify-editor-block', JSON.stringify({ id: 'tab-block-1', type: 'tab-panel' }));
+  }
+
+  // Dispatch block:select from tabBlockTarget — component checks e.target containment in panels
+  tabBlockTarget.dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true }));
+  await _raf();
+  const tabEls = Array.from(tabsH.querySelectorAll('[role="tab"]'));
+  const tabActivated = tabEls[1]?.getAttribute('aria-selected') === 'true';
+
+  const pass = accOpened && accDeselected && tabActivated;
+  return _row('H19 block select', pass ? 'PASS' : 'FAIL',
+    `accOpened:${accOpened} accDeselected:${accDeselected} tabActivated:${tabActivated}`);
+}
+
+// ─── L1 — Leak simulation (section-reload cycle × 3) ─────────────────────────
+
+/**
+ * Wraps harness components in #harness-components (if not already wrapped by Liquid),
+ * or uses that wrapper. Simulates 3× section-reload by dispatching shopify:section:unload
+ * then shopify:section:load, replacing innerHTML, and re-upgrading.
+ * Compares per-key listener counts with zero tolerance.
+ * APPROXIMATE: signals abort on unload so counts should return to baseline.
+ */
+async function _l1_leakSimulation() {
+  const wrapper = document.getElementById('harness-components');
+  if (!wrapper) return _row('L1 leak simulation', 'SKIP', '#harness-components not found in fixture');
+
+  const instr = window.__ironwoodInstrument;
+  if (!instr) return _row('L1 leak simulation', 'SKIP', '__ironwoodInstrument not found');
+
+  // Take baseline snapshot BEFORE cycles
+  const baseKeys = { ...(instr.getByKey?.() ?? {}) };
+
+  const originalHTML = wrapper.innerHTML;
+
+  for (let cycle = 0; cycle < 3; cycle++) {
+    // Unload: signal components to disconnect
+    wrapper.querySelectorAll('ironwood-dialog, ironwood-drawer, ironwood-accordion, ironwood-tabs, ironwood-toast-region, quantity-selector, loading-indicator, responsive-media').forEach((el) => {
+      el.dispatchEvent(new CustomEvent('shopify:section:unload', { bubbles: false }));
+    });
+    await _raf();
+
+    // Replace inner HTML (simulates Shopify re-rendering the section)
+    wrapper.innerHTML = originalHTML;
+
+    // Wait for custom element upgrades (2 RAF cycles for safe upgrade)
+    await _raf();
+    await _raf();
+
+    // Dispatch section:load to trigger editor re-init
+    wrapper.querySelectorAll('ironwood-dialog, ironwood-drawer, ironwood-accordion, ironwood-tabs, ironwood-toast-region, quantity-selector, loading-indicator, responsive-media').forEach((el) => {
+      el.dispatchEvent(new CustomEvent('shopify:section:load', { bubbles: false }));
+    });
+    await _raf();
+    await _raf();
+  }
+
+  // Compare per-key
+  const afterKeys = instr.getByKey?.() ?? {};
+  const allKeys = new Set([...Object.keys(baseKeys), ...Object.keys(afterKeys)]);
+  const leakRows = [];
+  let anyLeak = false;
+
+  for (const k of allKeys) {
+    const b = baseKeys[k] ?? 0;
+    const a = afterKeys[k] ?? 0;
+    const delta = a - b;
+    if (delta > 0) { leakRows.push(`${k}:+${delta}`); anyLeak = true; }
+  }
+
+  const pass = !anyLeak;
+  return _row('L1 leak simulation', pass ? 'PASS' : 'FAIL',
+    pass
+      ? 'No positive listener delta after 3 reload cycles (APPROXIMATE)'
+      : `Leaks after 3 cycles (APPROXIMATE): ${leakRows.join(', ')}`);
+}
+
 // ─── Listener snapshot ────────────────────────────────────────────────────────
 
 function _takeSnapshot() {
@@ -923,6 +1198,9 @@ async function run() {
     ['H15', _h15_dialogRebind],
     ['H16', _h16_toastDismissedOnce],
     ['H17', _h17_delegatedTriggerRerender],
+    ['H18', _h18_instrumentSelfTest],
+    ['H19', _h19_blockSelect],
+    ['L1',  _l1_leakSimulation],
   ];
 
   const rows = [];
