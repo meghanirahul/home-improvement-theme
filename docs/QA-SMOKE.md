@@ -126,7 +126,7 @@ Evidence: manual console inspection on dev store (http://127.0.0.1:9292, theme-d
   console.log(fail === 0
     ? `BATCH 2b: ALL ${pass} CHECKS PASS`
     : `BATCH 2b: ${pass} PASS / ${fail} FAIL`);
-}).catch(console.error);
+})().catch(console.error);
 ```
 
 ### Known 2b gaps (carry to Batch 2d harness)
