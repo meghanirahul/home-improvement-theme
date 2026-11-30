@@ -303,6 +303,17 @@
 
   </div>{%- comment -%}end #harness-components{%- endcomment -%}
 
+  {%- comment -%}── Design-mode probe ────────────────────────────────────────{%- endcomment -%}
+  {%- comment -%}
+    A3: Lives OUTSIDE #harness-components so section-reload (L1 innerHTML swap) does not wipe it.
+    dev--instrument.js re-binds and rewrites it from IronwoodProbeLog on shopify:section:load.
+    REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
+  {%- endcomment -%}
+  <section class="harness-section" id="h-design-mode-probe">
+    <h2>Design-mode Probe <small>(REMOVE-BEFORE-RELEASE)</small></h2>
+    <pre id="design-mode-probe" aria-live="polite" style="max-height:300px;overflow:auto;background:#111;color:#ff0;padding:1rem;font-size:0.75rem;white-space:pre-wrap;">(probe log appears here — only populated inside the Theme Editor)</pre>
+  </section>
+
   {%- comment -%}── Event log ───────────────────────────────────────────────{%- endcomment -%}
   <section class="harness-section" id="h-events">
     <h2>Event Log</h2>

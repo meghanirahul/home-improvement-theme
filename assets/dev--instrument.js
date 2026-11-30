@@ -128,3 +128,87 @@
 
   console.info('[IronwoodInstrument] Listener-leak proxy installed (per-key tracking, signal-abort decrement).');
 }());
+
+/* ── Design-mode probe (A3: 11.1) ──────────────────────────────────────────── */
+/* REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
+ *
+ * Capture-phase listeners via NATIVE addEventListener (uncounted, so L1 is unaffected).
+ * Log lives in window.IronwoodProbeLog (array — survives section reloads).
+ * The renderer re-binds <pre id="design-mode-probe"> and rewrites it from the log on
+ * shopify:section:load, so a section reload does not wipe it.
+ * Guard: double-install safe (guarded by _probeInstalled flag on window).
+ */
+(function () {
+  'use strict';
+
+  if (window._ironwoodProbeInstalled) return;
+  window._ironwoodProbeInstalled = true;
+
+  // Log array — shared across reloads.
+  window.IronwoodProbeLog = window.IronwoodProbeLog || [];
+
+  var _nativeAdd = EventTarget.prototype.addEventListener.bind(document);
+
+  function _ts() {
+    return new Date().toISOString().slice(11, 23);
+  }
+
+  function _renderProbe() {
+    var pre = document.getElementById('design-mode-probe');
+    if (!pre) return;
+    var lines = window.IronwoodProbeLog.slice(-80).map(function (e) { return e.line; });
+    pre.textContent = lines.length ? lines.join('\n') : '(no probe events yet)';
+  }
+
+  function _record(line) {
+    window.IronwoodProbeLog.push({ ts: _ts(), line: line });
+    _renderProbe();
+  }
+
+  function _blockTag(target) {
+    if (!target) return 'null';
+    var tag = target.tagName ? target.tagName.toLowerCase() : '?';
+    var cls = target.className && typeof target.className === 'string' ? '.' + target.className.trim().split(/\s+/).join('.') : '';
+    var id = target.id ? '#' + target.id : '';
+    var attr = target.getAttribute ? (target.getAttribute('data-shopify-editor-block') || '') : '';
+    return tag + id + cls + (attr ? ' [data-shopify-editor-block=' + attr + ']' : '');
+  }
+
+  // Capture shopify:block:select/deselect from document
+  _nativeAdd.call(document, 'shopify:block:select', function (e) {
+    var mode = window.Shopify && window.Shopify.designMode ? 'designMode' : 'storefront';
+    var detail = e.detail ? JSON.stringify(e.detail) : 'null';
+    var target = _blockTag(e.target);
+    _record('[' + _ts() + '] ' + e.type + ' | mode:' + mode + ' | target:' + target + ' | detail:' + detail);
+  }, { capture: true });
+
+  _nativeAdd.call(document, 'shopify:block:deselect', function (e) {
+    var mode = window.Shopify && window.Shopify.designMode ? 'designMode' : 'storefront';
+    var detail = e.detail ? JSON.stringify(e.detail) : 'null';
+    var target = _blockTag(e.target);
+    _record('[' + _ts() + '] ' + e.type + ' | mode:' + mode + ' | target:' + target + ' | detail:' + detail);
+  }, { capture: true });
+
+  _nativeAdd.call(document, 'shopify:section:load', function (e) {
+    var sectionId = e.detail && e.detail.sectionId ? e.detail.sectionId : '?';
+    _record('[' + _ts() + '] ' + e.type + ' | sectionId:' + sectionId);
+    // Re-render probe pre after section load re-renders the DOM
+    requestAnimationFrame(function () { _renderProbe(); });
+  }, { capture: true });
+
+  _nativeAdd.call(document, 'shopify:section:unload', function (e) {
+    var sectionId = e.detail && e.detail.sectionId ? e.detail.sectionId : '?';
+    _record('[' + _ts() + '] ' + e.type + ' | sectionId:' + sectionId);
+  }, { capture: true });
+
+  _nativeAdd.call(document, 'shopify:section:reorder', function (e) {
+    _record('[' + _ts() + '] ' + e.type);
+  }, { capture: true });
+
+  // Also do an initial render if page already has the pre
+  document.addEventListener('DOMContentLoaded', _renderProbe, { once: true });
+  // If DOM already loaded (classic script may run after)
+  if (document.readyState !== 'loading') _renderProbe();
+
+  console.info('[IronwoodInstrument] Design-mode probe installed (IronwoodProbeLog, uncounted).');
+}());
