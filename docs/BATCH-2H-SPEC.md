@@ -82,3 +82,34 @@ Update docs/qa-evidence/VERIFICATION-LEDGER.md: rows PASSED in gate-attempt-4 = 
 ## FINAL
 
 node --test "tests/node/*.test.mjs" (per-file counts; baseline 101 + new) + shopify theme check once. Status: Phase 2 gate attempt 4 = FAIL (H6, editor block select); fixes CODE_WRITTEN, UNVERIFIED; do NOT tag phase2; NEXT TASK = owner hard-reloads + Run, clicks one accordion block and one tab block in the Theme Editor, pastes results box + design-mode-probe, then gate attempt 5.
+
+---
+
+## ADDENDUM 2H-A
+
+### A1 H6 (verdict stays "hypothesis" until the owner's probe)
+
+- 10.1 probe: also dump dialog computed {display, justify-content, align-items} and panel computed {margin-inline-start, margin-inline-end, align-self, position, translate}, plus the matched-selector list. Print the full object into the results box and IronwoodHarness.lastProbe.
+- 10.2 fix must NOT depend on specificity ties, source order or CSS nesting:
+  * Flatten the drawer per-side rules to flat selectors `ironwood-drawer[data-side="end"] dialog[open]` (and start/bottom), so specificity >= the `ironwood-dialog dialog[open]` rule regardless of load order. Add a CSS comment naming the reason.
+  * Do not rely on justify-content alone. Panel: end -> `margin-inline-start:auto; margin-inline-end:0`; start -> mirror; bottom -> `margin-block-start:auto`. Reset any `margin:auto` inherited from the dialog panel rules (auto margins override justify-content).
+  * Keep the dialog full-width flex container (UA dialog overflow:auto would scroll if the dialog shrank to the panel) and keep the translate slide. Do not touch the H6 thresholds.
+- If the owner's next probe still shows a centred panel: STOP. Do not edit CSS again without probe values.
+
+### A2 Block select (first broken link = Liquid)
+
+- 11.2: in sections/dev-harness.liquid render the first (single-open) accordion items and the horizontal-tabs tabs + panels from `section.blocks` (type item; title/body). If there are no blocks, render nothing for those groups (no fake content). Output `{{ block.shopify_attributes }}` on the accordion `<details>` and on the tab PANEL element only; the tab button gets none (one element per block carries it). The multi-open accordion and vertical/manual tabs may stay static; report that they do.
+- Real event contract: `shopify:block:select` bubbles from the element carrying shopify_attributes; detail {blockId, sectionId, load}. Components use e.target (accordion: closest details; tabs: closest panel -> index). Do not require detail.
+- Select-before-upgrade / detail.load: on init, if a descendant carries `data-block-selected` (set by core--editor.js), apply it (accordion opens that item; tabs activate that panel). Check that the bridge sets the attribute on load:true selects and removes it on deselect; fix only if not. Accordion deselect restores prior state; tabs have no deselect.
+
+### A3 11.1 probe persistence
+
+The probe log lives in window.IronwoodProbeLog (array). The classic script is double-install-guarded, but the renderer re-binds `<pre id="design-mode-probe">` and rewrites it from the log on shopify:section:load, so a section reload does not wipe it. Place the pre OUTSIDE #harness-components. Use native addEventListener for the probe (uncounted).
+
+### A4 11.3 H19
+
+Dispatch the RAW bubbling `shopify:block:select` with detail {blockId, sectionId, load:false}, then again with load:true, from the Liquid-rendered element. The fixture adds `data-shopify-editor-block` JSON {"id","type"} itself (design-mode attributes do not render on the storefront). Assert accordion open + sibling closed + deselect restore, and tab activation. Add H19c: an accordion fixture whose descendant has data-block-selected before upgrade ends up open after upgrade.
+
+### A5 Status correction
+
+Record in IMPLEMENTATION-STATUS that the 2d requirement "blocks feed accordion/tabs with shopify_attributes" was claimed DONE but not implemented, and that H19 was HARNESS-WEAK. Docs ASCII only; edit with str_replace/create_file.
