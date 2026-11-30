@@ -43,34 +43,31 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 17 - Batch 2h / Gate Attempt 5 Fixes -- CODE_WRITTEN (2026-11-30)**
+**Session 18 - Batch 2i / Gate Attempt 6 Fixes -- CODE_WRITTEN (2026-11-30)**
 
-Gate attempt 4 = FAIL (H6 CSS specificity; real-editor block select). Spec: docs/BATCH-2H-SPEC.md.
-All code/doc fixes committed. Gate attempt 5 = BLOCKED on owner browser run.
+Gate attempt 5 = FAIL: horizontal tabs used block.type=='item' (same as accordion; real editor
+could not fire tab-specific events). 2i fixes: firstSelectedIndex helper, tabs init-apply,
+block-driven tab blocks (type 'tab'), contract-attrs vacuous-pass guard.
+Gate attempt 5 evidence: docs/qa-evidence/gate-attempt-5.md. 2i spec: docs/BATCH-2I-SPEC.md.
 
 | Fix | Commit | Status |
 |-----|--------|--------|
-| TODO-0 gate-attempt-4 owner evidence | 7dc21a8 | DONE |
-| BATCH-2H-SPEC.md created | 6077b45 | DONE |
-| 10.0 H6 static diagnosis | (this doc) | DONE |
-| 11.0 block-select static diagnosis | (this doc) | DONE |
-| 10.1 H6 runtime probe | b575287 | DONE |
-| 10.2 H6 CSS fix (specificity) | 2c39404 | DONE |
-| 10.3 contract-attrs.test.mjs | 0c16db7 | DONE |
-| 11.1 design-mode probe | 3b30784 | DONE |
-| 11.2 shopify_attributes in harness Liquid | fd55549 | DONE |
-| 11.3 H19 rewrite (HARNESS-WEAK) | 0c16db7 | DONE |
-| 12a H10 toast cleanup in finally | 0c16db7 | DONE |
-| 12b H14 SKIP reason | 0c16db7 | DONE |
-| 13 LEDGER + STATUS | this commit | DONE |
+| 2i.1 gate-attempt-5.md | 58a5862 | DONE |
+| 2i.2 firstSelectedIndex + tests | cb83087 | DONE |
+| 2i.3 tabs init-apply via firstSelectedIndex | 96a5321 | DONE |
+| 2i.4 dev-harness block-driven tabs (type tab) + template | 0805f79 | DONE |
+| 2i.5 contract-attrs vacuous-pass guard | bccd235 | DONE |
+| 2i.6 LEDGER + STATUS | this commit | DONE |
 
-**BLOCKED -- Gate attempt 5 requires owner to:**
+Node tests: 109/109 PASS. Theme check: 62 files, 0 offenses.
+
+**NEXT TASK: Gate attempt 6 -- owner browser run required:**
 1. Hard-reload harness page in Theme Editor preview (dev store theme-dev-frptbhox).
 2. Run `IronwoodHarness.run()` in F12 console -- paste results box output here.
-3. Click one accordion block + one tab block in Theme Editor -- paste `IronwoodProbeLog` / D1 output.
+3. Click one of the new tab blocks (tab-1/tab-2/tab-3) in Theme Editor -- paste IronwoodProbeLog output.
 4. Run `IronwoodHarness.compare()` -- confirm listenerOk=true.
+5. Click one accordion block -- confirm it still fires (accordion blocks unchanged).
 
-Node tests: 103/103 PASS. Theme check: 62 files, 0 offenses.
 
 ## Phase 2 Sub-Batch Plan
 

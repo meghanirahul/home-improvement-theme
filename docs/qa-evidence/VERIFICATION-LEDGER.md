@@ -9,10 +9,12 @@ git diff --name-only <verified-at-hash>..HEAD -- <its source files>
 ```
 is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
-**Current HEAD:** 0c16db7  
-**Gate-3 baseline hash:** 2132b9e  
-**Gate-4 fail hash:** 7dc21a8  
+**Current HEAD:** bccd235
+**Gate-3 baseline hash:** 2132b9e
+**Gate-4 fail hash:** 7dc21a8
+**Gate-5 fail hash:** 58a5862 (tab real-editor path missing; schema-bug fixed in 2i.4)
 **Batch-2H fixes:** 2c39404 (10.2 drawer CSS), fd55549 (11.2 harness blocks), 3b30784 (11.1 probe), 0c16db7 (10.3+11.3+12)
+**Batch-2I fixes:** cb83087 (2i.2 firstSelectedIndex), 96a5321 (2i.3 tabs init-apply), 0805f79 (2i.4 harness tab blocks), bccd235 (2i.5 contract-attrs vacuous guard)
 
 ---
 
@@ -26,7 +28,7 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 | H3 | Remove open dialog releases scroll-lock | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H4 | Non-dismissable dialog ignores Esc/backdrop | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H5 | Backdrop click closes; non-dismissable keeps open | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
-| H6 | Drawer side=end: LTR panel right half, RTL panel left half | assets/component--drawer.js, assets/component--drawer.css, assets/core--base-element.js | 2132b9e (FAIL) → 2c39404 (fix: flat selectors + margin-inline) | STALE — needs re-run at gate-5. Fix committed 2c39404. |
+| H6 | Drawer side=end: LTR panel right half, RTL panel left half | assets/component--drawer.js, assets/component--drawer.css, assets/core--base-element.js | 2c39404 (fix applied) | PASS — owner-verified manual at gate-5 (LTR left=1479, RTL right=441, vw=1920). verified-hash=58a5862. STALE check: component--drawer.css unchanged since 2i batch. |
 | H7 | Accordion single-open: opening B closes A | assets/component--accordion.js, assets/core--ui-logic.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H8 | Tab keyboard: ArrowRight/Left/End/Home (H-auto LTR+RTL); ArrowDown/Up/Enter/disabled-skip (V-manual) | assets/component--tabs.js, assets/core--ui-logic.js, assets/core--base-element.js, assets/dev--harness.js | 2132b9e (PASS-incomplete) → 824029b (CODE_WRITTEN) | STALE — harness rewritten (9.1b), base-element changed. Needs re-run. |
 | H9 | Quantity: max-disable, clamp, restore | assets/component--quantity-selector.js, assets/core--ui-logic.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
@@ -39,7 +41,7 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 | H16 | Toast dismissed-once: TOAST_DISMISSED fires exactly 1× per toast | assets/component--toast.js, assets/core--events.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H17 | Delegated trigger re-render: trigger added after section re-render opens dialog | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H18 | Instrument self-test: signal-counted, abort-decremented, manual-counted, removeEventListener-decremented | assets/dev--instrument.js, assets/dev--harness.js | 2132b9e (NOT PROVIDED) → 824029b (CODE_WRITTEN) | STALE — harness added H18 to run() (9.1a). Needs re-run. |
-| H19 | Block select/deselect: accordion opens item; tab activates panel; deselect restores; H19c pre-upgrade | assets/component--accordion.js, assets/component--tabs.js, assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | NEW → 0c16db7 (H19 rewritten: proper detail + H19c) | STALE — new row, never run against live editor. Needs re-run at gate-5. |
+| H19 | Block select/deselect: accordion opens item; tab activates panel; deselect restores; H19c pre-upgrade | assets/component--accordion.js, assets/component--tabs.js, assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | 0c16db7 (H19 rewritten) | PASS (synthetic) — owner-verified at gate-5 (20 PASS, 1 SKIP). verified-hash=58a5862. D1 real-editor tab path PARTIAL pending gate-6 (2i.4 adds tab blocks). |
 | L1 | Leak simulation: 3× section-reload, zero per-key delta (APPROXIMATE) | assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | NEW → 824029b (CODE_WRITTEN) | STALE — new row, never run. Needs re-run. |
 
 ---
@@ -56,7 +58,7 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
 | Row | Proves | Source files | Verified at | Status |
 |-----|--------|--------------|-------------|--------|
-| D1 | Real-editor block click: shopify:block:select fires; accordion opens; horizontal tabs activate; IronwoodProbeLog shows event | assets/dev--instrument.js, assets/component--accordion.js, assets/component--tabs.js, sections/dev-harness.liquid | NEW → 3b30784 (probe added) | UNVERIFIED — requires owner to click accordion block + tab block in Theme Editor and paste IronwoodProbeLog output. Gate-5 requirement. |
+| D1 | Real-editor block click: shopify:block:select fires; accordion opens; horizontal tabs activate; IronwoodProbeLog shows event | assets/dev--instrument.js, assets/component--accordion.js, assets/component--tabs.js, sections/dev-harness.liquid | 3b30784 (probe added) | PARTIAL — accordion events seen at gate-5 (block-1, block-2: detail {sectionId,blockId,load:false}); tab real-editor path missing (schema-bug; fixed in 2i.4 at 0805f79). Re-run required at gate-6 to verify tab block events. |
 
 ---
 
@@ -112,19 +114,19 @@ git diff --name-only 2132b9e..HEAD -- assets/dev--harness.js assets/dev--instrum
 
 ---
 
-## Gate 5 Re-Run List
+## Gate 6 Re-Run List
 
-Owner must re-run after hard-reload on the harness page (batch-2H fixes applied):
+Batch 2i fixes applied (cb83087–bccd235). Owner must re-run after hard-reload on the harness page:
 
 | Priority | Item | Why |
 |----------|------|-----|
-| 1 | `IronwoodHarness.run()` → all rows H0–L1 | H6 CSS fixed (2c39404); H10 finally added; H19 rewritten (detail + H19c); all rows still stale via base-element |
-| 2 | `IronwoodHarness.compare()` | Listener counts — confirm listenerOk=true after 9.2b fix |
-| 3 | Manual: M-DrawerRTL | drawer.css changed (2c39404) — confirm side=start/end in RTL correct |
-| 4 | Manual: M-ReducedMotion | drawer.css changed — reduced-motion still applies to drawer transitions; deferred to Phase 10/11 acceptable if noted |
-| 5 | Manual: M-Zoom | drawer.css changed — confirm no overflow at 320px/200%; deferred to Phase 10/11 acceptable |
-| 6 | D1: Real-editor block click | Click one accordion block + one tab block in Theme Editor; paste IronwoodProbeLog output |
+| 1 | `IronwoodHarness.run()` → all rows H0–L1 | All rows stale via base-element; H19 synthetic PASS at gate-5 but harness tab blocks added in 2i.4 |
+| 2 | `IronwoodHarness.compare()` | Listener counts — confirm listenerOk=true |
+| 3 | Manual: D1 tab block click | Click one of the new tab blocks (tab-1/tab-2/tab-3) in Theme Editor; paste IronwoodProbeLog output; expect shopify:block:select on tab panel |
+| 4 | Manual: M-DrawerRTL | drawer.css unchanged since gate-5 PASS; re-run only if baseline stale |
+| 5 | Manual: M-ReducedMotion | Deferred to Phase 10/11 acceptable if noted |
+| 6 | Manual: M-Zoom | Deferred to Phase 10/11 acceptable |
 
-**Gate-5 pass criteria:** All `run()` rows PASS or SKIP (with documented reason); `compare()` listenerOk=true; D1 probe shows accordion open + horizontal tab activation; node tests 103/103; theme check 0 offenses; git clean. M-ReducedMotion and M-Zoom may be deferred to Phase 10/11 (listed in IMPLEMENTATION-STATUS Phase 10 checklist).
+**Gate-6 pass criteria:** All `run()` rows PASS or SKIP; `compare()` listenerOk=true; D1 tab block event seen; node tests 109+/109+; theme check 0 offenses; git clean.
 
-**Rows NOT requiring re-run:** H14 (SKIP accepted; covered by node core-privacy.test.mjs), 2a (unchanged), 2b (unchanged), M-NoJS (no code change).
+**Rows NOT requiring re-run:** H14 (SKIP accepted), 2a (unchanged), 2b (unchanged), M-NoJS (no code change).
