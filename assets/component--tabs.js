@@ -35,6 +35,7 @@
  */
 
 import { BaseElement, registerElement } from './core--base-element.js';
+import { firstSelectedIndex } from './core--ui-logic.js';
 
 /**
  * Pure helper — returns next roving tab index.
@@ -155,7 +156,9 @@ class IronwoodTabs extends BaseElement {
     // A2: select-before-upgrade — if a panel already has data-block-selected
     // (set by core--editor.js on load:true events before this component upgraded),
     // activate that panel now so the editor selection is reflected after upgrade.
-    const preSelectedIdx = this._panelEls.findIndex((p) => p?.hasAttribute('data-block-selected'));
+    const preSelectedIdx = firstSelectedIndex(
+      this._panelEls.map((p) => p?.hasAttribute('data-block-selected') ?? false)
+    );
     if (preSelectedIdx >= 0) {
       this._applyActive(preSelectedIdx, false);
     }
