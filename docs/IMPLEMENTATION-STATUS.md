@@ -18,7 +18,7 @@
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
-| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batches 2a-2d CODE_WRITTEN; 2b FUNCTIONALLY_VERIFIED; Batch 2h gate-5 fixes CODE_WRITTEN; BLOCKED on owner browser gate-5 run |
+| 2 | JS Engine & Reusable Components | CODE_WRITTEN / UNVERIFIED | 2a INTEGRATED; 2b FUNCTIONALLY_VERIFIED; 2c CODE_WRITTEN; 2d CODE_WRITTEN; 2e CODE_WRITTEN; 2f CODE_WRITTEN; 2g CODE_WRITTEN; 2h (gate-5 fixes) CODE_WRITTEN. Gate attempt 4 = FAIL (H6 + block-select). Gate attempt 5 = BLOCKED pending owner browser run (H0-L1 + D1 probe). |
 | 3 | Global Shell & Navigation | NOT_STARTED | ? |
 | 4 | Commerce Engine | NOT_STARTED | ? |
 | 5 | Product Discovery | NOT_STARTED | ? |
