@@ -122,6 +122,22 @@ function appearsInDocs(attr) {
   return docsText.includes(attr);
 }
 
+// ── Per-file minimum-matches allowlist ────────────────────────────────────────
+//
+// Files explicitly permitted to have zero public (non-allowlisted) data-*
+// reads.  Every other component file must read at least one public attribute
+// to prevent a vacuous pass where extractJsAttrs silently returns an empty set.
+//
+// component--loading-indicator.js: controlled entirely via CSS class / upgraded
+//   marker; no public data-* API by design.
+// component--toast.js: entries driven by JS-only queue; no public data-* input;
+//   toast internal attrs (data-toast-id/dismiss/type) are in ALLOWLIST.
+//
+const ZERO_READ_ALLOWLIST = new Set([
+  'assets/component--loading-indicator.js',
+  'assets/component--toast.js',
+]);
+
 // ── Tests ─────────────────────────────────────────────────────────────────────
 
 test('JS component attrs appear in WEB-COMPONENTS.md or allowlist', () => {
@@ -173,5 +189,29 @@ test('CSS component [data-*] selectors appear in matching JS or docs or allowlis
     mismatches,
     [],
     `CSS attribute contract mismatches:\n${mismatches.join('\n')}`
+  );
+});
+
+
+test('each JS component file reads at least one public data-* attr (vacuous-pass guard)', () => {
+  const jsFiles = componentJsFiles();
+  const zeros = [];
+
+  for (const relPath of jsFiles) {
+    if (ZERO_READ_ALLOWLIST.has(relPath)) continue;
+    const src = readFile(relPath);
+    const attrs = extractJsAttrs(src);
+    const publicAttrs = [...attrs].filter((a) => !isAllowlisted(a));
+    if (publicAttrs.length === 0) {
+      zeros.push(
+        `${relPath}: 0 public data-* reads found; add to ZERO_READ_ALLOWLIST if intentional`
+      );
+    }
+  }
+
+  assert.deepEqual(
+    zeros,
+    [],
+    `Component files with zero public attr reads (vacuous-pass risk):\n${zeros.join('\n')}`
   );
 });
