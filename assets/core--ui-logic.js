@@ -9,6 +9,7 @@
  *
  * Batch 2d additions: clampQuantity, stepQuantity, createToastQueue,
  * createOwnerCounter.
+ * Batch 2i additions: firstSelectedIndex.
  *
  * @module core--ui-logic
  */
@@ -239,4 +240,20 @@ export function createOwnerCounter() {
       return owners.size;
     },
   };
+}
+
+// ─── Block-select helpers ─────────────────────────────────────────────────────
+
+/**
+ * Returns the index of the first truthy value in `flags`.
+ *
+ * Used to locate which tab panel carries data-block-selected on component init.
+ *
+ * @param {boolean[]} flags - Array of boolean-ish values, one per item.
+ * @returns {number} Index of the first truthy entry, or -1 if none / empty / not an array.
+ */
+export function firstSelectedIndex(flags) {
+  if (!Array.isArray(flags) || flags.length === 0) return -1;
+  const idx = flags.findIndex(Boolean);
+  return idx; // findIndex returns -1 if not found
 }
