@@ -284,6 +284,33 @@ async function _h5_backdropClick() {
   return _row('H5 backdrop click', 'FAIL', `backdrop click did not close dialog`);
 }
 
+/**
+ * A1: Collect matched CSS selectors from same-origin stylesheets for the given elements.
+ * Returns array of {selector, sheet} strings that match dialog or panel.
+ */
+function _matchedSelectors(...elements) {
+  const matched = [];
+  try {
+    for (const sheet of Array.from(document.styleSheets)) {
+      let rules;
+      try { rules = sheet.cssRules || sheet.rules; } catch (_) { continue; }
+      if (!rules) continue;
+      for (const rule of Array.from(rules)) {
+        if (rule.type !== 1) continue; // CSSStyleRule only
+        for (const el of elements) {
+          if (!el) continue;
+          try {
+            if (el.matches(rule.selectorText)) {
+              matched.push({ selector: rule.selectorText, matches: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') });
+            }
+          } catch (_) { /* skip complex selectors that throw */ }
+        }
+      }
+    }
+  } catch (_) { /* cross-origin sheets */ }
+  return matched;
+}
+
 async function _h6_drawerSideEnd() {
   const drawerEl = document.getElementById('drawer-end');
   if (!drawerEl) return _row('H6 drawer side=end', 'SKIP', 'drawer-end not found');
@@ -323,13 +350,34 @@ async function _h6_drawerSideEnd() {
     }
     const ltrRect = panel.getBoundingClientRect();
     const ltrVw = window.innerWidth;
-    const ltrDlgOpen = drawerEl.querySelector('dialog')?.open;
+    const ltrDialog = drawerEl.querySelector('dialog');
+    const ltrDlgOpen = ltrDialog?.open;
     const ltrTransform = getComputedStyle(panel).transform;
+    // A1: extra computed props for diagnosis
+    const ltrDlgCs = ltrDialog ? getComputedStyle(ltrDialog) : null;
+    const ltrPanelCs = getComputedStyle(panel);
+    const ltrDialogExtra = ltrDlgCs ? {
+      display: ltrDlgCs.display,
+      justifyContent: ltrDlgCs.justifyContent,
+      alignItems: ltrDlgCs.alignItems,
+    } : null;
+    const ltrPanelExtra = {
+      marginInlineStart: ltrPanelCs.marginInlineStart,
+      marginInlineEnd:   ltrPanelCs.marginInlineEnd,
+      alignSelf:         ltrPanelCs.alignSelf,
+      position:          ltrPanelCs.position,
+      translate:         ltrPanelCs.translate,
+    };
+    // A1: matched-selector list from same-origin stylesheets
+    const ltrMatchedSelectors = _matchedSelectors(ltrDialog, panel);
     ltrResult = {
       dir: 'ltr', 'data-state': drawerEl.dataset.state,
       'dialog.open': ltrDlgOpen, left: Math.round(ltrRect.left),
       right: Math.round(ltrRect.right), vw: ltrVw,
       'computed transform': ltrTransform.slice(0, 40),
+      dialogComputed: ltrDialogExtra,
+      panelComputed: ltrPanelExtra,
+      matchedSelectors: ltrMatchedSelectors,
     };
     // LTR side=end: panel left edge >= vw/2 - 1
     const ltrPass = ltrRect.left >= ltrVw / 2 - 1;
@@ -345,21 +393,49 @@ async function _h6_drawerSideEnd() {
     }
     const rtlRect = panel.getBoundingClientRect();
     const rtlVw = window.innerWidth;
-    const rtlDlgOpen = drawerEl.querySelector('dialog')?.open;
+    const rtlDlgOpen = ltrDialog?.open;
     const rtlTransform = getComputedStyle(panel).transform;
+    // A1: extra computed props for RTL
+    const rtlDlgCs = ltrDialog ? getComputedStyle(ltrDialog) : null;
+    const rtlPanelCs = getComputedStyle(panel);
+    const rtlDialogExtra = rtlDlgCs ? {
+      display: rtlDlgCs.display,
+      justifyContent: rtlDlgCs.justifyContent,
+      alignItems: rtlDlgCs.alignItems,
+    } : null;
+    const rtlPanelExtra = {
+      marginInlineStart: rtlPanelCs.marginInlineStart,
+      marginInlineEnd:   rtlPanelCs.marginInlineEnd,
+      alignSelf:         rtlPanelCs.alignSelf,
+      position:          rtlPanelCs.position,
+      translate:         rtlPanelCs.translate,
+    };
+    const rtlMatchedSelectors = _matchedSelectors(ltrDialog, panel);
     rtlResult = {
       dir: 'rtl', 'data-state': drawerEl.dataset.state,
       'dialog.open': rtlDlgOpen, left: Math.round(rtlRect.left),
       right: Math.round(rtlRect.right), vw: rtlVw,
       'computed transform': rtlTransform.slice(0, 40),
+      dialogComputed: rtlDialogExtra,
+      panelComputed: rtlPanelExtra,
+      matchedSelectors: rtlMatchedSelectors,
     };
     // RTL side=end: panel right edge <= vw/2 + 1
     const rtlPass = rtlRect.right <= rtlVw / 2 + 1;
     if (closeBtn) closeBtn.click(); else drawerEl.close?.();
     await _sleep(450);
 
+    const probeData = { ltr: ltrResult, rtl: rtlResult };
     console.info('[H6] ltr detail:', ltrResult);
     console.info('[H6] rtl detail:', rtlResult);
+    // A1: store full probe object for owner inspection
+    IronwoodHarness.lastProbe = probeData;
+    // Also print to results box supplementally
+    const resultsEl = document.getElementById('harness-results');
+    if (resultsEl) {
+      resultsEl.textContent = (resultsEl.textContent || '') +
+        '\n--- H6 lastProbe ---\n' + JSON.stringify(probeData, null, 2);
+    }
     const pass = ltrPass && rtlPass;
     return _row('H6 drawer side=end', pass ? 'PASS' : 'FAIL',
       `LTR left=${ltrResult.left} vw=${ltrResult.vw} (need >=${Math.round(ltrResult.vw/2-1)}): ${ltrPass}` +
@@ -1364,6 +1440,7 @@ const IronwoodHarness = {
   snapshot: _takeSnapshot,
   compare:  _compareSnapshot,
   last:     null,
+  lastProbe: null, // A1: populated by H6 with dialog/panel computed properties + matched selectors
 };
 
 window.IronwoodHarness = IronwoodHarness;
