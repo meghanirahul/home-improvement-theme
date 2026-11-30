@@ -176,9 +176,10 @@
   {%- comment -%}
     Contract: class="tabs__list" (hidden, JS shows); buttons with data-tab-target="<panel-id>";
     panels with matching id and own heading (no-JS fallback). JS adds role/aria/tabindex.
-    Horizontal tabs are rendered from section.blocks (type item) so each panel carries
+    Horizontal tabs are rendered from section.blocks (type tab) so each panel carries
     {{ block.shopify_attributes }}. The tab BUTTON gets no shopify_attributes (one element
     per block carries it; shopify:block:select bubbles from the panel via e.target containment).
+    Accordion uses block.type == 'item'. Two separate loops, no shared blocks.
     Vertical/manual tabs stay static (no block mapping needed).
   {%- endcomment -%}
   <section class="harness-section" id="h-tabs">
@@ -187,18 +188,20 @@
     <ironwood-tabs id="tabs-h">
       <div class="tabs__list" hidden aria-label="Demo tabs">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'item' -%}
+          {%- if block.type == 'tab' -%}
             <button data-tab-target="tabs-h-panel-{{ block.id | escape }}">{{ block.settings.title | escape }}</button>
           {%- endif -%}
         {%- endfor -%}
       </div>
       {%- for block in section.blocks -%}
-        {%- if block.type == 'item' -%}
+        {%- if block.type == 'tab' -%}
           <div id="tabs-h-panel-{{ block.id | escape }}" class="tabs__panel" {{ block.shopify_attributes }}>
             <h3 class="tabs__panel-heading">{{ block.settings.title | escape }}</h3>
             <p>{{ block.settings.body | escape }}</p>
           </div>
         {%- endif -%}
+      {%- else -%}
+        {%- comment -%}No tab blocks: render nothing (no fake content){%- endcomment -%}
       {%- endfor -%}
     </ironwood-tabs>
     <h3>Vertical manual (static — no block mapping, stays hard-coded per spec)</h3>
@@ -398,6 +401,24 @@
           "id": "body",
           "label": "Body",
           "default": "Item body content."
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "name": "Harness Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tab Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Tab body content."
         }
       ]
     }
