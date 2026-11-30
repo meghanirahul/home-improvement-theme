@@ -152,6 +152,14 @@ class IronwoodTabs extends BaseElement {
     this._activeIdx = initialIdx >= 0 ? initialIdx : 0;
     this._applyActive(this._activeIdx, false); // no event on init
 
+    // A2: select-before-upgrade — if a panel already has data-block-selected
+    // (set by core--editor.js on load:true events before this component upgraded),
+    // activate that panel now so the editor selection is reflected after upgrade.
+    const preSelectedIdx = this._panelEls.findIndex((p) => p?.hasAttribute('data-block-selected'));
+    if (preSelectedIdx >= 0) {
+      this._applyActive(preSelectedIdx, false);
+    }
+
     // Keyboard + click
     this._tabEls.forEach((tab, i) => {
       this.on(tab, 'click', () => this._activate(i));

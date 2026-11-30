@@ -135,27 +135,27 @@
   {%- comment -%}── Accordion ────────────────────────────────────────────────{%- endcomment -%}
   {%- comment -%}
     Contract: data-single-open (presence attribute, no value) enables exclusive mode.
-    Initial state: at most one <details open> in a single-open group.
-    Static markup used here so order is deterministic regardless of Liquid block order.
+    Single-open group is rendered from section.blocks (type item) so each <details>
+    carries {{ block.shopify_attributes }} for real editor block-select events.
+    shopify:block:select bubbles from the <details>; component uses e.target.closest('details').
+    Multi-open group stays static (no block mapping needed; only single-open is editor-wired).
   {%- endcomment -%}
   <section class="harness-section" id="h-accordion">
     <h2>Accordion</h2>
-    <h3>Single-open</h3>
+    <h3>Single-open (from section.blocks)</h3>
     <ironwood-accordion data-single-open>
-      <details>
-        <summary>Item A</summary>
-        <div class="accordion__content">Content for item A.</div>
-      </details>
-      <details>
-        <summary>Item B</summary>
-        <div class="accordion__content">Content for item B.</div>
-      </details>
-      <details>
-        <summary>Item C</summary>
-        <div class="accordion__content">Content for item C.</div>
-      </details>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title | escape }}</summary>
+            <div class="accordion__content">{{ block.settings.body | escape }}</div>
+          </details>
+        {%- endif -%}
+      {%- else -%}
+        {%- comment -%}No blocks: render nothing (A2 — no fake content){%- endcomment -%}
+      {%- endfor -%}
     </ironwood-accordion>
-    <h3>Multi-open</h3>
+    <h3>Multi-open (static — no block mapping, stays hard-coded per spec)</h3>
     <ironwood-accordion>
       <details open>
         <summary>Multi A (starts open)</summary>
@@ -176,31 +176,32 @@
   {%- comment -%}
     Contract: class="tabs__list" (hidden, JS shows); buttons with data-tab-target="<panel-id>";
     panels with matching id and own heading (no-JS fallback). JS adds role/aria/tabindex.
-    Harness uses static markup so panel order always matches tab order.
+    Horizontal tabs are rendered from section.blocks (type item) so each panel carries
+    {{ block.shopify_attributes }}. The tab BUTTON gets no shopify_attributes (one element
+    per block carries it; shopify:block:select bubbles from the panel via e.target containment).
+    Vertical/manual tabs stay static (no block mapping needed).
   {%- endcomment -%}
   <section class="harness-section" id="h-tabs">
     <h2>Tabs</h2>
-    <h3>Horizontal auto (roving tabindex)</h3>
+    <h3>Horizontal auto (roving tabindex, from section.blocks)</h3>
     <ironwood-tabs id="tabs-h">
       <div class="tabs__list" hidden aria-label="Demo tabs">
-        <button data-tab-target="tabs-h-panel-one">One</button>
-        <button data-tab-target="tabs-h-panel-two">Two</button>
-        <button data-tab-target="tabs-h-panel-three">Three</button>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'item' -%}
+            <button data-tab-target="tabs-h-panel-{{ block.id | escape }}">{{ block.settings.title | escape }}</button>
+          {%- endif -%}
+        {%- endfor -%}
       </div>
-      <div id="tabs-h-panel-one" class="tabs__panel">
-        <h3 class="tabs__panel-heading">One</h3>
-        <p>Panel content: first</p>
-      </div>
-      <div id="tabs-h-panel-two" class="tabs__panel">
-        <h3 class="tabs__panel-heading">Two</h3>
-        <p>Panel content: second</p>
-      </div>
-      <div id="tabs-h-panel-three" class="tabs__panel">
-        <h3 class="tabs__panel-heading">Three</h3>
-        <p>Panel content: third</p>
-      </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' -%}
+          <div id="tabs-h-panel-{{ block.id | escape }}" class="tabs__panel" {{ block.shopify_attributes }}>
+            <h3 class="tabs__panel-heading">{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.body | escape }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
     </ironwood-tabs>
-    <h3>Vertical manual</h3>
+    <h3>Vertical manual (static — no block mapping, stays hard-coded per spec)</h3>
     <ironwood-tabs id="tabs-v" data-orientation="vertical" data-activation="manual">
       <div class="tabs__list" hidden aria-label="Vertical demo tabs">
         <button data-tab-target="tabs-v-panel-alpha">Alpha</button>

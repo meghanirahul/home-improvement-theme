@@ -51,6 +51,15 @@ class IronwoodAccordion extends BaseElement {
       this.on(details, 'toggle', () => this._onToggle(details, index));
     });
 
+    // A2: select-before-upgrade — if a details descendant already has data-block-selected
+    // (set by core--editor.js on load:true events before this component upgraded),
+    // open it now so the editor selection is reflected after upgrade.
+    const preSelected = this.querySelector('details[data-block-selected]');
+    if (preSelected) {
+      preSelected.__accordionWasOpen = preSelected.open;
+      preSelected.open = true;
+    }
+
     // Editor block select: open owning <details> if bridge provides blockId
     this.on(document, 'shopify:block:select', (e) => {
       const blockEl = e.target?.closest('details');
