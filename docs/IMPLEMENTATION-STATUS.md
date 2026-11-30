@@ -1,8 +1,8 @@
-﻿# IMPLEMENTATION STATUS
+# IMPLEMENTATION STATUS
 
 **Current Phase:** 2 ? IN_PROGRESS
-**Last Updated:** 2026-11-08
-**Last Commit:** phase2/batch-2a: JS engine core (complete)
+**Last Updated:** 2026-11-30
+**Last Commit:** fix(10.3+11.3+12): contract-attrs test; H19 rewrite; H10 finally; H14 SKIP reason (0c16db7)
 
 ---
 
@@ -18,7 +18,7 @@
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
-| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batch 2a CODE_WRITTEN+INTEGRATED ? console/editor QA pending (browser subagent) |
+| 2 | JS Engine & Reusable Components | IN_PROGRESS | Batches 2a-2d CODE_WRITTEN; 2b FUNCTIONALLY_VERIFIED; Batch 2h gate-5 fixes CODE_WRITTEN; BLOCKED on owner browser gate-5 run |
 | 3 | Global Shell & Navigation | NOT_STARTED | ? |
 | 4 | Commerce Engine | NOT_STARTED | ? |
 | 5 | Product Discovery | NOT_STARTED | ? |
@@ -43,10 +43,10 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 17 - Batch 2h / Gate Attempt 5 Fixes -- IN_PROGRESS (2026-11-29)**
+**Session 17 - Batch 2h / Gate Attempt 5 Fixes -- CODE_WRITTEN (2026-11-30)**
 
 Gate attempt 4 = FAIL (H6 CSS specificity; real-editor block select). Spec: docs/BATCH-2H-SPEC.md.
-NEXT TODO: 10.1 (H6 runtime probe commit).
+All code/doc fixes committed. Gate attempt 5 = BLOCKED on owner browser run.
 
 | Fix | Commit | Status |
 |-----|--------|--------|
@@ -54,15 +54,23 @@ NEXT TODO: 10.1 (H6 runtime probe commit).
 | BATCH-2H-SPEC.md created | 6077b45 | DONE |
 | 10.0 H6 static diagnosis | (this doc) | DONE |
 | 11.0 block-select static diagnosis | (this doc) | DONE |
-| 10.1 H6 runtime probe | pending | TODO |
-| 10.2 H6 CSS fix (specificity) | pending | TODO |
-| 10.3 contract-attrs.test.mjs | pending | TODO |
-| 11.1 design-mode probe | pending | TODO |
-| 11.2 shopify_attributes in harness Liquid | pending | TODO |
-| 11.3 H19 rewrite (HARNESS-WEAK) | pending | TODO |
-| 12a H10 toast cleanup in finally | pending | TODO |
-| 12b H14 SKIP reason | pending | TODO |
-| 13 LEDGER + STATUS | pending | TODO |---
+| 10.1 H6 runtime probe | b575287 | DONE |
+| 10.2 H6 CSS fix (specificity) | 2c39404 | DONE |
+| 10.3 contract-attrs.test.mjs | 0c16db7 | DONE |
+| 11.1 design-mode probe | 3b30784 | DONE |
+| 11.2 shopify_attributes in harness Liquid | fd55549 | DONE |
+| 11.3 H19 rewrite (HARNESS-WEAK) | 0c16db7 | DONE |
+| 12a H10 toast cleanup in finally | 0c16db7 | DONE |
+| 12b H14 SKIP reason | 0c16db7 | DONE |
+| 13 LEDGER + STATUS | this commit | DONE |
+
+**BLOCKED -- Gate attempt 5 requires owner to:**
+1. Hard-reload harness page in Theme Editor preview (dev store theme-dev-frptbhox).
+2. Run `IronwoodHarness.run()` in F12 console -- paste results box output here.
+3. Click one accordion block + one tab block in Theme Editor -- paste `IronwoodProbeLog` / D1 output.
+4. Run `IronwoodHarness.compare()` -- confirm listenerOk=true.
+
+Node tests: 103/103 PASS. Theme check: 62 files, 0 offenses.
 
 ## Phase 2 Sub-Batch Plan
 

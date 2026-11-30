@@ -9,8 +9,10 @@ git diff --name-only <verified-at-hash>..HEAD -- <its source files>
 ```
 is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
-**Current HEAD:** 824029b  
-**Gate-3 baseline hash:** 2132b9e
+**Current HEAD:** 0c16db7  
+**Gate-3 baseline hash:** 2132b9e  
+**Gate-4 fail hash:** 7dc21a8  
+**Batch-2H fixes:** 2c39404 (10.2 drawer CSS), fd55549 (11.2 harness blocks), 3b30784 (11.1 probe), 0c16db7 (10.3+11.3+12)
 
 ---
 
@@ -24,7 +26,7 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 | H3 | Remove open dialog releases scroll-lock | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H4 | Non-dismissable dialog ignores Esc/backdrop | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H5 | Backdrop click closes; non-dismissable keeps open | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
-| H6 | Drawer side=end: LTR panel right half, RTL panel left half | assets/component--drawer.js, assets/component--drawer.css, assets/core--base-element.js | 2132b9e (FAIL) → 824029b (CODE_WRITTEN) | STALE — drawer.css changed (9.2a), base-element changed (9.2b). Needs re-run. |
+| H6 | Drawer side=end: LTR panel right half, RTL panel left half | assets/component--drawer.js, assets/component--drawer.css, assets/core--base-element.js | 2132b9e (FAIL) → 2c39404 (fix: flat selectors + margin-inline) | STALE — needs re-run at gate-5. Fix committed 2c39404. |
 | H7 | Accordion single-open: opening B closes A | assets/component--accordion.js, assets/core--ui-logic.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H8 | Tab keyboard: ArrowRight/Left/End/Home (H-auto LTR+RTL); ArrowDown/Up/Enter/disabled-skip (V-manual) | assets/component--tabs.js, assets/core--ui-logic.js, assets/core--base-element.js, assets/dev--harness.js | 2132b9e (PASS-incomplete) → 824029b (CODE_WRITTEN) | STALE — harness rewritten (9.1b), base-element changed. Needs re-run. |
 | H9 | Quantity: max-disable, clamp, restore | assets/component--quantity-selector.js, assets/core--ui-logic.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
@@ -32,12 +34,12 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 | H11 | setBusy/clearBusy multi-owner counter | assets/core--utils.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H12 | Request: abort-stale, 404, HTML-200, timeout, non-JSON | assets/core--request.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H13 | Storage: namespaced read/write, corrupted-JSON recovery, fallback flag | assets/core--storage.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
-| H14 | Privacy: canPersist=false when API absent | assets/core--privacy.js | 2132b9e | NOT STALE — no source files changed. SKIP expected (no Customer Privacy API in preview). |
+| H14 | Privacy: canPersist=false when API absent | assets/core--privacy.js | 2132b9e | NOT STALE — no source files changed. SKIP accepted: privacy API absent in dev; mocked consent states covered by tests/node/core-privacy.test.mjs. |
 | H15 | Dialog rebind after detach+reappend | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H16 | Toast dismissed-once: TOAST_DISMISSED fires exactly 1× per toast | assets/component--toast.js, assets/core--events.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H17 | Delegated trigger re-render: trigger added after section re-render opens dialog | assets/component--dialog.js, assets/core--base-element.js | 2132b9e | STALE — core--base-element.js changed |
 | H18 | Instrument self-test: signal-counted, abort-decremented, manual-counted, removeEventListener-decremented | assets/dev--instrument.js, assets/dev--harness.js | 2132b9e (NOT PROVIDED) → 824029b (CODE_WRITTEN) | STALE — harness added H18 to run() (9.1a). Needs re-run. |
-| H19 | Block select/deselect: accordion opens item; tab activates panel; deselect restores | assets/component--accordion.js, assets/component--tabs.js, assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | NEW → 824029b (CODE_WRITTEN) | STALE — new row, never run. Needs re-run. |
+| H19 | Block select/deselect: accordion opens item; tab activates panel; deselect restores; H19c pre-upgrade | assets/component--accordion.js, assets/component--tabs.js, assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | NEW → 0c16db7 (H19 rewritten: proper detail + H19c) | STALE — new row, never run against live editor. Needs re-run at gate-5. |
 | L1 | Leak simulation: 3× section-reload, zero per-key delta (APPROXIMATE) | assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | NEW → 824029b (CODE_WRITTEN) | STALE — new row, never run. Needs re-run. |
 
 ---
@@ -47,6 +49,14 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 | Row | Proves | Source files | Verified at | Status |
 |-----|--------|--------------|-------------|--------|
 | compare() | No positive per-key listener delta after full run() | assets/dev--instrument.js, assets/core--base-element.js, assets/dev--harness.js | 2132b9e (FAIL: totalDelta=88) → 5d454ec (CODE_WRITTEN) | STALE — core--base-element.js changed (9.2b). Needs re-run. |
+
+---
+
+## Design-Mode Probe (Batch-2H addition)
+
+| Row | Proves | Source files | Verified at | Status |
+|-----|--------|--------------|-------------|--------|
+| D1 | Real-editor block click: shopify:block:select fires; accordion opens; horizontal tabs activate; IronwoodProbeLog shows event | assets/dev--instrument.js, assets/component--accordion.js, assets/component--tabs.js, sections/dev-harness.liquid | NEW → 3b30784 (probe added) | UNVERIFIED — requires owner to click accordion block + tab block in Theme Editor and paste IronwoodProbeLog output. Gate-5 requirement. |
 
 ---
 
@@ -102,17 +112,19 @@ git diff --name-only 2132b9e..HEAD -- assets/dev--harness.js assets/dev--instrum
 
 ---
 
-## Gate 4 Re-Run List (STALE and not auto-dropped)
+## Gate 5 Re-Run List
 
-Owner must re-run these after hard-reload on the harness page:
+Owner must re-run after hard-reload on the harness page (batch-2H fixes applied):
 
 | Priority | Item | Why |
 |----------|------|-----|
-| 1 | `IronwoodHarness.run()` → all rows H0–L1 | H8/H10/H18/H19/L1 rewritten; H6 component fix; all others stale via base-element |
-| 2 | `IronwoodHarness.compare()` | Listener counts reset by 9.2b fix; must confirm listenerOk=true |
-| 3 | Manual: M-DrawerRTL | drawer.css changed — must confirm side=start/end in RTL still correct |
-| 4 | Manual: M-ReducedMotion | drawer.css changed — reduced-motion still applies to drawer transitions |
-| 5 | Manual: M-Zoom | drawer.css changed — confirm no overflow at 320px/200% |
-| 6 | Real-editor block click | H19 covers synthetic dispatch; real Shopify editor click confirms full flow |
+| 1 | `IronwoodHarness.run()` → all rows H0–L1 | H6 CSS fixed (2c39404); H10 finally added; H19 rewritten (detail + H19c); all rows still stale via base-element |
+| 2 | `IronwoodHarness.compare()` | Listener counts — confirm listenerOk=true after 9.2b fix |
+| 3 | Manual: M-DrawerRTL | drawer.css changed (2c39404) — confirm side=start/end in RTL correct |
+| 4 | Manual: M-ReducedMotion | drawer.css changed — reduced-motion still applies to drawer transitions; deferred to Phase 10/11 acceptable if noted |
+| 5 | Manual: M-Zoom | drawer.css changed — confirm no overflow at 320px/200%; deferred to Phase 10/11 acceptable |
+| 6 | D1: Real-editor block click | Click one accordion block + one tab block in Theme Editor; paste IronwoodProbeLog output |
 
-**Rows NOT requiring re-run:** H14 (expected SKIP), 2a (unchanged), 2b (unchanged), M-NoJS (no code change). M-FocusTrap/M-Esc/M-FocusReturn/M-VertTabs/M-DisabledSkip are covered by H1–H8 respectively (now automated or base-element only change).
+**Gate-5 pass criteria:** All `run()` rows PASS or SKIP (with documented reason); `compare()` listenerOk=true; D1 probe shows accordion open + horizontal tab activation; node tests 103/103; theme check 0 offenses; git clean. M-ReducedMotion and M-Zoom may be deferred to Phase 10/11 (listed in IMPLEMENTATION-STATUS Phase 10 checklist).
+
+**Rows NOT requiring re-run:** H14 (SKIP accepted; covered by node core-privacy.test.mjs), 2a (unchanged), 2b (unchanged), M-NoJS (no code change).
