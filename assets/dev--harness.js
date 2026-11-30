@@ -1,4 +1,4 @@
-/* REMOVE-BEFORE-RELEASE */
+﻿/* REMOVE-BEFORE-RELEASE */
 /**
  * dev--harness.js — Ironwood Phase 2 dev test harness.
  *
@@ -646,39 +646,44 @@ async function _h10_toast() {
   _forceWipeToasts();
   await _waitZeroToasts(800);
 
-  // ── 2. Max-3 visible check ────────────────────────────────────────────────────
-  for (let i = 0; i < 5; i++) {
-    region.show({ message: `Toast ${i + 1}`, type: 'info', timeout: 60000 });
+  let maxOk = false, dedupeOk = false, shortGone = false, cleared = false, errorPersists = false;
+  let visibleCount = 0, afterMax = '', beforeErr = '', afterErr = '';
+
+  try {
+    // ── 2. Max-3 visible check ──────────────────────────────────────────────────
+    for (let i = 0; i < 5; i++) {
+      region.show({ message: `Toast ${i + 1}`, type: 'info', timeout: 60000 });
+    }
+    await _raf();
+    visibleCount = region.querySelectorAll('[data-toast-id]').length;
+    maxOk = visibleCount <= 3;
+    afterMax = _toastDetail();
+
+    // ── 3. Dedupe check ─────────────────────────────────────────────────────────
+    region.show({ key: 'dedup-k', message: 'First', type: 'info', timeout: 60000 });
+    region.show({ key: 'dedup-k', message: 'Second', type: 'info', timeout: 60000 });
+    await _raf();
+    const afterDedup = region.querySelectorAll('[data-toast-id]').length;
+    dedupeOk = afterDedup <= visibleCount + 1;
+
+    // ── 4. Short-timeout auto-dismiss ───────────────────────────────────────────
+    const shortId = region.show({ message: 'Short', type: 'info', timeout: 100 });
+    await _sleep(600);
+    shortGone = !region.querySelector(`[data-toast-id="${shortId}"]`);
+
+    // ── 5. Clear all; then add error toast (no timeout → persists) ─────────────
+    _forceWipeToasts();
+    cleared = await _waitZeroToasts(1200);
+    beforeErr = _toastDetail();
+
+    const errId = region.show({ message: 'Error persists', type: 'error' });
+    await _sleep(600);
+    errorPersists = !!region.querySelector(`[data-toast-id="${errId}"]`);
+    afterErr = _toastDetail();
+  } finally {
+    // Always dismiss all toasts so subsequent checks start clean
+    _forceWipeToasts();
   }
-  await _raf();
-  const visibleCount = region.querySelectorAll('[data-toast-id]').length;
-  const maxOk = visibleCount <= 3;
-  const afterMax = _toastDetail();
-
-  // ── 3. Dedupe check ───────────────────────────────────────────────────────────
-  region.show({ key: 'dedup-k', message: 'First', type: 'info', timeout: 60000 });
-  region.show({ key: 'dedup-k', message: 'Second', type: 'info', timeout: 60000 });
-  await _raf();
-  const afterDedup = region.querySelectorAll('[data-toast-id]').length;
-  const dedupeOk = afterDedup <= visibleCount + 1;
-
-  // ── 4. Short-timeout auto-dismiss ─────────────────────────────────────────────
-  const shortId = region.show({ message: 'Short', type: 'info', timeout: 100 });
-  await _sleep(600);
-  const shortGone = !region.querySelector(`[data-toast-id="${shortId}"]`);
-
-  // ── 5. Clear all; then add error toast (no timeout → persists) ───────────────
-  _forceWipeToasts();
-  const cleared = await _waitZeroToasts(1200);
-  const beforeErr = _toastDetail();
-
-  const errId = region.show({ message: 'Error persists', type: 'error' });
-  await _sleep(600);
-  const errorPersists = !!region.querySelector(`[data-toast-id="${errId}"]`);
-  const afterErr = _toastDetail();
-
-  // ── Cleanup ───────────────────────────────────────────────────────────────────
-  region.querySelector(`[data-toast-id="${errId}"] [data-toast-dismiss]`)?.click();
 
   const pass = maxOk && dedupeOk && shortGone && cleared && errorPersists;
   return _row('H10 toast', pass ? 'PASS' : 'FAIL',
@@ -804,7 +809,7 @@ async function _h13_storageFallback() {
 async function _h14_privacy() {
   // SKIP if the module caches availability at import time and there's no live API
   if (!privacyApiAvailable()) {
-    return _row('H14 privacy consent', 'SKIP', 'privacyApiAvailable() = false — Customer Privacy API not loaded');
+    return _row('H14 privacy consent', 'SKIP', 'privacy API absent in dev; mocked consent states covered by tests/node/core-privacy.test.mjs');
   }
 
   try {
@@ -976,78 +981,119 @@ async function _h18_instrumentSelfTest() {
 // ─── H19 — Editor block select / deselect ────────────────────────────────────
 
 /**
- * Simulates shopify:block:select / shopify:block:deselect as Shopify fires them:
- *   CustomEvent({ bubbles: true }) with e.target = element carrying
- *   data-shopify-editor-block JSON {"id","type"}.
+ * H19 — Simulates shopify:block:select / shopify:block:deselect as Shopify fires them:
+ *   CustomEvent({ bubbles: true, detail: { blockId, sectionId, load } })
+ *   dispatched from the element carrying data-shopify-editor-block JSON {"id","type"}.
  *
- * Accordion: target is a <details> inside ironwood-accordion → opens that item.
- * Tabs:      target is inside a .tabs__panel → activates matching tab.
- * Deselect:  restores previous state.
+ * Sub-checks:
+ *   H19a: block:select (load:false) on details[1] → opens; sibling details[0] stays closed.
+ *   H19b: block:select (load:true) also opens; block:deselect restores; tab block:select activates tab 1.
+ *   H19c: accordion whose descendant has data-block-selected before upgrade ends up open post-upgrade.
  *
- * The fixture adds data-shopify-editor-block to existing harness elements (design-mode
- * attributes are stripped at storefront render; harness adds them in JS only).
+ * The fixture adds data-shopify-editor-block in JS only (design-mode attrs stripped at render).
  */
 async function _h19_blockSelect() {
-  // ── Accordion fixture ─────────────────────────────────────────────────────────
+  const SECTION_ID = 'harness-section';
+
+  // ── H19a + H19b: Accordion select/deselect & tab activate ────────────────────
   const acc = document.querySelector('#h-accordion ironwood-accordion[data-single-open]');
   if (!acc) return _row('H19 block select', 'SKIP', 'single-open accordion not found');
 
   const details = Array.from(acc.querySelectorAll(':scope > details'));
   if (details.length < 2) return _row('H19 block select', 'SKIP', 'accordion: need ≥2 details');
 
-  // Ensure all items start closed
-  details.forEach((d) => { d.open = false; });
+  // Reset state
+  details.forEach((d) => { d.open = false; delete d.__accordionWasOpen; });
   await _raf();
 
-  // Attach data-shopify-editor-block to <details> items (harness-only; not in Liquid)
+  // Attach data-shopify-editor-block to <details> items
   details.forEach((d, i) => {
     d.setAttribute('data-shopify-editor-block', JSON.stringify({ id: `acc-block-${i}`, type: 'accordion-item' }));
   });
 
-  // Fire block:select targeting details[1]
-  const accSelectEvt = new CustomEvent('shopify:block:select', { bubbles: true, cancelable: false });
-  Object.defineProperty(accSelectEvt, 'target', { get: () => details[1] });
-  // Dispatch from details[1] so e.target is correct via native dispatch
-  details[1].dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true }));
+  // H19a: block:select with detail {blockId, sectionId, load:false} from details[1]
+  details[1].dispatchEvent(new CustomEvent('shopify:block:select', {
+    bubbles: true,
+    cancelable: false,
+    detail: { blockId: 'acc-block-1', sectionId: SECTION_ID, load: false },
+  }));
   await _raf();
   const accOpened = details[1].open;
+  const siblingClosed = !details[0].open; // single-open: sibling must stay closed
 
-  // Record wasOpen for deselect test
-  const prevWas = details[1].__accordionWasOpen;
-
-  // Fire block:deselect targeting details[1]
-  details[1].dispatchEvent(new CustomEvent('shopify:block:deselect', { bubbles: true }));
+  // H19a: block:select with load:true (simulating section re-render + select)
+  details[1].open = false;
+  details[1].dispatchEvent(new CustomEvent('shopify:block:select', {
+    bubbles: true,
+    cancelable: false,
+    detail: { blockId: 'acc-block-1', sectionId: SECTION_ID, load: true },
+  }));
   await _raf();
-  const accDeselected = !details[1].open; // should restore to closed (wasOpen was false)
+  const accOpenedOnLoad = details[1].open;
 
-  // ── Tabs fixture ──────────────────────────────────────────────────────────────
+  // H19b: block:deselect → restore prior state (was closed → should close)
+  details[1].dispatchEvent(new CustomEvent('shopify:block:deselect', {
+    bubbles: true,
+    cancelable: false,
+    detail: { blockId: 'acc-block-1', sectionId: SECTION_ID },
+  }));
+  await _raf();
+  const accDeselected = !details[1].open;
+
+  // ── H19b: Tabs fixture ────────────────────────────────────────────────────────
   const tabsH = document.getElementById('tabs-h');
   if (!tabsH) return _row('H19 block select', 'FAIL',
-    `tabs-h not found | accOpened:${accOpened} accDeselected:${accDeselected}`);
+    `tabs-h not found | accOpened:${accOpened} sibClosed:${siblingClosed} desel:${accDeselected}`);
 
   const panels = Array.from(tabsH.querySelectorAll('.tabs__panel'));
   if (panels.length < 2) return _row('H19 block select', 'FAIL', 'tabs-h: need ≥2 panels');
 
-  // Activate tab 0 first (reset)
+  // Reset to tab 0
   tabsH.querySelector('[role="tab"]')?.click();
   await _raf();
 
-  // Attach block attribute to a child of panel[1] (the target element)
+  // Attach block attribute to a child of panel[1]
   let tabBlockTarget = panels[1].querySelector('[data-shopify-editor-block]');
   if (!tabBlockTarget) {
     tabBlockTarget = panels[1].querySelector('p') || panels[1];
     tabBlockTarget.setAttribute('data-shopify-editor-block', JSON.stringify({ id: 'tab-block-1', type: 'tab-panel' }));
   }
 
-  // Dispatch block:select from tabBlockTarget — component checks e.target containment in panels
-  tabBlockTarget.dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true }));
+  // Dispatch block:select with proper detail from inside panel[1]
+  tabBlockTarget.dispatchEvent(new CustomEvent('shopify:block:select', {
+    bubbles: true,
+    cancelable: false,
+    detail: { blockId: 'tab-block-1', sectionId: SECTION_ID, load: false },
+  }));
   await _raf();
   const tabEls = Array.from(tabsH.querySelectorAll('[role="tab"]'));
   const tabActivated = tabEls[1]?.getAttribute('aria-selected') === 'true';
 
-  const pass = accOpened && accDeselected && tabActivated;
+  // ── H19c: data-block-selected before upgrade ────────────────────────────────
+  // Create a detached accordion with data-block-selected pre-set, upgrade it, verify open.
+  let h19cPass = false;
+  try {
+    const tmpSection = document.createElement('div');
+    tmpSection.innerHTML = `
+      <ironwood-accordion data-single-open>
+        <details><summary>Item A</summary><div>A</div></details>
+        <details data-block-selected><summary>Item B</summary><div>B</div></details>
+      </ironwood-accordion>`;
+    document.body.appendChild(tmpSection);
+    // Allow upgrade tick (custom elements upgrade synchronously on appendChild; 50ms for init)
+    await new Promise((r) => setTimeout(r, 50));
+    const tmpAcc = tmpSection.querySelector('ironwood-accordion');
+    const tmpDetails = Array.from(tmpAcc.querySelectorAll(':scope > details'));
+    h19cPass = tmpDetails[1]?.open === true && tmpDetails[0]?.open !== true;
+    tmpSection.remove();
+  } catch (_) {
+    h19cPass = false;
+  }
+
+  const pass = accOpened && accOpenedOnLoad && siblingClosed && accDeselected && tabActivated && h19cPass;
   return _row('H19 block select', pass ? 'PASS' : 'FAIL',
-    `accOpened:${accOpened} accDeselected:${accDeselected} tabActivated:${tabActivated}`);
+    `accOpened:${accOpened} accLoad:${accOpenedOnLoad} sibClosed:${siblingClosed} ` +
+    `desel:${accDeselected} tabActivated:${tabActivated} h19c:${h19cPass}`);
 }
 
 // ─── L1 — Leak simulation (section-reload cycle × 3) ─────────────────────────
