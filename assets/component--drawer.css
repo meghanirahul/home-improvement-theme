@@ -14,6 +14,14 @@
  * Motion: translate only. Instant when prefers-reduced-motion.
  * Logical properties throughout (RTL-safe).
  * No !important.
+ *
+ * A1 (2H-A): Per-side rules are FLAT selectors (not CSS nesting) so specificity
+ * is unambiguous regardless of stylesheet load order. Specificity of
+ * `ironwood-drawer[data-side="end"] dialog[open]` (0,2,1) beats
+ * `ironwood-dialog dialog[open]` (0,0,2) even if dialog.css loads after.
+ * Panel positioning uses margin-inline-start:auto (not justify-content alone)
+ * so that auto-margins drive placement even if justify-content is overridden
+ * by an ancestor rule.
  */
 
 /* ── Host ──────────────────────────────────────────────────────────────────── */
@@ -25,8 +33,8 @@ ironwood-drawer {
 ironwood-drawer dialog {
   /* Fill the full viewport so flex justify-content controls panel alignment.
      base dialog.css sets margin:auto (centering). Override to 0 here so the
-     flex container spans inset:0 fully and side positioning (justify-content)
-     works correctly. Without this, the panel always appears centred. */
+     flex container spans inset:0 fully and side positioning works correctly.
+     Without this, the panel always appears centred. */
   margin: 0;
   inline-size: 100dvw;
   block-size: 100dvh;
@@ -55,16 +63,26 @@ ironwood-drawer .drawer__panel {
 }
 
 /* ── Slide-from-end (default) ──────────────────────────────────────────────── */
-ironwood-drawer:not([data-side]),
-ironwood-drawer[data-side="end"] {
-  dialog {
-    justify-content: flex-end;
-  }
-  .drawer__panel {
-    transform: translateX(100%);
-    /* Logical: use translate() with 100% when RTL is handled by dir attribute */
-    transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
-  }
+/* A1: Flat selector with [open] qualifier — specificity (0,2,1) beats ironwood-dialog dialog[open] (0,0,2).
+   Reason: CSS nesting inside ironwood-drawer:not([data-side]) desugars to a combined selector that
+   does NOT include [open], so ironwood-dialog dialog[open]'s justify-content:center wins in some
+   browsers when load order varies. Flat + [open] eliminates the ambiguity. */
+ironwood-drawer:not([data-side]) dialog[open],
+ironwood-drawer[data-side="end"] dialog[open] {
+  justify-content: flex-end;
+}
+
+/* A1: Panel uses margin-inline-start:auto so the panel is pushed to the end
+   regardless of justify-content resolution. Auto-margins take precedence over
+   flex alignment when both apply. Reset margin-inline-end to 0 to prevent
+   centering from a margin:auto inherited from dialog panel base rules. */
+ironwood-drawer:not([data-side]) .drawer__panel,
+ironwood-drawer[data-side="end"] .drawer__panel {
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  transform: translateX(100%);
+  /* Logical: use translate() with 100% when RTL is handled by dir attribute */
+  transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
 }
 
 ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="opening"] .drawer__panel,
@@ -77,14 +95,18 @@ ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="closing"] .
 }
 
 /* ── Slide-from-start ──────────────────────────────────────────────────────── */
-ironwood-drawer[data-side="start"] {
-  dialog {
-    justify-content: flex-start;
-  }
-  .drawer__panel {
-    transform: translateX(-100%);
-    transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
-  }
+/* A1: Flat selector with [open] qualifier — same specificity rationale as end. */
+ironwood-drawer[data-side="start"] dialog[open] {
+  justify-content: flex-start;
+}
+
+/* A1: Panel uses margin-inline-end:auto to push panel to the start edge.
+   Reset margin-inline-start:0 to prevent centering. */
+ironwood-drawer[data-side="start"] .drawer__panel {
+  margin-inline-end: auto;
+  margin-inline-start: 0;
+  transform: translateX(-100%);
+  transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
 }
 
 ironwood-drawer[data-side="start"][data-state="opening"] .drawer__panel,
@@ -97,23 +119,26 @@ ironwood-drawer[data-side="start"][data-state="closing"] .drawer__panel {
 }
 
 /* ── Slide-from-bottom ─────────────────────────────────────────────────────── */
-ironwood-drawer[data-side="bottom"] {
-  dialog {
-    block-size: auto;
-    max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
-    align-self: flex-end;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .drawer__panel {
-    inline-size: 100%;
-    block-size: auto;
-    max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
-    padding-block-end: calc(var(--spacing-6, 1.5rem) + env(safe-area-inset-bottom, 0px));
-    border-radius: var(--radius-lg, 0.5rem) var(--radius-lg, 0.5rem) 0 0;
-    transform: translateY(100%);
-    transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
-  }
+/* A1: Flat selector with [open] qualifier. */
+ironwood-drawer[data-side="bottom"] dialog[open] {
+  block-size: 100dvh;
+  max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* A1: Panel uses margin-block-start:auto to push panel to the bottom edge.
+   Reset margin-inline to 0 to prevent horizontal centring side-effects. */
+ironwood-drawer[data-side="bottom"] .drawer__panel {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+  padding-block-end: calc(var(--spacing-6, 1.5rem) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-lg, 0.5rem) var(--radius-lg, 0.5rem) 0 0;
+  margin-block-start: auto;
+  margin-inline: 0;
+  transform: translateY(100%);
+  transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
 }
 
 ironwood-drawer[data-side="bottom"][data-state="opening"] .drawer__panel,
@@ -125,7 +150,7 @@ ironwood-drawer[data-side="bottom"][data-state="closing"] .drawer__panel {
   transform: translateY(100%);
 }
 
-/* ── RTL override for start/end ───────────────────────────────────────────── */
+/* ── RTL override for start/end ─────────────────────────────────────────────── */
 /* When dir=rtl, end is visually on the left — translateX(-100%) for "end" */
 [dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"]) .drawer__panel {
   transform: translateX(-100%);
@@ -148,7 +173,7 @@ ironwood-drawer[data-side="bottom"][data-state="closing"] .drawer__panel {
   transform: translateX(100%);
 }
 
-/* ── Reduced motion ────────────────────────────────────────────────────────── */
+/* ── Reduced motion ──────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   ironwood-drawer .drawer__panel {
     transition: none;
