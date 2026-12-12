@@ -12,6 +12,7 @@
  *   .snapshot()       -- record baseline { trackedListeners, _byKey, openDialogs, scrollLocked }
  *   .getSnapshot()    -- return recorded baseline (or null)
  *   .getByKey()       -- return current per-key count map
+ *   .getSourcesByKey() -- return per-key caller source ("file:line" -> count) map
  *
  * Key format: "targetDesc|type" where targetDesc is one of:
  *   document, window, body, tag#id, tag.firstClass
@@ -39,7 +40,8 @@
   if (window.__ironwoodInstrument && window.__ironwoodInstrument._installed) return;
 
   var _trackedCount = 0;
-  var _byKey = {};  // key -> count
+  var _byKey = {};         // key -> count
+  var _sourcesByKey = {};  // key -> { "file:line": count }
   var _snapshot = null;
 
   var _origDocAdd    = document.addEventListener.bind(document);
@@ -65,30 +67,69 @@
     return _desc(target) + '|' + type;
   }
 
-  function _inc(k) {
+  /** Capture first non-instrument stack frame as "file:line". */
+  function _callerSource() {
+    var stack = '';
+    try { stack = (new Error()).stack || ''; } catch (_) { return 'unknown'; }
+    var lines = stack.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line || line === 'Error') continue;
+      if (line.indexOf('dev--instrument.js') !== -1) continue;
+      var m = line.match(/(?:\(|@|^at\s+)(https?:\/\/[^\s)]+|[^\s()@]+):(\d+)(?::\d+)?\)?$/);
+      if (!m) m = line.match(/([a-zA-Z0-9._-]+:\/\/[^\s)]+|[^\s()@]+):(\d+)(?::\d+)?/);
+      if (m) {
+        var raw = m[1].split('?')[0].split('#')[0];
+        var parts = raw.split('/');
+        var file;
+        if (raw.indexOf('/assets/') !== -1) {
+          file = 'assets/' + raw.split('/assets/').pop();
+        } else if (raw.indexOf('extension://') !== -1) {
+          file = 'ext:' + (parts[parts.length - 1] || raw);
+        } else {
+          file = parts[parts.length - 1] || raw;
+        }
+        return file + ':' + m[2];
+      }
+      return line.slice(0, 80);
+    }
+    return 'unknown';
+  }
+
+  function _inc(k, src) {
     _byKey[k] = (_byKey[k] || 0) + 1;
+    if (src) {
+      if (!_sourcesByKey[k]) _sourcesByKey[k] = {};
+      _sourcesByKey[k][src] = (_sourcesByKey[k][src] || 0) + 1;
+    }
     _trackedCount++;
   }
 
-  function _dec(k) {
+  function _dec(k, src) {
     if (_byKey[k] > 0) {
       _byKey[k]--;
       if (_byKey[k] === 0) delete _byKey[k];
+    }
+    if (src && _sourcesByKey[k] && _sourcesByKey[k][src] > 0) {
+      _sourcesByKey[k][src]--;
+      if (_sourcesByKey[k][src] === 0) delete _sourcesByKey[k][src];
+      if (Object.keys(_sourcesByKey[k]).length === 0) delete _sourcesByKey[k];
     }
     _trackedCount = Math.max(0, _trackedCount - 1);
   }
 
   document.addEventListener = function (type, fn, opts) {
     var k = _key(document, type);
+    var src = _callerSource();
     var signal = opts && opts.signal;
     if (signal) {
       // Signal-aborted listeners self-remove; track them and decrement via abort handler.
-      _inc(k);
+      _inc(k, src);
       // Register abort handler via NATIVE addEventListener on the signal (uncounted).
       _origDocAdd.call ? void 0 : void 0;  // noop, just reference check
-      signal.addEventListener('abort', function () { _dec(k); }, { once: true });
+      signal.addEventListener('abort', function () { _dec(k, src); }, { once: true });
     } else {
-      _inc(k);
+      _inc(k, src);
     }
     return _origDocAdd(type, fn, opts);
   };
@@ -108,6 +149,21 @@
     return copy;
   }
 
+  /** Return a deep copy of current per-key caller source counts. */
+  function _getSourcesByKey() {
+    var copy = {};
+    for (var k in _sourcesByKey) {
+      if (!Object.prototype.hasOwnProperty.call(_sourcesByKey, k)) continue;
+      copy[k] = {};
+      for (var s in _sourcesByKey[k]) {
+        if (Object.prototype.hasOwnProperty.call(_sourcesByKey[k], s)) {
+          copy[k][s] = _sourcesByKey[k][s];
+        }
+      }
+    }
+    return copy;
+  }
+
   window.__ironwoodInstrument = {
     _installed: true,
     get trackedCount() { return _trackedCount; },
@@ -122,8 +178,9 @@
       return _snapshot;
     },
 
-    getSnapshot: function () { return _snapshot; },
-    getByKey:    function () { return _getByKey(); },
+    getSnapshot:     function () { return _snapshot; },
+    getByKey:        function () { return _getByKey(); },
+    getSourcesByKey: function () { return _getSourcesByKey(); },
   };
 
   console.info('[IronwoodInstrument] Listener-leak proxy installed (per-key tracking, signal-abort decrement).');

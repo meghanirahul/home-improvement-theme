@@ -1,4 +1,4 @@
-﻿/* REMOVE-BEFORE-RELEASE */
+/* REMOVE-BEFORE-RELEASE */
 /**
  * dev--harness.js — Ironwood Phase 2 dev test harness.
  *
@@ -1114,6 +1114,7 @@ async function _l1_leakSimulation() {
 
   // Take baseline snapshot BEFORE cycles
   const baseKeys = { ...(instr.getByKey?.() ?? {}) };
+  const baseSources = instr.getSourcesByKey?.() ?? {};
 
   const originalHTML = wrapper.innerHTML;
 
@@ -1141,6 +1142,7 @@ async function _l1_leakSimulation() {
 
   // Compare per-key
   const afterKeys = instr.getByKey?.() ?? {};
+  const afterSources = instr.getSourcesByKey?.() ?? {};
   const allKeys = new Set([...Object.keys(baseKeys), ...Object.keys(afterKeys)]);
   const leakRows = [];
   let anyLeak = false;
@@ -1149,7 +1151,26 @@ async function _l1_leakSimulation() {
     const b = baseKeys[k] ?? 0;
     const a = afterKeys[k] ?? 0;
     const delta = a - b;
-    if (delta > 0) { leakRows.push(`${k}:+${delta}`); anyLeak = true; }
+    if (delta > 0) {
+      const bSrc = baseSources[k] ?? {};
+      const aSrc = afterSources[k] ?? {};
+      const byFile = new Map();
+      for (const [src, cnt] of Object.entries(aSrc)) {
+        const d = cnt - (bSrc[src] ?? 0);
+        if (d <= 0) continue;
+        const file = src.replace(/:\d+$/, '');
+        const prev = byFile.get(file);
+        if (!prev) byFile.set(file, { file, sample: src, count: d });
+        else prev.count += d;
+      }
+      const top3 = [...byFile.values()]
+        .sort((x, y) => y.count - x.count)
+        .slice(0, 3)
+        .map((x) => `${x.sample}(${x.count})`)
+        .join(', ');
+      leakRows.push(top3 ? `${k}:+${delta} [${top3}]` : `${k}:+${delta}`);
+      anyLeak = true;
+    }
   }
 
   const pass = !anyLeak;
