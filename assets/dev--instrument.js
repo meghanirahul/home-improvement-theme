@@ -210,16 +210,90 @@
     return new Date().toISOString().slice(11, 23);
   }
 
+  function _tagCountsLine() {
+    var mode = window.Shopify && window.Shopify.designMode ? 'designMode' : 'storefront';
+    var els = document.querySelectorAll('[data-shopify-editor-block]');
+    var counts = {};
+    for (var i = 0; i < els.length; i++) {
+      var tag = els[i].tagName ? els[i].tagName.toLowerCase() : '?';
+      counts[tag] = (counts[tag] || 0) + 1;
+    }
+    var summary = Object.keys(counts).sort().map(function (t) {
+      return t + ':' + counts[t];
+    }).join(', ');
+    return 'mode:' + mode + ' | [data-shopify-editor-block] total:' + els.length +
+      (summary ? ' (' + summary + ')' : '');
+  }
+
+  function _postRafSnapshot(triggerType) {
+    var accGroups = document.querySelectorAll('ironwood-accordion');
+    var accParts = [];
+    for (var i = 0; i < accGroups.length; i++) {
+      var g = accGroups[i];
+      var gid = g.id || ('acc-' + i);
+      var openEls = g.querySelectorAll('details[open]');
+      var openIds = [];
+      for (var j = 0; j < openEls.length; j++) {
+        var d = openEls[j];
+        var bid = d.id;
+        if (!bid) {
+          var eb = d.getAttribute('data-shopify-editor-block');
+          if (eb) {
+            try { bid = JSON.parse(eb).id || eb; } catch (_) { bid = eb; }
+          }
+        }
+        if (!bid) {
+          var sum = d.querySelector('summary');
+          bid = sum ? sum.textContent.trim().slice(0, 24) : ('idx-' + j);
+        }
+        openIds.push(bid);
+      }
+      accParts.push(gid + ':[' + openIds.join(',') + ']');
+    }
+
+    var tabGroups = document.querySelectorAll('ironwood-tabs');
+    var tabParts = [];
+    for (var k = 0; k < tabGroups.length; k++) {
+      var tg = tabGroups[k];
+      var tid = tg.id || ('tabs-' + k);
+      var tabs = tg.querySelectorAll('[role="tab"]');
+      var selIdx = -1;
+      for (var t = 0; t < tabs.length; t++) {
+        if (tabs[t].getAttribute('aria-selected') === 'true') { selIdx = t; break; }
+      }
+      tabParts.push(tid + ':aria-selected=' + selIdx);
+    }
+
+    return '[' + _ts() + '] post-RAF (2 RAF, after ' + triggerType + ') | open-accordion=' +
+      (accParts.join('; ') || 'none') + ' | tabs=' + (tabParts.join('; ') || 'none');
+  }
+
+  function _buildProbeText() {
+    var header = _tagCountsLine();
+    var lines = window.IronwoodProbeLog.slice(-80).map(function (e) { return e.line; });
+    if (!lines.length) {
+      return header + '\n(no probe events yet)\n' + _postRafSnapshot('init');
+    }
+    return header + '\n' + lines.join('\n');
+  }
+
   function _renderProbe() {
     var pre = document.getElementById('design-mode-probe');
     if (!pre) return;
-    var lines = window.IronwoodProbeLog.slice(-80).map(function (e) { return e.line; });
-    pre.textContent = lines.length ? lines.join('\n') : '(no probe events yet)';
+    pre.textContent = _buildProbeText();
   }
 
   function _record(line) {
     window.IronwoodProbeLog.push({ ts: _ts(), line: line });
     _renderProbe();
+  }
+
+  function _schedulePostRaf(triggerType) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        _record(_postRafSnapshot(triggerType));
+      });
+    });
   }
 
   function _blockTag(target) {
@@ -237,6 +311,7 @@
     var detail = e.detail ? JSON.stringify(e.detail) : 'null';
     var target = _blockTag(e.target);
     _record('[' + _ts() + '] ' + e.type + ' | mode:' + mode + ' | target:' + target + ' | detail:' + detail);
+    _schedulePostRaf(e.type);
   }, { capture: true });
 
   _nativeAdd.call(document, 'shopify:block:deselect', function (e) {
@@ -244,13 +319,15 @@
     var detail = e.detail ? JSON.stringify(e.detail) : 'null';
     var target = _blockTag(e.target);
     _record('[' + _ts() + '] ' + e.type + ' | mode:' + mode + ' | target:' + target + ' | detail:' + detail);
+    _schedulePostRaf(e.type);
   }, { capture: true });
 
   _nativeAdd.call(document, 'shopify:section:load', function (e) {
     var sectionId = e.detail && e.detail.sectionId ? e.detail.sectionId : '?';
     _record('[' + _ts() + '] ' + e.type + ' | sectionId:' + sectionId);
-    // Re-render probe pre after section load re-renders the DOM
+    // Re-render probe pre after section load re-renders the DOM, and log 2-RAF state
     requestAnimationFrame(function () { _renderProbe(); });
+    _schedulePostRaf(e.type);
   }, { capture: true });
 
   _nativeAdd.call(document, 'shopify:section:unload', function (e) {
@@ -261,6 +338,12 @@
   _nativeAdd.call(document, 'shopify:section:reorder', function (e) {
     _record('[' + _ts() + '] ' + e.type);
   }, { capture: true });
+
+  window.IronwoodProbeText = function () {
+    _renderProbe();
+    var pre = document.getElementById('design-mode-probe');
+    return pre ? pre.textContent : _buildProbeText();
+  };
 
   // Also do an initial render if page already has the pre
   document.addEventListener('DOMContentLoaded', _renderProbe, { once: true });
