@@ -13,6 +13,8 @@ Each file begins with the comment `/* REMOVE-BEFORE-RELEASE */` or `{%- comment 
 | `assets/dev--harness.js`               | Automated harness checks            | Batch 2d |
 | `assets/dev--harness.css`              | Harness-only styles                 | Batch 2d |
 | `assets/dev--instrument.js`           | Listener-leak proxy (classic script) | Batch 2e |
+| `assets/dev--listener-logic.js`       | Pure stack parser and origin classifier (ES module) | Batch 2k.2 |
+| `tests/node/dev-listener-logic.test.mjs` | Node unit tests for `dev--listener-logic.js` | Batch 2k.2 |
 
 ## Phase 12 Gate Row
 
@@ -31,4 +33,6 @@ Remove-Item "r:\home-improvement-theme\sections\dev-harness.liquid"
 Remove-Item "r:\home-improvement-theme\assets\dev--harness.js"
 Remove-Item "r:\home-improvement-theme\assets\dev--harness.css"
 Remove-Item "r:\home-improvement-theme\assets\dev--instrument.js"
+Remove-Item "r:\home-improvement-theme\assets\dev--listener-logic.js"
+Remove-Item "r:\home-improvement-theme\tests\node\dev-listener-logic.test.mjs"
 ```

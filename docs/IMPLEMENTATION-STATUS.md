@@ -43,30 +43,12 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 18 - Batch 2i / Gate Attempt 6 Fixes -- CODE_WRITTEN (2026-11-30)**
+**Session 19 - Batch 2k / Gate Attempt 6 Fixes -- CODE_WRITTEN / UNVERIFIED (2026-12-18)**
 
-Gate attempt 5 = FAIL: horizontal tabs used block.type=='item' (same as accordion; real editor
-could not fire tab-specific events). 2i fixes: firstSelectedIndex helper, tabs init-apply,
-block-driven tab blocks (type 'tab'), contract-attrs vacuous-pass guard.
-Gate attempt 5 evidence: docs/qa-evidence/gate-attempt-5.md. 2i spec: docs/BATCH-2I-SPEC.md.
-
-| Fix | Commit | Status |
-|-----|--------|--------|
-| 2i.1 gate-attempt-5.md | 58a5862 | DONE |
-| 2i.2 firstSelectedIndex + tests | cb83087 | DONE |
-| 2i.3 tabs init-apply via firstSelectedIndex | 96a5321 | DONE |
-| 2i.4 dev-harness block-driven tabs (type tab) + template | 0805f79 | DONE |
-| 2i.5 contract-attrs vacuous-pass guard | bccd235 | DONE |
-| 2i.6 LEDGER + STATUS | this commit | DONE |
-
-Node tests: 109/109 PASS. Theme check: 62 files, 0 offenses.
-
-**NEXT TASK: Gate attempt 6 -- owner browser run required:**
-1. Hard-reload harness page in Theme Editor preview (dev store theme-dev-frptbhox).
-2. Run `IronwoodHarness.run()` in F12 console -- paste results box output here.
-3. Click one of the new tab blocks (tab-1/tab-2/tab-3) in Theme Editor -- paste IronwoodProbeLog output.
-4. Run `IronwoodHarness.compare()` -- confirm listenerOk=true.
-5. Click one accordion block -- confirm it still fires (accordion blocks unchanged).
+- Gate attempt 6 = FAIL (L1, ENV-suspect; owner run 2 on dirty tree, verified-hash n/a, `docs/qa-evidence/gate-attempt-6-run2.md`).
+- Batch 2k = CODE_WRITTEN / UNVERIFIED (Option B: `dev--listener-logic.js` + tests `ef1eb96`, `dev--instrument.js` `a0e2cea`, `dev--harness.js` L1 `2f3d807` + H18e `3ee2519`).
+- NEXT TASK: Gate attempt 7 owner browser run on clean tree (`H0-L1`, `H18e`, `compare()`, `D1` probe).
+- Do NOT tag `phase2`. Phase 3 remains BLOCKED until the gate-7 audit passes.
 
 
 ## Phase 2 Sub-Batch Plan
