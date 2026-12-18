@@ -8,11 +8,13 @@
  * REMOVE-BEFORE-RELEASE (tracked in docs/REMOVE-BEFORE-RELEASE.md).
  *
  * Exposes window.__ironwoodInstrument:
- *   .trackedCount     -- running count of tracked document listeners
- *   .snapshot()       -- record baseline { trackedListeners, _byKey, openDialogs, scrollLocked }
- *   .getSnapshot()    -- return recorded baseline (or null)
- *   .getByKey()       -- return current per-key count map
- *   .getSourcesByKey() -- return per-key caller source ("file:line" -> count) map
+ *   .trackedCount       -- running count of tracked document listeners
+ *   .unmatchedRemovals  -- count of manual removeEventListener calls with no matching registration
+ *   .snapshot()         -- record baseline { trackedListeners, _byKey, openDialogs, scrollLocked }
+ *   .getSnapshot()      -- return recorded baseline (or null)
+ *   .getByKey()         -- return current per-key count map
+ *   .getSourcesByKey()  -- return per-key caller source ("file:line" -> count) map
+ *   .getGroups()        -- return [{ key, stack, count }] live registrations per stack group
  *
  * Key format: "targetDesc|type" where targetDesc is one of:
  *   document, window, body, tag#id, tag.firstClass
@@ -39,13 +41,51 @@
   // Guard double-install (e.g. section reload injects the script tag again)
   if (window.__ironwoodInstrument && window.__ironwoodInstrument._installed) return;
 
+  var MAX_STACK_CHARS = 4000;
+  var MAX_GROUPS = 200;
+
   var _trackedCount = 0;
+  var _unmatchedRemovals = 0;
   var _byKey = {};         // key -> count
   var _sourcesByKey = {};  // key -> { "file:line": count }
+  var _groupMap = Object.create(null); // (k + "\0" + stack) -> group
+  var _groupList = [];     // distinct groups (max MAX_GROUPS)
+  var _overflowGroup = { key: 'overflow', stack: '', count: 0 };
+  var _overflowUsed = false;
+  var _entries = [];       // active registration entries
   var _snapshot = null;
 
   var _origDocAdd    = document.addEventListener.bind(document);
   var _origDocRemove = document.removeEventListener.bind(document);
+
+  function _normCapture(opts) {
+    return typeof opts === 'boolean' ? opts : Boolean(opts && opts.capture);
+  }
+
+  /** Capture raw Error.stack with stackTraceLimit temporarily raised to 30. */
+  function _captureRawStack() {
+    var hadOwn = Object.prototype.hasOwnProperty.call(Error, 'stackTraceLimit');
+    var prev = Error.stackTraceLimit;
+    var stack = '';
+    try {
+      Error.stackTraceLimit = 30;
+      stack = String((new Error()).stack || '');
+    } catch (_) {
+      stack = '';
+    } finally {
+      try {
+        if (hadOwn) {
+          Error.stackTraceLimit = prev;
+        } else {
+          delete Error.stackTraceLimit;
+        }
+      } catch (_) {}
+    }
+    if (stack.length > MAX_STACK_CHARS) {
+      stack = stack.slice(0, MAX_STACK_CHARS);
+    }
+    return stack;
+  }
 
   /** Compute a stable descriptor for a target element. */
   function _desc(target) {
@@ -67,10 +107,9 @@
     return _desc(target) + '|' + type;
   }
 
-  /** Capture first non-instrument stack frame as "file:line". */
-  function _callerSource() {
-    var stack = '';
-    try { stack = (new Error()).stack || ''; } catch (_) { return 'unknown'; }
+  /** Parse first non-instrument stack frame from a raw stack string as "file:line". */
+  function _callerSourceFromStack(stack) {
+    if (!stack) return 'unknown';
     var lines = stack.split('\n');
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i].trim();
@@ -96,16 +135,33 @@
     return 'unknown';
   }
 
-  function _inc(k, src) {
+  function _getOrCreateGroup(k, stack) {
+    var lookup = k + '\0' + stack;
+    var grp = _groupMap[lookup];
+    if (grp) return grp;
+    if (_groupList.length < MAX_GROUPS) {
+      grp = { key: k, stack: stack, count: 0 };
+      _groupMap[lookup] = grp;
+      _groupList.push(grp);
+      return grp;
+    }
+    _overflowUsed = true;
+    return _overflowGroup;
+  }
+
+  function _inc(k, src, group) {
     _byKey[k] = (_byKey[k] || 0) + 1;
     if (src) {
       if (!_sourcesByKey[k]) _sourcesByKey[k] = {};
       _sourcesByKey[k][src] = (_sourcesByKey[k][src] || 0) + 1;
     }
+    if (group) {
+      group.count++;
+    }
     _trackedCount++;
   }
 
-  function _dec(k, src) {
+  function _dec(k, src, group) {
     if (_byKey[k] > 0) {
       _byKey[k]--;
       if (_byKey[k] === 0) delete _byKey[k];
@@ -115,28 +171,72 @@
       if (_sourcesByKey[k][src] === 0) delete _sourcesByKey[k][src];
       if (Object.keys(_sourcesByKey[k]).length === 0) delete _sourcesByKey[k];
     }
+    if (group && group.count > 0) {
+      group.count--;
+    }
     _trackedCount = Math.max(0, _trackedCount - 1);
+  }
+
+  function _removeEntryFromList(entry) {
+    for (var i = 0; i < _entries.length; i++) {
+      if (_entries[i] === entry) {
+        _entries.splice(i, 1);
+        return;
+      }
+    }
   }
 
   document.addEventListener = function (type, fn, opts) {
     var k = _key(document, type);
-    var src = _callerSource();
+    var rawStack = _captureRawStack();
+    var src = _callerSourceFromStack(rawStack);
+    var group = _getOrCreateGroup(k, rawStack);
+    var capture = _normCapture(opts);
+    var entry = {
+      target: document,
+      type: type,
+      fn: fn,
+      capture: capture,
+      k: k,
+      src: src,
+      group: group,
+      removed: false,
+    };
+    _entries.push(entry);
+    _inc(k, src, group);
+
     var signal = opts && opts.signal;
     if (signal) {
       // Signal-aborted listeners self-remove; track them and decrement via abort handler.
-      _inc(k, src);
       // Register abort handler via NATIVE addEventListener on the signal (uncounted).
       _origDocAdd.call ? void 0 : void 0;  // noop, just reference check
-      signal.addEventListener('abort', function () { _dec(k, src); }, { once: true });
-    } else {
-      _inc(k, src);
+      signal.addEventListener('abort', function () {
+        if (entry.removed) return;
+        entry.removed = true;
+        _removeEntryFromList(entry);
+        _dec(entry.k, entry.src, entry.group);
+      }, { once: true });
     }
     return _origDocAdd(type, fn, opts);
   };
 
   document.removeEventListener = function (type, fn, opts) {
-    var k = _key(document, type);
-    _dec(k);
+    var capture = _normCapture(opts);
+    var matched = null;
+    for (var i = 0; i < _entries.length; i++) {
+      var e = _entries[i];
+      if (!e.removed && e.target === document && e.type === type && e.fn === fn && e.capture === capture) {
+        matched = e;
+        e.removed = true;
+        _entries.splice(i, 1);
+        break;
+      }
+    }
+    if (matched) {
+      _dec(matched.k, matched.src, matched.group);
+    } else {
+      _unmatchedRemovals++;
+    }
     return _origDocRemove(type, fn, opts);
   };
 
@@ -164,9 +264,22 @@
     return copy;
   }
 
+  function _getGroups() {
+    var out = [];
+    for (var i = 0; i < _groupList.length; i++) {
+      var g = _groupList[i];
+      out.push({ key: g.key, stack: g.stack, count: g.count });
+    }
+    if (_overflowUsed || _overflowGroup.count > 0) {
+      out.push({ key: _overflowGroup.key, stack: _overflowGroup.stack, count: _overflowGroup.count });
+    }
+    return out;
+  }
+
   window.__ironwoodInstrument = {
     _installed: true,
     get trackedCount() { return _trackedCount; },
+    get unmatchedRemovals() { return _unmatchedRemovals; },
 
     snapshot: function () {
       _snapshot = {
@@ -181,6 +294,7 @@
     getSnapshot:     function () { return _snapshot; },
     getByKey:        function () { return _getByKey(); },
     getSourcesByKey: function () { return _getSourcesByKey(); },
+    getGroups:       function () { return _getGroups(); },
   };
 
   console.info('[IronwoodInstrument] Listener-leak proxy installed (per-key tracking, signal-abort decrement).');
