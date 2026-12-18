@@ -11,9 +11,10 @@
 export const OWNED_RE = /^(core--|component--|dev--)[\w.-]*\.js$|^theme(-i18n)?\.js$/;
 
 const INSTRUMENT_FILE = 'dev--instrument.js';
+const WRAPPER_FN_RE = /(^|\.)addEventListener$/;
 
 /**
- * Parse a single stack-trace line into { url, file, line, col } or null.
+ * Parse a single stack-trace line into { url, file, line, col, fn } or null.
  * Supports Chrome ("at fn (URL:L:C)", "at URL:L:C") and Firefox ("fn@URL:L:C").
  * Strips ?query and #hash from url and file basename.
  */
@@ -23,17 +24,21 @@ export function parseFrame(line) {
   if (!trimmed || trimmed === 'Error') return null;
 
   let loc = null;
-  const chromeParens = trimmed.match(/^at\s+.*\(([^()]+)\)$/);
+  let fn = null;
+  const chromeParens = trimmed.match(/^at\s+(.*?)\s*\(([^()]+)\)$/);
   if (chromeParens) {
-    loc = chromeParens[1];
+    fn = chromeParens[1].trim() || null;
+    loc = chromeParens[2];
   } else {
     const chromeBare = trimmed.match(/^at\s+(?:async\s+)?(\S+)$/);
     if (chromeBare) {
       loc = chromeBare[1];
+      fn = null;
     } else {
-      const firefox = trimmed.match(/^[^@]*@(.+)$/);
+      const firefox = trimmed.match(/^([^@]*)@(.+)$/);
       if (firefox) {
-        loc = firefox[1].trim();
+        fn = firefox[1].trim() || null;
+        loc = firefox[2].trim();
       }
     }
   }
@@ -52,34 +57,77 @@ export function parseFrame(line) {
     file,
     line: Number(pos[2]),
     col: Number(pos[3]),
+    fn,
   };
 }
 
 /**
- * Classify a raw Error.stack string into { origin, top }.
- * Drops dev--instrument.js frames. Checks ALL remaining frames against OWNED_RE.
+ * Classify a raw Error.stack string into { origin, top, viaTheme, caller }.
+ * 1. Drops dev--instrument.js frames.
+ * 2. Empty/non-string/none-left -> unknown.
+ * 3. Drops leading foreign addEventListener wrapper frames.
+ * 4. Registrar (first remaining) owned -> theme.
+ * 5. Second remaining owned -> theme (fail-closed wrapper guard).
+ * 6. Otherwise -> foreign (with viaTheme and first owned caller if any).
  */
 export function classifyStack(stackString) {
   if (typeof stackString !== 'string' || !stackString.trim()) {
-    return { origin: 'unknown', top: null };
+    return { origin: 'unknown', top: null, viaTheme: false, caller: null };
   }
 
   const lines = stackString.split(/\r?\n/);
-  const remaining = [];
+  const frames = [];
   for (let i = 0; i < lines.length; i++) {
     const frame = parseFrame(lines[i]);
     if (!frame) continue;
     if (frame.file === INSTRUMENT_FILE) continue;
-    remaining.push(frame);
+    frames.push(frame);
   }
 
+  if (frames.length === 0) {
+    return { origin: 'unknown', top: null, viaTheme: false, caller: null };
+  }
+
+  let idx = 0;
+  while (
+    idx < frames.length &&
+    !OWNED_RE.test(frames[idx].file) &&
+    typeof frames[idx].fn === 'string' &&
+    WRAPPER_FN_RE.test(frames[idx].fn)
+  ) {
+    idx++;
+  }
+
+  const remaining = frames.slice(idx);
   if (remaining.length === 0) {
-    return { origin: 'unknown', top: null };
+    return { origin: 'unknown', top: null, viaTheme: false, caller: null };
   }
 
-  const hasOwned = remaining.some((frame) => OWNED_RE.test(frame.file));
+  const registrar = remaining[0];
+  let origin;
+  if (OWNED_RE.test(registrar.file)) {
+    origin = 'theme';
+  } else if (remaining.length > 1 && OWNED_RE.test(remaining[1].file)) {
+    origin = 'theme';
+  } else {
+    origin = 'foreign';
+  }
+
+  const firstOwned = remaining.find((frame) => OWNED_RE.test(frame.file)) || null;
+  const viaTheme = origin === 'foreign' && firstOwned !== null;
+  const caller = viaTheme
+    ? {
+        file: firstOwned.file,
+        line: firstOwned.line,
+        col: firstOwned.col,
+        fn: firstOwned.fn,
+      }
+    : null;
+
   return {
-    origin: hasOwned ? 'theme' : 'foreign',
-    top: remaining[0],
+    origin,
+    top: registrar,
+    viaTheme,
+    caller,
   };
 }
