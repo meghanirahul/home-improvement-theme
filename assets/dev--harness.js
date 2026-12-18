@@ -37,6 +37,7 @@ import { createStore } from './core--storage.js';
 import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
 import { setBusy, clearBusy } from './core--utils.js';
 import { EVENTS } from './core--events.js';
+import { classifyStack } from './dev--listener-logic.js';
 
 // ─── Helper utilities ─────────────────────────────────────────────────────────
 
@@ -1111,10 +1112,18 @@ async function _l1_leakSimulation() {
 
   const instr = window.__ironwoodInstrument;
   if (!instr) return _row('L1 leak simulation', 'SKIP', '__ironwoodInstrument not found');
+  if (typeof instr.getGroups !== 'function') {
+    return _row('L1 leak simulation', 'FAIL', 'instrument lacks getGroups');
+  }
 
   // Take baseline snapshot BEFORE cycles
-  const baseKeys = { ...(instr.getByKey?.() ?? {}) };
-  const baseSources = instr.getSourcesByKey?.() ?? {};
+  const beforeGroups = instr.getGroups();
+  const beforeUnmatched = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
+  const beforeMap = new Map();
+  for (const g of beforeGroups) {
+    const id = `${g.key}\0${g.stack}`;
+    beforeMap.set(id, (beforeMap.get(id) ?? 0) + (g.count ?? 0));
+  }
 
   const originalHTML = wrapper.innerHTML;
 
@@ -1140,44 +1149,59 @@ async function _l1_leakSimulation() {
     await _raf();
   }
 
-  // Compare per-key
-  const afterKeys = instr.getByKey?.() ?? {};
-  const afterSources = instr.getSourcesByKey?.() ?? {};
-  const allKeys = new Set([...Object.keys(baseKeys), ...Object.keys(afterKeys)]);
-  const leakRows = [];
-  let anyLeak = false;
+  // Compare per stack group
+  const afterGroups = instr.getGroups();
+  const afterUnmatched = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
 
-  for (const k of allKeys) {
-    const b = baseKeys[k] ?? 0;
-    const a = afterKeys[k] ?? 0;
-    const delta = a - b;
-    if (delta > 0) {
-      const bSrc = baseSources[k] ?? {};
-      const aSrc = afterSources[k] ?? {};
-      const byFile = new Map();
-      for (const [src, cnt] of Object.entries(aSrc)) {
-        const d = cnt - (bSrc[src] ?? 0);
-        if (d <= 0) continue;
-        const file = src.replace(/:\d+$/, '');
-        const prev = byFile.get(file);
-        if (!prev) byFile.set(file, { file, sample: src, count: d });
-        else prev.count += d;
+  let themeDelta = 0;
+  let unknownDelta = 0;
+  const foreignMap = new Map();
+
+  for (const g of afterGroups) {
+    const id = `${g.key}\0${g.stack}`;
+    const prevCount = beforeMap.get(id) ?? 0;
+    const delta = (g.count ?? 0) - prevCount;
+    if (delta <= 0) continue;
+
+    if (g.key === 'overflow') {
+      unknownDelta += delta;
+      continue;
+    }
+
+    const classified = classifyStack(g.stack);
+    if (classified.origin === 'theme') {
+      themeDelta += delta;
+    } else if (classified.origin === 'foreign') {
+      const eventType = String(g.key || '').split('|').slice(1).join('|') || '?';
+      let loc = 'unknown:0:0';
+      if (classified.top && classified.top.url) {
+        let hostPath = classified.top.url;
+        try {
+          const u = new URL(classified.top.url);
+          hostPath = `${u.host}${u.pathname}`;
+        } catch (_) {
+          hostPath = classified.top.url.split(/[?#]/)[0];
+        }
+        loc = `${hostPath}:${classified.top.line}:${classified.top.col}`;
       }
-      const top3 = [...byFile.values()]
-        .sort((x, y) => y.count - x.count)
-        .slice(0, 3)
-        .map((x) => `${x.sample}(${x.count})`)
-        .join(', ');
-      leakRows.push(top3 ? `${k}:+${delta} [${top3}]` : `${k}:+${delta}`);
-      anyLeak = true;
+      const fKey = `${eventType}|${loc}`;
+      foreignMap.set(fKey, (foreignMap.get(fKey) ?? 0) + delta);
+    } else {
+      unknownDelta += delta;
     }
   }
 
-  const pass = !anyLeak;
-  return _row('L1 leak simulation', pass ? 'PASS' : 'FAIL',
-    pass
-      ? 'No positive listener delta after 3 reload cycles (APPROXIMATE)'
-      : `Leaks after 3 cycles (APPROXIMATE): ${leakRows.join(', ')}`);
+  unknownDelta += Math.max(0, afterUnmatched - beforeUnmatched);
+
+  const foreignTop3 = [...foreignMap.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([k, count]) => `${k}(${count})`);
+  const foreignStr = foreignTop3.length ? foreignTop3.join(', ') : 'none';
+  const detail = `theme-origin:+${themeDelta} | unknown:+${unknownDelta} | foreign (informational, not counted): ${foreignStr}`;
+
+  const pass = (themeDelta + unknownDelta) === 0;
+  return _row('L1 leak simulation', pass ? 'PASS' : 'FAIL', detail);
 }
 
 // ─── Listener snapshot ────────────────────────────────────────────────────────
