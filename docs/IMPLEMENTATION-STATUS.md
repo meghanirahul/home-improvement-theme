@@ -43,12 +43,12 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 19 - Batch 2k / Gate Attempt 6 Fixes -- CODE_WRITTEN / UNVERIFIED (2026-12-18)**
+**Session 20 - Batch 2l / Gate Attempt 7 Fixes -- CODE_WRITTEN / UNVERIFIED (2026-12-18)**
 
-- Gate attempt 6 = FAIL (L1, ENV-suspect; owner run 2 on dirty tree, verified-hash n/a, `docs/qa-evidence/gate-attempt-6-run2.md`).
-- Batch 2k = CODE_WRITTEN / UNVERIFIED (Option B: `dev--listener-logic.js` + tests `ef1eb96`, `dev--instrument.js` `a0e2cea`, `dev--harness.js` L1 `2f3d807` + H18e `3ee2519`).
-- NEXT TASK: Gate attempt 7 owner browser run on clean tree (`H0-L1`, `H18e`, `compare()`, `D1` probe).
-- Do NOT tag `phase2`. Phase 3 remains BLOCKED until the gate-7 audit passes.
+- Gate attempt 7 = FAIL (L1 attribution rule; clean hash `f2f7852`, `docs/qa-evidence/gate-attempt-7.md`).
+- Batch 2l = CODE_WRITTEN / UNVERIFIED (`dev--listener-logic.js` + tests `ab80ba1`, `dev--harness.js` L1 `12901bd`).
+- NEXT TASK: Gate attempt 8 owner run of `IronwoodHarness.run()` (D1 NOT STALE -- run only if ledger shows STALE).
+- Do NOT tag `phase2`. Phase 3 remains BLOCKED until the gate-8 audit passes.
 
 
 ## Phase 2 Sub-Batch Plan
