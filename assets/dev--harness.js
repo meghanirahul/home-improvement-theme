@@ -1186,7 +1186,22 @@ async function _l1_leakSimulation() {
 
   let themeDelta = 0;
   let unknownDelta = 0;
+  let foreignViaTheme = 0;
+  let foreignOther = 0;
   const foreignMap = new Map();
+  const viaThemeCallersMap = new Map();
+  const themeUnknownGroups = [];
+
+  const _stripQueryFrames = (stack) => {
+    if (!stack) return ['(no-stack)'];
+    const frames = String(stack)
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter((s) => s && s !== 'Error' && !s.includes('dev--instrument.js'))
+      .slice(0, 6)
+      .map((line) => line.replace(/(https?:\/\/[^\s)?#]+)[?#][^\s)]*?(?=:\d+:\d+(?:\)|$))/g, '$1'));
+    return frames.length ? frames : ['(no-stack)'];
+  };
 
   for (const g of afterGroups) {
     const id = `${g.key}\0${g.stack}`;
@@ -1196,43 +1211,76 @@ async function _l1_leakSimulation() {
 
     if (g.key === 'overflow') {
       unknownDelta += delta;
+      themeUnknownGroups.push({ label: 'overflow', delta, frames: ['(overflow)'] });
       continue;
     }
 
-    const classified = classifyStack(g.stack);
-    if (classified.origin === 'theme') {
+    const r = classifyStack(g.stack);
+    if (r.origin === 'theme') {
       themeDelta += delta;
-    } else if (classified.origin === 'foreign') {
+      themeUnknownGroups.push({ label: g.key, delta, frames: _stripQueryFrames(g.stack) });
+    } else if (r.origin === 'foreign') {
+      if (r.viaTheme) {
+        foreignViaTheme += delta;
+        if (r.caller) {
+          const cKey = `${r.caller.file}:${r.caller.line}:${r.caller.col} ${r.caller.fn || '(anonymous)'}`;
+          viaThemeCallersMap.set(cKey, (viaThemeCallersMap.get(cKey) ?? 0) + delta);
+        }
+      } else {
+        foreignOther += delta;
+      }
+
       const eventType = String(g.key || '').split('|').slice(1).join('|') || '?';
       let loc = 'unknown:0:0';
-      if (classified.top && classified.top.url) {
-        let hostPath = classified.top.url;
+      if (r.top && r.top.url) {
+        let hostPath = r.top.url;
         try {
-          const u = new URL(classified.top.url);
+          const u = new URL(r.top.url);
           hostPath = `${u.host}${u.pathname}`;
         } catch (_) {
-          hostPath = classified.top.url.split(/[?#]/)[0];
+          hostPath = r.top.url.split(/[?#]/)[0];
         }
-        loc = `${hostPath}:${classified.top.line}:${classified.top.col}`;
+        loc = `${hostPath}:${r.top.line}:${r.top.col}`;
       }
       const fKey = `${eventType}|${loc}`;
       foreignMap.set(fKey, (foreignMap.get(fKey) ?? 0) + delta);
     } else {
       unknownDelta += delta;
+      themeUnknownGroups.push({ label: g.key, delta, frames: _stripQueryFrames(g.stack) });
     }
   }
 
-  unknownDelta += Math.max(0, afterUnmatched - beforeUnmatched);
+  const unmatchedDelta = Math.max(0, afterUnmatched - beforeUnmatched);
+  if (unmatchedDelta > 0) {
+    unknownDelta += unmatchedDelta;
+    themeUnknownGroups.push({ label: 'unmatchedRemovals', delta: unmatchedDelta, frames: ['(no-stack)'] });
+  }
 
   const foreignTop3 = [...foreignMap.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
     .map(([k, count]) => `${k}(${count})`);
-  const foreignStr = foreignTop3.length ? foreignTop3.join(', ') : 'none';
-  const detail = `theme-origin:+${themeDelta} | unknown:+${unknownDelta} | foreign (informational, not counted): ${foreignStr}`;
+  const viaCallersTop3 = [...viaThemeCallersMap.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([k, count]) => `${k}(${count})`);
+
+  const parts = [
+    `theme-origin:+${themeDelta} | unknown:+${unknownDelta} | foreign-via-theme:+${foreignViaTheme} | foreign-other:+${foreignOther} (informational, not counted)`,
+    `foreign top-3: ${foreignTop3.length ? foreignTop3.join(', ') : 'none'}`,
+    `via-theme callers top-3: ${viaCallersTop3.length ? viaCallersTop3.join(', ') : 'none'}`,
+  ];
+
+  if (themeDelta > 0 || unknownDelta > 0) {
+    const tuTop3 = themeUnknownGroups
+      .sort((a, b) => b.delta - a.delta)
+      .slice(0, 3)
+      .map((entry) => `${entry.label} +${entry.delta} | ${entry.frames.join(' <- ')}`);
+    parts.push(`theme/unknown groups top-3: ${tuTop3.join(' ; ')}`);
+  }
 
   const pass = (themeDelta + unknownDelta) === 0;
-  return _row('L1 leak simulation', pass ? 'PASS' : 'FAIL', detail);
+  return _row('L1 leak simulation', pass ? 'PASS' : 'FAIL', parts.join(' | '));
 }
 
 // ─── Listener snapshot ────────────────────────────────────────────────────────
