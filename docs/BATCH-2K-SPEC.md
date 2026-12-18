@@ -50,6 +50,8 @@ Create `docs/qa-evidence/gate-attempt-6-run2.md` (ASCII; PASS/FAIL words, no sym
 
 ---
 
+2k.2-2k.5 follow Option B (instrument is a classic script).
+
 ## 2k.2 Pure Logic + Node Tests
 
 - New `assets/dev--listener-logic.js` (ES module, no DOM, no imports, dev-only):
@@ -60,21 +62,32 @@ Create `docs/qa-evidence/gate-attempt-6-run2.md` (ASCII; PASS/FAIL words, no sym
 
 ---
 
-## 2k.3 Instrument Update
+## 2k.3 Instrument Update (Option B)
 
-`assets/dev--instrument.js` only: raise `Error.stackTraceLimit = 30` (restore in `finally`), call `classifyStack`, store `{origin, top}`, decrement by entry's stored origin on removal/abort, expose per-origin counts and top sources per origin via existing snapshot API. Commit alone.
+`assets/dev--instrument.js` only:
+- At each listener registration capture the raw stack with `Error.stackTraceLimit` temporarily raised to 30 (restore in `finally`).
+- Group registrations by the full stack string (cap the string at 4000 chars); keep at most 200 distinct groups, later ones go to one `'overflow'` group. Each registration entry remembers its group; removal and `AbortSignal` abort decrement THAT group.
+- Manual `removeEventListener` must locate its registration (`target + type + listener + normalized capture`). If none found, increment `unmatchedRemovals` (exposed), never guess a group.
+- Expose on `window.__ironwoodInstrument`: `getGroups()` -> `[{key, stack, count}]` (live registrations per group) and `unmatchedRemovals`. Existing fields and APIs (`trackedCount`, `snapshot()`, `getSnapshot()`, `getByKey()`, `getSourcesByKey()`) and listener behavior stay unchanged; H18a-d must still pass.
+- No import, no classification in this file.
+- Verify: `node --check assets/dev--instrument.js`. Commit alone.
 
 ---
 
-## 2k.4 Harness L1 Update
+## 2k.4 Harness L1 Update (Option B)
 
-`assets/dev--harness.js`, L1 row only: pass condition = `theme-origin delta + unknown delta == 0`. Detail prints `theme-origin:+N | unknown:+K | foreign (informational, not counted): type|host/path:line:col(count) top-3` (URLs without query). Commit alone.
+`assets/dev--harness.js`, L1 row (+ one import line at module top, relative `./` specifier):
+- Delta per group between before/after snapshots using `getGroups()` and `key`. For each group with `delta > 0`: `classifyStack(group.stack).origin`. Sum `theme`, `unknown`, `foreign`. `'overflow'` group delta and `unmatchedRemovals` delta count as `unknown`.
+- Pass condition: `theme-delta + unknown-delta == 0`. If `getGroups` is missing: FAIL with reason `"instrument lacks getGroups"`, never pass.
+- Keep cycle logic and all other rows unchanged.
+- Detail always prints: `theme-origin:+N | unknown:+K | foreign (informational, not counted): type|host/path:line:col(count) top-3`, URLs without query.
+- Verify: `node --check assets/dev--harness.js`. Commit alone.
 
 ---
 
-## 2k.5 Harness H18e
+## 2k.5 Harness H18e (Option B)
 
-`assets/dev--harness.js`, new row H18e after H18d: add custom `'ironwood:h18e'` listener from harness code, assert `theme` origin increment, remove, assert decrement. Commit alone.
+`assets/dev--harness.js`, new row H18e after H18d, same style as H18a-d: register a listener of custom type `'ironwood:h18e'` on `document` from harness code; assert `getGroups()` has a group for key `'document|ironwood:h18e'` with count 1 whose `classifyStack(...).origin` is `'theme'`; remove it; assert the group count is 0 and `unmatchedRemovals` did not change. Purpose: the classifier cannot silently label everything foreign. Commit alone.
 
 ---
 

@@ -105,3 +105,24 @@ Owner-observed: tab blocks listed in sidebar; tab blocks 1, 2, 3 each activate t
 ### 1e) `visibilitychange` search across `assets/*.js`
 
 - `Select-String -Path assets/*.js -Pattern 'visibilitychange','visibility'`: 0 matches.
+
+---
+
+## Owner Run 2 (Dirty Tree Evidence)
+
+Owner run 2, store demo-zzhohmdk (/pages/contact?view=ironwood-harness), viewport 1745. State = 1a14aaa plus uncommitted IDE-format diffs to assets/dev--harness.js, assets/dev--instrument.js, sections/dev-harness.liquid (stat printed in STEP 0a; stashed as pre-2k-ide-format-wip, not committed). Because the state is not a clean hash, these results are recorded as owner-run evidence with verified-hash n/a.
+Harness: H0-H13 and H15-H19 PASS; H14 SKIP (privacy API absent); L1 FAIL.
+H6: LTR left=1305 vw=1745 (need >=872) true | RTL right=441 (need <=874) true.
+L1: Leaks after 3 cycles (APPROXIMATE): document|visibilitychange:+94 [b1213a1c2wc659c192pbb476f8cmde3b20dcm.js:1:116763(94)]. Earlier runs: +51, +99.
+H10 detail prints type:? (known defect 12a, deferred to Phase 3).
+D1 design-mode probe, full text:
+```text
+mode:designMode | [data-shopify-editor-block] total:6 (details:3, div:3)
+[09:13:40.984] shopify:block:select | mode:designMode | target:details [data-shopify-editor-block={"id":"template--29055720063175__harness__block-3","domId":"block-3","type":"item"}] | detail:{"sectionId":"template--29055720063175__harness","blockId":"block-3","load":false}
+[09:13:41.002] post-RAF (2 RAF, after shopify:block:select) | open-accordion=acc-0:[template--29055720063175__harness__block-3]; acc-1:[Multi A (starts open),Multi B (starts open)] | tabs=tabs-h:aria-selected=0; tabs-v:aria-selected=0
+[09:13:42.559] shopify:block:deselect | mode:designMode | target:details [data-shopify-editor-block={"id":"template--29055720063175__harness__block-3","domId":"block-3","type":"item"}] | detail:{"sectionId":"template--29055720063175__harness","blockId":"block-3"}
+[09:13:42.559] shopify:block:select | mode:designMode | target:div#tabs-h-panel-tab-2.tabs__panel [data-shopify-editor-block={"id":"template--29055720063175__harness__tab-2","domId":"tab-2","type":"tab"}] | detail:{"sectionId":"template--29055720063175__harness","blockId":"tab-2","load":false}
+[09:13:42.586] post-RAF (2 RAF, after shopify:block:deselect) | open-accordion=acc-0:[]; acc-1:[Multi A (starts open),Multi B (starts open)] | tabs=tabs-h:aria-selected=1; tabs-v:aria-selected=0
+[09:13:42.586] post-RAF (2 RAF, after shopify:block:select) | open-accordion=acc-0:[]; acc-1:[Multi A (starts open),Multi B (starts open)] | tabs=tabs-h:aria-selected=1; tabs-v:aria-selected=0
+```
+Owner-verified (manual): accordion block-3 opened; tab-2 activated; tab blocks 1,2,3 listed and activating in the sidebar.
