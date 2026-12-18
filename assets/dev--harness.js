@@ -979,6 +979,37 @@ async function _h18_instrumentSelfTest() {
     `H18a signal-counted: ${h18a}, H18b abort-decremented: ${h18b}, H18c manual-counted: ${h18c}, H18d removeEventListener-decremented: ${h18d}`);
 }
 
+async function _h18e_classifierSelfTest() {
+  const instr = window.__ironwoodInstrument;
+  if (!instr) return _row('H18e classifier self-test', 'SKIP', '__ironwoodInstrument not found');
+  if (typeof instr.getGroups !== 'function') {
+    return _row('H18e classifier self-test', 'FAIL', 'instrument lacks getGroups');
+  }
+
+  const unmatchedBefore = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
+  const fn = () => {};
+  document.addEventListener('ironwood:h18e', fn);
+
+  const afterAddGroups = instr.getGroups().filter((g) => g.key === 'document|ironwood:h18e');
+  const addedGroup = afterAddGroups.find((g) => g.count === 1);
+  const addedOrigin = addedGroup ? classifyStack(addedGroup.stack).origin : null;
+  const addedOk = Boolean(addedGroup) && addedOrigin === 'theme';
+
+  document.removeEventListener('ironwood:h18e', fn);
+
+  const afterRemGroups = instr.getGroups().filter((g) => g.key === 'document|ironwood:h18e');
+  const removedOk = afterRemGroups.every((g) => g.count === 0);
+  const unmatchedAfter = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : -1;
+  const unmatchedOk = unmatchedAfter === unmatchedBefore;
+
+  const pass = addedOk && removedOk && unmatchedOk;
+  return _row(
+    'H18e classifier self-test',
+    pass ? 'PASS' : 'FAIL',
+    `addedOk:${addedOk}(origin:${addedOrigin ?? 'none'}) removedOk:${removedOk} unmatchedOk:${unmatchedOk}`
+  );
+}
+
 // ─── H19 — Editor block select / deselect ────────────────────────────────────
 
 /**
@@ -1366,6 +1397,7 @@ async function run() {
     ['H16', _h16_toastDismissedOnce],
     ['H17', _h17_delegatedTriggerRerender],
     ['H18', _h18_instrumentSelfTest],
+    ['H18e', _h18e_classifierSelfTest],
     ['H19', _h19_blockSelect],
     ['L1',  _l1_leakSimulation],
   ];
