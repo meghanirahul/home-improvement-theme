@@ -1010,6 +1010,42 @@ async function _h18e_classifierSelfTest() {
   );
 }
 
+async function _h18f_l1PositiveControl() {
+  const instr = window.__ironwoodInstrument;
+  if (!instr) return _row('H18f L1 positive control', 'SKIP', '__ironwoodInstrument not found');
+  if (typeof instr.getGroups !== 'function') {
+    return _row('H18f L1 positive control', 'FAIL', 'instrument lacks getGroups');
+  }
+
+  const _plain = (groups) => groups.map((g) => ({ key: g.key, stack: g.stack, count: g.count }));
+  const unmatchedBefore = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
+  const b = _plain(instr.getGroups());
+
+  const fn1 = () => {};
+  const fn2 = () => {};
+  let a = [];
+  try {
+    document.addEventListener('ironwood:h18f', fn1);
+    document.addEventListener('ironwood:h18f', fn2);
+    a = _plain(instr.getGroups());
+  } finally {
+    document.removeEventListener('ironwood:h18f', fn1);
+    document.removeEventListener('ironwood:h18f', fn2);
+  }
+
+  const c = _plain(instr.getGroups());
+  const unmatchedAfter = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : -1;
+
+  const d1 = diffByOrigin(b, a);
+  const d2 = diffByOrigin(b, c);
+  const pass = d1.theme.net === 2 && d2.theme.net === 0 && unmatchedAfter === unmatchedBefore;
+  return _row(
+    'H18f L1 positive control',
+    pass ? 'PASS' : 'FAIL',
+    `d1.theme.net:${d1.theme.net} d2.theme.net:${d2.theme.net} unmatched:${unmatchedBefore}->${unmatchedAfter}`
+  );
+}
+
 // ─── H19 — Editor block select / deselect ────────────────────────────────────
 
 /**
@@ -1456,6 +1492,7 @@ async function run() {
     ['H17', _h17_delegatedTriggerRerender],
     ['H18', _h18_instrumentSelfTest],
     ['H18e', _h18e_classifierSelfTest],
+    ['H18f', _h18f_l1PositiveControl],
     ['H19', _h19_blockSelect],
     ['L1',  _l1_leakSimulation],
   ];
