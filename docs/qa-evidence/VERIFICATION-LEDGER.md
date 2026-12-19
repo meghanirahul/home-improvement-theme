@@ -9,16 +9,18 @@ git diff --name-only <verified-at-hash>..HEAD -- <its source files>
 ```
 is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
-**Current HEAD:** 12901bd (2l.3)
+**Current HEAD:** ab8a520 (2m.4)
 **Gate-3 baseline hash:** 2132b9e
 **Gate-4 fail hash:** 7dc21a8
 **Gate-5 fail hash:** 58a5862 (tab real-editor path missing; schema-bug fixed in 2i.4)
 **Gate-6 run 2:** owner-run evidence on dirty tree (verified-hash n/a, store demo-zzhohmdk; see `docs/qa-evidence/gate-attempt-6-run2.md`)
 **Gate-7 hash:** f2f7852 (clean pushed tree, store demo-zzhohmdk, dev theme 192323944647; see `docs/qa-evidence/gate-attempt-7.md`)
+**Gate-8 hash:** a5d6fa8 (clean pushed tree, Run A demo-zzhohmdk vw=1745 + Run B theme-dev-frptbhox vw=1920; see `docs/qa-evidence/gate-attempt-8.md`)
 **Batch-2H fixes:** 2c39404 (10.2 drawer CSS), fd55549 (11.2 harness blocks), 3b30784 (11.1 probe), 0c16db7 (10.3+11.3+12)
 **Batch-2I fixes:** cb83087 (2i.2 firstSelectedIndex), 96a5321 (2i.3 tabs init-apply), 0805f79 (2i.4 harness tab blocks), bccd235 (2i.5 contract-attrs vacuous guard)
 **Batch-2K fixes:** bf3b638 (2k.0 spec), 1a14aaa (2k.1 run2 evidence), a0b350c (2k.1b Option B spec), ef1eb96 (2k.2 listener logic + tests), a0e2cea (2k.3 instrument stack groups), 2f3d807 (2k.4 L1 classification), 3ee2519 (2k.5 H18e), f2f7852 (2k.6 docs)
 **Batch-2L fixes:** 46c80ba (2l.0 spec), b36da47 (2l.1 gate-attempt-7.md), ab80ba1 (2l.2 registrar-based classifyStack + 8 tests), 12901bd (2l.3 L1 detail)
+**Batch-2M fixes:** 21aa70b (2m.0 spec), b7166e7 (2m.1 gate-attempt-8.md), 29e5c5e (2m.2 diffByOrigin + 8 tests), bc8fca3 (2m.3 L1 diffByOrigin + vacuity guard), ab8a520 (2m.4 H18f positive control)
 
 ---
 
@@ -26,28 +28,29 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
 | Row | Proves | Source files (incl. core deps) | Verified at | Status |
 |-----|--------|-------------------------------|-------------|--------|
-| H0 | All 7 components upgrade (data-*-upgraded) | assets/core--base-element.js, assets/component--dialog.js, assets/component--drawer.js, assets/component--accordion.js, assets/component--tabs.js, assets/component--quantity-selector.js, assets/component--toast.js, assets/component--loading-indicator.js | f2f7852 | PASS -- NOT STALE (gate-7, `docs/qa-evidence/gate-attempt-7.md`) |
-| H1 | Dialog focus-return after close | assets/component--dialog.js, assets/core--base-element.js, assets/core--utils.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H2 | Nested scroll-lock: outer/inner/release | assets/component--dialog.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H3 | Remove open dialog releases scroll-lock | assets/component--dialog.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H4 | Non-dismissable dialog ignores Esc/backdrop | assets/component--dialog.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H5 | Backdrop click closes; non-dismissable keeps open | assets/component--dialog.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H6 | Drawer side=end: LTR panel right half, RTL panel left half | assets/component--drawer.js, assets/component--drawer.css, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7: LTR left=1305, RTL right=441, vw=1745; `gate-attempt-7.md`) |
-| H7 | Accordion single-open: opening B closes A | assets/component--accordion.js, assets/core--ui-logic.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H8 | Tab keyboard: ArrowRight/Left/End/Home (H-auto LTR+RTL); ArrowDown/Up/Enter/disabled-skip (V-manual) | assets/component--tabs.js, assets/core--ui-logic.js, assets/core--base-element.js, assets/dev--harness.js | f2f7852 -> 12901bd | STALE -- PASS at gate-7 (`f2f7852`), then `assets/dev--harness.js` changed in 2l.3. |
-| H9 | Quantity: max-disable, clamp, restore | assets/component--quantity-selector.js, assets/core--ui-logic.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H10 | Toast: max-3, dedupe, short-timeout, error-persists after zero-clear | assets/component--toast.js, assets/core--ui-logic.js, assets/core--base-element.js, assets/dev--harness.js | f2f7852 -> 12901bd | STALE -- PASS at gate-7 (`f2f7852`; defect 12a deferred to Phase 3), then `assets/dev--harness.js` changed in 2l.3. |
-| H11 | setBusy/clearBusy multi-owner counter | assets/core--utils.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H12 | Request: abort-stale, 404, HTML-200, timeout, non-JSON | assets/core--request.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H13 | Storage: namespaced read/write, corrupted-JSON recovery, fallback flag | assets/core--storage.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H14 | Privacy: canPersist=false when API absent | assets/core--privacy.js | f2f7852 | NOT STALE -- SKIP accepted (privacy API absent in dev; mocked consent covered by `tests/node/core-privacy.test.mjs`). |
-| H15 | Dialog rebind after detach+reappend | assets/component--dialog.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H16 | Toast dismissed-once: TOAST_DISMISSED fires exactly 1x per toast | assets/component--toast.js, assets/core--events.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H17 | Delegated trigger re-render: trigger added after section re-render opens dialog | assets/component--dialog.js, assets/core--base-element.js | f2f7852 | PASS -- NOT STALE (gate-7, `gate-attempt-7.md`) |
-| H18 | Instrument self-test: signal-counted, abort-decremented, manual-counted, removeEventListener-decremented | assets/dev--instrument.js, assets/dev--harness.js | f2f7852 -> 12901bd | STALE -- PASS at gate-7 (`f2f7852`), then `assets/dev--harness.js` changed in 2l.3. |
-| H18e | Classifier self-test: custom ironwood:h18e listener classified theme, count=1 -> 0, unmatchedRemovals unchanged | assets/dev--instrument.js, assets/dev--harness.js, assets/dev--listener-logic.js | f2f7852 -> 12901bd | STALE -- PASS at gate-7 (`f2f7852`), then `assets/dev--listener-logic.js` (2l.2) and `assets/dev--harness.js` (2l.3) changed. |
-| H19 | Block select/deselect: accordion opens item; tab activates panel; deselect restores; H19c pre-upgrade | assets/component--accordion.js, assets/component--tabs.js, assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | f2f7852 -> 12901bd | STALE -- PASS at gate-7 (`f2f7852`), then `assets/dev--harness.js` changed in 2l.3. |
-| L1 | Leak simulation: 3x section-reload, theme+unknown delta == 0 (foreign reported informational) | assets/core--base-element.js, assets/dev--harness.js, assets/dev--instrument.js, assets/dev--listener-logic.js, sections/dev-harness.liquid | f2f7852 -> 12901bd | STALE / FAIL -- gate-7 FAIL (INSTRUMENT-SCOPE, `theme-origin:+13` via foreign wpm causal chains), 2l.2/2l.3 pending re-run at gate 8. |
+| H0 | All 7 components upgrade (data-*-upgraded) | assets/core--base-element.js, assets/component--dialog.js, assets/component--drawer.js, assets/component--accordion.js, assets/component--tabs.js, assets/component--quantity-selector.js, assets/component--toast.js, assets/component--loading-indicator.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `docs/qa-evidence/gate-attempt-8.md`) |
+| H1 | Dialog focus-return after close | assets/component--dialog.js, assets/core--base-element.js, assets/core--utils.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H2 | Nested scroll-lock: outer/inner/release | assets/component--dialog.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H3 | Remove open dialog releases scroll-lock | assets/component--dialog.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H4 | Non-dismissable dialog ignores Esc/backdrop | assets/component--dialog.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H5 | Backdrop click closes; non-dismissable keeps open | assets/component--dialog.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H6 | Drawer side=end: LTR panel right half, RTL panel left half | assets/component--drawer.js, assets/component--drawer.css, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8: Run A LTR left=1305 vw=1745, RTL right=441; Run B LTR left=1479 vw=1920, RTL right=441; `gate-attempt-8.md`) |
+| H7 | Accordion single-open: opening B closes A | assets/component--accordion.js, assets/core--ui-logic.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H8 | Tab keyboard: ArrowRight/Left/End/Home (H-auto LTR+RTL); ArrowDown/Up/Enter/disabled-skip (V-manual) | assets/component--tabs.js, assets/core--ui-logic.js, assets/core--base-element.js, assets/dev--harness.js | a5d6fa8 -> ab8a520 | STALE -- PASS at gate-8 (`a5d6fa8`, both stores), then `assets/dev--harness.js` changed in 2m.3/2m.4. |
+| H9 | Quantity: max-disable, clamp, restore | assets/component--quantity-selector.js, assets/core--ui-logic.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H10 | Toast: max-3, dedupe, short-timeout, error-persists after zero-clear | assets/component--toast.js, assets/core--ui-logic.js, assets/core--base-element.js, assets/dev--harness.js | a5d6fa8 -> ab8a520 | STALE -- PASS at gate-8 (`a5d6fa8`, both stores; defect 12a deferred to Phase 3), then `assets/dev--harness.js` changed in 2m.3/2m.4. |
+| H11 | setBusy/clearBusy multi-owner counter | assets/core--utils.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H12 | Request: abort-stale, 404, HTML-200, timeout, non-JSON | assets/core--request.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H13 | Storage: namespaced read/write, corrupted-JSON recovery, fallback flag | assets/core--storage.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H14 | Privacy: canPersist=false when API absent | assets/core--privacy.js | a5d6fa8 | NOT STALE -- SKIP accepted (privacy API absent in dev; mocked consent covered by `tests/node/core-privacy.test.mjs`). |
+| H15 | Dialog rebind after detach+reappend | assets/component--dialog.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H16 | Toast dismissed-once: TOAST_DISMISSED fires exactly 1x per toast | assets/component--toast.js, assets/core--events.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H17 | Delegated trigger re-render: trigger added after section re-render opens dialog | assets/component--dialog.js, assets/core--base-element.js | a5d6fa8 | PASS -- NOT STALE (gate-8, both stores, `gate-attempt-8.md`) |
+| H18 | Instrument self-test: signal-counted, abort-decremented, manual-counted, removeEventListener-decremented | assets/dev--instrument.js, assets/dev--harness.js | a5d6fa8 -> ab8a520 | STALE -- PASS at gate-8 (`a5d6fa8`, both stores), then `assets/dev--harness.js` changed in 2m.3/2m.4. |
+| H18e | Classifier self-test: custom ironwood:h18e listener classified theme, count=1 -> 0, unmatchedRemovals unchanged | assets/dev--instrument.js, assets/dev--harness.js, assets/dev--listener-logic.js | a5d6fa8 -> ab8a520 | STALE -- PASS at gate-8 (`a5d6fa8`, both stores), then `assets/dev--listener-logic.js` (2m.2) and `assets/dev--harness.js` (2m.3/2m.4) changed. |
+| H18f | L1 positive control: diffByOrigin sees +2 growth on ironwood:h18f and returns to 0 after removal | assets/dev--instrument.js, assets/dev--harness.js, assets/dev--listener-logic.js | new (ab8a520) | UNVERIFIED -- new in 2m.4; pending owner run at gate 9. |
+| H19 | Block select/deselect: accordion opens item; tab activates panel; deselect restores; H19c pre-upgrade | assets/component--accordion.js, assets/component--tabs.js, assets/core--base-element.js, assets/dev--harness.js, sections/dev-harness.liquid | a5d6fa8 -> ab8a520 | STALE -- PASS at gate-8 (`a5d6fa8`, both stores), then `assets/dev--harness.js` changed in 2m.3/2m.4. |
+| L1 | Leak simulation: 3x section-reload, net per event key per origin bucket (`diffByOrigin`), vacuity guard | assets/core--base-element.js, assets/dev--harness.js, assets/dev--instrument.js, assets/dev--listener-logic.js, sections/dev-harness.liquid | a5d6fa8 -> ab8a520 | STALE / FAIL -- gate-8 FAIL (HARNESS-BUG, measurement unit, `theme-origin:+13` on both stores); 2m.2/2m.3 pending re-run at gate 9. |
 
 ---
 
@@ -55,7 +58,7 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
 | Row | Proves | Source files | Verified at | Status |
 |-----|--------|--------------|-------------|--------|
-| compare() | No positive per-key listener delta after full run() | assets/dev--instrument.js, assets/core--base-element.js, assets/dev--harness.js | 2132b9e (FAIL: totalDelta=88) -> 12901bd | STALE -- `assets/dev--harness.js` changed in 2l.3. Must run at gate 8. |
+| compare() | No positive per-key listener delta after full run() | assets/dev--instrument.js, assets/core--base-element.js, assets/dev--harness.js | 2132b9e (FAIL: totalDelta=88) -> ab8a520 | STALE -- `assets/dev--harness.js` changed in 2m.3/2m.4. Must run at gate 9. |
 
 ---
 
@@ -63,7 +66,7 @@ is non-empty. Only STALE or FAILED rows are re-run at the next gate.
 
 | Row | Proves | Source files | Verified at | Status |
 |-----|--------|--------------|-------------|--------|
-| D1 | Real-editor block click: shopify:block:select fires; accordion opens; horizontal tabs activate; IronwoodProbeLog shows event | assets/dev--instrument.js, assets/component--accordion.js, assets/component--tabs.js, sections/dev-harness.liquid | f2f7852 | PASS -- NOT STALE, owner-verified (manual) at gate-7 (`docs/qa-evidence/gate-attempt-7.md`; full probe text 10:09:57-10:10:05; listed files unchanged in 2l). |
+| D1 | Real-editor block click: shopify:block:select fires; accordion opens; horizontal tabs activate; IronwoodProbeLog shows event | assets/dev--instrument.js, assets/component--accordion.js, assets/component--tabs.js, sections/dev-harness.liquid | f2f7852 | PASS -- NOT STALE, owner-verified (manual) at gate-7 (`docs/qa-evidence/gate-attempt-7.md`; full probe text 10:09:57-10:10:05; `git diff --name-only f2f7852..HEAD -- assets/dev--instrument.js assets/component--accordion.js assets/component--tabs.js sections/dev-harness.liquid` is empty, stays valid only while those files are unchanged). |
 
 ---
 
@@ -120,13 +123,13 @@ git diff --name-only 2132b9e..HEAD -- assets/dev--harness.js assets/dev--instrum
 
 ---
 
-## Gate 8 Re-Run List (STALE after 2l.2-2l.3)
+## Gate 9 Re-Run List (STALE/UNVERIFIED after 2m.2-2m.4)
 
-`git diff --name-only f2f7852..HEAD`: changed code files are `assets/dev--listener-logic.js` (2l.2) and `assets/dev--harness.js` (2l.3). `assets/dev--instrument.js`, `assets/component--*.js`, `assets/core--*.js`, and `sections/dev-harness.liquid` are unchanged; `D1` is NOT STALE.
+`git diff --name-only a5d6fa8..HEAD`: changed code files are `assets/dev--listener-logic.js` (2m.2) and `assets/dev--harness.js` (2m.3, 2m.4). `assets/dev--instrument.js`, `assets/component--*.js`, `assets/core--*.js`, and `sections/dev-harness.liquid` are unchanged; `D1` is NOT STALE (`git diff --name-only f2f7852..HEAD` on D1 files is empty).
 
 | Priority | Item | Why |
 |----------|------|-----|
-| 1 | `IronwoodHarness.run()` (STALE/FAIL: H8, H10, H18, H18e, H19, L1) | `dev--listener-logic.js` (2l.2) and `dev--harness.js` (2l.3) changed; L1 failed at gate-7 |
-| 2 | `IronwoodHarness.compare()` | STALE (`dev--harness.js` changed in 2l.3) |
+| 1 | `IronwoodHarness.run()` (STALE/FAIL/NEW: H8, H10, H18, H18e, H18f, H19, L1) | `dev--listener-logic.js` (2m.2) and `dev--harness.js` (2m.3, 2m.4) changed; L1 failed at gate-8; H18f is new |
+| 2 | `IronwoodHarness.compare()` | STALE (`dev--harness.js` changed in 2m.3/2m.4) |
 
-**Gate-8 pass criteria:** All `run()` rows PASS or accepted SKIP (`H14`); `L1` PASS (`theme-origin:+0 | unknown:+0`); `compare()` PASS; node tests 130/130 PASS; `shopify theme check` 0 offenses; git clean.
+**Gate-9 pass criteria:** All `run()` rows PASS or accepted SKIP (`H14`); `H18f` PASS (`d1.theme.net:2 d2.theme.net:0`); `L1` PASS (`theme-origin:+0`, `unknown:+0`, non-zero live counts); `compare()` PASS; node tests 138/138 PASS; `shopify theme check` 0 offenses; git clean.
