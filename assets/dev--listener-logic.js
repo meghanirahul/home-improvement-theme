@@ -131,3 +131,87 @@ export function classifyStack(stackString) {
     caller,
   };
 }
+
+function _safeCount(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return n;
+}
+
+function _bucketForGroup(group) {
+  if (group.key === 'overflow') return 'unknown';
+  const r = classifyStack(group.stack);
+  if (r.origin === 'theme') return 'theme';
+  if (r.origin === 'foreign') return r.viaTheme ? 'foreignViaTheme' : 'foreignOther';
+  return 'unknown';
+}
+
+/**
+ * Aggregate listener stack groups by origin bucket and event key, computing
+ * net growth per key (clamped at 0 so decreases on one key never offset growth on another).
+ *
+ * Returns { theme, unknown, foreignViaTheme, foreignOther }, each:
+ *   { liveBefore, liveAfter, net, keys: [{ key, before, after, net }] }
+ */
+export function diffByOrigin(beforeGroups, afterGroups) {
+  const before = Array.isArray(beforeGroups) ? beforeGroups : [];
+  const after = Array.isArray(afterGroups) ? afterGroups : [];
+
+  const maps = {
+    theme: new Map(),
+    unknown: new Map(),
+    foreignViaTheme: new Map(),
+    foreignOther: new Map(),
+  };
+
+  const add = (groups, side) => {
+    for (let i = 0; i < groups.length; i++) {
+      const g = groups[i];
+      if (!g || typeof g !== 'object') continue;
+      const bucket = _bucketForGroup(g);
+      const key = typeof g.key === 'string' ? g.key : String(g.key ?? '');
+      const count = _safeCount(g.count);
+      const m = maps[bucket];
+      let entry = m.get(key);
+      if (!entry) {
+        entry = { key, before: 0, after: 0 };
+        m.set(key, entry);
+      }
+      entry[side] += count;
+    }
+  };
+
+  add(before, 'before');
+  add(after, 'after');
+
+  const finalize = (m) => {
+    let liveBefore = 0;
+    let liveAfter = 0;
+    let net = 0;
+    const keys = [];
+    for (const entry of m.values()) {
+      const keyNet = entry.after - entry.before;
+      liveBefore += entry.before;
+      liveAfter += entry.after;
+      if (keyNet > 0) net += keyNet;
+      keys.push({
+        key: entry.key,
+        before: entry.before,
+        after: entry.after,
+        net: keyNet,
+      });
+    }
+    keys.sort((a, b) => {
+      if (b.net !== a.net) return b.net - a.net;
+      return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+    });
+    return { liveBefore, liveAfter, net, keys };
+  };
+
+  return {
+    theme: finalize(maps.theme),
+    unknown: finalize(maps.unknown),
+    foreignViaTheme: finalize(maps.foreignViaTheme),
+    foreignOther: finalize(maps.foreignOther),
+  };
+}

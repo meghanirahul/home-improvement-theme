@@ -6,7 +6,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OWNED_RE, parseFrame, classifyStack } from '../../assets/dev--listener-logic.js';
+import { OWNED_RE, parseFrame, classifyStack, diffByOrigin } from '../../assets/dev--listener-logic.js';
 
 test('Chrome theme-only stack classifies as theme', () => {
   const stack = [
@@ -296,4 +296,141 @@ test('parseFrame extracts fn for Chrome, Firefox, and no-fn forms', () => {
     parseFrame('@https://shop.example/assets/component--dialog.js:12:3').fn,
     null
   );
+});
+
+// ─── diffByOrigin() tests (Batch 2m.2) ───────────────────────────────────────
+
+const STACK_THEME_LOAD = [
+  'Error',
+  '    at IronwoodDialog.on (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/core--base-element.js:1:575)',
+  '    at IronwoodDialog._bindDelegatedTrigger (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/component--dialog.js:1:1262)',
+  '    at IronwoodDialog.init (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/component--dialog.js:1:1061)',
+  '    at IronwoodDialog.connectedCallback (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/core--base-element.js:1:166)',
+].join('\n');
+
+const STACK_THEME_L1 = [
+  'Error',
+  '    at IronwoodDialog.on (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/core--base-element.js:1:575)',
+  '    at IronwoodDialog._bindDelegatedTrigger (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/component--dialog.js:1:1262)',
+  '    at IronwoodDialog.init (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/component--dialog.js:1:1061)',
+  '    at IronwoodDialog.connectedCallback (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/core--base-element.js:1:166)',
+  '    at _l1_leakSimulation (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/dev--harness.js:7:1646)',
+].join('\n');
+
+const STACK_WPM = [
+  'Error',
+  '    at registerVis (https://demo-zzhohmdk.myshopify.com/cdn/wpm/b1213a1c2wc659c192pbb476f8cmde3b20dcm.js:1:116763)',
+  '    at Br (https://demo-zzhohmdk.myshopify.com/cdn/wpm/b1213a1c2wc659c192pbb476f8cmde3b20dcm.js:1:116700)',
+].join('\n');
+
+const STACK_FOREIGN_VIA_THEME = [
+  'Error',
+  '    at registerVis (https://demo-zzhohmdk.myshopify.com/cdn/wpm/b1213a1c2wc659c192pbb476f8cmde3b20dcm.js:1:116763)',
+  '    at mid (https://example.invalid/observer.js:2:10)',
+  '    at IronwoodDialog.open (https://demo-zzhohmdk.myshopify.com/cdn/shop/t/1/assets/component--dialog.js:112:9)',
+].join('\n');
+
+test('diffByOrigin (a): replaced theme stack for same key -> net 0, live 7->7', () => {
+  const before = [{ key: 'document|click', stack: STACK_THEME_LOAD, count: 7 }];
+  const after = [{ key: 'document|click', stack: STACK_THEME_L1, count: 7 }];
+  const d = diffByOrigin(before, after);
+  assert.strictEqual(d.theme.net, 0);
+  assert.strictEqual(d.theme.liveBefore, 7);
+  assert.strictEqual(d.theme.liveAfter, 7);
+  assert.strictEqual(d.unknown.net, 0);
+  assert.strictEqual(d.foreignViaTheme.net, 0);
+  assert.strictEqual(d.foreignOther.net, 0);
+});
+
+test('diffByOrigin (b): real leak on same key 7->10 -> theme.net 3', () => {
+  const before = [{ key: 'document|click', stack: STACK_THEME_LOAD, count: 7 }];
+  const after = [{ key: 'document|click', stack: STACK_THEME_L1, count: 10 }];
+  const d = diffByOrigin(before, after);
+  assert.strictEqual(d.theme.net, 3);
+  assert.strictEqual(d.theme.liveBefore, 7);
+  assert.strictEqual(d.theme.liveAfter, 10);
+  assert.deepStrictEqual(d.theme.keys[0], {
+    key: 'document|click',
+    before: 7,
+    after: 10,
+    net: 3,
+  });
+});
+
+test('diffByOrigin (c): decrease on key X does not offset growth on key Y', () => {
+  const before = [
+    { key: 'document|x', stack: STACK_THEME_LOAD, count: 7 },
+    { key: 'document|y', stack: STACK_THEME_LOAD, count: 2 },
+  ];
+  const after = [
+    { key: 'document|x', stack: STACK_THEME_L1, count: 4 },
+    { key: 'document|y', stack: STACK_THEME_L1, count: 4 },
+  ];
+  const d = diffByOrigin(before, after);
+  assert.strictEqual(d.theme.net, 2);
+  assert.strictEqual(d.theme.liveBefore, 9);
+  assert.strictEqual(d.theme.liveAfter, 8);
+  assert.strictEqual(d.theme.keys[0].key, 'document|y');
+  assert.strictEqual(d.theme.keys[0].net, 2);
+  assert.strictEqual(d.theme.keys[1].key, 'document|x');
+  assert.strictEqual(d.theme.keys[1].net, -3);
+});
+
+test('diffByOrigin (d): foreign wpm groups land in foreignOther, never affect theme.net', () => {
+  const before = [{ key: 'document|click', stack: STACK_THEME_LOAD, count: 7 }];
+  const after = [
+    { key: 'document|click', stack: STACK_THEME_L1, count: 7 },
+    { key: 'document|visibilitychange', stack: STACK_WPM, count: 97 },
+  ];
+  const d = diffByOrigin(before, after);
+  assert.strictEqual(d.theme.net, 0);
+  assert.strictEqual(d.foreignOther.net, 97);
+  assert.strictEqual(d.foreignOther.liveAfter, 97);
+  assert.strictEqual(d.foreignViaTheme.net, 0);
+  assert.strictEqual(d.unknown.net, 0);
+});
+
+test('diffByOrigin (e): foreign top with owned frame deeper lands in foreignViaTheme', () => {
+  const d = diffByOrigin([], [
+    { key: 'document|visibilitychange', stack: STACK_FOREIGN_VIA_THEME, count: 4 },
+  ]);
+  assert.strictEqual(d.foreignViaTheme.net, 4);
+  assert.strictEqual(d.foreignViaTheme.liveAfter, 4);
+  assert.strictEqual(d.foreignOther.net, 0);
+  assert.strictEqual(d.theme.net, 0);
+  assert.strictEqual(d.unknown.net, 0);
+});
+
+test('diffByOrigin (f): overflow key routes to unknown bucket', () => {
+  const d = diffByOrigin([], [
+    { key: 'overflow', stack: STACK_THEME_LOAD, count: 5 },
+  ]);
+  assert.strictEqual(d.unknown.net, 5);
+  assert.strictEqual(d.unknown.liveAfter, 5);
+  assert.strictEqual(d.theme.net, 0);
+  assert.strictEqual(d.foreignViaTheme.net, 0);
+  assert.strictEqual(d.foreignOther.net, 0);
+});
+
+test('diffByOrigin (g): empty and non-array inputs return zeroed buckets without throwing', () => {
+  const zero = { liveBefore: 0, liveAfter: 0, net: 0, keys: [] };
+  const expected = { theme: zero, unknown: zero, foreignViaTheme: zero, foreignOther: zero };
+  assert.deepStrictEqual(diffByOrigin([], []), expected);
+  assert.deepStrictEqual(diffByOrigin(null, undefined), expected);
+  assert.deepStrictEqual(diffByOrigin('bad', 123), expected);
+  assert.deepStrictEqual(diffByOrigin({}, []), expected);
+});
+
+test('diffByOrigin (h): missing, negative, and NaN counts coerce to 0', () => {
+  const d = diffByOrigin(
+    [{ key: 'document|a', stack: STACK_THEME_LOAD }],
+    [
+      { key: 'document|a', stack: STACK_THEME_LOAD, count: -3 },
+      { key: 'document|b', stack: STACK_THEME_LOAD, count: Number.NaN },
+      { key: 'document|c', stack: STACK_THEME_LOAD },
+    ]
+  );
+  assert.strictEqual(d.theme.liveBefore, 0);
+  assert.strictEqual(d.theme.liveAfter, 0);
+  assert.strictEqual(d.theme.net, 0);
 });
