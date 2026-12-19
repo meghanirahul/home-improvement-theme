@@ -37,7 +37,7 @@ import { createStore } from './core--storage.js';
 import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
 import { setBusy, clearBusy } from './core--utils.js';
 import { EVENTS } from './core--events.js';
-import { classifyStack } from './dev--listener-logic.js';
+import { classifyStack, diffByOrigin } from './dev--listener-logic.js';
 
 // ─── Helper utilities ─────────────────────────────────────────────────────────
 
@@ -1148,10 +1148,12 @@ async function _l1_leakSimulation() {
   }
 
   // Take baseline snapshot BEFORE cycles
-  const beforeGroups = instr.getGroups();
+  const _toPlainGroups = (groups) =>
+    groups.map((g) => ({ key: g.key, stack: g.stack, count: g.count }));
+  const before = _toPlainGroups(instr.getGroups());
   const beforeUnmatched = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
   const beforeMap = new Map();
-  for (const g of beforeGroups) {
+  for (const g of before) {
     const id = `${g.key}\0${g.stack}`;
     beforeMap.set(id, (beforeMap.get(id) ?? 0) + (g.count ?? 0));
   }
@@ -1180,17 +1182,24 @@ async function _l1_leakSimulation() {
     await _raf();
   }
 
-  // Compare per stack group
-  const afterGroups = instr.getGroups();
+  // Compare net per event key per origin bucket
+  const after = _toPlainGroups(instr.getGroups());
   const afterUnmatched = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
+  const d = diffByOrigin(before, after);
+  const unmatchedDelta = Math.max(0, afterUnmatched - beforeUnmatched);
+  const unknownNet = d.unknown.net + unmatchedDelta;
 
-  let themeDelta = 0;
-  let unknownDelta = 0;
-  let foreignViaTheme = 0;
-  let foreignOther = 0;
+  if (d.theme.liveBefore === 0 || d.theme.liveAfter === 0) {
+    return _row(
+      'L1 leak simulation',
+      'FAIL',
+      `vacuous: no theme registrations observed (live ${d.theme.liveBefore}->${d.theme.liveAfter})`
+    );
+  }
+
+  // Informational foreign top-3 and via-theme callers top-3 (2l.3 display, URLs stripped)
   const foreignMap = new Map();
   const viaThemeCallersMap = new Map();
-  const themeUnknownGroups = [];
 
   const _stripQueryFrames = (stack) => {
     if (!stack) return ['(no-stack)'];
@@ -1203,57 +1212,35 @@ async function _l1_leakSimulation() {
     return frames.length ? frames : ['(no-stack)'];
   };
 
-  for (const g of afterGroups) {
+  for (const g of after) {
+    if (g.key === 'overflow') continue;
     const id = `${g.key}\0${g.stack}`;
     const prevCount = beforeMap.get(id) ?? 0;
     const delta = (g.count ?? 0) - prevCount;
     if (delta <= 0) continue;
 
-    if (g.key === 'overflow') {
-      unknownDelta += delta;
-      themeUnknownGroups.push({ label: 'overflow', delta, frames: ['(overflow)'] });
-      continue;
-    }
-
     const r = classifyStack(g.stack);
-    if (r.origin === 'theme') {
-      themeDelta += delta;
-      themeUnknownGroups.push({ label: g.key, delta, frames: _stripQueryFrames(g.stack) });
-    } else if (r.origin === 'foreign') {
-      if (r.viaTheme) {
-        foreignViaTheme += delta;
-        if (r.caller) {
-          const cKey = `${r.caller.file}:${r.caller.line}:${r.caller.col} ${r.caller.fn || '(anonymous)'}`;
-          viaThemeCallersMap.set(cKey, (viaThemeCallersMap.get(cKey) ?? 0) + delta);
-        }
-      } else {
-        foreignOther += delta;
-      }
+    if (r.origin !== 'foreign') continue;
 
-      const eventType = String(g.key || '').split('|').slice(1).join('|') || '?';
-      let loc = 'unknown:0:0';
-      if (r.top && r.top.url) {
-        let hostPath = r.top.url;
-        try {
-          const u = new URL(r.top.url);
-          hostPath = `${u.host}${u.pathname}`;
-        } catch (_) {
-          hostPath = r.top.url.split(/[?#]/)[0];
-        }
-        loc = `${hostPath}:${r.top.line}:${r.top.col}`;
-      }
-      const fKey = `${eventType}|${loc}`;
-      foreignMap.set(fKey, (foreignMap.get(fKey) ?? 0) + delta);
-    } else {
-      unknownDelta += delta;
-      themeUnknownGroups.push({ label: g.key, delta, frames: _stripQueryFrames(g.stack) });
+    if (r.viaTheme && r.caller) {
+      const cKey = `${r.caller.file}:${r.caller.line}:${r.caller.col} ${r.caller.fn || '(anonymous)'}`;
+      viaThemeCallersMap.set(cKey, (viaThemeCallersMap.get(cKey) ?? 0) + delta);
     }
-  }
 
-  const unmatchedDelta = Math.max(0, afterUnmatched - beforeUnmatched);
-  if (unmatchedDelta > 0) {
-    unknownDelta += unmatchedDelta;
-    themeUnknownGroups.push({ label: 'unmatchedRemovals', delta: unmatchedDelta, frames: ['(no-stack)'] });
+    const eventType = String(g.key || '').split('|').slice(1).join('|') || '?';
+    let loc = 'unknown:0:0';
+    if (r.top && r.top.url) {
+      let hostPath = r.top.url;
+      try {
+        const u = new URL(r.top.url);
+        hostPath = `${u.host}${u.pathname}`;
+      } catch (_) {
+        hostPath = r.top.url.split(/[?#]/)[0];
+      }
+      loc = `${hostPath}:${r.top.line}:${r.top.col}`;
+    }
+    const fKey = `${eventType}|${loc}`;
+    foreignMap.set(fKey, (foreignMap.get(fKey) ?? 0) + delta);
   }
 
   const foreignTop3 = [...foreignMap.entries()]
@@ -1266,20 +1253,43 @@ async function _l1_leakSimulation() {
     .map(([k, count]) => `${k}(${count})`);
 
   const parts = [
-    `theme-origin:+${themeDelta} | unknown:+${unknownDelta} | foreign-via-theme:+${foreignViaTheme} | foreign-other:+${foreignOther} (informational, not counted)`,
+    `theme-origin:+${d.theme.net} (live ${d.theme.liveBefore}->${d.theme.liveAfter}) | unknown:+${unknownNet} (live ${d.unknown.liveBefore}->${d.unknown.liveAfter}) | foreign-via-theme:+${d.foreignViaTheme.net} | foreign-other:+${d.foreignOther.net} (informational, not counted)`,
     `foreign top-3: ${foreignTop3.length ? foreignTop3.join(', ') : 'none'}`,
     `via-theme callers top-3: ${viaCallersTop3.length ? viaCallersTop3.join(', ') : 'none'}`,
   ];
 
-  if (themeDelta > 0 || unknownDelta > 0) {
-    const tuTop3 = themeUnknownGroups
-      .sort((a, b) => b.delta - a.delta)
+  if (d.theme.net > 0 || unknownNet > 0) {
+    const growingKeys = [
+      ...d.theme.keys.filter((k) => k.net > 0),
+      ...d.unknown.keys.filter((k) => k.net > 0),
+    ];
+    if (unmatchedDelta > 0) {
+      growingKeys.push({
+        key: 'unmatchedRemovals',
+        before: beforeUnmatched,
+        after: afterUnmatched,
+        net: unmatchedDelta,
+      });
+    }
+    growingKeys.sort((a, b) => {
+      if (b.net !== a.net) return b.net - a.net;
+      return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+    });
+    const growingTop3 = growingKeys.slice(0, 3);
+    parts.push(`growing keys top-3: ${growingTop3.map((k) => `${k.key} ${k.before}->${k.after}`).join(', ')}`);
+
+    const growingKeySet = new Set(growingTop3.map((k) => k.key));
+    const afterTop3 = after
+      .filter((g) => growingKeySet.has(g.key) && (g.count ?? 0) > 0)
+      .sort((a, b) => (b.count ?? 0) - (a.count ?? 0))
       .slice(0, 3)
-      .map((entry) => `${entry.label} +${entry.delta} | ${entry.frames.join(' <- ')}`);
-    parts.push(`theme/unknown groups top-3: ${tuTop3.join(' ; ')}`);
+      .map((g) => `${g.key} (${g.count ?? 0}) | ${_stripQueryFrames(g.stack).join(' <- ')}`);
+    if (afterTop3.length) {
+      parts.push(`growing groups top-3: ${afterTop3.join(' ; ')}`);
+    }
   }
 
-  const pass = (themeDelta + unknownDelta) === 0;
+  const pass = d.theme.net === 0 && unknownNet === 0 && d.theme.liveBefore > 0 && d.theme.liveAfter > 0;
   return _row('L1 leak simulation', pass ? 'PASS' : 'FAIL', parts.join(' | '));
 }
 
