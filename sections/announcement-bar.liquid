@@ -4,14 +4,14 @@
 {%- endcomment -%}
 
 {%- if section.settings.text != blank -%}
+  {{ 'section--announcement-bar.css' | asset_url | stylesheet_tag }}
   <div
     class="announcement-bar{% if section.settings.show_divider %} announcement-bar--divider{% endif %}"
-    id="shopify-section-{{ section.id }}"
     {{ section.shopify_attributes }}
     role="region"
     aria-label="{{ 'sections.announcement_bar.name' | t }}"
   >
-    <div class="container announcement-bar__inner">
+    <div class="page-width announcement-bar__inner">
       {%- if section.settings.link != blank -%}
         <a href="{{ section.settings.link }}" class="announcement-bar__link">
           {{ section.settings.text | escape }}
