@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 2 ? IN_PROGRESS
-**Last Updated:** 2026-11-30
-**Last Commit:** fix(10.3+11.3+12): contract-attrs test; H19 rewrite; H10 finally; H14 SKIP reason (0c16db7)
+**Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
+**Last Updated:** 2026-12-20
+**Last Commit:** 4faf76e fix(2n): cache-bust dev--listener-logic import (CDN served stale module)
 
 ---
 
@@ -18,8 +18,8 @@
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
-| 2 | JS Engine & Reusable Components | CODE_WRITTEN / UNVERIFIED | 2a INTEGRATED; 2b FUNCTIONALLY_VERIFIED; 2c CODE_WRITTEN; 2d CODE_WRITTEN; 2e CODE_WRITTEN; 2f CODE_WRITTEN; 2g CODE_WRITTEN; 2h (gate-5 fixes) CODE_WRITTEN. Gate attempt 4 = FAIL (H6 + block-select). Gate attempt 5 = BLOCKED pending owner browser run (H0-L1 + D1 probe). |
-| 3 | Global Shell & Navigation | NOT_STARTED | ? |
+| 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Gate-9 PASS at 4faf76e, owner-verified (manual); NOT REGRESSION_VERIFIED. D1 carried from f2f7852. H14 SKIP accepted. |
+| 3 | Global Shell & Navigation | IN_PROGRESS | NEXT TASK = BATCH-3A. |
 | 4 | Commerce Engine | NOT_STARTED | ? |
 | 5 | Product Discovery | NOT_STARTED | ? |
 | 6 | Industry-Specific System | NOT_STARTED | ? |
@@ -43,12 +43,11 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Session 21 - Batch 2m / Gate Attempt 8 Fixes -- CODE_WRITTEN / UNVERIFIED (2026-12-19)**
+**Phase 2 Closed (gate-9 PASS, 4faf76e) / Phase 3 Started (2026-12-20)**
 
-- Gate attempt 8 = FAIL (L1 measurement unit, HARNESS-BUG; clean hash `a5d6fa8`, both stores, `docs/qa-evidence/gate-attempt-8.md`).
-- Batch 2m = CODE_WRITTEN / UNVERIFIED (`diffByOrigin` + 8 tests `29e5c5e`, L1 `diffByOrigin` + vacuity guard `bc8fca3`, `H18f` positive control `ab8a520`).
-- NEXT TASK: Gate attempt 9 owner run of `IronwoodHarness.run()` (`D1` NOT STALE -- run only if ledger shows STALE).
-- Do NOT tag `phase2`. Phase 3 remains BLOCKED until the gate-9 audit passes.
+- Phase 2 = FUNCTIONALLY_VERIFIED, owner-verified (manual); NOT REGRESSION_VERIFIED. Evidence: `docs/qa-evidence/gate-attempt-9.md`.
+- Deferred: 12a (`H10` `type:?`, cosmetic; fix with next unavoidable `dev--harness.js` edit); `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (informational) on Phase 10 checklist; `H14` SKIP accepted; `compare()` not a gate item.
+- Phase 3 = IN_PROGRESS; NEXT TASK = BATCH-3A.
 
 
 ## Phase 2 Sub-Batch Plan
