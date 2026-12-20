@@ -124,7 +124,7 @@
   gap: var(--space-1, 0.25rem);
 }
 
-.header__menu-toggle {
+.header__icon.header__menu-toggle {
   display: none;
   padding: 0;
   border: 0;
@@ -172,6 +172,31 @@
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;
+}
+
+/* Desktop (>=1024px): symmetric 3-track grid keeps primary nav centered
+   relative to .page-width regardless of logo vs icon group widths. */
+@media (min-width: 1024px) {
+  .header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .header__logo {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .header__nav {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .header__icons {
+    grid-column: 3;
+    justify-self: end;
+  }
 }
 
 /* Mobile (<1024px): show drawer trigger and hide inline nav once ironwood-drawer upgrades.
