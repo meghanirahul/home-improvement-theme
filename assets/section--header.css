@@ -178,7 +178,16 @@
     flex: 1 0 100%;
     order: 3;
     justify-content: flex-start;
+    margin-inline: calc(var(--layout-page-padding, 40px) * -1);
+    padding-inline: var(--layout-page-padding, 40px);
     padding-block-end: var(--space-2, 0.5rem);
     border-block-start: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+  }
+}
+
+@media (max-width: 749px) {
+  .header__nav {
+    margin-inline: calc(var(--layout-page-padding-mobile, 16px) * -1);
+    padding-inline: var(--layout-page-padding-mobile, 16px);
   }
 }
