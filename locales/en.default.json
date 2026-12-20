@@ -153,6 +153,28 @@
         "toggle_label": "Toggle {{ title }} menu"
       }
     },
+    "footer": {
+      "newsletter": {
+        "email_label": "Email address",
+        "email_placeholder": "Email address",
+        "submit": "Subscribe",
+        "success": "Thanks for subscribing."
+      },
+      "social": {
+        "label": "Social links",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "tiktok": "TikTok"
+      },
+      "localization": {
+        "country_label": "Country/region",
+        "update_country": "Update country",
+        "language_label": "Language",
+        "update_language": "Update language"
+      }
+    },
     "main_index": {
       "placeholder_text": "Home & Improvement. Built for the trade."
     }

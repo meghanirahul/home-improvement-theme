@@ -6,7 +6,10 @@
       "type": "footer",
       "settings": {
         "menu": "footer",
-        "show_payment_icons": true
+        "show_payment_icons": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true
       }
     }
   },

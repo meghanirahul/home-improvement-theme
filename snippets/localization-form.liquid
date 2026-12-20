@@ -1,0 +1,79 @@
+{%- comment -%}
+  Snippet: localization-form
+  BATCH-3A item 3.5: native Shopify localization form for country/currency
+  and language selectors. Gated on available_countries/languages.size > 1.
+  Works without JS via native submit buttons.
+{%- endcomment -%}
+
+{%- liquid
+  assign show_country = false
+  if enable_country_selector and localization.available_countries.size > 1
+    assign show_country = true
+  endif
+
+  assign show_language = false
+  if enable_language_selector and localization.available_languages.size > 1
+    assign show_language = true
+  endif
+-%}
+
+{%- if show_country or show_language -%}
+  <div class="footer__localization">
+    {%- if show_country -%}
+      {%- form 'localization', id: 'FooterCountryForm', class: 'footer__localization-form' -%}
+        <label for="FooterCountrySelect" class="footer__localization-label">
+          {{ 'sections.footer.localization.country_label' | t }}
+        </label>
+        <div class="footer__localization-controls">
+          <select
+            id="FooterCountrySelect"
+            name="country_code"
+            class="footer__localization-select"
+            aria-label="{{ 'sections.footer.localization.country_label' | t }}"
+          >
+            {%- for country in localization.available_countries -%}
+              <option
+                value="{{ country.iso_code }}"
+                {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+              >
+                {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+              </option>
+            {%- endfor -%}
+          </select>
+          <button type="submit" class="btn btn--secondary footer__localization-submit">
+            {{ 'sections.footer.localization.update_country' | t }}
+          </button>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+
+    {%- if show_language -%}
+      {%- form 'localization', id: 'FooterLanguageForm', class: 'footer__localization-form' -%}
+        <label for="FooterLanguageSelect" class="footer__localization-label">
+          {{ 'sections.footer.localization.language_label' | t }}
+        </label>
+        <div class="footer__localization-controls">
+          <select
+            id="FooterLanguageSelect"
+            name="locale_code"
+            class="footer__localization-select"
+            aria-label="{{ 'sections.footer.localization.language_label' | t }}"
+          >
+            {%- for language in localization.available_languages -%}
+              <option
+                value="{{ language.iso_code }}"
+                lang="{{ language.iso_code }}"
+                {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+              >
+                {{ language.endonym_name | capitalize }}
+              </option>
+            {%- endfor -%}
+          </select>
+          <button type="submit" class="btn btn--secondary footer__localization-submit">
+            {{ 'sections.footer.localization.update_language' | t }}
+          </button>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}
