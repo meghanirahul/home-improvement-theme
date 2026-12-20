@@ -1,15 +1,16 @@
 {%- comment -%}
   Section: Header (Global Shell)
-  Phase 3 will expand this into full mega-menu navigation.
-  Phase 1 provides the structural stub with section group support.
+  BATCH-3A item 3.2: logo, desktop primary nav, search/account/cart actions.
+  Item 3.3 adds mobile drawer; item 3.4 adds mega menu.
 {%- endcomment -%}
+
+{{ 'section--header.css' | asset_url | stylesheet_tag }}
 
 <header
   class="header{% if section.settings.sticky_header %} header--sticky{% endif %}"
-  id="shopify-section-{{ section.id }}"
   {{ section.shopify_attributes }}
 >
-  <div class="container header__inner">
+  <div class="page-width header__inner">
     {%- comment -%} Site identity {%- endcomment -%}
     <div class="header__logo">
       {%- if section.settings.logo != blank -%}
@@ -23,7 +24,8 @@
               fetchpriority: 'high',
               alt: logo_alt,
               width: section.settings.logo_width,
-              height: section.settings.logo_height
+              height: section.settings.logo_height,
+              class: 'header__logo-img'
           }}
         </a>
       {%- else -%}
@@ -34,20 +36,26 @@
     </div>
 
     {%- comment -%} Primary navigation {%- endcomment -%}
-    <nav class="header__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
-      {%- for link in linklists[section.settings.menu].links -%}
-        <a
-          href="{{ link.url }}"
-          class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
-          {% if link.active %}aria-current="page"{% endif %}
-        >
-          {{ link.title | escape }}
-        </a>
-      {%- endfor -%}
-    </nav>
+    {%- if linklists[section.settings.menu].links.size > 0 -%}
+      <nav class="header__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <a
+            href="{{ link.url }}"
+            class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
+            {% if link.active %}aria-current="page"{% endif %}
+          >
+            {{ link.title | escape }}
+          </a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
 
-    {%- comment -%} Utility icons {%- endcomment -%}
+    {%- comment -%} Utility actions (progressive enhancement: native links) {%- endcomment -%}
     <div class="header__icons">
+      <a href="{{ routes.search_url }}" class="header__icon" aria-label="{{ 'general.accessibility.search' | t }}">
+        {%- render 'icon', name: 'search' -%}
+      </a>
+
       {%- if shop.customer_accounts_enabled -%}
         <a href="{{ routes.account_url }}" class="header__icon" aria-label="{{ 'general.accessibility.account' | t }}">
           {%- render 'icon', name: 'account' -%}
