@@ -1,0 +1,118 @@
+{%- comment -%}
+  Snippet: mobile-nav-drawer
+  BATCH-3A item 3.3: slide-in mobile navigation drawer reusing ironwood-drawer
+  and ironwood-accordion. Renders nothing when menu is empty.
+{%- endcomment -%}
+
+{%- if menu != blank and menu.links.size > 0 -%}
+  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+  {{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+  {{ 'component--mobile-nav.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--drawer.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--accordion.js' | asset_url }}" type="module"></script>
+
+  <ironwood-drawer id="mobile-nav-drawer" data-side="start">
+    <dialog aria-labelledby="mobile-nav-drawer-title">
+      <div class="drawer__panel mobile-nav__panel">
+        <div class="mobile-nav__header">
+          <h2 id="mobile-nav-drawer-title" class="mobile-nav__title">
+            {{ 'general.accessibility.menu' | t }}
+          </h2>
+          <button
+            type="button"
+            class="mobile-nav__close"
+            data-dialog-close
+            aria-label="{{ 'js.drawer.close' | t }}"
+          >
+            {%- render 'icon', name: 'close' -%}
+          </button>
+        </div>
+
+        <nav class="mobile-nav__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
+          <ironwood-accordion class="mobile-nav__list" data-single-open>
+            {%- for link in menu.links -%}
+              {%- if link.links.size > 0 -%}
+                <details class="mobile-nav__item"{% if link.child_active %} open{% endif %}>
+                  <summary class="mobile-nav__link mobile-nav__summary">
+                    <span>{{ link.title | escape }}</span>
+                    <span class="mobile-nav__chevron" aria-hidden="true">
+                      {%- render 'icon', name: 'chevron-down' -%}
+                    </span>
+                  </summary>
+                  <div class="mobile-nav__sublist">
+                    <a
+                      href="{{ link.url }}"
+                      class="mobile-nav__sublink mobile-nav__sublink--parent{% if link.active %} mobile-nav__link--active{% endif %}"
+                      {% if link.active %}aria-current="page"{% endif %}
+                    >
+                      {{ link.title | escape }}
+                    </a>
+                    {%- for child_link in link.links -%}
+                      {%- if child_link.links.size > 0 -%}
+                        <details class="mobile-nav__subitem"{% if child_link.child_active %} open{% endif %}>
+                          <summary class="mobile-nav__sublink mobile-nav__summary">
+                            <span>{{ child_link.title | escape }}</span>
+                            <span class="mobile-nav__chevron" aria-hidden="true">
+                              {%- render 'icon', name: 'chevron-down' -%}
+                            </span>
+                          </summary>
+                          <div class="mobile-nav__grandlist">
+                            <a
+                              href="{{ child_link.url }}"
+                              class="mobile-nav__grandlink mobile-nav__sublink--parent{% if child_link.active %} mobile-nav__link--active{% endif %}"
+                              {% if child_link.active %}aria-current="page"{% endif %}
+                            >
+                              {{ child_link.title | escape }}
+                            </a>
+                            {%- for grandchild_link in child_link.links -%}
+                              <a
+                                href="{{ grandchild_link.url }}"
+                                class="mobile-nav__grandlink{% if grandchild_link.active %} mobile-nav__link--active{% endif %}"
+                                {% if grandchild_link.active %}aria-current="page"{% endif %}
+                              >
+                                {{ grandchild_link.title | escape }}
+                              </a>
+                            {%- endfor -%}
+                          </div>
+                        </details>
+                      {%- else -%}
+                        <a
+                          href="{{ child_link.url }}"
+                          class="mobile-nav__sublink{% if child_link.active %} mobile-nav__link--active{% endif %}"
+                          {% if child_link.active %}aria-current="page"{% endif %}
+                        >
+                          {{ child_link.title | escape }}
+                        </a>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </details>
+              {%- else -%}
+                <a
+                  href="{{ link.url }}"
+                  class="mobile-nav__link mobile-nav__item{% if link.active %} mobile-nav__link--active{% endif %}"
+                  {% if link.active %}aria-current="page"{% endif %}
+                >
+                  {{ link.title | escape }}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </ironwood-accordion>
+        </nav>
+
+        <div class="mobile-nav__utilities">
+          <a href="{{ routes.search_url }}" class="mobile-nav__utility-link">
+            {%- render 'icon', name: 'search' -%}
+            <span>{{ 'general.accessibility.search' | t }}</span>
+          </a>
+          {%- if shop.customer_accounts_enabled -%}
+            <a href="{{ routes.account_url }}" class="mobile-nav__utility-link">
+              {%- render 'icon', name: 'account' -%}
+              <span>{{ 'general.accessibility.account' | t }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </dialog>
+  </ironwood-drawer>
+{%- endif -%}

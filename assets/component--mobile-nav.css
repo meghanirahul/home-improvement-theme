@@ -1,0 +1,188 @@
+/**
+ * component--mobile-nav.css -- Ironwood Theme
+ * Scoped styles for snippets/mobile-nav-drawer.liquid.
+ * Logical properties only (RTL-safe). Tokens from css-variables.liquid / tokens.css.
+ * No !important. No [data-*] selectors (component contract test compliance).
+ */
+
+.mobile-nav__panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.mobile-nav__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  min-block-size: var(--header-height-mobile, 56px);
+  padding-inline: var(--space-5, 1.25rem);
+  padding-block: var(--space-3, 0.75rem);
+  border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+.mobile-nav__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: var(--font-heading-case, none);
+}
+
+.mobile-nav__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm, 4px);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.mobile-nav__close:hover {
+  background-color: var(--color-surface);
+}
+
+.mobile-nav__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mobile-nav__nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-block: var(--space-2, 0.5rem);
+}
+
+.mobile-nav__list {
+  display: block;
+}
+
+.mobile-nav__item {
+  border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+.mobile-nav__link,
+.mobile-nav__sublink,
+.mobile-nav__grandlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  min-block-size: 2.75rem;
+  padding-block: var(--space-2, 0.5rem);
+  padding-inline: var(--space-5, 1.25rem);
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-inline-start: 2px solid transparent;
+  transition: background-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__sublink:hover,
+.mobile-nav__grandlink:hover {
+  color: inherit;
+  background-color: var(--color-surface);
+}
+
+.mobile-nav__link:focus-visible,
+.mobile-nav__sublink:focus-visible,
+.mobile-nav__grandlink:focus-visible,
+.mobile-nav__utility-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.mobile-nav__link--active {
+  font-weight: 700;
+  border-inline-start-color: var(--color-accent);
+}
+
+.mobile-nav__summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.mobile-nav__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+details[open] > .mobile-nav__summary .mobile-nav__chevron {
+  transform: rotate(180deg);
+}
+
+.mobile-nav__sublist {
+  padding-block-end: var(--space-2, 0.5rem);
+  background-color: var(--color-surface-alt);
+}
+
+.mobile-nav__sublink {
+  padding-inline-start: var(--space-8, 2rem);
+  font-size: 0.875rem;
+}
+
+.mobile-nav__sublink--parent {
+  font-weight: 600;
+}
+
+.mobile-nav__grandlist {
+  padding-block-end: var(--space-1, 0.25rem);
+}
+
+.mobile-nav__grandlink {
+  padding-inline-start: var(--space-10, 2.5rem);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.mobile-nav__utilities {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-3, 0.75rem);
+  border-block-start: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+.mobile-nav__utility-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-5, 1.25rem);
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.mobile-nav__utility-link:hover {
+  color: inherit;
+  background-color: var(--color-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav__close,
+  .mobile-nav__link,
+  .mobile-nav__sublink,
+  .mobile-nav__grandlink,
+  .mobile-nav__chevron,
+  .mobile-nav__utility-link {
+    transition: none;
+  }
+}

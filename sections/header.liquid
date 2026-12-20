@@ -6,11 +6,27 @@
 
 {{ 'section--header.css' | asset_url | stylesheet_tag }}
 
+{%- assign header_menu = linklists[section.settings.menu] -%}
+
 <header
   class="header{% if section.settings.sticky_header %} header--sticky{% endif %}"
   {{ section.shopify_attributes }}
 >
   <div class="page-width header__inner">
+    {%- comment -%} Mobile menu trigger (shown below 1024px once ironwood-drawer upgrades) {%- endcomment -%}
+    {%- if header_menu.links.size > 0 -%}
+      <button
+        type="button"
+        class="header__icon header__menu-toggle"
+        data-dialog-open="mobile-nav-drawer"
+        aria-controls="mobile-nav-drawer"
+        aria-haspopup="dialog"
+        aria-label="{{ 'general.accessibility.menu' | t }}"
+      >
+        {%- render 'icon', name: 'menu' -%}
+      </button>
+    {%- endif -%}
+
     {%- comment -%} Site identity {%- endcomment -%}
     <div class="header__logo">
       {%- if section.settings.logo != blank -%}
@@ -36,9 +52,9 @@
     </div>
 
     {%- comment -%} Primary navigation {%- endcomment -%}
-    {%- if linklists[section.settings.menu].links.size > 0 -%}
+    {%- if header_menu.links.size > 0 -%}
       <nav class="header__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
-        {%- for link in linklists[section.settings.menu].links -%}
+        {%- for link in header_menu.links -%}
           <a
             href="{{ link.url }}"
             class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
@@ -71,6 +87,8 @@
     </div>
   </div>
 </header>
+
+{%- render 'mobile-nav-drawer', menu: header_menu -%}
 
 {% schema %}
 {

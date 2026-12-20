@@ -124,6 +124,14 @@
   gap: var(--space-1, 0.25rem);
 }
 
+.header__menu-toggle {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .header__icon {
   position: relative;
   display: inline-flex;
@@ -166,12 +174,29 @@
   line-height: 1;
 }
 
-/* Keep nav accessible without JS on smaller viewports until 3.3 adds mobile drawer */
+/* Mobile (<1024px): show drawer trigger and hide inline nav once ironwood-drawer upgrades.
+   Without JS, .header__nav stays visible as a scrollable second row. */
 @media (max-width: 1023px) {
   .header__inner {
     flex-wrap: wrap;
     min-block-size: var(--header-height-mobile, 60px);
     row-gap: 0;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__menu-toggle {
+    display: inline-flex;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__logo {
+    margin-inline-end: auto;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__nav {
+    display: none;
   }
 
   .header__nav {
