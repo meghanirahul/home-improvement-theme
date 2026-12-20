@@ -151,6 +151,7 @@ Custom element names must contain a hyphen (Custom Elements v1 requirement).
 | Toast | `component--toast.js` | 2d | NOT_STARTED |
 | Loading Indicator | `component--loading-indicator.js` | 2d | NOT_STARTED |
 | Responsive Media | `component--responsive-media.js` | 2d | NOT_STARTED |
+| Mega Menu | `component--mega-menu.js` | 3a | CODE_WRITTEN |
 
 ---
 
@@ -552,6 +553,30 @@ Pure Liquid/HTML — works without JS.
 
 - Adaptive ratio uses `--media-ratio` CSS custom property + `::before` padding trick.
 - `widths` are filtered to `≤ image.width`; at minimum the image's own width is included.
+
+---
+
+---
+
+## ironwood-mega-menu
+
+**File:** `assets/component--mega-menu.js`  
+**CSS:** `assets/component--mega-menu.css`  
+**No-JS fallback:** Top-level `<a href>` links navigate directly; toggle buttons remain hidden until upgraded.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-mega-menu-trigger` | `<button>` | 0-based menu index; paired with `aria-expanded` and `aria-controls` |
+| `data-mega-menu-panel` | `<div>` | 0-based menu index; toggled via `hidden` attribute |
+
+### Keyboard & dismissal
+
+- `Enter` / `Space` toggles the panel via `nextMenuState()` in `core--ui-logic.js`.
+- `Escape` closes the open panel and returns focus to its trigger button.
+- Outside click closes without stealing focus; `focusout` outside component closes.
+- Editor `shopify:block:select` opens owning panel; `shopify:block:deselect` closes it.
 
 ---
 

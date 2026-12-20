@@ -141,5 +141,47 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 
 | Row | Proves | Source files | Verified at | Status |
 |-----|--------|--------------|-------------|--------|
-| 3.1 | Announcement bar renders in header-group with `.page-width`, tokens, RTL CSS, no overflow | sections/announcement-bar.liquid, assets/section--announcement-bar.css | 7da1858 | UNVERIFIED (owner check pending; browser subagent shots in `docs/qa-evidence/phase3/shell-{360x800,768x1024,1440x900}.png`: 15.6:1 contrast, no clipping/overflow) |
-| 3.2 | Header renders logo, desktop nav, search/account/cart (real `cart.item_count`), sticky, tokens, RTL CSS | sections/header.liquid, assets/section--header.css | 6e30277 | UNVERIFIED (owner check pending; browser subagent shots saved; findings: active link `#B87333` on `#F5F2EE` 3.4:1 <4.5:1 AA, desktop nav 20px left shift, mobile row divider inset; unrelated `shop.app` CSP console error) |
+| 3.1 | Announcement bar renders in header-group with `.page-width`, tokens, RTL CSS, no overflow | sections/announcement-bar.liquid, assets/section--announcement-bar.css | 7da1858 | UNVERIFIED (owner check pending; pre-D1/D3 shots in `docs/qa-evidence/phase3/shell-{360x800,768x1024,1440x900}.png`: 15.60:1 contrast) |
+| 3.2 | Header logo, desktop nav, search/account/cart (`cart.item_count`), sticky, AA text w/ copper underline (D1), full-bleed mobile divider (D3) | sections/header.liquid, assets/section--header.css | 0b91989 (D1 `5315ed5`, D3 `0b91989`) | UNVERIFIED (D2 nav alignment probe BLOCKED: `evaluate_script` permission timeout; header divider `--color-border-alpha` `#D4CFC9` on `#F5F2EE` is 1.39:1 decorative border) |
+| 3.3 | Mobile nav drawer via `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, no-JS fallback row | snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, sections/header.liquid, assets/section--header.css | 6c23f04 | UNVERIFIED (owner check pending; Part F browser connection timed out) |
+| 3.4 | Desktop mega menu disclosure (`<button aria-expanded aria-controls>`), Escape/outside/focusout, promo block, `nextMenuState` | assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid | fc0a59c | UNVERIFIED (6/6 node tests pass; owner desktop/keyboard check pending; Part F timed out) |
+| 3.5 | Footer blocks (`link_list`/`text`/`newsletter` native customer form), social settings, payment icons, gated localization forms | sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json | b574a43 | UNVERIFIED (owner check pending; Part F timed out) |
+
+### D0 Read-Only Findings (2026-12-20)
+
+- **CLI version:** `shopify version` = `5.2.8` (no separate theme-check version printed).
+- **4 known `UnusedDocParam` warnings** (`snippets/responsive-image.liquid`, 62 files inspected, 4 warnings):
+  - `12  @param {string} [widths]` — `The parameter 'widths' is never passed to this snippet.`
+  - `15  @param {string} [fit]` — `The parameter 'fit' is never passed to this snippet.`
+  - `16  @param {string} [class]` — `The parameter 'class' is never passed to this snippet.`
+  - `17  @param {string} [alt]` — `The parameter 'alt' is never passed to this snippet.`
+- **`section--*` asset prefix documented?** YES: `.agents/rules/css-tokens.md:20`, `docs/ARCHITECTURE-DECISIONS.md:36`, `docs/BATCH-3A-SPEC.md:45,65,119`, `docs/JAVASCRIPT-ARCHITECTURE.md:28`, `docs/WEB-COMPONENTS.md:135`.
+- **Status vs screenshots (`docs/qa-evidence/phase3/`):** `IMPLEMENTATION-STATUS.md` does NOT claim `VISUALLY_VERIFIED` (keeps 3.1/3.2 at `CODE_WRITTEN`/`UNVERIFIED`), consistent with the saved shots (`shell-{360x800,768x1024,1440x900}.png` timestamped `12/20/2026 12:12`, pre-D1/D3/E1-E3). Note: those 3 shots visibly show the old unstyled footer stub and omit 1920x1080, 390x844, 430x932, 1024x768, RTL, drawer, and mega menu.
+
+### BATCH-3A Self-Audit Table (3.1-3.5)
+
+| Item | Acceptance Criterion | Evidence (`file:line`) |
+|---|---|---|
+| 3.1 | `role="region"` + localized `aria-label`, empty `text` renders nothing | `sections/announcement-bar.liquid:6,11-12` |
+| 3.1 | Tokens, logical props, `:focus-visible`, reduced motion | `assets/section--announcement-bar.css:8-10,16,24,37,45-48` |
+| 3.2 | `<header>` + `<nav aria-label>`, `aria-current="page"`, live `cart.item_count`, eager LCP logo | `sections/header.liquid:25,53-54,71,78,100,122-125` |
+| 3.2 | D1 AA contrast text `inherit` (15.60:1) + copper underline (3.40:1 >=3:1) | `assets/section--header.css:99,106-108` |
+| 3.2 | D3 full-bleed mobile row divider | `assets/section--header.css:202-222` |
+| 3.2 | D2 desktop nav alignment probe/fix | NOT-DONE (BLOCKED: `evaluate_script` permission timeout) |
+| 3.3 | Uses `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, empty menu renders nothing | `snippets/mobile-nav-drawer.liquid:7,14-15,32` |
+| 3.3 | Trigger button (`data-dialog-open`, `aria-controls`, `aria-haspopup`) | `sections/header.liquid:32-40` |
+| 3.3 | Progressive enhancement (no-JS row stays visible until drawer upgrades) | `assets/section--header.css:187-200` |
+| 3.4 | Disclosure `<button aria-expanded aria-controls>` + sibling `<a href>` fallback | `sections/header.liquid:74-96` |
+| 3.4 | Escape focus return, outside click, focusout, editor events, `nextMenuState` | `assets/component--mega-menu.js:20,46-79,98-106`, `assets/core--ui-logic.js:268-276` |
+| 3.4 | 3-level links + optional promo block via `responsive-image`, no hover-only, reduced motion | `snippets/mega-menu.liquid:29-76`, `assets/component--mega-menu.css:172-179` |
+| 3.5 | Blocks (`link_list`, `text`, `newsletter` via native `{% form 'customer' %}`), empty renders nothing | `sections/footer.liquid:26-112` |
+| 3.5 | Social links from global settings, `shop.enabled_payment_types` | `sections/footer.liquid:10-16,117-136,144-149` |
+| 3.5 | Native `{% form 'localization' %}` gated on `available_countries`/`languages.size > 1` | `snippets/localization-form.liquid:9-18,23-77` |
+| 3.5 | Tokens, logical props, reduced motion, no `!important` | `assets/section--footer.css:8-11,17,199,235-242` |
+
+### Deferred List
+
+- Defect `12a` (`H10` prints `type:?` cosmetic; next unavoidable `dev--harness.js` edit)
+- `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (Phase 10 checklist)
+- D2 desktop nav alignment probe/fix (needs owner approval of `chrome_devtools/evaluate_script`)
+- Part F visual QA screenshots (needs Chrome remote debugging approval)

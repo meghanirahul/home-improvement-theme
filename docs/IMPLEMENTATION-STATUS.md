@@ -2,7 +2,7 @@
 
 **Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
 **Last Updated:** 2026-12-20
-**Last Commit:** 6e30277 feat(3a.2): header section with search entry, cart count, tokens, RTL CSS
+**Last Commit:** b574a43 feat(3a.5): build footer section with blocks, newsletter, social, payment icons, localization
 
 ---
 
@@ -19,7 +19,7 @@
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
 | 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Gate-9 PASS at 4faf76e, owner-verified (manual); NOT REGRESSION_VERIFIED. D1 carried from f2f7852. H14 SKIP accepted. |
-| 3 | Global Shell & Navigation | IN_PROGRESS | 3.1 (7da1858) & 3.2 (6e30277) CODE_WRITTEN (browser shots saved; owner check pending). NEXT: 3.3. |
+| 3 | Global Shell & Navigation | IN_PROGRESS | 3.1-3.5 CODE_WRITTEN (UNVERIFIED); D1 `5315ed5`, D3 `0b91989`, 3.3 `6c23f04`, 3.4 `fc0a59c`, 3.5 `b574a43`. D2 & Part F BLOCKED (browser timeout). |
 | 4 | Commerce Engine | NOT_STARTED | ? |
 | 5 | Product Discovery | NOT_STARTED | ? |
 | 6 | Industry-Specific System | NOT_STARTED | ? |
@@ -43,12 +43,14 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Phase 3 BATCH-3A Progress (2026-12-20)**
-
-- Spec: `docs/BATCH-3A-SPEC.md` (`91ffe63`). Tag: `phase2` (`fd9d719`).
-- 3.1 Announcement bar (`7da1858`): `CODE_WRITTEN` (UNVERIFIED; 360/768/1440 shots in `docs/qa-evidence/phase3/`, 15.6:1 contrast, no overflow).
-- 3.2 Header (`6e30277`): `CODE_WRITTEN` (UNVERIFIED; shots saved; findings: active link `#B87333` on `#F5F2EE` is 3.4:1 <4.5:1 AA, desktop nav -20px left shift, mobile row divider inset).
-- NEXT TASK: C3 = BATCH-3A item 3.3 (mobile nav drawer via `ironwood-drawer`); decide on 3.2 contrast/polish before Phase 3 gate.
+**Phase 3 BATCH-3A (`docs/BATCH-3A-SPEC.md`, tag `phase2` `fd9d719`) — all CODE_WRITTEN / UNVERIFIED; Phase 2 stays FUNCTIONALLY_VERIFIED**
+- 3.1 Announcement bar (`7da1858`): CODE_WRITTEN; 15.60:1 contrast (`sections/announcement-bar.liquid`, `assets/section--announcement-bar.css`).
+- 3.2 Header (`6e30277`, D1 `5315ed5`, D3 `0b91989`): CODE_WRITTEN; nav text kept `inherit` (15.60:1) w/ copper underline (3.40:1 >=3:1); mobile divider full-bleed. D2 alignment probe BLOCKED (`evaluate_script` permission timeout).
+- 3.3 Mobile nav drawer (`6c23f04`): CODE_WRITTEN; `ironwood-drawer` + `ironwood-accordion`, no-JS fallback row.
+- 3.4 Desktop mega menu (`fc0a59c`): CODE_WRITTEN; `ironwood-mega-menu` + `nextMenuState` (6/6 node tests), promo block.
+- 3.5 Footer (`b574a43`): CODE_WRITTEN; blocks (`link_list`/`text`/`newsletter`), social, payment icons, gated localization forms.
+- Part F visual QA: BLOCKED (`chrome_devtools/list_pages` timeout waiting for remote debugging approval).
+- Deferred: 12a (`H10` `type:?` cosmetic), `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`. NEXT: owner approves browser probe for D2 + Part F QA & manual checks.
 
 
 ## Phase 2 Sub-Batch Plan
