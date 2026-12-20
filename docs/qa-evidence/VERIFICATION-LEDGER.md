@@ -134,3 +134,12 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 - `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (deferred to Phase 10 checklist; informational)
 
 **Deferred:** defect 12a (`H10` prints `type:?`; fix with next unavoidable `dev--harness.js` edit); `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (Phase 10); `H14` SKIP accepted; `compare()` not a gate item.
+
+---
+
+## Phase 3 Rows (BATCH-3A -- UNVERIFIED until owner checks)
+
+| Row | Proves | Source files | Verified at | Status |
+|-----|--------|--------------|-------------|--------|
+| 3.1 | Announcement bar renders in header-group with `.page-width`, tokens, RTL CSS, no overflow | sections/announcement-bar.liquid, assets/section--announcement-bar.css | 7da1858 | UNVERIFIED (owner check pending; browser subagent shots in `docs/qa-evidence/phase3/shell-{360x800,768x1024,1440x900}.png`: 15.6:1 contrast, no clipping/overflow) |
+| 3.2 | Header renders logo, desktop nav, search/account/cart (real `cart.item_count`), sticky, tokens, RTL CSS | sections/header.liquid, assets/section--header.css | 6e30277 | UNVERIFIED (owner check pending; browser subagent shots saved; findings: active link `#B87333` on `#F5F2EE` 3.4:1 <4.5:1 AA, desktop nav 20px left shift, mobile row divider inset; unrelated `shop.app` CSP console error) |

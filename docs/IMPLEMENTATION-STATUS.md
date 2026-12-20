@@ -2,7 +2,7 @@
 
 **Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
 **Last Updated:** 2026-12-20
-**Last Commit:** 4faf76e fix(2n): cache-bust dev--listener-logic import (CDN served stale module)
+**Last Commit:** 6e30277 feat(3a.2): header section with search entry, cart count, tokens, RTL CSS
 
 ---
 
@@ -19,7 +19,7 @@
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
 | 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Gate-9 PASS at 4faf76e, owner-verified (manual); NOT REGRESSION_VERIFIED. D1 carried from f2f7852. H14 SKIP accepted. |
-| 3 | Global Shell & Navigation | IN_PROGRESS | NEXT TASK = BATCH-3A. |
+| 3 | Global Shell & Navigation | IN_PROGRESS | 3.1 (7da1858) & 3.2 (6e30277) CODE_WRITTEN (browser shots saved; owner check pending). NEXT: 3.3. |
 | 4 | Commerce Engine | NOT_STARTED | ? |
 | 5 | Product Discovery | NOT_STARTED | ? |
 | 6 | Industry-Specific System | NOT_STARTED | ? |
@@ -43,11 +43,12 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Phase 2 Closed (gate-9 PASS, 4faf76e) / Phase 3 Started (2026-12-20)**
+**Phase 3 BATCH-3A Progress (2026-12-20)**
 
-- Phase 2 = FUNCTIONALLY_VERIFIED, owner-verified (manual); NOT REGRESSION_VERIFIED. Evidence: `docs/qa-evidence/gate-attempt-9.md`.
-- Deferred: 12a (`H10` `type:?`, cosmetic; fix with next unavoidable `dev--harness.js` edit); `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (informational) on Phase 10 checklist; `H14` SKIP accepted; `compare()` not a gate item.
-- Phase 3 = IN_PROGRESS; NEXT TASK = BATCH-3A.
+- Spec: `docs/BATCH-3A-SPEC.md` (`91ffe63`). Tag: `phase2` (`fd9d719`).
+- 3.1 Announcement bar (`7da1858`): `CODE_WRITTEN` (UNVERIFIED; 360/768/1440 shots in `docs/qa-evidence/phase3/`, 15.6:1 contrast, no overflow).
+- 3.2 Header (`6e30277`): `CODE_WRITTEN` (UNVERIFIED; shots saved; findings: active link `#B87333` on `#F5F2EE` is 3.4:1 <4.5:1 AA, desktop nav -20px left shift, mobile row divider inset).
+- NEXT TASK: C3 = BATCH-3A item 3.3 (mobile nav drawer via `ironwood-drawer`); decide on 3.2 contrast/polish before Phase 3 gate.
 
 
 ## Phase 2 Sub-Batch Plan
