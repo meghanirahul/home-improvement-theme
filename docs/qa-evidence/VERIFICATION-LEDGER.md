@@ -137,15 +137,33 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 
 ---
 
-## Phase 3 Rows (BATCH-3A -- UNVERIFIED until owner checks)
+## Phase 3 Rows (BATCH-3A / 3B — agent screenshots 2026-12-20, owner confirmation pending)
 
 | Row | Proves | Source files | Verified at | Status |
 |-----|--------|--------------|-------------|--------|
-| 3.1 | Announcement bar renders in header-group with `.page-width`, tokens, RTL CSS, no overflow | sections/announcement-bar.liquid, assets/section--announcement-bar.css | 7da1858 | UNVERIFIED (owner check pending; pre-D1/D3 shots in `docs/qa-evidence/phase3/shell-{360x800,768x1024,1440x900}.png`: 15.60:1 contrast) |
-| 3.2 | Header logo, desktop nav, search/account/cart (`cart.item_count`), sticky, AA text w/ copper underline (D1), full-bleed mobile divider (D3) | sections/header.liquid, assets/section--header.css | 0b91989 (D1 `5315ed5`, D3 `0b91989`) | UNVERIFIED (D2 nav alignment probe BLOCKED: `evaluate_script` permission timeout; header divider `--color-border-alpha` `#D4CFC9` on `#F5F2EE` is 1.39:1 decorative border) |
-| 3.3 | Mobile nav drawer via `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, no-JS fallback row | snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, sections/header.liquid, assets/section--header.css | 6c23f04 | UNVERIFIED (owner check pending; Part F browser connection timed out) |
-| 3.4 | Desktop mega menu disclosure (`<button aria-expanded aria-controls>`), Escape/outside/focusout, promo block, `nextMenuState` | assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid | fc0a59c | UNVERIFIED (6/6 node tests pass; owner desktop/keyboard check pending; Part F timed out) |
-| 3.5 | Footer blocks (`link_list`/`text`/`newsletter` native customer form), social settings, payment icons, gated localization forms | sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json | b574a43 | UNVERIFIED (owner check pending; Part F timed out) |
+| 3.1 | Announcement bar renders in header-group with `.page-width`, tokens, RTL CSS, no overflow | sections/announcement-bar.liquid, assets/section--announcement-bar.css | 553761b | VISUALLY_VERIFIED (agent screenshots, owner confirmation pending): `docs/qa-evidence/phase3/f-header-{360x800,768x1024,1440x900,1920x1080}.png` |
+| 3.2 | Header logo, desktop nav (0.00px drift), search/account/cart (`cart.item_count`), sticky, AA text w/ copper underline (D1), full-bleed mobile divider (D3), desktop toggle hidden (D2) | sections/header.liquid, assets/section--header.css | 553761b (D1 `5315ed5`, D3 `0b91989`, D2 `553761b`) | VISUALLY_VERIFIED (agent screenshots, owner confirmation pending): `f-header-{360x800,768x1024,1440x900,1920x1080}.png`, `f-header-focus-1440x900.png`, `f-header-focus-icon-1440x900.png`. All 7 desktop header controls show `2px solid rgb(26,26,26)` `:focus-visible` ring. |
+| 3.3 | Mobile nav drawer via `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, no-JS fallback row | snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, sections/header.liquid, assets/section--header.css | 6c23f04 (header CSS `553761b`) | VISUALLY_VERIFIED (agent screenshots, owner confirmation pending): `f-drawer-360x800-ltr.png` (opens left: `left:0, right:322`), `f-drawer-360x800-rtl.png` (opens right: `left:38, right:360`); Escape closes & returns focus to toggle. **Defect:** `#mobile-nav-drawer dialog` keeps UA default `padding:16px` + `border:3px solid rgb(26,26,26)` (black frame + 19px inset). |
+| 3.4 | Desktop mega menu disclosure (`<button aria-expanded aria-controls>`), Escape/outside/focusout, promo block, `nextMenuState` | assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid | fc0a59c | CODE_WRITTEN / UNVERIFIED (no `link.links` in current store menu; 0 `button[data-mega-menu-trigger]` in DOM; Escape test N/A; 6/6 node tests pass). |
+| 3.5 | Footer blocks (`link_list`/`text`/`newsletter` native customer form), social settings, payment icons, gated localization forms | sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json | b574a43 | VISUALLY_VERIFIED layout/localization/payments/copyright (agent screenshots, owner confirmation pending): `f-footer-{360x800,768x1024,1440x900,1920x1080}.png`. **Newsletter form:** CODE_WRITTEN / UNVERIFIED (no `input[type="email"]` / newsletter block on current store footer; valid submit skipped to avoid real records). |
+
+### D2 Alignment Probe & Fix (`553761b`, 2026-12-20, `http://127.0.0.1:9292/`)
+
+- **Expected alignment:** `docs/BATCH-3A-SPEC.md:65` (scoped `.header*` responsive layout) and `assets/section--header.css:72-79` (`.header__nav { justify-content: center; flex: 1 1 auto; }`).
+- **Root-cause classification (pre-fix):**
+  1. **Cascade/source-order bug (visible mobile toggle on desktop):** `assets/section--header.css:128-134` (`.header__menu-toggle { display: none; }`) overridden by `assets/section--header.css:136-140` (`.header__icon { display: inline-flex; }`, same `(0,1,0)` specificity, later order) on `sections/header.liquid:34` (`class="header__icon header__menu-toggle"`). Toggle rendered `44px + 12px gap = 56px`, shifting `primaryNav.centerX` `+7.78px` LTR / `-7.78px` RTL.
+  2. **Flex asymmetric track centering (original ~20px left drift):** `assets/section--header.css:20-26` + `:72-79` (`display: flex; justify-content: space-between;` + `flex: 1 1 auto`). With `logo=99.56px` vs `actionsGroup=140px`, hiding the toggle leaves `(99.56-140)/2 = -20.22px` drift left of `container.centerX`.
+  3. **E2 `overflow-x` (`0b91989`):** NOT the cause (computed `overflow-x: visible` at 1440 & 1920). **Padding/margin asymmetry:** NONE (`margin-inline: 80px/80px`, `padding-inline: 40px/40px`). **Scrollbar:** `0px` at 1440, `15px` at 1920 pre-fix (`clientWidth: 1905`, `scrollWidth: 1906`), `0px` post-fix.
+- **Pre-fix vs Post-fix values (`px`):**
+
+| Config | Pre `clientWidth` / `scrollWidth` | Pre `menuToggle` | Pre `container` (L / R / W / CX) | Pre `logo` (L / R / W) | Pre `primaryNav` (L / R / W / CX) | Pre `first` / `last` nav item | Pre `actions` (L / R / W) | Post `menuToggle` | Post `container` CX | Post `primaryNav` (L / R / W / CX) | Post `grid-template-columns` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1440x900 LTR | 1440 / 1440 | `flex`, 44 | 80 / 1360 / 1280 / 720 | 176 / 275.56 / 99.56 | 287.56 / 1168 / 880.44 / **727.78** | 641.02..678.59 / 765.97..814.55 | 1180 / 1320 / 140 | `none`, 0 | 720 | 633.24 / 806.76 / 173.53 / **720** (0.00px) | `501.237px 173.525px 501.237px` |
+| 1440x900 RTL | 1440 / 1440 | `flex`, 44 | 80 / 1360 / 1280 / 720 | 1164.44 / 1264 / 99.56 | 272 / 1152.44 / 880.44 / **712.22** | 761.41..798.98 / 625.45..674.03 | 120 / 260 / 140 | `none`, 0 | 720 | 633.24 / 806.76 / 173.53 / **720** (0.00px) | `501.237px 173.525px 501.237px` |
+| 1920x1080 LTR | 1905 / 1906 | `flex`, 44 | 312.5 / 1592.5 / 1280 / 952.5 | 408.5 / 508.06 / 99.56 | 520.06 / 1400.5 / 880.44 / **960.28** | 873.52..911.09 / 998.47..1047.05 | 1412.5 / 1552.5 / 140 | `none`, 0 | 960 | 873.23 / 1046.77 / 173.53 / **960** (0.00px) | `501.234px 173.531px 501.234px` |
+| 1920x1080 RTL | 1905 / 1906 | `flex`, 44 | 312.5 / 1592.5 / 1280 / 952.5 | 1396.94 / 1496.5 / 99.56 | 504.5 / 1384.94 / 880.44 / **944.72** | 993.91..1031.48 / 857.95..906.53 | 352.5 / 492.5 / 140 | `none`, 0 | 960 | 873.23 / 1046.77 / 173.53 / **960** (0.00px) | `501.234px 173.531px 501.234px` |
+
+- Post-fix `scrollWidth === clientWidth` (`1440/1440`, `1920/1920`, `overflowElements: []`); `overflow-x/y: visible`, `primaryNav` `margin/padding-inline: 0px`, `container` `padding-inline: 40px/40px`, `margin-inline: 80px` (1440) / `320px` (1920).
 
 ### D0 Read-Only Findings (2026-12-20)
 
@@ -167,7 +185,7 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 | 3.2 | `<header>` + `<nav aria-label>`, `aria-current="page"`, live `cart.item_count`, eager LCP logo | `sections/header.liquid:25,53-54,71,78,100,122-125` |
 | 3.2 | D1 AA contrast text `inherit` (15.60:1) + copper underline (3.40:1 >=3:1) | `assets/section--header.css:99,106-108` |
 | 3.2 | D3 full-bleed mobile row divider | `assets/section--header.css:202-222` |
-| 3.2 | D2 desktop nav alignment probe/fix | NOT-DONE (BLOCKED: `evaluate_script` permission timeout) |
+| 3.2 | D2 desktop nav alignment probe/fix | DONE (`553761b`, 0.00px drift at 1440/1920 LTR+RTL; mobile toggle hidden on desktop) |
 | 3.3 | Uses `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, empty menu renders nothing | `snippets/mobile-nav-drawer.liquid:7,14-15,32` |
 | 3.3 | Trigger button (`data-dialog-open`, `aria-controls`, `aria-haspopup`) | `sections/header.liquid:32-40` |
 | 3.3 | Progressive enhancement (no-JS row stays visible until drawer upgrades) | `assets/section--header.css:187-200` |
@@ -183,5 +201,7 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 
 - Defect `12a` (`H10` prints `type:?` cosmetic; next unavoidable `dev--harness.js` edit)
 - `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (Phase 10 checklist)
-- D2 desktop nav alignment probe/fix (needs owner approval of `chrome_devtools/evaluate_script`)
-- Part F visual QA screenshots (needs Chrome remote debugging approval)
+- Mobile drawer `<dialog>` UA default `padding:16px` / `border:3px solid rgb(26,26,26)` reset (needs `component--drawer.css` or `component--mobile-nav.css` fix; Phase 2 file guarded this batch)
+- Mega menu live screenshot & Escape focus check (requires store menu item with child `link.links`)
+- Footer newsletter invalid-email validation shot (requires newsletter block added to footer in Theme Editor)
+- Console 404 on `/favicon.ico` (no favicon set in dev store) and initial `frame-ancestors` CSP message from `https://shop.app/`
