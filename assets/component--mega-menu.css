@@ -1,0 +1,180 @@
+/**
+ * component--mega-menu.css -- Ironwood Theme
+ * Scoped styles for snippets/mega-menu.liquid and <ironwood-mega-menu>.
+ * Logical properties only (RTL-safe). Tokens from css-variables.liquid / tokens.css.
+ * No !important. No hover-only reveal.
+ */
+
+ironwood-mega-menu {
+  display: contents;
+}
+
+.mega-menu__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+}
+
+.mega-menu__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs, 2px);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
+  display: inline-flex;
+}
+
+.mega-menu__toggle:hover {
+  background-color: var(--color-surface);
+}
+
+.mega-menu__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mega-menu__toggle[aria-expanded="true"] .mega-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.mega-menu__chevron {
+  display: inline-flex;
+  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.mega-menu__panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  z-index: var(--z-dropdown, 100);
+  background-color: var(--color-surface);
+  color: var(--color-foreground);
+  border-block-start: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+  border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+  box-shadow: var(--shadow-md);
+}
+
+.mega-menu__panel[hidden] {
+  display: none;
+}
+
+.mega-menu__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-grid-gap, 1.5rem);
+  padding-block: var(--space-8, 2rem);
+}
+
+.mega-menu__inner--with-promo {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+}
+
+.mega-menu__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-6, 1.5rem);
+}
+
+.mega-menu__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  min-inline-size: 0;
+}
+
+.mega-menu__column-heading {
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding-block-end: var(--space-1, 0.25rem);
+  border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+.mega-menu__column-heading:hover {
+  color: inherit;
+  border-block-end-color: var(--color-accent);
+}
+
+.mega-menu__column-heading:focus-visible,
+.mega-menu__link:focus-visible,
+.mega-menu__promo-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--radius-xs, 2px);
+}
+
+.mega-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega-menu__link {
+  display: inline-block;
+  padding-block: var(--space-1, 0.25rem);
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border-inline-start: 2px solid transparent;
+  padding-inline-start: var(--space-2, 0.5rem);
+  transition: border-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.mega-menu__link:hover,
+.mega-menu__link--active {
+  color: inherit;
+  border-inline-start-color: var(--color-accent);
+}
+
+.mega-menu__link--active {
+  font-weight: 700;
+}
+
+.mega-menu__promo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.mega-menu__promo-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  color: inherit;
+  text-decoration: none;
+}
+
+.mega-menu__promo-heading {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .mega-menu__toggle,
+  .mega-menu__panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu__toggle,
+  .mega-menu__chevron,
+  .mega-menu__link {
+    transition: none;
+  }
+}

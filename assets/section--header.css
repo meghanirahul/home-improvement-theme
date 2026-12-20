@@ -11,6 +11,7 @@
 }
 
 .header {
+  position: relative;
   background-color: var(--header-bg, var(--color-background));
   color: var(--header-fg, var(--color-foreground));
   border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
@@ -74,7 +75,6 @@
   justify-content: center;
   gap: var(--space-5, 1.25rem);
   min-inline-size: 0;
-  overflow-x: auto;
 }
 
 .header__nav-link {
@@ -206,6 +206,7 @@
     margin-inline: calc(var(--layout-page-padding, 40px) * -1);
     padding-inline: var(--layout-page-padding, 40px);
     padding-block-end: var(--space-2, 0.5rem);
+    overflow-x: auto;
     border-block-start: var(--border-width-thin, 1px) solid var(--color-border-alpha);
   }
 }

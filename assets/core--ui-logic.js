@@ -257,3 +257,22 @@ export function firstSelectedIndex(flags) {
   const idx = flags.findIndex(Boolean);
   return idx; // findIndex returns -1 if not found
 }
+
+// ─── Disclosure menu state helper (Phase 3A mega menu) ───────────────────────
+
+/**
+ * Pure state transition for mutually-exclusive disclosure menus (e.g. mega menu).
+ *
+ * @param {number} currentOpen - Currently open item index, or -1 if all closed.
+ * @param {'toggle'|'open'|'close'|'escape'|'outside'} action
+ * @param {number} [targetIndex=-1] - Target menu index for toggle/open.
+ * @returns {number} Next open index, or -1 if all closed.
+ */
+export function nextMenuState(currentOpen, action, targetIndex = -1) {
+  const cur = Number.isInteger(currentOpen) && currentOpen >= 0 ? currentOpen : -1;
+  if (action === 'close' || action === 'escape' || action === 'outside') return -1;
+  if (!Number.isInteger(targetIndex) || targetIndex < 0) return cur;
+  if (action === 'open') return targetIndex;
+  if (action === 'toggle') return cur === targetIndex ? -1 : targetIndex;
+  return cur;
+}

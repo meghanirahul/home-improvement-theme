@@ -292,6 +292,26 @@
         "sticky_header": {
           "label": "Enable sticky header"
         }
+      },
+      "blocks": {
+        "mega_menu_promo": {
+          "name": "Mega menu promotion",
+          "settings": {
+            "menu_item": {
+              "label": "Menu item title",
+              "info": "Must match the top-level menu item title."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
       }
     },
     "main_404": {

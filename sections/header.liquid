@@ -1,12 +1,26 @@
 {%- comment -%}
   Section: Header (Global Shell)
-  BATCH-3A item 3.2: logo, desktop primary nav, search/account/cart actions.
-  Item 3.3 adds mobile drawer; item 3.4 adds mega menu.
+  BATCH-3A items 3.2, 3.3, 3.4: logo, desktop primary nav with mega menu,
+  mobile nav drawer, search/account/cart actions.
 {%- endcomment -%}
 
 {{ 'section--header.css' | asset_url | stylesheet_tag }}
 
-{%- assign header_menu = linklists[section.settings.menu] -%}
+{%- liquid
+  assign header_menu = linklists[section.settings.menu]
+  assign has_mega_menu = false
+  for link in header_menu.links
+    if link.links.size > 0
+      assign has_mega_menu = true
+      break
+    endif
+  endfor
+-%}
+
+{%- if has_mega_menu -%}
+  {{ 'component--mega-menu.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--mega-menu.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
 <header
   class="header{% if section.settings.sticky_header %} header--sticky{% endif %}"
@@ -53,17 +67,44 @@
 
     {%- comment -%} Primary navigation {%- endcomment -%}
     {%- if header_menu.links.size > 0 -%}
+      {%- if has_mega_menu -%}<ironwood-mega-menu>{%- endif -%}
       <nav class="header__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
         {%- for link in header_menu.links -%}
-          <a
-            href="{{ link.url }}"
-            class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
-            {% if link.active %}aria-current="page"{% endif %}
-          >
-            {{ link.title | escape }}
-          </a>
+          {%- if link.links.size > 0 -%}
+            <div class="mega-menu__item">
+              <a
+                href="{{ link.url }}"
+                class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
+                {% if link.active %}aria-current="page"{% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+              <button
+                type="button"
+                class="mega-menu__toggle"
+                data-mega-menu-trigger="{{ forloop.index0 }}"
+                aria-expanded="false"
+                aria-controls="mega-menu-panel-{{ forloop.index0 }}"
+                aria-label="{{ 'sections.header.mega_menu.toggle_label' | t: title: link.title }}"
+              >
+                <span class="mega-menu__chevron" aria-hidden="true">
+                  {%- render 'icon', name: 'chevron-down' -%}
+                </span>
+              </button>
+              {%- render 'mega-menu', link: link, index: forloop.index0, blocks: section.blocks -%}
+            </div>
+          {%- else -%}
+            <a
+              href="{{ link.url }}"
+              class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
+              {% if link.active %}aria-current="page"{% endif %}
+            >
+              {{ link.title | escape }}
+            </a>
+          {%- endif -%}
         {%- endfor -%}
       </nav>
+      {%- if has_mega_menu -%}</ironwood-mega-menu>{%- endif -%}
     {%- endif -%}
 
     {%- comment -%} Utility actions (progressive enhancement: native links) {%- endcomment -%}
@@ -132,6 +173,35 @@
       "id": "sticky_header",
       "default": true,
       "label": "t:sections.header.settings.sticky_header.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu_promo",
+      "name": "t:sections.header.blocks.mega_menu_promo.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.menu_item.label",
+          "info": "t:sections.header.blocks.mega_menu_promo.settings.menu_item.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.heading.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.link.label"
+        }
+      ]
     }
   ],
   "presets": [

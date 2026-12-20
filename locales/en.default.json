@@ -148,6 +148,11 @@
     "announcement_bar": {
       "name": "Announcement bar"
     },
+    "header": {
+      "mega_menu": {
+        "toggle_label": "Toggle {{ title }} menu"
+      }
+    },
     "main_index": {
       "placeholder_text": "Home & Improvement. Built for the trade."
     }

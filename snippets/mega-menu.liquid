@@ -1,0 +1,81 @@
+{%- comment -%}
+  Snippet: mega-menu
+  BATCH-3A item 3.4: renders a desktop mega menu panel for a top-level link
+  with 2nd/3rd-level children and an optional matching mega_menu_promo block.
+  Hidden by default; toggled via <ironwood-mega-menu>.
+{%- endcomment -%}
+
+{%- liquid
+  assign promo_block = nil
+  assign link_handle_down = link.title | strip | downcase
+  for block in blocks
+    if block.type == 'mega_menu_promo'
+      assign target_down = block.settings.menu_item | strip | downcase
+      if target_down != blank and target_down == link_handle_down
+        assign promo_block = block
+        break
+      endif
+    endif
+  endfor
+-%}
+
+<div
+  id="mega-menu-panel-{{ index }}"
+  class="mega-menu__panel"
+  data-mega-menu-panel="{{ index }}"
+  hidden
+>
+  <div class="page-width mega-menu__inner{% if promo_block != nil %} mega-menu__inner--with-promo{% endif %}">
+    <div class="mega-menu__columns">
+      {%- for child_link in link.links -%}
+        <div class="mega-menu__column">
+          <a
+            href="{{ child_link.url }}"
+            class="mega-menu__column-heading{% if child_link.active %} mega-menu__link--active{% endif %}"
+            {% if child_link.active %}aria-current="page"{% endif %}
+          >
+            {{ child_link.title | escape }}
+          </a>
+          {%- if child_link.links.size > 0 -%}
+            <ul class="mega-menu__list">
+              {%- for grandchild_link in child_link.links -%}
+                <li>
+                  <a
+                    href="{{ grandchild_link.url }}"
+                    class="mega-menu__link{% if grandchild_link.active %} mega-menu__link--active{% endif %}"
+                    {% if grandchild_link.active %}aria-current="page"{% endif %}
+                  >
+                    {{ grandchild_link.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if promo_block != nil -%}
+      <div class="mega-menu__promo" {{ promo_block.shopify_attributes }}>
+        {%- if promo_block.settings.link != blank -%}
+          <a href="{{ promo_block.settings.link }}" class="mega-menu__promo-link">
+        {%- endif -%}
+        {%- if promo_block.settings.image != blank -%}
+          {%- render 'responsive-image',
+            image: promo_block.settings.image,
+            ratio: '4/3',
+            sizes: '320px',
+            loading: 'lazy',
+            fetchpriority: 'low'
+          -%}
+        {%- endif -%}
+        {%- if promo_block.settings.heading != blank -%}
+          <p class="mega-menu__promo-heading">{{ promo_block.settings.heading | escape }}</p>
+        {%- endif -%}
+        {%- if promo_block.settings.link != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
