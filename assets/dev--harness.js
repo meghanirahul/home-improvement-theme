@@ -37,7 +37,7 @@ import { createStore } from './core--storage.js';
 import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
 import { setBusy, clearBusy } from './core--utils.js';
 import { EVENTS } from './core--events.js';
-import { classifyStack, diffByOrigin } from './dev--listener-logic.js';
+import { classifyStack, diffByOrigin } from './dev--listener-logic.js?v=2m';
 
 // ─── Helper utilities ─────────────────────────────────────────────────────────
 
@@ -79,13 +79,13 @@ async function _run(label, fn) {
 
 /** Upgrade markers set by each component on successful init. */
 const UPGRADE_MARKERS = {
-  'ironwood-dialog':          'data-dialog-upgraded',
-  'ironwood-drawer':          'data-drawer-upgraded',
-  'ironwood-accordion':       'data-accordion-upgraded',
-  'ironwood-tabs':            'data-tabs-upgraded',
-  'quantity-selector':        '--upgraded',   // class on input, not el attr — special case
-  'toast-region':             'data-toast-upgraded',
-  'loading-indicator':        'data-loading-indicator-upgraded',
+  'ironwood-dialog': 'data-dialog-upgraded',
+  'ironwood-drawer': 'data-drawer-upgraded',
+  'ironwood-accordion': 'data-accordion-upgraded',
+  'ironwood-tabs': 'data-tabs-upgraded',
+  'quantity-selector': '--upgraded',   // class on input, not el attr — special case
+  'toast-region': 'data-toast-upgraded',
+  'loading-indicator': 'data-loading-indicator-upgraded',
 };
 
 // ─── Automated checks ─────────────────────────────────────────────────────────
@@ -364,10 +364,10 @@ async function _h6_drawerSideEnd() {
     } : null;
     const ltrPanelExtra = {
       marginInlineStart: ltrPanelCs.marginInlineStart,
-      marginInlineEnd:   ltrPanelCs.marginInlineEnd,
-      alignSelf:         ltrPanelCs.alignSelf,
-      position:          ltrPanelCs.position,
-      translate:         ltrPanelCs.translate,
+      marginInlineEnd: ltrPanelCs.marginInlineEnd,
+      alignSelf: ltrPanelCs.alignSelf,
+      position: ltrPanelCs.position,
+      translate: ltrPanelCs.translate,
     };
     // A1: matched-selector list from same-origin stylesheets
     const ltrMatchedSelectors = _matchedSelectors(ltrDialog, panel);
@@ -406,10 +406,10 @@ async function _h6_drawerSideEnd() {
     } : null;
     const rtlPanelExtra = {
       marginInlineStart: rtlPanelCs.marginInlineStart,
-      marginInlineEnd:   rtlPanelCs.marginInlineEnd,
-      alignSelf:         rtlPanelCs.alignSelf,
-      position:          rtlPanelCs.position,
-      translate:         rtlPanelCs.translate,
+      marginInlineEnd: rtlPanelCs.marginInlineEnd,
+      alignSelf: rtlPanelCs.alignSelf,
+      position: rtlPanelCs.position,
+      translate: rtlPanelCs.translate,
     };
     const rtlMatchedSelectors = _matchedSelectors(ltrDialog, panel);
     rtlResult = {
@@ -439,12 +439,12 @@ async function _h6_drawerSideEnd() {
     }
     const pass = ltrPass && rtlPass;
     return _row('H6 drawer side=end', pass ? 'PASS' : 'FAIL',
-      `LTR left=${ltrResult.left} vw=${ltrResult.vw} (need >=${Math.round(ltrResult.vw/2-1)}): ${ltrPass}` +
-      ` | RTL right=${rtlResult.right} vw=${rtlResult.vw} (need <=${Math.round(rtlResult.vw/2+1)}): ${rtlPass}`);
+      `LTR left=${ltrResult.left} vw=${ltrResult.vw} (need >=${Math.round(ltrResult.vw / 2 - 1)}): ${ltrPass}` +
+      ` | RTL right=${rtlResult.right} vw=${rtlResult.vw} (need <=${Math.round(rtlResult.vw / 2 + 1)}): ${rtlPass}`);
   } finally {
     document.documentElement.dir = origDir;
     // Close if still open
-    if (drawerEl.dataset.state) { try { drawerEl.close?.(); } catch(_){} }
+    if (drawerEl.dataset.state) { try { drawerEl.close?.(); } catch (_) { } }
   }
 }
 
@@ -466,7 +466,7 @@ async function _h7_accordionSingleOpen() {
   await _sleep(50);
 
   const firstClosed = !details[0].open;
-  const secondOpen  = details[1].open;
+  const secondOpen = details[1].open;
 
   return _row('H7 accordion single-open',
     (firstClosed && secondOpen) ? 'PASS' : 'FAIL',
@@ -630,7 +630,7 @@ async function _h10_toast() {
 
   /** Force-clear toast queue + DOM elements. */
   function _forceWipeToasts() {
-    try { region._queue?.clear?.(); } catch (_) {}
+    try { region._queue?.clear?.(); } catch (_) { }
     region.querySelectorAll('[data-toast-id]').forEach((el) => el.remove());
   }
 
@@ -734,7 +734,7 @@ async function _h12_request() {
   try {
     const r = await coreGet('/products/__no-such-ironwood-test__.json', 'h12-404', { timeout: 8000 });
     if (r.ok) return _row('H12 request', 'FAIL', 'observed: 404 returned ok:true (expected ok:false)');
-    rows.push(`case2 404: ok=${r.ok} aborted=${r.aborted} error="${String(r.error).slice(0,40)}"`);
+    rows.push(`case2 404: ok=${r.ok} aborted=${r.aborted} error="${String(r.error).slice(0, 40)}"`);
   } catch (e) {
     return _row('H12 request', 'FAIL', `case2 threw instead of returning ok:false: ${e.message}`);
   }
@@ -743,7 +743,7 @@ async function _h12_request() {
   try {
     const r = await coreGet(coreBuildUrl('/'), 'h12-html', { timeout: 8000 });
     if (r.ok) return _row('H12 request', 'FAIL', 'observed: HTML 200 returned ok:true (expected ok:false invalid-JSON)');
-    rows.push(`case3 HTML-200: ok=${r.ok} aborted=${r.aborted} error="${String(r.error).slice(0,40)}"`);
+    rows.push(`case3 HTML-200: ok=${r.ok} aborted=${r.aborted} error="${String(r.error).slice(0, 40)}"`);
   } catch (e) {
     return _row('H12 request', 'FAIL', `case3 threw: ${e.message}`);
   }
@@ -754,7 +754,7 @@ async function _h12_request() {
     if (r.ok) {
       rows.push('case4 tiny-timeout: unexpectedly ok (network too fast)');
     } else {
-      rows.push(`case4 tiny-timeout: ok=${r.ok} aborted=${r.aborted} error=${r.error === null ? 'null' : '"'+String(r.error).slice(0,30)+'"'}`);
+      rows.push(`case4 tiny-timeout: ok=${r.ok} aborted=${r.aborted} error=${r.error === null ? 'null' : '"' + String(r.error).slice(0, 30) + '"'}`);
     }
   } catch (e) {
     rows.push(`case4 tiny-timeout threw: ${e.message}`);
@@ -943,7 +943,7 @@ async function _h17_delegatedTriggerRerender() {
     cloneTrigger?.remove();
     document.getElementById(FIXTURE_ID)?.remove();
     // Close if still open
-    if (dlgEl.dataset.state) { try { dlgEl.close?.(); } catch(_){} await _sleep(450); }
+    if (dlgEl.dataset.state) { try { dlgEl.close?.(); } catch (_) { } await _sleep(450); }
   }
 }
 
@@ -957,7 +957,7 @@ async function _h18_instrumentSelfTest() {
 
   // H18a: signal path — listener added with abort signal is counted
   const ac = new AbortController();
-  document.addEventListener('click', () => {}, { signal: ac.signal });
+  document.addEventListener('click', () => { }, { signal: ac.signal });
   const h18a = instr.trackedCount === before + 1;
 
   // H18b: signal abort decrements count back to baseline
@@ -966,7 +966,7 @@ async function _h18_instrumentSelfTest() {
   const h18b = instr.trackedCount === before;
 
   // H18c: manual addEventListener is counted
-  const fn = () => {};
+  const fn = () => { };
   document.addEventListener('click', fn);
   const h18c = instr.trackedCount === before + 1;
 
@@ -987,7 +987,7 @@ async function _h18e_classifierSelfTest() {
   }
 
   const unmatchedBefore = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
-  const fn = () => {};
+  const fn = () => { };
   document.addEventListener('ironwood:h18e', fn);
 
   const afterAddGroups = instr.getGroups().filter((g) => g.key === 'document|ironwood:h18e');
@@ -1021,8 +1021,8 @@ async function _h18f_l1PositiveControl() {
   const unmatchedBefore = typeof instr.unmatchedRemovals === 'number' ? instr.unmatchedRemovals : 0;
   const b = _plain(instr.getGroups());
 
-  const fn1 = () => {};
-  const fn2 = () => {};
+  const fn1 = () => { };
+  const fn2 = () => { };
   let a = [];
   try {
     document.addEventListener('ironwood:h18f', fn1);
@@ -1472,16 +1472,16 @@ async function run() {
   console.info('=== IronwoodHarness.run() ===');
 
   const checkPairs = [
-    ['H0',  _h0_upgradeMarkers],
-    ['H1',  _h1_dialogFocusReturn],
-    ['H2',  _h2_nestedScrollLock],
-    ['H3',  _h3_removeOpenDialog],
-    ['H4',  _h4_nonDismissable],
-    ['H5',  _h5_backdropClick],
-    ['H6',  _h6_drawerSideEnd],
-    ['H7',  _h7_accordionSingleOpen],
-    ['H8',  _h8_tabsKeyboard],
-    ['H9',  _h9_quantity],
+    ['H0', _h0_upgradeMarkers],
+    ['H1', _h1_dialogFocusReturn],
+    ['H2', _h2_nestedScrollLock],
+    ['H3', _h3_removeOpenDialog],
+    ['H4', _h4_nonDismissable],
+    ['H5', _h5_backdropClick],
+    ['H6', _h6_drawerSideEnd],
+    ['H7', _h7_accordionSingleOpen],
+    ['H8', _h8_tabsKeyboard],
+    ['H9', _h9_quantity],
     ['H10', _h10_toast],
     ['H11', _h11_busy],
     ['H12', _h12_request],
@@ -1494,7 +1494,7 @@ async function run() {
     ['H18e', _h18e_classifierSelfTest],
     ['H18f', _h18f_l1PositiveControl],
     ['H19', _h19_blockSelect],
-    ['L1',  _l1_leakSimulation],
+    ['L1', _l1_leakSimulation],
   ];
 
   const rows = [];
@@ -1517,9 +1517,9 @@ async function run() {
 
   console.table(rows);
 
-  const pass  = rows.filter((r) => r.status === 'PASS').length;
-  const fail  = rows.filter((r) => r.status === 'FAIL').length;
-  const skip  = rows.filter((r) => r.status === 'SKIP').length;
+  const pass = rows.filter((r) => r.status === 'PASS').length;
+  const fail = rows.filter((r) => r.status === 'FAIL').length;
+  const skip = rows.filter((r) => r.status === 'SKIP').length;
 
   const summary = fail === 0
     ? `PHASE 2 HARNESS: ALL ${pass} CHECKS PASS (${skip} SKIP)`
@@ -1574,7 +1574,7 @@ function _wireEventLog() {
 function _wireButtons() {
   // RTL current label update
   const rtlCurrent = document.getElementById('rtl-current');
-  const rtlToggle  = document.getElementById('rtl-toggle');
+  const rtlToggle = document.getElementById('rtl-toggle');
   if (rtlToggle && rtlCurrent) {
     rtlToggle.addEventListener('click', () => {
       rtlCurrent.textContent = document.documentElement.dir || 'ltr';
@@ -1656,8 +1656,8 @@ _wireLoadingReadout();
 const IronwoodHarness = {
   run,
   snapshot: _takeSnapshot,
-  compare:  _compareSnapshot,
-  last:     null,
+  compare: _compareSnapshot,
+  last: null,
   lastProbe: null, // A1: populated by H6 with dialog/panel computed properties + matched selectors
 };
 
