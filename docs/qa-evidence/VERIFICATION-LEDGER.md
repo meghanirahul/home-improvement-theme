@@ -143,9 +143,9 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 |-----|--------|--------------|-------------|--------|
 | 3.1 | Announcement bar renders in header-group with `.page-width`, tokens, RTL CSS, no overflow | sections/announcement-bar.liquid, assets/section--announcement-bar.css | 553761b | VISUALLY_VERIFIED (agent screenshots, owner confirmation pending): `docs/qa-evidence/phase3/f-header-{360x800,768x1024,1440x900,1920x1080}.png` |
 | 3.2 | Header logo, desktop nav (0.00px drift), search/account/cart (`cart.item_count`), sticky, AA text w/ copper underline (D1), full-bleed mobile divider (D3), desktop toggle hidden (D2) | sections/header.liquid, assets/section--header.css | 553761b (D1 `5315ed5`, D3 `0b91989`, D2 `553761b`) | VISUALLY_VERIFIED (agent screenshots, owner confirmation pending): `f-header-{360x800,768x1024,1440x900,1920x1080}.png`, `f-header-focus-1440x900.png`, `f-header-focus-icon-1440x900.png`. All 7 desktop header controls show `2px solid rgb(26,26,26)` `:focus-visible` ring. |
-| 3.3 | Mobile nav drawer via `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, no-JS fallback row | snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, sections/header.liquid, assets/section--header.css | 6c23f04 (header CSS `553761b`) | VISUALLY_VERIFIED (agent screenshots, owner confirmation pending): `f-drawer-360x800-ltr.png` (opens left: `left:0, right:322`), `f-drawer-360x800-rtl.png` (opens right: `left:38, right:360`); Escape closes & returns focus to toggle. **Defect:** `#mobile-nav-drawer dialog` keeps UA default `padding:16px` + `border:3px solid rgb(26,26,26)` (black frame + 19px inset). |
-| 3.4 | Desktop mega menu disclosure (`<button aria-expanded aria-controls>`), Escape/outside/focusout, promo block, `nextMenuState` | assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid | fc0a59c | CODE_WRITTEN / UNVERIFIED (no `link.links` in current store menu; 0 `button[data-mega-menu-trigger]` in DOM; Escape test N/A; 6/6 node tests pass). |
-| 3.5 | Footer blocks (`link_list`/`text`/`newsletter` native customer form), social settings, payment icons, gated localization forms | sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json | b574a43 | VISUALLY_VERIFIED layout/localization/payments/copyright (agent screenshots, owner confirmation pending): `f-footer-{360x800,768x1024,1440x900,1920x1080}.png`. **Newsletter form:** CODE_WRITTEN / UNVERIFIED (no `input[type="email"]` / newsletter block on current store footer; valid submit skipped to avoid real records). |
+| 3.3 | Mobile nav drawer via `ironwood-drawer` (`data-side="start"`) + `ironwood-accordion`, no-JS fallback row | snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, assets/component--drawer.css, sections/header.liquid, assets/section--header.css | 5402d19 (header CSS `553761b`) | INTEGRATED — UA `padding`/`border`/`max-inline-size` reset committed in `5402d19`; live 360x800 LTR/RTL re-shot & `/pages/ironwood-harness` check UNVERIFIED (`F0 BLOCKED: DevToolsActivePort ENOENT`). Note: `assets/critical.css:57` sets `dialog { background-color: var(--color-background); }` — verify backdrop transparency on re-shot. |
+| 3.4 | Desktop mega menu disclosure (`<button aria-expanded aria-controls>`), Escape/outside/focusout, promo block, `nextMenuState` | assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid | fc0a59c | CODE_WRITTEN / UNVERIFIED — 3C.5 hover/keyboard/Escape/outside-click checks & `g-` screenshots skipped (`F0 BLOCKED: DevToolsActivePort ENOENT`); 6/6 node tests pass. |
+| 3.5 | Footer blocks (`link_list`/`text`/`newsletter` native customer form), social settings, payment icons, gated localization forms | sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json | 6d9b859 (section `b574a43`) | VISUALLY_VERIFIED layout/localization/payments/copyright (3B agent screenshots, owner confirmation pending). **Default blocks & newsletter:** INTEGRATED (`6d9b859` adds `text`, 2×`link_list`, `newsletter` to `sections/footer-group.json`); 1440/360 render & `test+ironwood@example.com` submit UNVERIFIED (`F0 BLOCKED: DevToolsActivePort ENOENT`). |
 
 ### D2 Alignment Probe & Fix (`553761b`, 2026-12-20, `http://127.0.0.1:9292/`)
 
@@ -197,11 +197,19 @@ Gate attempt 9 PASSED (`docs/qa-evidence/gate-attempt-9.md`, owner-verified (man
 | 3.5 | Native `{% form 'localization' %}` gated on `available_countries`/`languages.size > 1` | `snippets/localization-form.liquid:9-18,23-77` |
 | 3.5 | Tokens, logical props, reduced motion, no `!important` | `assets/section--footer.css:8-11,17,199,235-242` |
 
-### Deferred List
+### Deferred List & Phase 10 Checklist
 
 - Defect `12a` (`H10` prints `type:?` cosmetic; next unavoidable `dev--harness.js` edit)
+- `TODO 4.x`: `config/settings_schema.json:483-490` (`id: "cart_type"`, default `"drawer"` in `config/settings_data.json:51`) is not read by any Liquid/JS yet (Phase 4 cart drawer). Header cart icon is already `<a href="{{ routes.cart_url }}">` (`sections/header.liquid:121-126`).
 - `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` (Phase 10 checklist)
-- Mobile drawer `<dialog>` UA default `padding:16px` / `border:3px solid rgb(26,26,26)` reset (needs `component--drawer.css` or `component--mobile-nav.css` fix; Phase 2 file guarded this batch)
-- Mega menu live screenshot & Escape focus check (requires store menu item with child `link.links`)
-- Footer newsletter invalid-email validation shot (requires newsletter block added to footer in Theme Editor)
-- Console 404 on `/favicon.ico` (no favicon set in dev store) and initial `frame-ancestors` CSP message from `https://shop.app/`
+- Mobile drawer `<dialog>` UA reset committed in `5402d19`; live re-shot + `/pages/ironwood-harness` + `g-` screenshots blocked by `F0` (`DevToolsActivePort ENOENT`)
+- Mega menu live screenshot, hover/keyboard/Escape/outside-click, Tab×6, 1024/1280 nav-vs-actions guard, and 360/768/1440/1920 overflow checks blocked by `F0`
+- Footer newsletter submit (`test+ironwood@example.com`) and 1440/360 render check after `6d9b859` blocked by `F0`
+- **Phase 10 Checklist additions (3C.6):**
+  - `UnusedDocParam` ×4 (`snippets/responsive-image.liquid`, CLI `5.2.8` / 62 files; note CLI `4.9.4` reports 0 offenses / 65 files):
+    - `12  @param {string} [widths]` — `The parameter 'widths' is never passed to this snippet.`
+    - `15  @param {string} [fit]` — `The parameter 'fit' is never passed to this snippet.`
+    - `16  @param {string} [class]` — `The parameter 'class' is never passed to this snippet.`
+    - `17  @param {string} [alt]` — `The parameter 'alt' is never passed to this snippet.`
+  - Console 404 on `/favicon.ico` (ENV — no favicon set in dev store)
+  - Initial `frame-ancestors` CSP message from `https://shop.app/` (ENV)

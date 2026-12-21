@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
 **Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
-**Last Updated:** 2026-12-20
-**Last Commit:** 553761b fix(3a.2): hide desktop menu toggle and center nav with 1fr auto 1fr grid
+**Last Updated:** 2026-12-21
+**Last Commit:** 6d9b859 feat(3c.4): add default text, link_list, and newsletter blocks to footer-group
 
 ---
 
@@ -19,7 +19,7 @@
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A ? Batch B ? Batch 0 (ADR-011) ? ? all committed |
 | 1 | Core Architecture & Global Config | DONE | Sub-batch A ? Sub-batch B ?. Gate: all 5 flows VERIFIED (layout width owner-verified manual 2026-11-08). theme check: 57 files, 0 offenses ?. Tagged: phase1 |
 | 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Gate-9 PASS at 4faf76e, owner-verified (manual); NOT REGRESSION_VERIFIED. D1 carried from f2f7852. H14 SKIP accepted. |
-| 3 | Global Shell & Navigation | IN_PROGRESS | 3.1/3.2/3.3/3.5 VISUALLY_VERIFIED (agent shots, owner pending); 3.4 & 3.5 newsletter CODE_WRITTEN/UNVERIFIED. D2 fixed `553761b` (0.00px drift). Defect: drawer `<dialog>` UA border/padding. |
+| 3 | Global Shell & Navigation | IN_PROGRESS | 3.1/3.2 VISUALLY_VERIFIED (3B agent shots, owner pending); 3.3 INTEGRATED (`5402d19` drawer reset; re-shot F0 BLOCKED); 3.4 CODE_WRITTEN/UNVERIFIED; 3.5 layout VISUALLY_VERIFIED, defaults/newsletter INTEGRATED (`6d9b859`, live submit F0 BLOCKED). |
 | 4 | Commerce Engine | NOT_STARTED | ? |
 | 5 | Product Discovery | NOT_STARTED | ? |
 | 6 | Industry-Specific System | NOT_STARTED | ? |
@@ -43,14 +43,14 @@ Source: shopify.dev official docs (.md endpoints), 2026-11-08. Re-verify before 
 
 ## Current Batch INTENT
 
-**Phase 3 BATCH-3B (`docs/BATCH-3A-SPEC.md`, D2 fix `553761b`) — agent visual QA recorded in `docs/qa-evidence/phase3/`**
-- 3.1 Announcement bar (`7da1858`): VISUALLY_VERIFIED (agent shots `f-header-*.png`, owner pending).
-- 3.2 Header (`553761b`): VISUALLY_VERIFIED (agent shots `f-header-*.png`, `f-header-focus*.png`, owner pending). D2 fixed: 0.00px drift at 1440/1920 LTR+RTL; focus rings 2px solid on all 7 desktop controls.
-- 3.3 Mobile drawer (`6c23f04`): VISUALLY_VERIFIED (agent shots `f-drawer-360x800-{ltr,rtl}.png`, owner pending); LTR opens left, RTL opens right, Esc returns focus. Defect: `#mobile-nav-drawer dialog` UA `padding:16px`/`border:3px`.
-- 3.4 Mega menu (`fc0a59c`): CODE_WRITTEN / UNVERIFIED (no `link.links` in store menu; 0 triggers; 6/6 node tests).
-- 3.5 Footer (`b574a43`): VISUALLY_VERIFIED layout/localization/payments/copyright (`f-footer-*.png`, owner pending); newsletter form UNVERIFIED (not present on store footer; valid submit skipped).
-- Console notes: initial `frame-ancestors` CSP error (`https://shop.app/`), post-reload 404 `/favicon.ico`.
-- Deferred: drawer `<dialog>` UA border/padding reset, mega menu & newsletter live tests, `12a` (`H10` `type:?`), `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`. NEXT: owner confirms shots + adds menu/newsletter blocks to verify 3.4/3.5.
+**Phase 3 BATCH-3C (base `f549935`) — `F0 BLOCKED(DevToolsActivePort ENOENT)`; code + docs complete, live checks skipped**
+- 3C.1 Read-only audit: `docs/qa-evidence/phase3/SPEC-GAP-3.md` created; D2 classification verified (`553761b`).
+- 3C.2 Drawer `<dialog>` UA reset: `5402d19` (`assets/component--drawer.css`); 3.3 = `INTEGRATED` pending live re-shot & harness.
+- 3C.3 Cart icon: already `<a href="{{ routes.cart_url }}">` (`sections/header.liquid:121-126`), no edit; `TODO 4.x` (`cart_type` unread, `config/settings_schema.json:483-490`).
+- 3C.4 Footer defaults: `6d9b859` (`sections/footer-group.json` adds `text`, 2×`link_list`, `newsletter`); live submit UNVERIFIED.
+- 3C.5 Browser leftovers & `g-` screenshots: skipped (`F0 BLOCKED`).
+- Owner note: "header/footer judged minimal by owner (3B review); elevation batch 3D driven by SPEC-GAP-3 MISSING/PARTIAL".
+- NEXT: connect Chrome remote debugging for 3C browser verification, then start 3D elevation from `SPEC-GAP-3.md`.
 
 
 ## Phase 2 Sub-Batch Plan
