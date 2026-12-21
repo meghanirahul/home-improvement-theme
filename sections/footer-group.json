@@ -4,6 +4,42 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "brand_text": {
+          "type": "text",
+          "settings": {
+            "heading": "Ironwood",
+            "subtext": "<p>Tools, hardware, lighting, and supplies for home and trade projects.</p>"
+          }
+        },
+        "shop_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "info_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Information",
+            "menu": "footer"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Newsletter",
+            "subtext": "<p>Receive product updates and seasonal announcements.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "brand_text",
+        "shop_links",
+        "info_links",
+        "newsletter"
+      ],
       "settings": {
         "menu": "footer",
         "show_payment_icons": true,
