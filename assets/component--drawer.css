@@ -32,12 +32,16 @@ ironwood-drawer {
 /* ── Shared drawer dialog overrides ────────────────────────────────────────── */
 ironwood-drawer dialog {
   /* Fill the full viewport so flex justify-content controls panel alignment.
-     base dialog.css sets margin:auto (centering). Override to 0 here so the
-     flex container spans inset:0 fully and side positioning works correctly.
-     Without this, the panel always appears centred. */
+     Reset UA <dialog> defaults directly here because <ironwood-drawer> does not
+     match the `ironwood-dialog dialog` selector in component--dialog.css.
+     Without margin:0 the panel always appears centred; without padding/border
+     resets the UA chrome frames the panel. */
   margin: 0;
+  padding: 0;
+  border: 0;
   inline-size: 100dvw;
   block-size: 100dvh;
+  max-inline-size: 100dvw;
   max-block-size: 100dvh;
 
   /* Allow full-height content */
