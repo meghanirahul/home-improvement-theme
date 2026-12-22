@@ -30,3 +30,6 @@
 | `docs/DEMO-STORE-SETUP.md` | Collections, products, metafields, nav, image requirements | Phase 7 |
 | `docs/TEST-REPORT.md` | QA test results: Theme Check, Lighthouse, a11y, browser testing | Phase 11 |
 | `CHANGELOG.md` | Semantic versioned release history | Phase 12 |
+
+- `docs/archive/` — Archived Phase 2 specs, superseded gate attempts, and status/ledger history (do not read unless asked).
+- `.agents/rules/read-map.md` — Always-on task-to-file read map and skip list.

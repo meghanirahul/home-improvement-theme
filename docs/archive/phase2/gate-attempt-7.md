@@ -74,4 +74,4 @@
 - Line `64`: `D1` lists source files `assets/dev--instrument.js`, `assets/component--accordion.js`, `assets/component--tabs.js`, `sections/dev-harness.liquid`.
 
 ### 1e) Phase 10 checklist search (`M-Zoom`)
-- `Select-String -Path docs/*.md,docs/**/*.md -Pattern 'M-Zoom'` matched `docs/BATCH-2H-SPEC.md:78` and `docs/qa-evidence/VERIFICATION-LEDGER.md:80`. The Phase 10 deferred checklist rows (`M-ReducedMotion`, `M-Zoom`) live in `docs/qa-evidence/VERIFICATION-LEDGER.md`.
+- `Select-String -Path docs/*.md,docs/**/*.md -Pattern 'M-Zoom'` matched `docs/archive/phase2/BATCH-2H-SPEC.md:78` and `docs/qa-evidence/VERIFICATION-LEDGER.md:80`. The Phase 10 deferred checklist rows (`M-ReducedMotion`, `M-Zoom`) live in `docs/qa-evidence/VERIFICATION-LEDGER.md`.

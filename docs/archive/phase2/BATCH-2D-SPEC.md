@@ -4,7 +4,7 @@
 
 ## Global Rules (all 2d items)
 
-Same Global rules as docs/BATCH-2C-SPEC.md (base element, guarded registration, AbortController cleanup, no duplicate listeners on editor reload, progressive enhancement, no !important, scoped CSS with tokens only, transform/opacity motion, reduced motion = instant, logical properties/RTL-safe, no auto-injected visible UI, locale keys only for strings used, per-component flat CSS, ADR-013 check). Reuse the 2c upgrade-marker convention. Production sections/layout are NOT wired this batch; only the dev harness consumes the components.
+Same Global rules as docs/archive/phase2/BATCH-2C-SPEC.md (base element, guarded registration, AbortController cleanup, no duplicate listeners on editor reload, progressive enhancement, no !important, scoped CSS with tokens only, transform/opacity motion, reduced motion = instant, logical properties/RTL-safe, no auto-injected visible UI, locale keys only for strings used, per-component flat CSS, ADR-013 check). Reuse the 2c upgrade-marker convention. Production sections/layout are NOT wired this batch; only the dev harness consumes the components.
 
 ---
 

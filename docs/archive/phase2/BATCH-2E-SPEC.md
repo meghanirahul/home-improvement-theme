@@ -1,6 +1,6 @@
 # BATCH-2E-SPEC — Phase 2 Defect Fixes (Harness Run 1)
 
-Contract source: docs/WEB-COMPONENTS.md + docs/BATCH-2C-SPEC.md + BATCH-2D-SPEC.md (drawer = dialog subclass with `side`; accordion `data-single-open`; tabs tablist `hidden` + panels with own heading; dialog triggers `[data-dialog-open]`). Harness deviates from contract -> fix harness. Component deviates -> fix component. Docs ambiguous/contradictory -> skip that item, report it, continue.
+Contract source: docs/WEB-COMPONENTS.md + docs/archive/phase2/BATCH-2C-SPEC.md + docs/archive/phase2/BATCH-2D-SPEC.md (drawer = dialog subclass with `side`; accordion `data-single-open`; tabs tablist `hidden` + panels with own heading; dialog triggers `[data-dialog-open]`). Harness deviates from contract -> fix harness. Component deviates -> fix component. Docs ambiguous/contradictory -> skip that item, report it, continue.
 
 ## Owner Evidence (browser, harness page)
 

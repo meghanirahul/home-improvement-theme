@@ -36,3 +36,8 @@ Remove-Item "r:\home-improvement-theme\assets\dev--instrument.js"
 Remove-Item "r:\home-improvement-theme\assets\dev--listener-logic.js"
 Remove-Item "r:\home-improvement-theme\tests\node\dev-listener-logic.test.mjs"
 ```
+
+## Dev-Store-Only Config & Data
+
+- `sections/header-group.json`: menu `"ironwood-main"` (commit `0ca828a`, dev-store-only handle) must revert to `"main-menu"`.
+- Seed data lives only in the dev store (`docs/qa-evidence/SEED-MANIFEST.md`); nothing to ship in the theme package.

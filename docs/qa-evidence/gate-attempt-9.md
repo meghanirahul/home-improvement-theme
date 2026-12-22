@@ -20,7 +20,7 @@
   - `H19`: PASS (`accOpened:true accLoad:true sibClosed:true desel:true tabActivated:true h19c:true`).
   - `L1`: PASS:
     `"theme-origin:+0 (live 28->27) | unknown:+0 (live 1->1) | foreign-via-theme:+0 | foreign-other:+0 (informational, not counted) | foreign top-3: none | via-theme callers top-3: none"`
-- **D1 (real-editor probe):** Carried from gate 7 at `f2f7852` (owner-verified (manual); full probe text in `docs/qa-evidence/gate-attempt-7.md`). Valid while D1 row files are unchanged (`git diff --name-only f2f7852..HEAD -- assets/dev--instrument.js assets/component--accordion.js assets/component--tabs.js sections/dev-harness.liquid` is empty).
+- **D1 (real-editor probe):** Carried from gate 7 at `f2f7852` (owner-verified (manual); full probe text in `docs/archive/phase2/gate-attempt-7.md`). Valid while D1 row files are unchanged (`git diff --name-only f2f7852..HEAD -- assets/dev--instrument.js assets/component--accordion.js assets/component--tabs.js sections/dev-harness.liquid` is empty).
 
 ---
 

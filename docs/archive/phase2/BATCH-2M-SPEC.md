@@ -35,8 +35,8 @@
 
 ## Items (one commit per item)
 
-- **2m.0:** Create `docs/BATCH-2M-SPEC.md` and commit alone.
-- **2m.1:** Create `docs/qa-evidence/gate-attempt-8.md` with both runs, full L1 detail, observed-vs-expected, FINDING, SPEC DEFECTS, STEP 1 findings and arithmetic, classification. Commit alone.
+- **2m.0:** Create `docs/archive/phase2/BATCH-2M-SPEC.md` and commit alone.
+- **2m.1:** Create `docs/archive/phase2/gate-attempt-8.md` with both runs, full L1 detail, observed-vs-expected, FINDING, SPEC DEFECTS, STEP 1 findings and arithmetic, classification. Commit alone.
 - **2m.2:** Pure logic first: add `diffByOrigin(beforeGroups, afterGroups)` to `assets/dev--listener-logic.js` and >= 8 tests in `tests/node/dev-listener-logic.test.mjs`. One commit.
 - **2m.3:** Update `assets/dev--harness.js` import + L1 row to use `diffByOrigin` with vacuity guard and growing-keys top-3 output. One commit.
 - **2m.4:** Add `H18f` positive-control row in `assets/dev--harness.js` after `H18e` verifying `diffByOrigin` detects +2 growth and returns to 0 after removal. One commit.

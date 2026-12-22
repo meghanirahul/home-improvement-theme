@@ -20,7 +20,7 @@ Gate attempt 6 owner run at HEAD aad76ab (local, vw=1745):
 
 ## 2j.1 Read-only diagnosis (gate-attempt-6.md)
 
-Create `docs/qa-evidence/gate-attempt-6.md` (ASCII only). Commit alone.
+Create `docs/archive/phase2/gate-attempt-6.md` (ASCII only). Commit alone.
 - `Select-String assets/*.js -Pattern 'visibilitychange'` findings (file:line, registration/cleanup).
 - `dev--harness.js` L1 cycle description + `dev--instrument.js` counting scope (all page scripts vs theme only).
 - `git diff --name-only 0c16db7..HEAD -- assets sections templates snippets layout` check.

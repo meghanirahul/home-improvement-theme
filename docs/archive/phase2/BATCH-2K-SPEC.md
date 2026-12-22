@@ -12,7 +12,7 @@ Owner run at HEAD d462a57 on store demo-zzhohmdk (note: gate 5 L1 PASS was on st
   - H6: LTR `left=1479 vw=1920`, RTL `right=441`.
   - H10 detail still prints `type:?` (known defect 12a, deferred to Phase 3).
 - L1 FAIL: `Leaks after 3 cycles (APPROXIMATE): document|visibilitychange:+99 [b1213a1c2wc659c192pbb476f8cmde3b20dcm.js:1:116763(99)]`.
-  Earlier run of the same test: `+51` (`docs/qa-evidence/gate-attempt-6.md`).
+  Earlier run of the same test: `+51` (`docs/archive/phase2/gate-attempt-6.md`).
   2j.1: zero `visibilitychange` matches in `assets/*.js`.
 - Real-editor probe (owner, full text, designMode):
   - `mode:designMode | [data-shopify-editor-block] total:6 (details:3, div:3)`
@@ -35,7 +35,7 @@ Owner run at HEAD d462a57 on store demo-zzhohmdk (note: gate 5 L1 PASS was on st
 
 ## STEP 1 Read-Only Audit
 
-a) View `docs/BATCH-2J-SPEC.md` items 1-8 (DONE/TODO/SUPERSEDED).
+a) View `docs/archive/phase2/BATCH-2J-SPEC.md` items 1-8 (DONE/TODO/SUPERSEDED).
 b) Inspect `assets/dev--instrument.js` (wrapping, frame selection, registry, `Error.stackTraceLimit`, export API to `dev--harness.js`).
 c) Inspect `assets/dev--harness.js` (L1 row and H18a-d).
 d) Check script loading mode (`classic` vs `ES module`) and import capability for `dev--instrument.js` and `dev--harness.js`. If classic scripts: complete 2k.1 only, then STOP and report.
@@ -45,7 +45,7 @@ e) `Select-String -Path assets/*.js -Pattern 'visibilitychange','visibility'`.
 
 ## 2k.1 Evidence Doc (gate-attempt-6-run2.md)
 
-Create `docs/qa-evidence/gate-attempt-6-run2.md` (ASCII; PASS/FAIL words, no symbols). Commit alone.
+Create `docs/archive/phase2/gate-attempt-6-run2.md` (ASCII; PASS/FAIL words, no symbols). Commit alone.
 - SPEC evidence, observed-vs-expected (expected: all rows PASS except H14 SKIP; observed: L1 FAIL), classification with for/against, STEP 1 findings, store-change note.
 
 ---

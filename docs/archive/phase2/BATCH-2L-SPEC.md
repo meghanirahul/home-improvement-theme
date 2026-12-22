@@ -30,7 +30,7 @@ Owner run at clean pushed tree `f2f7852`, store `demo-zzhohmdk`, dev theme id `1
 
 ## 2l.1 Evidence Doc (gate-attempt-7.md)
 
-Create `docs/qa-evidence/gate-attempt-7.md` (ASCII; PASS/FAIL words, no symbols): SPEC evidence, observed-vs-expected, classification with unseen-groups limit and unknown-origin note, STEP 1 findings, invalid-snippet note. Commit alone.
+Create `docs/archive/phase2/gate-attempt-7.md` (ASCII; PASS/FAIL words, no symbols): SPEC evidence, observed-vs-expected, classification with unseen-groups limit and unknown-origin note, STEP 1 findings, invalid-snippet note. Commit alone.
 
 ---
 

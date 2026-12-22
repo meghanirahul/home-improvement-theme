@@ -15,7 +15,7 @@
   - H6: LTR `left=1479 vw=1920`, RTL `right=441`.
   - H10 detail still prints `type:?` (known defect 12a, deferred to Phase 3).
   - L1 FAIL: `Leaks after 3 cycles (APPROXIMATE): document|visibilitychange:+99 [b1213a1c2wc659c192pbb476f8cmde3b20dcm.js:1:116763(99)]`.
-    Earlier run of the same test at HEAD aad76ab reported `+51` (`docs/qa-evidence/gate-attempt-6.md`).
+    Earlier run of the same test at HEAD aad76ab reported `+51` (`docs/archive/phase2/gate-attempt-6.md`).
 
 ---
 
@@ -63,7 +63,7 @@ Owner-observed: tab blocks listed in sidebar; tab blocks 1, 2, 3 each activate t
 
 ## STEP 1 Read-Only Findings
 
-### 1a) `docs/BATCH-2J-SPEC.md` items 1-8
+### 1a) `docs/archive/phase2/BATCH-2J-SPEC.md` items 1-8
 
 1. `2j.1 Read-only diagnosis (gate-attempt-6.md)`: DONE (`5f0879c`)
 2. `2j.2 Attribution (dev only)`: DONE (`80370e4`)

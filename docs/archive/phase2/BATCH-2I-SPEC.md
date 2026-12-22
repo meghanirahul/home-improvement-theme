@@ -19,13 +19,13 @@ real-editor tab block select was never testable.
 
 ## STEP 1 READ-ONLY
 
-Findings documented in docs/qa-evidence/gate-attempt-5.md.
+Findings documented in docs/archive/phase2/gate-attempt-5.md.
 
 ---
 
 ## 2i.1 Gate attempt 5 evidence doc
 
-Create docs/qa-evidence/gate-attempt-5.md. ASCII only. Contains:
+Create docs/archive/phase2/gate-attempt-5.md. ASCII only. Contains:
 - Owner run evidence (20 PASS, 1 SKIP, H6/H19/L1 PASS, D1 accordion events seen).
 - Observed-vs-expected FAIL list (tab real-editor path missing; post-RAF lines missing).
 - STEP 1 findings (tabs classification; init-apply check; pure helper presence; contract-attrs vacuous check).

@@ -56,7 +56,7 @@ shopify:block:select fired on details[data-shopify-editor-block]
 
 ### 1d 468eac5 and WEB-COMPONENTS.md Editor contract
 
-- 468eac5: docs(2H-A): append ADDENDUM to BATCH-2H-SPEC.md -- 1 file changed, 31 insertions.
+- 468eac5: docs(2H-A): append ADDENDUM to docs/archive/phase2/BATCH-2H-SPEC.md -- 1 file changed, 31 insertions.
 - git log -S"Editor contract" -- docs/WEB-COMPONENTS.md: no output (zero commits introduced that string).
 - WEB-COMPONENTS.md has no "Editor contract" subsection. 2i.4 must add it or use existing doc.
 
