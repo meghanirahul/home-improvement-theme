@@ -50,7 +50,7 @@
 
 .header__logo-link:focus-visible,
 .header__shop-name:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--header-focus);
   outline-offset: 3px;
   border-radius: var(--radius-xs, 2px);
 }
@@ -101,7 +101,7 @@
   inset-inline: 0;
   inset-block-end: 0.5rem;
   block-size: 2px;
-  background-color: var(--color-accent);
+  background-color: var(--header-accent);
   transform: scaleX(0);
   transform-origin: inline-start;
   transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
@@ -118,7 +118,7 @@
 }
 
 .header__nav-link:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--header-focus);
   outline-offset: 2px;
   border-radius: var(--radius-xs, 2px);
 }
@@ -154,12 +154,12 @@
 }
 
 .header__icon:hover {
-  color: var(--color-accent);
-  background-color: var(--color-surface);
+  color: var(--header-accent);
+  background-color: transparent;
 }
 
 .header__icon:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--header-focus);
   outline-offset: 2px;
 }
 
@@ -174,8 +174,8 @@
   block-size: 1.125rem;
   padding-inline: 0.25rem;
   border-radius: var(--radius-full, 9999px);
-  background-color: var(--color-primary);
-  color: var(--color-primary-contrast);
+  background-color: var(--color-copper);
+  color: var(--color-ink);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;
