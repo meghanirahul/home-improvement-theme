@@ -20,3 +20,4 @@ Never scan the whole repo; open only what the item names; use Select-String on a
 - Requirements: `docs/specs/SPEC-MAP.md` -> routed spec only
 - Status: `docs/IMPLEMENTATION-STATUS.md`
 - Tests: run once per batch; never open unless named
+- any visual/CSS item -> docs/DESIGN-BRIEF.md (read once)
