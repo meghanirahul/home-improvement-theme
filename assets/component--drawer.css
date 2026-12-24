@@ -39,6 +39,7 @@ ironwood-drawer dialog {
   margin: 0;
   padding: 0;
   border: 0;
+  background-color: transparent;
   inline-size: 100dvw;
   block-size: 100dvh;
   max-inline-size: 100dvw;
@@ -47,6 +48,11 @@ ironwood-drawer dialog {
   /* Allow full-height content */
   align-items: stretch;
   justify-content: flex-start; /* will be overridden per side */
+}
+
+/* Flex only when open so UA dialog:not([open]) { display: none; } still hides closed state. */
+ironwood-drawer dialog[open] {
+  display: flex;
 }
 
 /* ── Drawer panel base ─────────────────────────────────────────────────────── */
