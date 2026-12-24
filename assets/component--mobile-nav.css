@@ -117,6 +117,11 @@
   display: none;
 }
 
+/* Suppress component--accordion.css summary::after indicator; markup renders .mobile-nav__chevron. */
+.mobile-nav__summary::after {
+  content: none;
+}
+
 .mobile-nav__chevron {
   display: inline-flex;
   flex-shrink: 0;
