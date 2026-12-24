@@ -18,37 +18,43 @@
         "type": "color",
         "id": "color_background",
         "label": "t:settings_schema.colors.settings.color_background.label",
-        "default": "#F5F2EE"
+        "default": "#F4F1EB"
       },
       {
         "type": "color",
         "id": "color_foreground",
         "label": "t:settings_schema.colors.settings.color_foreground.label",
-        "default": "#1A1A1A"
+        "default": "#17191A"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_muted",
+        "label": "t:settings_schema.colors.settings.color_ink_muted.label",
+        "default": "#4A4F50"
       },
       {
         "type": "color",
         "id": "color_primary",
         "label": "t:settings_schema.colors.settings.color_primary.label",
-        "default": "#2C3E2D"
+        "default": "#1F3A33"
       },
       {
         "type": "color",
         "id": "color_primary_contrast",
         "label": "t:settings_schema.colors.settings.color_primary_contrast.label",
-        "default": "#FFFFFF"
+        "default": "#F4F1EB"
       },
       {
         "type": "color",
         "id": "color_secondary",
         "label": "t:settings_schema.colors.settings.color_secondary.label",
-        "default": "#4A4A4A"
+        "default": "#4A4F50"
       },
       {
         "type": "color",
         "id": "color_secondary_contrast",
         "label": "t:settings_schema.colors.settings.color_secondary_contrast.label",
-        "default": "#FFFFFF"
+        "default": "#F4F1EB"
       },
       {
         "type": "color",
@@ -58,9 +64,21 @@
       },
       {
         "type": "color",
+        "id": "color_copper_hover",
+        "label": "t:settings_schema.colors.settings.color_copper_hover.label",
+        "default": "#C98446"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_on_dark",
+        "label": "t:settings_schema.colors.settings.color_accent_on_dark.label",
+        "default": "#D79A5B"
+      },
+      {
+        "type": "color",
         "id": "color_accent_contrast",
         "label": "t:settings_schema.colors.settings.color_accent_contrast.label",
-        "default": "#FFFFFF"
+        "default": "#17191A"
       },
       {
         "type": "header",
@@ -70,13 +88,13 @@
         "type": "color",
         "id": "color_surface",
         "label": "t:settings_schema.colors.settings.color_surface.label",
-        "default": "#FFFFFF"
+        "default": "#E9E4DA"
       },
       {
         "type": "color",
         "id": "color_surface_alt",
         "label": "t:settings_schema.colors.settings.color_surface_alt.label",
-        "default": "#EDEBE7"
+        "default": "#D8D1C3"
       },
       {
         "type": "header",
@@ -86,7 +104,13 @@
         "type": "color",
         "id": "color_border",
         "label": "t:settings_schema.colors.settings.color_border.label",
-        "default": "#D4CFC9"
+        "default": "#D8D1C3"
+      },
+      {
+        "type": "color",
+        "id": "color_line_strong",
+        "label": "t:settings_schema.colors.settings.color_line_strong.label",
+        "default": "#6B7071"
       },
       {
         "type": "range",
@@ -106,19 +130,43 @@
         "type": "color",
         "id": "color_dark_background",
         "label": "t:settings_schema.colors.settings.color_dark_background.label",
-        "default": "#1A1A1A"
+        "default": "#1F3A33"
       },
       {
         "type": "color",
         "id": "color_dark_foreground",
         "label": "t:settings_schema.colors.settings.color_dark_foreground.label",
-        "default": "#F5F2EE"
+        "default": "#F4F1EB"
+      },
+      {
+        "type": "color",
+        "id": "color_structure_muted",
+        "label": "t:settings_schema.colors.settings.color_structure_muted.label",
+        "default": "#B9BDB6"
+      },
+      {
+        "type": "color",
+        "id": "color_structure_line",
+        "label": "t:settings_schema.colors.settings.color_structure_line.label",
+        "default": "#8E948F"
       },
       {
         "type": "color",
         "id": "color_dark_surface",
         "label": "t:settings_schema.colors.settings.color_dark_surface.label",
-        "default": "#2A2A2A"
+        "default": "#1F3A33"
+      },
+      {
+        "type": "color",
+        "id": "header_accent",
+        "label": "t:settings_schema.colors.settings.header_accent.label",
+        "default": "#B87333"
+      },
+      {
+        "type": "color",
+        "id": "header_focus",
+        "label": "t:settings_schema.colors.settings.header_focus.label",
+        "default": "#17191A"
       },
       {
         "type": "header",
@@ -465,13 +513,13 @@
         "type": "color",
         "id": "header_background",
         "label": "t:settings_schema.header.settings.header_background.label",
-        "default": "#F5F2EE"
+        "default": "#F4F1EB"
       },
       {
         "type": "color",
         "id": "header_foreground",
         "label": "t:settings_schema.header.settings.header_foreground.label",
-        "default": "#1A1A1A"
+        "default": "#17191A"
       }
     ]
   },
