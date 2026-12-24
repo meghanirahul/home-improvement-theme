@@ -70,13 +70,15 @@
 |-|-|-|-|-|
 |3.1|Announce|sections/announcement-bar.liquid, assets/section--announcement-bar.css|553761b|VISUALLY_VERIFIED (agent)|
 |3.2|Header/D1-3|sections/header.liquid, assets/section--header.css|553761b|VISUALLY_VERIFIED (agent)|
-|3.3|Mob nav|snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, assets/component--drawer.css, sections/header.liquid, assets/section--header.css|5402d19|VISUALLY_VERIFIED (3C-carry, H6-360)|
+|3.3|Mob nav|snippets/mobile-nav-drawer.liquid, assets/component--mobile-nav.css, assets/component--drawer.css, sections/header.liquid, assets/section--header.css|1e57ace|VISUALLY_VERIFIED (LTR 360; RTL owner manual; H6-360)|
+|CC.1|Drawer bg/flex|assets/component--drawer.css|6bf1f6c|VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; open bg `rgba(0,0,0,0)`, `display:flex`, pad/border `0px`; closed dialog not in a11y tree)|
+|CC.2|1x chevron|assets/component--mobile-nav.css|1e57ace|VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; `.mobile-nav__summary::after` `content: none`)|
 |3.4|Mega menu|assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid|fc0a59c|CODE_WRITTEN / UNVERIFIED|
 |3.5|Footer|sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json|6d9b859|VISUALLY_VERIFIED layout; defaults/newsletter INTEGRATED|
 
 ## Phase 10 Checklist & Deferred TODOs
 - 3B final: 4 UnusedDocParam; 3C final: 0 offenses with `snippets/responsive-image.liquid` unchanged => flaky/ENV; re-run at Phase 12.
-- `TODO H6-360`: harness H6 FAILs at vw=360 (LTR left=0 vw=360 | RTL right=360 vw=360; gate 9 ran at 1920); classify before any edit (suspect INSTRUMENT/HARNESS assertion; the component clamps max-inline-size 360px); harness-only edits wait for the next unavoidable `assets/dev--harness.js` edit.
-- `TODO 3C-carry`: drawer dialog gets opaque background from `critical.css` plus UA `display:block`; mobile-nav chevron doubles via `component--accordion.css` `summary::after`.
+- `TODO H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` tests `left>=vw/2-1` / `right<=vw/2+1`; at vw=360 `.drawer__panel` is `min(24rem=384px,100%=360px)=360px` per `assets/component--drawer.css:56,84-85`, so LTR `0..360` fails `0>=179` and RTL `0..360` fails `360<=181`). Harness edit waits for next unavoidable `assets/dev--harness.js` edit.
+- `TODO 3C-carry`: DONE (CC.1 `6bf1f6c`, CC.2 `1e57ace`; RTL real drawer, 3C.4, 3C.5 = owner manual).
 - `TODO 4.x`: `cart_type` unread (`config/settings_schema.json:483-490`, default `"drawer"`). Defect `12a` (`H10` prints `type:?`).
 - `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & `frame-ancestors` CSP (ENV).

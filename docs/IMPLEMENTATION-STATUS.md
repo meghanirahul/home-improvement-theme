@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
 **Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
-**Last Updated:** 2026-12-22
-**Last Commit:** Batch TD (base `bf94f62`; 3C code: `5402d19`, `6d9b859`; docs: `72a783e`)
+**Last Updated:** 2026-12-24
+**Last Commit:** Batch CC (base `5f57fe8`; rules `6eac5da`; CC.1 `6bf1f6c`; CC.2 `1e57ace`)
 
 > Batch-by-batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md` (do not read unless asked).
 
@@ -30,21 +30,18 @@
 
 ## Current Batch INTENT
 
-**Batch TD (token diet, base `bf94f62`) — NO browser.**
-- TD.1 measure, TD.2 dead SVGs removed, TD.3 `read-map.md` + trimmed always-on context, TD.4 archive Phase 2 + compress status/ledger + notes.
+**Batch CC (base `5f57fe8`) - COMPLETE (owner manual pending for RTL drawer, 3C.4, 3C.5).**
+- CC.0c (`6eac5da`): restored dropped rules in `.agents/rules/00-bootstrap.md` (always-on 5080 -> 5548 B <= 6437 B).
+- CC.1 (`6bf1f6c`), CC.2 (`1e57ace`), CC.3 (360x800 LTR `#mobile-nav-drawer`): VISUALLY_VERIFIED (agent shot `docs/qa-evidence/phase3/g-cc-drawer-360-ltr.png`, owner pending).
 
-**Previous: Phase 3 BATCH-3C (base `f549935`)**
-- 3C.1 `SPEC-GAP-3.md` (`72a783e`); D2 verified (`553761b`).
-- 3C.2 Drawer reset (`5402d19`) verified LTR+RTL; 3.3 VISUALLY_VERIFIED (owner pending).
-- 3C.3 Cart icon verified at 360 & 1440 (`<a href="/cart">`).
-- 3C.4 Footer defaults (`6d9b859`): live 1440/360 & `test+ironwood@example.com` submit UNVERIFIED (429).
-- 3C.5 Leftovers (mega menu, Tabx6, 1024/1280 rects, overflow): UNVERIFIED (429; `evaluate_script` denied).
+**Previous: Batch TD (`bf94f62`, archived Phase 2) & 3C (`f549935`: `72a783e`, `5402d19`, `6d9b859`).**
+- 3C.4 footer defaults/newsletter (`6d9b859`) & 3C.5 mega menu/overflow: owner manual.
 
 ## Open TODOs
 
-- `TODO 3C-carry`: drawer dialog opaque bg (`critical.css`) + UA `display:block`; mobile-nav chevron doubles (`component--accordion.css` `summary::after`).
-- `TODO H6-360`: harness H6 FAILs at vw=360 (LTR left=0 vw=360 | RTL right=360 vw=360; gate 9 ran at 1920); classify before editing (suspect harness assertion; component clamps `max-inline-size: 360px`); waits for next unavoidable `assets/dev--harness.js` edit.
+- `TODO 3C-carry`: DONE (CC.1 `6bf1f6c` transparent bg + open flex; CC.2 `1e57ace` single chevron; 360x800 LTR verified, RTL owner manual).
+- `TODO H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`: panel `min(384px,360px)=360px`, so LTR `0..360` fails `left>=179` & RTL `0..360` fails `right<=181`); waits for next unavoidable `dev--harness.js` edit.
 - `TODO 4.x`: `cart_type` setting (`config/settings_schema.json:483-490`, default `"drawer"`) unread until Phase 4.
 - `12a`: `H10` prints `type:?` cosmetic; waits for next unavoidable `assets/dev--harness.js` edit.
 - `Phase 10`: 3B final 4 `UnusedDocParam`; 3C final 0 offenses with `snippets/responsive-image.liquid` unchanged => flaky/ENV; re-run at Phase 12. Also `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`.
-- **NEXT:** Fix `TODO 3C-carry` + run 3C.4/3C.5 live when browser quota resets, then 3D from `docs/qa-evidence/phase3/SPEC-GAP-3.md`.
+- **NEXT:** Owner manual checks (RTL drawer, 3C.4 newsletter, 3C.5 mega menu), then 3D from `docs/qa-evidence/phase3/SPEC-GAP-3.md`.
