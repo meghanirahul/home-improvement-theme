@@ -32,4 +32,5 @@
 | `CHANGELOG.md` | Semantic versioned release history | Phase 12 |
 
 - `docs/archive/` — Archived Phase 2 specs, superseded gate attempts, and status/ledger history (do not read unless asked).
+- `docs/PALETTES.md` — Palette presets (Foundry/Workshop/Slate), role table, copper rules, and contrast test gate (Batch 3E).
 - `.agents/rules/read-map.md` — Always-on task-to-file read map and skip list.

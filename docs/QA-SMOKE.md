@@ -565,3 +565,7 @@ The following dev-only files must be removed before Theme Store submission:
 | `assets/dev--instrument.js` | Listener-leak proxy (classic script) |
 
 Listed in `docs/REMOVE-BEFORE-RELEASE.md`.
+
+
+## QA note
+Form POSTs (newsletter, contact, customer) cannot be verified on 127.0.0.1:9292 (403 from the dev proxy); verify on the preview URL; owner enters the password.

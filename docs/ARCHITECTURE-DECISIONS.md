@@ -372,3 +372,11 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 - Verification method: fetch `https://shopify.dev/docs/api/liquid/...` or `https://shopify.dev/docs/api/ajax/...` — try `.md` endpoint first (cheaper). Record the URL and date in the reference file header.
 
 **Status:** ACCEPTED
+
+## ADR-017 -- Colour Palette Presets & Contrast Gate (2026-12-24)
+**Decision:** Ship three colour presets in `config/settings_data.json`: A "Foundry" (default), B "Workshop", and C "Slate".
+**Mapping:** 8 new colour settings join Colors; `snippets/css-variables.liquid` emits all roles without renames; `assets/tokens.css` uses zero-specificity `:where(:root)` Foundry fallbacks (loaded after `css-variables.liquid`).
+**Copper rule:** Fills, underlines, focus on paper only (never text on paper; never non-text on mineral1); button = copper fill + ink label (hover copper-hover).
+**Gate:** `tests/node/palette-contrast.test.mjs` enforces WCAG >= 4.5:1 (text) and >= 3.0:1 (UI) per preset.
+**Deferred:** Fonts deferred to Batch 3F (owner chooses heading/body handles in editor).
+**Status:** ACCEPTED

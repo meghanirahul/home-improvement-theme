@@ -76,9 +76,35 @@
 |3.4|Mega menu|assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid|fc0a59c|CODE_WRITTEN / UNVERIFIED|
 |3.5|Footer|sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json|6d9b859|VISUALLY_VERIFIED layout; defaults/newsletter INTEGRATED|
 
+## Restored Refs (`bf94f62`)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|3.2-D1|AA header link|assets/section--header.css|5315ed5|Ref (in 3.2 `553761b`)|
+|3.2-D3|Mobile divider|assets/section--header.css|0b91989|Ref (in 3.2 `553761b`)|
+|3.5-sec|Footer base|sections/footer.liquid, assets/section--footer.css|b574a43|Ref (in 3.5 `6d9b859`)|
+|H14-ref|Consent test|tests/node/core-privacy.test.mjs|4faf76e|Ref (H14 SKIP)|
+|4.x-ref|`cart_type`|config/settings_schema.json:483-490, config/settings_data.json|bf94f62|Ref (inert P4)|
+
+> `bf94f62`: 71 old = 50 current + 21 `docs/archive/LEDGER-DETAIL.md` (16 3A + 5 D2).
+
+## Batch 3D1 / 3E & Owner-Verified
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|D1.2|Header 320|assets/section--header.css|d177568|VISUALLY_VERIFIED (agent; RTL owner)|
+|D1.3|Harness 1920|assets/dev--harness.js|9732e11|PASS 22/1 SKIP (agent)|
+|D1.4|Brief/map|docs/DESIGN-BRIEF.md, .agents/rules/read-map.md|dff1327|DONE|
+|3.3-ov|Drawer 360|snippets/mobile-nav-drawer.liquid, assets/component--drawer.css|1e57ace|Owner (LTR+RTL)|
+|3.4-ov|Mega/nav|assets/component--mega-menu.js, assets/component--mega-menu.css|fc0a59c|Owner (1440, 1024/1280)|
+|3.5-ov|Newsletter|sections/footer.liquid|6d9b859|Owner (preview URL)|
+|3E.1|Presets+test|config/settings_schema.json, config/settings_data.json, locales/en.default.schema.json, tests/node/palette-contrast.test.mjs|df82596|FUNCTIONALLY_VERIFIED (10/10; B/C owner)|
+|3E.2|CSS vars|snippets/css-variables.liquid, assets/tokens.css|90a7688|INTEGRATED|
+|3E.3|Announce|assets/section--announcement-bar.css|42c4bdf|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-top.png`)|
+|3E.4|Header|assets/section--header.css|10c8a3d|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-top.png`)|
+|3E.5|Footer|assets/section--footer.css|d33a9cd|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-footer.png`; input bg `base.css:93`)|
+
 ## Phase 10 Checklist & Deferred TODOs
-- 3B final: 4 UnusedDocParam; 3C final: 0 offenses with `snippets/responsive-image.liquid` unchanged => flaky/ENV; re-run at Phase 12.
-- `TODO H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` tests `left>=vw/2-1` / `right<=vw/2+1`; at vw=360 `.drawer__panel` is `min(24rem=384px,100%=360px)=360px` per `assets/component--drawer.css:56,84-85`, so LTR `0..360` fails `0>=179` and RTL `0..360` fails `360<=181`). Harness edit waits for next unavoidable `assets/dev--harness.js` edit.
-- `TODO 3C-carry`: DONE (CC.1 `6bf1f6c`, CC.2 `1e57ace`; RTL real drawer, 3C.4, 3C.5 = owner manual).
-- `TODO 4.x`: `cart_type` unread (`config/settings_schema.json:483-490`, default `"drawer"`). Defect `12a` (`H10` prints `type:?`).
-- `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & `frame-ancestors` CSP (ENV).
+- theme-check non-deterministic (3B:4, 3C:0, 3E.1:4 UnusedDocParam); re-run P12.
+- `TODO H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
+- `TODO 3C-carry`: DONE (CC.1 `6bf1f6c`, CC.2 `1e57ace`).
+- `TODO 4.x`: `cart_type` inert (`config/settings_schema.json:483-490`). Defect `12a` (`H10`).
+- `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & CSP (ENV).
