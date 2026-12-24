@@ -16,22 +16,37 @@
     {% comment %} ─── COLOUR TOKENS ─── {% endcomment %}
     --color-background: {{ settings.color_background }};
     --color-foreground: {{ settings.color_foreground }};
+    --color-ink-muted: {{ settings.color_ink_muted }};
     --color-primary: {{ settings.color_primary }};
     --color-primary-contrast: {{ settings.color_primary_contrast }};
     --color-secondary: {{ settings.color_secondary }};
     --color-secondary-contrast: {{ settings.color_secondary_contrast }};
     --color-accent: {{ settings.color_accent }};
+    --color-copper-hover: {{ settings.color_copper_hover }};
+    --color-accent-on-dark: {{ settings.color_accent_on_dark }};
     --color-accent-contrast: {{ settings.color_accent_contrast }};
     --color-surface: {{ settings.color_surface }};
     --color-surface-alt: {{ settings.color_surface_alt }};
     --color-border: {{ settings.color_border }};
+    --color-line-strong: {{ settings.color_line_strong }};
     {% assign border_opacity = settings.color_border_opacity | divided_by: 100.0 %}
     --color-border-alpha: {{ settings.color_border | color_modify: 'alpha', border_opacity }};
 
     {% comment %} Dark scheme tokens {% endcomment %}
     --color-dark-background: {{ settings.color_dark_background }};
     --color-dark-foreground: {{ settings.color_dark_foreground }};
+    --color-structure-muted: {{ settings.color_structure_muted }};
+    --color-structure-line: {{ settings.color_structure_line }};
     --color-dark-surface: {{ settings.color_dark_surface }};
+
+    {% comment %} Role aliases (do not remove legacy tokens above) {% endcomment %}
+    --color-paper: var(--color-background);
+    --color-mineral-1: var(--color-surface);
+    --color-mineral-2: var(--color-surface-alt);
+    --color-ink: var(--color-foreground);
+    --color-structure: var(--color-dark-background);
+    --color-structure-text: var(--color-dark-foreground);
+    --color-copper: var(--color-accent);
 
     {% comment %} Status tokens {% endcomment %}
     --color-success: {{ settings.color_success }};
@@ -85,6 +100,8 @@
     --header-height-mobile: {{ settings.header_height_mobile }}px;
     --header-bg: {{ settings.header_background }};
     --header-fg: {{ settings.header_foreground }};
+    --header-accent: {{ settings.header_accent }};
+    --header-focus: {{ settings.header_focus }};
 
     {% comment %} ─── MOTION TOKENS ─── {% endcomment %}
     {% case settings.animation_duration %}

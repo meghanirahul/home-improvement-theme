@@ -73,3 +73,35 @@
   --grid-cols-tablet: 3;
   --grid-cols-desktop: 4;
 }
+
+/* Zero-specificity Foundry (preset A) colour fallbacks:
+   tokens.css loads after inline css-variables.liquid, so :where(:root)
+   guarantees theme settings / presets always override these defaults. */
+:where(:root) {
+  --color-background: #F4F1EB;
+  --color-surface: #E9E4DA;
+  --color-surface-alt: #D8D1C3;
+  --color-foreground: #17191A;
+  --color-ink-muted: #4A4F50;
+  --color-line-strong: #6B7071;
+  --color-border: #D8D1C3;
+  --color-dark-background: #1F3A33;
+  --color-dark-foreground: #F4F1EB;
+  --color-structure-muted: #B9BDB6;
+  --color-structure-line: #8E948F;
+  --color-accent: #B87333;
+  --color-copper-hover: #C98446;
+  --color-accent-on-dark: #D79A5B;
+  --color-accent-contrast: #17191A;
+  --header-bg: #F4F1EB;
+  --header-fg: #17191A;
+  --header-accent: #B87333;
+  --header-focus: #17191A;
+  --color-paper: var(--color-background);
+  --color-mineral-1: var(--color-surface);
+  --color-mineral-2: var(--color-surface-alt);
+  --color-ink: var(--color-foreground);
+  --color-structure: var(--color-dark-background);
+  --color-structure-text: var(--color-dark-foreground);
+  --color-copper: var(--color-accent);
+}
