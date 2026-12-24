@@ -5,15 +5,15 @@
  */
 
 .announcement-bar {
-  background-color: var(--color-dark-background);
-  color: var(--color-dark-foreground);
+  background-color: var(--color-structure);
+  color: var(--color-structure-text);
   font-size: 0.8125rem;
   line-height: 1.4;
   letter-spacing: 0.02em;
 }
 
 .announcement-bar--divider {
-  border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+  border-block-end: var(--border-width-thin, 1px) solid var(--color-structure-line);
 }
 
 .announcement-bar__inner {
@@ -34,16 +34,18 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
-  transition: opacity var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+  transition:
+    color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease),
+    text-decoration-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
 }
 
 .announcement-bar__link:hover {
-  color: inherit;
-  opacity: 0.8;
+  color: var(--color-accent-on-dark);
+  text-decoration-color: var(--color-accent-on-dark);
 }
 
 .announcement-bar__link:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--color-accent-on-dark);
   outline-offset: 3px;
   border-radius: var(--radius-xs, 2px);
 }
