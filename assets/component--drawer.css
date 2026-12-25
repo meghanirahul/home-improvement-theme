@@ -64,8 +64,8 @@ ironwood-drawer .drawer__panel {
   max-block-size: 100dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background-color: var(--color-background, #fff);
-  color: var(--color-foreground, #111);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   padding: var(--spacing-6, 1.5rem);
 
   /* Will be overridden per-side for slide direction */

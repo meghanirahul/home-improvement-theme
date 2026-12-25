@@ -57,8 +57,8 @@ ironwood-dialog[data-state="open"] dialog::backdrop {
 /* ── Panel ─────────────────────────────────────────────────────────────────── */
 ironwood-dialog .dialog__panel {
   position: relative;
-  background-color: var(--color-background, #fff);
-  color: var(--color-foreground, #111);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   border-radius: var(--radius-lg, 0.5rem);
   padding: var(--spacing-6, 1.5rem);
   inline-size: min(90dvw, var(--dialog-width, 32rem));

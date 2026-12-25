@@ -16,10 +16,10 @@
 quantity-selector {
   display: inline-flex;
   align-items: stretch;
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm, 4px);
   overflow: hidden;
-  background: var(--color-surface, #fff);
+  background: var(--color-mineral-1);
 }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────────── */
@@ -66,7 +66,7 @@ quantity-selector input[type="number"] {
   block-size: 44px;
   padding-inline: var(--space-2, 0.5rem);
   border: none;
-  border-inline: 1px solid var(--color-border, #d1d5db);
+  border-inline: 1px solid var(--color-border);
   text-align: center;
   font-size: var(--font-size-base, 1rem);
   color: var(--color-text, #111827);
