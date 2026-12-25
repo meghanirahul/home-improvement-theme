@@ -1,0 +1,40 @@
+{% doc %}
+  Renders a single mega-menu navigation card for cards or sidebar layouts.
+  One anchor wraps the image (or SVG placeholder) and the link title.
+
+  @param {object} link  - Shopify link object (level-2 or level-3 menu item).
+  @param {string} ratio - Aspect ratio string: "4/3", "1/1", or "3/4".
+{% enddoc %}
+
+{%- liquid
+  assign card_ratio = ratio | default: '4/3'
+  assign card_image = nil
+  if link.type == 'collection_link' or link.type == 'product_link'
+    if link.object != nil and link.object.featured_image != blank
+      assign card_image = link.object.featured_image
+    endif
+  endif
+-%}
+
+<a
+  href="{{ link.url }}"
+  class="mega-menu__card{% if link.active %} mega-menu__card--active{% endif %}"
+  {% if link.active %}aria-current="page"{% endif %}
+>
+  <div class="mega-menu__card-media" data-ratio="{{ card_ratio }}">
+    {%- if card_image != blank -%}
+      {%- render 'responsive-image',
+        image: card_image,
+        ratio: card_ratio,
+        sizes: '(min-width: 1280px) 220px, 25vw',
+        loading: 'lazy',
+        alt: ''
+      -%}
+    {%- else -%}
+      <div class="mega-menu__card-placeholder" aria-hidden="true">
+        {{- 'image' | placeholder_svg_tag: 'mega-menu__card-placeholder-svg' -}}
+      </div>
+    {%- endif -%}
+  </div>
+  <span class="mega-menu__card-title">{{ link.title | escape }}</span>
+</a>

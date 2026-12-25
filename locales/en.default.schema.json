@@ -343,6 +343,37 @@
         },
         "sticky_header": {
           "label": "Enable sticky header"
+        },
+        "mega_layout": {
+          "label": "Mega menu layout",
+          "options": {
+            "columns": {
+              "label": "Columns"
+            },
+            "cards": {
+              "label": "Cards grid"
+            },
+            "sidebar": {
+              "label": "Sidebar with cards"
+            }
+          }
+        },
+        "mega_cards_per_row": {
+          "label": "Mega menu cards per row"
+        },
+        "mega_image_ratio": {
+          "label": "Mega menu card image ratio",
+          "options": {
+            "landscape": {
+              "label": "Landscape (4:3)"
+            },
+            "square": {
+              "label": "Square (1:1)"
+            },
+            "portrait": {
+              "label": "Portrait (3:4)"
+            }
+          }
         }
       },
       "blocks": {
@@ -353,6 +384,26 @@
               "label": "Menu item title",
               "info": "Must match the top-level menu item title."
             },
+            "layout": {
+              "label": "Layout override",
+              "options": {
+                "inherit": {
+                  "label": "Use header default"
+                },
+                "columns": {
+                  "label": "Columns"
+                },
+                "cards": {
+                  "label": "Cards grid"
+                },
+                "sidebar": {
+                  "label": "Sidebar with cards"
+                }
+              }
+            },
+            "header_promo_1": {
+              "content": "Promotion 1"
+            },
             "image": {
               "label": "Image"
             },
@@ -360,6 +411,18 @@
               "label": "Heading"
             },
             "link": {
+              "label": "Link"
+            },
+            "header_promo_2": {
+              "content": "Promotion 2"
+            },
+            "image_2": {
+              "label": "Image"
+            },
+            "heading_2": {
+              "label": "Heading"
+            },
+            "link_2": {
               "label": "Link"
             }
           }

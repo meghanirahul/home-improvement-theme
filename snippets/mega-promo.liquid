@@ -1,0 +1,86 @@
+{% doc %}
+  Renders a single mega-menu promotion card (image, optional heading, optional link).
+  Renders nothing when both image and heading are blank.
+  When a link is supplied, a single anchor wraps the image, heading, and decorative arrow badge.
+
+  @param {image}  [image]   - Promotion image object (lazy loaded via responsive-image).
+  @param {string} [heading] - Promotion heading text (also serves as link accessible name).
+  @param {string} [link]    - Optional destination URL; omits badge and anchor when blank.
+{% enddoc %}
+
+{%- if image != blank or heading != blank -%}
+  {%- if link != blank -%}
+    <a href="{{ link }}" class="mega-menu__promo-link">
+      {%- if image != blank -%}
+        <div class="mega-menu__promo-media">
+          {%- if heading != blank -%}
+            {%- render 'responsive-image',
+              image: image,
+              ratio: '4/3',
+              sizes: '320px',
+              loading: 'lazy',
+              alt: ''
+            -%}
+          {%- else -%}
+            {%- render 'responsive-image',
+              image: image,
+              ratio: '4/3',
+              sizes: '320px',
+              loading: 'lazy'
+            -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="mega-menu__promo-row">
+        {%- if heading != blank -%}
+          <p class="mega-menu__promo-heading">{{ heading | escape }}</p>
+        {%- endif -%}
+        <span class="mega-menu__promo-badge" aria-hidden="true">
+          <svg
+            class="mega-menu__promo-arrow"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </span>
+      </div>
+    </a>
+  {%- else -%}
+    <div class="mega-menu__promo-card">
+      {%- if image != blank -%}
+        <div class="mega-menu__promo-media">
+          {%- if heading != blank -%}
+            {%- render 'responsive-image',
+              image: image,
+              ratio: '4/3',
+              sizes: '320px',
+              loading: 'lazy',
+              alt: ''
+            -%}
+          {%- else -%}
+            {%- render 'responsive-image',
+              image: image,
+              ratio: '4/3',
+              sizes: '320px',
+              loading: 'lazy'
+            -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if heading != blank -%}
+        <p class="mega-menu__promo-heading">{{ heading | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

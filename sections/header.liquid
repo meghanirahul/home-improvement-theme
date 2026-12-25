@@ -91,7 +91,14 @@
                   {%- render 'icon', name: 'chevron-down' -%}
                 </span>
               </button>
-              {%- render 'mega-menu', link: link, index: forloop.index0, blocks: section.blocks -%}
+              {%- render 'mega-menu',
+                link: link,
+                index: forloop.index0,
+                blocks: section.blocks,
+                default_layout: section.settings.mega_layout,
+                cards_per_row: section.settings.mega_cards_per_row,
+                image_ratio: section.settings.mega_image_ratio
+              -%}
             </div>
           {%- else -%}
             <a
@@ -173,6 +180,55 @@
       "id": "sticky_header",
       "default": true,
       "label": "t:sections.header.settings.sticky_header.label"
+    },
+    {
+      "type": "select",
+      "id": "mega_layout",
+      "label": "t:sections.header.settings.mega_layout.label",
+      "default": "columns",
+      "options": [
+        {
+          "value": "columns",
+          "label": "t:sections.header.settings.mega_layout.options.columns.label"
+        },
+        {
+          "value": "cards",
+          "label": "t:sections.header.settings.mega_layout.options.cards.label"
+        },
+        {
+          "value": "sidebar",
+          "label": "t:sections.header.settings.mega_layout.options.sidebar.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "mega_cards_per_row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "t:sections.header.settings.mega_cards_per_row.label",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mega_image_ratio",
+      "label": "t:sections.header.settings.mega_image_ratio.label",
+      "default": "4/3",
+      "options": [
+        {
+          "value": "4/3",
+          "label": "t:sections.header.settings.mega_image_ratio.options.landscape.label"
+        },
+        {
+          "value": "1/1",
+          "label": "t:sections.header.settings.mega_image_ratio.options.square.label"
+        },
+        {
+          "value": "3/4",
+          "label": "t:sections.header.settings.mega_image_ratio.options.portrait.label"
+        }
+      ]
     }
   ],
   "blocks": [
@@ -185,6 +241,34 @@
           "id": "menu_item",
           "label": "t:sections.header.blocks.mega_menu_promo.settings.menu_item.label",
           "info": "t:sections.header.blocks.mega_menu_promo.settings.menu_item.info"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.layout.label",
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "t:sections.header.blocks.mega_menu_promo.settings.layout.options.inherit.label"
+            },
+            {
+              "value": "columns",
+              "label": "t:sections.header.blocks.mega_menu_promo.settings.layout.options.columns.label"
+            },
+            {
+              "value": "cards",
+              "label": "t:sections.header.blocks.mega_menu_promo.settings.layout.options.cards.label"
+            },
+            {
+              "value": "sidebar",
+              "label": "t:sections.header.blocks.mega_menu_promo.settings.layout.options.sidebar.label"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu_promo.settings.header_promo_1.content"
         },
         {
           "type": "image_picker",
@@ -200,6 +284,25 @@
           "type": "url",
           "id": "link",
           "label": "t:sections.header.blocks.mega_menu_promo.settings.link.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu_promo.settings.header_promo_2.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.image_2.label"
+        },
+        {
+          "type": "text",
+          "id": "heading_2",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.heading_2.label"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "t:sections.header.blocks.mega_menu_promo.settings.link_2.label"
         }
       ]
     }

@@ -1,8 +1,8 @@
 {%- comment -%}
   Snippet: mega-menu
-  BATCH-3A item 3.4: renders a desktop mega menu panel for a top-level link
-  with 2nd/3rd-level children and an optional matching mega_menu_promo block.
-  Hidden by default; toggled via <ironwood-mega-menu>.
+  BATCH-3A item 3.4 / BATCH-3D2: renders a desktop mega menu panel for a top-level link
+  with columns, cards, or sidebar layout and up to two promotions from a matching
+  mega_menu_promo block. Hidden by default; toggled via <ironwood-mega-menu>.
 {%- endcomment -%}
 
 {%- liquid
@@ -17,63 +17,140 @@
       endif
     endif
   endfor
+
+  assign resolved_layout = default_layout | default: 'columns'
+  if promo_block != nil and promo_block.settings.layout != blank and promo_block.settings.layout != 'inherit'
+    assign resolved_layout = promo_block.settings.layout
+  endif
+
+  assign resolved_cols = cards_per_row | default: 4
+  assign resolved_ratio = image_ratio | default: '4/3'
+
+  assign has_promo_1 = false
+  assign has_promo_2 = false
+  assign promo_count = 0
+  if promo_block != nil
+    if promo_block.settings.image != blank or promo_block.settings.heading != blank
+      assign has_promo_1 = true
+      assign promo_count = promo_count | plus: 1
+    endif
+    if promo_block.settings.image_2 != blank or promo_block.settings.heading_2 != blank
+      assign has_promo_2 = true
+      assign promo_count = promo_count | plus: 1
+    endif
+  endif
 -%}
 
 <div
   id="mega-menu-panel-{{ index }}"
   class="mega-menu__panel"
   data-mega-menu-panel="{{ index }}"
+  data-mega-layout="{{ resolved_layout }}"
   hidden
 >
-  <div class="page-width mega-menu__inner{% if promo_block != nil %} mega-menu__inner--with-promo{% endif %}">
-    <div class="mega-menu__columns">
-      {%- for child_link in link.links -%}
-        <div class="mega-menu__column">
-          <a
-            href="{{ child_link.url }}"
-            class="mega-menu__column-heading{% if child_link.active %} mega-menu__link--active{% endif %}"
-            {% if child_link.active %}aria-current="page"{% endif %}
-          >
-            {{ child_link.title | escape }}
-          </a>
-          {%- if child_link.links.size > 0 -%}
-            <ul class="mega-menu__list">
-              {%- for grandchild_link in child_link.links -%}
-                <li>
-                  <a
-                    href="{{ grandchild_link.url }}"
-                    class="mega-menu__link{% if grandchild_link.active %} mega-menu__link--active{% endif %}"
-                    {% if grandchild_link.active %}aria-current="page"{% endif %}
-                  >
-                    {{ grandchild_link.title | escape }}
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
+  <div
+    class="page-width mega-menu__inner{% if promo_count > 0 %} mega-menu__inner--with-promo{% endif %}"
+    style="--promo-count: {{ promo_count }};"
+  >
+    {%- case resolved_layout -%}
+      {%- when 'cards' -%}
+        <div class="mega-menu__cards" style="--mega-cols: {{ resolved_cols }};">
+          {%- for child_link in link.links limit: 8 -%}
+            {%- render 'mega-card', link: child_link, ratio: resolved_ratio -%}
+          {%- endfor -%}
         </div>
-      {%- endfor -%}
-    </div>
 
-    {%- if promo_block != nil -%}
+      {%- when 'sidebar' -%}
+        <div class="mega-menu__sidebar">
+          <ul class="mega-menu__rail" role="list">
+            {%- for child_link in link.links -%}
+              <li class="mega-menu__rail-item">
+                <a
+                  href="{{ child_link.url }}"
+                  class="mega-menu__rail-link{% if child_link.active %} mega-menu__link--active{% endif %}"
+                  data-mega-rail="{{ forloop.index0 }}"
+                  {% if forloop.first %}data-active="true"{% endif %}
+                  {% if child_link.active %}aria-current="page"{% endif %}
+                >
+                  {{ child_link.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          <div class="mega-menu__panes">
+            {%- for child_link in link.links -%}
+              <div
+                class="mega-menu__pane"
+                data-mega-pane="{{ forloop.index0 }}"
+                {% unless forloop.first %}hidden{% endunless %}
+              >
+                <div class="mega-menu__pane-head">
+                  <span class="mega-menu__pane-title">{{ child_link.title | escape }}</span>
+                  <a href="{{ child_link.url }}" class="mega-menu__pane-view-all">
+                    {{ 'sections.header.mega_menu.view_all' | t }}
+                  </a>
+                </div>
+                <div class="mega-menu__cards mega-menu__pane-cards" style="--mega-cols: {{ resolved_cols }};">
+                  {%- if child_link.links.size > 0 -%}
+                    {%- for grandchild_link in child_link.links limit: 8 -%}
+                      {%- render 'mega-card', link: grandchild_link, ratio: resolved_ratio -%}
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- render 'mega-card', link: child_link, ratio: resolved_ratio -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+      {%- else -%}
+        <div class="mega-menu__columns">
+          {%- for child_link in link.links -%}
+            <div class="mega-menu__column">
+              <a
+                href="{{ child_link.url }}"
+                class="mega-menu__column-heading{% if child_link.active %} mega-menu__link--active{% endif %}"
+                {% if child_link.active %}aria-current="page"{% endif %}
+              >
+                {{ child_link.title | escape }}
+              </a>
+              {%- if child_link.links.size > 0 -%}
+                <ul class="mega-menu__list">
+                  {%- for grandchild_link in child_link.links -%}
+                    <li>
+                      <a
+                        href="{{ grandchild_link.url }}"
+                        class="mega-menu__link{% if grandchild_link.active %} mega-menu__link--active{% endif %}"
+                        {% if grandchild_link.active %}aria-current="page"{% endif %}
+                      >
+                        {{ grandchild_link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+    {%- endcase -%}
+
+    {%- if promo_count > 0 -%}
       <div class="mega-menu__promo" {{ promo_block.shopify_attributes }}>
-        {%- if promo_block.settings.link != blank -%}
-          <a href="{{ promo_block.settings.link }}" class="mega-menu__promo-link">
-        {%- endif -%}
-        {%- if promo_block.settings.image != blank -%}
-          {%- render 'responsive-image',
+        {%- if has_promo_1 -%}
+          {%- render 'mega-promo',
             image: promo_block.settings.image,
-            ratio: '4/3',
-            sizes: '320px',
-            loading: 'lazy',
-            fetchpriority: 'low'
+            heading: promo_block.settings.heading,
+            link: promo_block.settings.link
           -%}
         {%- endif -%}
-        {%- if promo_block.settings.heading != blank -%}
-          <p class="mega-menu__promo-heading">{{ promo_block.settings.heading | escape }}</p>
-        {%- endif -%}
-        {%- if promo_block.settings.link != blank -%}
-          </a>
+        {%- if has_promo_2 -%}
+          {%- render 'mega-promo',
+            image: promo_block.settings.image_2,
+            heading: promo_block.settings.heading_2,
+            link: promo_block.settings.link_2
+          -%}
         {%- endif -%}
       </div>
     {%- endif -%}

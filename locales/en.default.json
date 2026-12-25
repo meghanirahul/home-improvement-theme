@@ -150,7 +150,8 @@
     },
     "header": {
       "mega_menu": {
-        "toggle_label": "Toggle {{ title }} menu"
+        "toggle_label": "Toggle {{ title }} menu",
+        "view_all": "View all"
       }
     },
     "footer": {
