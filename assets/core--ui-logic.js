@@ -276,3 +276,75 @@ export function nextMenuState(currentOpen, action, targetIndex = -1) {
   if (action === 'toggle') return cur === targetIndex ? -1 : targetIndex;
   return cur;
 }
+
+// ─── Sidebar mega-menu panel state helper (Batch 3D2) ────────────────────────
+
+/**
+ * Pure state transition for the sidebar mega-menu rail/pane controller.
+ *
+ * @param {{ count: number, active: number, zone: 'rail'|'pane' }} state
+ * @param {{ type: 'hover'|'focus', index: number } | { type: 'key', key: string } | { type: 'open' }} event
+ * @returns {{ active: number, zone: 'rail'|'pane', focus: null|'rail'|'pane', tabbable: number }}
+ */
+export function nextMegaPanel(state, event) {
+  const count = state?.count;
+  const active = state?.active;
+  const zone = state?.zone === 'pane' ? 'pane' : 'rail';
+  const unchanged = () => ({ active, zone, focus: null, tabbable: active });
+
+  if (!Number.isInteger(count) || count <= 0 || !event || typeof event !== 'object') {
+    return unchanged();
+  }
+
+  const clamp = (idx) => Math.max(0, Math.min(count - 1, idx));
+
+  if (event.type === 'open') {
+    return { active: 0, zone: 'rail', focus: null, tabbable: 0 };
+  }
+
+  if (event.type === 'hover') {
+    if (!Number.isInteger(event.index)) return unchanged();
+    const next = clamp(event.index);
+    return { active: next, zone, focus: null, tabbable: next };
+  }
+
+  if (event.type === 'focus') {
+    if (!Number.isInteger(event.index)) return unchanged();
+    const next = clamp(event.index);
+    return { active: next, zone: 'rail', focus: null, tabbable: next };
+  }
+
+  if (event.type === 'key') {
+    const key = event.key;
+    if (zone === 'rail') {
+      const cur = Number.isInteger(active) ? clamp(active) : 0;
+      if (key === 'ArrowDown') {
+        const next = clamp(cur + 1);
+        return { active: next, zone: 'rail', focus: 'rail', tabbable: next };
+      }
+      if (key === 'ArrowUp') {
+        const next = clamp(cur - 1);
+        return { active: next, zone: 'rail', focus: 'rail', tabbable: next };
+      }
+      if (key === 'Home') {
+        return { active: 0, zone: 'rail', focus: 'rail', tabbable: 0 };
+      }
+      if (key === 'End') {
+        const next = count - 1;
+        return { active: next, zone: 'rail', focus: 'rail', tabbable: next };
+      }
+      if (key === 'ArrowRight') {
+        return { active: cur, zone: 'pane', focus: 'pane', tabbable: cur };
+      }
+      return unchanged();
+    }
+
+    if (zone === 'pane' && key === 'ArrowLeft') {
+      return { active, zone: 'rail', focus: 'rail', tabbable: active };
+    }
+
+    return unchanged();
+  }
+
+  return unchanged();
+}
