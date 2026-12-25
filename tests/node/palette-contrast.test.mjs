@@ -43,8 +43,14 @@ function contrastRatio(hexA, hexB) {
 }
 
 const settingsDataPath = path.resolve(process.cwd(), 'config/settings_data.json');
-const settingsData = JSON.parse(fs.readFileSync(settingsDataPath, 'utf8'));
+const rawSettingsData = fs.readFileSync(settingsDataPath, 'utf8');
+const strippedSettingsData = rawSettingsData.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, '');
+const settingsData = JSON.parse(strippedSettingsData);
 const presetNames = Object.keys(settingsData.presets ?? {});
+const resolvedCurrent =
+  typeof settingsData.current === 'string'
+    ? settingsData.presets?.[settingsData.current]
+    : settingsData.current;
 
 const TEXT_PAIRS = [
   ['ink', 'paper'],
@@ -72,10 +78,51 @@ const UI_PAIRS = [
   ['ink', 'paper'],
 ];
 
+function assertTextPairs(label, palette) {
+  for (const [fgRole, bgRole] of TEXT_PAIRS) {
+    const fg = palette[ROLE_TO_SETTING_ID[fgRole]];
+    const bg = palette[ROLE_TO_SETTING_ID[bgRole]];
+    const ratio = contrastRatio(fg, bg);
+    assert.ok(
+      ratio >= 4.5,
+      `${label} TEXT ${fgRole}(${fg})/${bgRole}(${bg}) = ${ratio.toFixed(2)}:1 (< 4.5)`
+    );
+  }
+
+  const headerBg = palette[ROLE_TO_SETTING_ID['header-bg']];
+  const paper = palette[ROLE_TO_SETTING_ID.paper];
+  if (headerBg.toLowerCase() !== paper.toLowerCase()) {
+    const fg = palette[ROLE_TO_SETTING_ID['accent-on-dark']];
+    const ratio = contrastRatio(fg, headerBg);
+    assert.ok(
+      ratio >= 4.5,
+      `${label} TEXT accent-on-dark(${fg})/header-bg(${headerBg}) = ${ratio.toFixed(2)}:1 (< 4.5)`
+    );
+  }
+}
+
+function assertUiPairs(label, palette) {
+  for (const [fgRole, bgRole] of UI_PAIRS) {
+    const fg = palette[ROLE_TO_SETTING_ID[fgRole]];
+    const bg = palette[ROLE_TO_SETTING_ID[bgRole]];
+    const ratio = contrastRatio(fg, bg);
+    assert.ok(
+      ratio >= 3.0,
+      `${label} UI ${fgRole}(${fg})/${bgRole}(${bg}) = ${ratio.toFixed(2)}:1 (< 3.0)`
+    );
+  }
+}
+
 describe('palette presets and WCAG contrast', () => {
-  it('defines presets Foundry, Workshop, and Slate with Foundry current', () => {
-    assert.equal(settingsData.current, 'Foundry');
+  it('defines presets Foundry, Workshop, and Slate and resolved current passes contrast', () => {
     assert.deepEqual(presetNames, ['Foundry', 'Workshop', 'Slate']);
+    assert.ok(resolvedCurrent && typeof resolvedCurrent === 'object', 'current must resolve to an object');
+    for (const [role, id] of Object.entries(ROLE_TO_SETTING_ID)) {
+      assert.ok(Object.hasOwn(resolvedCurrent, id), `current missing setting ${id} for role ${role}`);
+      assert.match(resolvedCurrent[id], HEX_RE, `current ${id} (${role}) = ${resolvedCurrent[id]} is not valid #RRGGBB`);
+    }
+    assertTextPairs('current', resolvedCurrent);
+    assertUiPairs('current', resolvedCurrent);
   });
 
   for (const name of presetNames) {
@@ -90,38 +137,11 @@ describe('palette presets and WCAG contrast', () => {
       });
 
       it('passes TEXT contrast pairs (>= 4.5:1)', () => {
-        for (const [fgRole, bgRole] of TEXT_PAIRS) {
-          const fg = preset[ROLE_TO_SETTING_ID[fgRole]];
-          const bg = preset[ROLE_TO_SETTING_ID[bgRole]];
-          const ratio = contrastRatio(fg, bg);
-          assert.ok(
-            ratio >= 4.5,
-            `${name} TEXT ${fgRole}(${fg})/${bgRole}(${bg}) = ${ratio.toFixed(2)}:1 (< 4.5)`
-          );
-        }
-
-        const headerBg = preset[ROLE_TO_SETTING_ID['header-bg']];
-        const paper = preset[ROLE_TO_SETTING_ID.paper];
-        if (headerBg.toLowerCase() !== paper.toLowerCase()) {
-          const fg = preset[ROLE_TO_SETTING_ID['accent-on-dark']];
-          const ratio = contrastRatio(fg, headerBg);
-          assert.ok(
-            ratio >= 4.5,
-            `${name} TEXT accent-on-dark(${fg})/header-bg(${headerBg}) = ${ratio.toFixed(2)}:1 (< 4.5)`
-          );
-        }
+        assertTextPairs(name, preset);
       });
 
       it('passes UI contrast pairs (>= 3.0:1)', () => {
-        for (const [fgRole, bgRole] of UI_PAIRS) {
-          const fg = preset[ROLE_TO_SETTING_ID[fgRole]];
-          const bg = preset[ROLE_TO_SETTING_ID[bgRole]];
-          const ratio = contrastRatio(fg, bg);
-          assert.ok(
-            ratio >= 3.0,
-            `${name} UI ${fgRole}(${fg})/${bgRole}(${bg}) = ${ratio.toFixed(2)}:1 (< 3.0)`
-          );
-        }
+        assertUiPairs(name, preset);
       });
     });
   }
