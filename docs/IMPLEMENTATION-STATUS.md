@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
 **Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
-**Last Updated:** 2026-12-24
-**Last Commit:** Batch 3E (base `9732e11`; 3E.1 `df82596`, 3E.2 `90a7688`, 3E.3 `42c4bdf`, 3E.4 `10c8a3d`, 3E.5 `d33a9cd`)
+**Last Updated:** 2026-12-25
+**Last Commit:** Batch 3D2 (base `4dbb672`; `a56c2e4`, `1d7a87a`, `fcd8a3b`, `a44c196`, `4b953c4`, `38e97bc`, `051d484`, `64cc043`, `9295f28`)
 
 > Batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md`.
 
@@ -20,22 +20,21 @@
 | 3 | Global Shell & Navigation | IN_PROGRESS | 3E A Foundry VISUALLY_VERIFIED (agent); B/C owner manual; 3.3/3.4/3.5 owner-verified |
 | 4-12 | Commerce through Submission | NOT_STARTED | Customer stubs are PLACEHOLDER (Phase 7) |
 
-## STATUS (Batch 3E, base `9732e11`)
-- `3E.1` (`df82596`): Foundry/Workshop/Slate presets + 8 new colour settings + `tests/node/palette-contrast.test.mjs` (10/10 PASS; FUNCTIONALLY_VERIFIED). B/C = UNVERIFIED (owner manual).
-- `3E.2` (`90a7688`): `snippets/css-variables.liquid` emits all roles; `assets/tokens.css` uses zero-specificity `:where(:root)` Foundry fallbacks (0 old literals in `base.css`/`critical.css`).
-- `3E.3`-`3E.5` (`42c4bdf`, `10c8a3d`, `d33a9cd`): announcement bar, header (cart badge copper/ink), footer (tape-measure divider); A VISUALLY_VERIFIED (agent screenshots; owner pending).
-- `3E.6`: computed styles match Foundry A on all 4 targets; 6 payment icons legible; Tab focus rings visible (`g-3e-A-{1440,360}-{top,footer}.png`, `g-3e-A-1440-focus-{link,input}.png`).
-- Caveat: newsletter input renders `#E9E4DA` (not transparent) because `assets/base.css:93` (`input[type="email"]`) beats `.footer__newsletter-input` (`assets/section--footer.css:113`); `assets/base.css:72` `a:hover` still uses `--color-accent`.
-- Ledger restored from `bf94f62`: 71 old = 50 current + 21 archive (16 BATCH-3A + 5 D2 probe rows); 0 missing hashes/paths.
-- Owner-verified (manual): 3.3 drawer (360 LTR+RTL), 3.4 mega (1440) + nav (1024/1280), 3.5 newsletter (preview URL).
+## STATUS (Batch 3D2, base `4dbb672`)
+- `3D2.0` (`a56c2e4`, `1d7a87a`): guard override rule (5786 B); palette test strips comment + resolves `current` (154/154).
+- `3D2.2a`-`c` (`fcd8a3b`, `a44c196`, `4b953c4`): footer input transparent/structure-text/1px line (verified live 1440); `a:hover` copper underline; 10 dead hex fallbacks -> tokens.
+- `3D2.3` (`38e97bc`): `nextMegaPanel` + 19 tests (`ui-logic-3d.test.mjs`; 173/173 node PASS).
+- `3D2.4`-`3D2.6` (`051d484`, `64cc043`, `9295f28`): columns/cards/sidebar + promo 2 + arrow badge CSS/JS + contracts (`contract-attrs` 3/3; theme-check 3 warnings, 0 new).
+- `3D2.7`: BLOCKED (`127.0.0.1:9292` redirected to `/password`); baseline `g-3d2-promo-before-1440.png` saved; `3D2.4`-`3D2.6` = UNVERIFIED until re-auth.
+- `3E` A Foundry VISUALLY_VERIFIED (agent); B/C owner manual; 3.3/3.4/3.5 owner-verified.
 
 ## Open TODOs
-- `3D2`: mega layouts (cards grid; list-left with child cards right on hover; per-item override) built in the new language.
-- `3F`: typography (owner chooses heading/body fonts in the editor and reports the handles); also `.footer .footer__newsletter-input` specificity and `base.css:72` `a:hover`.
-- `3G`: utility bar + condensed/sticky header + predictive search (SPEC-GAP RDM-013, PRD-008, ECM-012..014).
-- `P7-contact`: contact template + `{% form 'contact' %}` section, verify on the preview URL.
-- `4.x`: `cart_type` visible but inert until Phase 4 (`config/settings_schema.json:483-490`).
-- `Phase 10/12`: theme-check non-deterministic (4/0/0/4); `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`.
-- `H6-360`: stays (HARNESS-BUG at `assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
-- `Owner manual`: header at 320 incl. RTL; presets B (Workshop) and C (Slate).
-- **NEXT:** 3F typography handles or 3D2 mega layouts (owner direction).
+- `3D2.7`: re-run visual/keyboard verification once `127.0.0.1:9292` auth is restored (temp defaults in `sections/header.liquid`).
+- `3F`: typography (fonts confirmed: `barlow_condensed_n4` + bold weight setting, `ibm_plex_sans_n4`; tune scale/line-height/tabular figures/labels).
+- `3G`: utility bar + condensed/sticky header + predictive search (RDM-013, PRD-008, ECM-012..014).
+- `P7-contact`: contact template + `{% form 'contact' %}` section, verify on preview URL.
+- `4.x`: `cart_type` inert until Phase 4 (`config/settings_schema.json:483-490`); undefined legacy fallback tokens (`component--{dialog,media,quantity-selector,toast}.css`).
+- `Phase 10/12`: theme-check non-deterministic (4/0/4/3); `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `config/settings_data.json` reset (`REMOVE-BEFORE-RELEASE.md`).
+- `H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
+- `Owner manual`: layouts with real images, RTL sidebar, RTL promo arrow, no-promo case; header 320 RTL; presets B/C.
+- **NEXT:** Re-run `3D2.7` after dev-server auth or start `3F` typography tuning.

@@ -37,21 +37,7 @@
 |compare()|Key delta|assets/dev--instrument.js, assets/core--base-element.js, assets/dev--harness.js|2132b9e -> 4faf76e|STALE (not gate)|
 |D1|Editor probe|assets/dev--instrument.js, assets/component--accordion.js, assets/component--tabs.js, sections/dev-harness.liquid|f2f7852|PASS, NOT STALE (owner, `docs/archive/phase2/gate-attempt-7.md`)|
 
-## Manual Rows (gate-attempt-3.md)
-|Row|Proves|Files|At|Status|
-|-|-|-|-|-|
-|M-FocusTrap|Focus trap|assets/component--dialog.js, assets/core--utils.js|2132b9e|STALE (H1-H5)|
-|M-Esc|Esc close|assets/component--dialog.js|2132b9e|STALE (H4)|
-|M-FocusReturn|Focus ret|assets/component--dialog.js|2132b9e|STALE (H1)|
-|M-DrawerRTL|Drawer RTL|assets/component--drawer.js, assets/component--drawer.css|2132b9e (PASS)|STALE|
-|M-TabArrow|Tab arrow|assets/component--tabs.js, assets/core--ui-logic.js|2132b9e (FAIL)|STALE (H8)|
-|M-VertTabs|Vert tabs|assets/component--tabs.js, assets/core--ui-logic.js|2132b9e (PASS)|STALE (H8)|
-|M-DisabledSkip|Skip dis|assets/component--tabs.js, assets/core--ui-logic.js|2132b9e (PASS)|STALE (H8)|
-|M-ReducedMotion|Reduced mo|assets/component--dialog.css, assets/component--drawer.css, assets/component--toast.css, assets/tokens.css|2132b9e (PASS)|STALE (P10)|
-|M-Zoom|320/200%|assets/base.css, assets/component--dialog.css, assets/component--drawer.css|2132b9e (PASS)|STALE (P10)|
-|M-NoJS|No-JS|Liquid/CSS only|2132b9e (PASS)|NOT STALE|
-|M-BlockSelect|Block sel|assets/component--accordion.js, assets/component--tabs.js|2132b9e (FAIL)|STALE (H19)|
-|M-WpmGrowth|wpm check|Storefront wpm|Phase 10|Deferred (info)|
+> Manual rows archived in `docs/archive/LEDGER-DETAIL.md` (`M-NoJS` NOT STALE; `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` P10).
 
 ## Batch 2a / 2b (all NOT STALE)
 |Row|Proves|Files|At|Status|
@@ -101,6 +87,15 @@
 |3E.3|Announce|assets/section--announcement-bar.css|42c4bdf|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-top.png`)|
 |3E.4|Header|assets/section--header.css|10c8a3d|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-top.png`)|
 |3E.5|Footer|assets/section--footer.css|d33a9cd|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-footer.png`; input bg `base.css:93`)|
+|3D2.0a|Guard rule|.agents/rules/00-bootstrap.md|a56c2e4|DONE (5786 B <= 6437 B)|
+|3D2.0b|Palette test|tests/node/palette-contrast.test.mjs|1d7a87a|FUNCTIONALLY_VERIFIED (154/154 node)|
+|3D2.2a|Footer input|assets/section--footer.css|fcd8a3b|FUNCTIONALLY_VERIFIED (live 1440: transparent, rgb(244,241,235), 1px rgb(142,148,143))|
+|3D2.2b|a:hover|assets/base.css|a44c196|INTEGRATED (header/footer/component hover rules unaffected)|
+|3D2.2c|Token sweep|assets/component--dialog.css, assets/component--drawer.css, assets/component--loading-indicator.css, assets/component--quantity-selector.css|4b953c4|INTEGRATED (10 dead hex fallbacks removed; undefined tokens TODO)|
+|3D2.3|nextMegaPanel|assets/core--ui-logic.js, tests/node/ui-logic-3d.test.mjs|38e97bc|FUNCTIONALLY_VERIFIED (19 new tests; 173/173 node)|
+|3D2.4|Mega Liquid|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid, snippets/mega-promo.liquid, locales/en.default.schema.json, locales/en.default.json|051d484|UNVERIFIED (3D2.7 blocked: /password redirect)|
+|3D2.5|Mega CSS|assets/component--mega-menu.css|64cc043|UNVERIFIED (3D2.7 blocked: /password redirect)|
+|3D2.6|Mega JS+doc|assets/component--mega-menu.js, docs/WEB-COMPONENTS.md, .agents/rules/component-contract.md|9295f28|UNVERIFIED (contract-attrs 3/3 PASS; 3D2.7 blocked: /password redirect)|
 
 ## Phase 10 Checklist & Deferred TODOs
 - theme-check non-deterministic (3B:4, 3C:0, 3E.1:4 UnusedDocParam); re-run P12.

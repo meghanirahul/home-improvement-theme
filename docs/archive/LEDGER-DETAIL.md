@@ -74,3 +74,19 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 - F0 PASS (`theme dev`, no password page; console: `frame-ancestors` CSP + `/favicon.ico` 404).
 - 3C.2 `#mobile-nav-drawer dialog` (`get_css_styles`, 360x800): LTR+RTL `padding/border-width/margin:0px`, `max-inline-size:360px`, `max-block-size:800px`; Esc returns focus to `button "Menu"`. Caveats: opaque bg from `critical.css:57` + UA `display:block`; harness RTL double chevron (`component--accordion.css:40` `summary::after` + `.mobile-nav__chevron`); harness at 360px = `21 PASS / 1 FAIL (H6) / 1 SKIP (H14)`.
 - 3C.3 Cart icon: `link "Cart (0 items)"` -> `/cart` at 360 & 1440 (1440 hit transient CLI `502`).
+
+## Manual Rows (gate-attempt-3.md, archived from VERIFICATION-LEDGER.md in 3D2.8)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|M-FocusTrap|Focus trap|assets/component--dialog.js, assets/core--utils.js|2132b9e|STALE (H1-H5)|
+|M-Esc|Esc close|assets/component--dialog.js|2132b9e|STALE (H4)|
+|M-FocusReturn|Focus ret|assets/component--dialog.js|2132b9e|STALE (H1)|
+|M-DrawerRTL|Drawer RTL|assets/component--drawer.js, assets/component--drawer.css|2132b9e (PASS)|STALE|
+|M-TabArrow|Tab arrow|assets/component--tabs.js, assets/core--ui-logic.js|2132b9e (FAIL)|STALE (H8)|
+|M-VertTabs|Vert tabs|assets/component--tabs.js, assets/core--ui-logic.js|2132b9e (PASS)|STALE (H8)|
+|M-DisabledSkip|Skip dis|assets/component--tabs.js, assets/core--ui-logic.js|2132b9e (PASS)|STALE (H8)|
+|M-ReducedMotion|Reduced mo|assets/component--dialog.css, assets/component--drawer.css, assets/component--toast.css, assets/tokens.css|2132b9e (PASS)|STALE (P10)|
+|M-Zoom|320/200%|assets/base.css, assets/component--dialog.css, assets/component--drawer.css|2132b9e (PASS)|STALE (P10)|
+|M-NoJS|No-JS|Liquid/CSS only|2132b9e (PASS)|NOT STALE|
+|M-BlockSelect|Block sel|assets/component--accordion.js, assets/component--tabs.js|2132b9e (FAIL)|STALE (H19)|
+|M-WpmGrowth|wpm check|Storefront wpm|Phase 10|Deferred (info)|
