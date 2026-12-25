@@ -570,12 +570,19 @@ Pure Liquid/HTML — works without JS.
 |---|---|---|
 | `data-mega-menu-trigger` | `<button>` | 0-based menu index; paired with `aria-expanded` and `aria-controls` |
 | `data-mega-menu-panel` | `<div>` | 0-based menu index; toggled via `hidden` attribute |
+| `data-mega-layout` | `<div>` (panel) | Resolved layout: `columns`, `cards`, or `sidebar` |
+| `data-mega-rail` | `<a>` | 0-based rail item index in sidebar layout |
+| `data-mega-pane` | `<div>` | 0-based pane index in sidebar layout; toggled via `hidden` |
+| `data-active` | `<a>` (rail link) | Set to `"true"` on active rail item; removed on inactive |
+| `data-ratio` | `<div>` (card media) | Card aspect ratio in `cards`/`sidebar`: `4/3`, `1/1`, or `3/4` |
 
 ### Keyboard & dismissal
 
 - `Enter` / `Space` toggles the panel via `nextMenuState()` in `core--ui-logic.js`.
 - `Escape` closes the open panel and returns focus to its trigger button.
 - Outside click closes without stealing focus; `focusout` outside component closes.
+- Sidebar layout (`nextMegaPanel()` in `core--ui-logic.js`): 90ms hover-intent on rail `pointerenter` (cancelled on rail/panel `pointerleave` and disconnect); `focusin` activates pane; `ArrowDown`/`ArrowUp`/`Home`/`End` navigate rail with roving `tabindex` (set only after upgrade); `ArrowRight` moves focus into pane, `ArrowLeft` returns to rail; first touch tap on an inactive rail link activates its pane, second tap navigates.
+- Panel open resets sidebar state via `{ type: 'open' }`.
 - Editor `shopify:block:select` opens owning panel; `shopify:block:deselect` closes it.
 
 ---

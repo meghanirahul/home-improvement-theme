@@ -13,3 +13,5 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 **Staleness rule (replaces blanket reruns):** A gate row is STALE iff `git diff --name-only <verified-at>..HEAD -- <source files>` is non-empty. Only STALE or FAILED rows are re-run. See `docs/qa-evidence/VERIFICATION-LEDGER.md`.
 
 **Registration guard:** Always use `registerElement()` from `core--base-element.js`. Never call `customElements.define()` directly.
+
+**`ironwood-mega-menu` attributes read by JS:** `data-mega-menu-trigger`, `data-mega-menu-panel`, `data-mega-layout`, `data-mega-rail`, `data-mega-pane`, `data-active`, `data-mega-menu-upgraded` (plus CSS-only `data-ratio` on `.mega-menu__card-media`).
