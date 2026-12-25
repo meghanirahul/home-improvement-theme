@@ -1,8 +1,8 @@
 /**
  * component--mega-menu.css -- Ironwood Theme
- * Scoped styles for snippets/mega-menu.liquid and <ironwood-mega-menu>.
- * Logical properties only (RTL-safe). Tokens from css-variables.liquid / tokens.css.
- * No !important. No hover-only reveal.
+ * Scoped styles for snippets/mega-menu.liquid, snippets/mega-card.liquid,
+ * snippets/mega-promo.liquid, and <ironwood-mega-menu>.
+ * Logical properties only (RTL-safe). Role tokens only. No !important.
  */
 
 ironwood-mega-menu {
@@ -23,11 +23,11 @@ ironwood-mega-menu {
   min-block-size: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-xs, 2px);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+  transition: background-color 200ms ease-out;
 }
 
 ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
@@ -35,11 +35,11 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 }
 
 .mega-menu__toggle:hover {
-  background-color: var(--color-surface);
+  background-color: var(--color-mineral-1);
 }
 
 .mega-menu__toggle:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--header-focus, var(--color-ink));
   outline-offset: 2px;
 }
 
@@ -49,16 +49,19 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 
 .mega-menu__chevron {
   display: inline-flex;
-  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+  transition: transform 200ms ease-out;
 }
+
+/* ── Panel (always paper surface, preset B included) ─────────────────────── */
 
 .mega-menu__panel {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 100%;
+  max-inline-size: 100%;
   z-index: var(--z-dropdown, 100);
-  background-color: var(--color-surface);
-  color: var(--color-foreground);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   border-block-start: var(--border-width-thin, 1px) solid var(--color-border-alpha);
   border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
   box-shadow: var(--shadow-md);
@@ -76,13 +79,17 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 }
 
 .mega-menu__inner--with-promo {
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
 }
+
+/* ── Columns layout ──────────────────────────────────────────────────────── */
 
 .mega-menu__columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--space-6, 1.5rem);
+  min-inline-size: 0;
 }
 
 .mega-menu__column {
@@ -93,7 +100,7 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 }
 
 .mega-menu__column-heading {
-  color: inherit;
+  color: var(--color-ink);
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
@@ -102,16 +109,19 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 }
 
 .mega-menu__column-heading:hover {
-  color: inherit;
-  border-block-end-color: var(--color-accent);
+  color: var(--color-ink);
+  border-block-end-color: var(--color-copper);
 }
 
 .mega-menu__column-heading:focus-visible,
 .mega-menu__link:focus-visible,
+.mega-menu__card:focus-visible,
+.mega-menu__rail-link:focus-visible,
+.mega-menu__pane-view-all:focus-visible,
 .mega-menu__promo-link:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
-  border-radius: var(--radius-xs, 2px);
+  border-radius: 0;
 }
 
 .mega-menu__list {
@@ -126,42 +136,313 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 .mega-menu__link {
   display: inline-block;
   padding-block: var(--space-1, 0.25rem);
-  color: inherit;
+  color: var(--color-ink);
   font-size: 0.875rem;
   text-decoration: none;
   border-inline-start: 2px solid transparent;
   padding-inline-start: var(--space-2, 0.5rem);
-  transition: border-color var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+  transition: border-color 200ms ease-out;
 }
 
 .mega-menu__link:hover,
 .mega-menu__link--active {
-  color: inherit;
-  border-inline-start-color: var(--color-accent);
+  color: var(--color-ink);
+  border-inline-start-color: var(--color-copper);
 }
 
 .mega-menu__link--active {
   font-weight: 700;
 }
 
-.mega-menu__promo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3, 0.75rem);
+/* ── Cards grid (cards layout + sidebar panes) ───────────────────────────── */
+
+.mega-menu__cards {
+  display: grid;
+  grid-template-columns: repeat(var(--mega-cols, 4), minmax(0, 1fr));
+  gap: var(--space-5, 1.25rem);
+  min-inline-size: 0;
 }
 
-.mega-menu__promo-link {
+.mega-menu__card {
   display: flex;
   flex-direction: column;
   gap: var(--space-2, 0.5rem);
-  color: inherit;
+  min-inline-size: 0;
+  color: var(--color-ink);
   text-decoration: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.mega-menu__card-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-mineral-1);
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.mega-menu__card-media[data-ratio="1/1"] {
+  aspect-ratio: 1 / 1;
+}
+
+.mega-menu__card-media[data-ratio="3/4"] {
+  aspect-ratio: 3 / 4;
+}
+
+.mega-menu__card-media .media,
+.mega-menu__card-placeholder {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mega-menu__card-media img,
+.mega-menu__card-placeholder-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease-out;
+}
+
+.mega-menu__card-placeholder-svg {
+  fill: var(--color-ink-muted);
+  opacity: 0.45;
+}
+
+.mega-menu__card-title {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.mega-menu__card:hover .mega-menu__card-title,
+.mega-menu__card--active .mega-menu__card-title {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-copper);
+}
+
+.mega-menu__card:hover .mega-menu__card-media img {
+  transform: scale(1.02);
+}
+
+/* ── Sidebar layout ──────────────────────────────────────────────────────── */
+
+.mega-menu__sidebar {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: var(--space-6, 1.5rem);
+  min-inline-size: 0;
+  align-items: start;
+}
+
+.mega-menu__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  margin: 0;
+  padding-block: 0;
+  padding-inline-start: 0;
+  padding-inline-end: var(--space-4, 1rem);
+  list-style: none;
+  border-inline-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+.mega-menu__rail-item {
+  min-inline-size: 0;
+}
+
+.mega-menu__rail-link {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-block: var(--space-2, 0.5rem);
+  padding-inline: var(--space-3, 0.75rem);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-inline-start: 2px solid transparent;
+  background-color: transparent;
+  transition: background-color 200ms ease-out;
+}
+
+.mega-menu__rail-link:hover,
+.mega-menu__rail-link[data-active="true"] {
+  color: var(--color-ink);
+  background-color: var(--color-mineral-1);
+  border-inline-start-color: var(--color-copper);
+}
+
+.mega-menu__panes {
+  min-inline-size: 0;
+}
+
+.mega-menu__pane[hidden] {
+  display: none;
+}
+
+.mega-menu__pane-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4, 1rem);
+  margin-block-end: var(--space-4, 1rem);
+  padding-block-end: var(--space-2, 0.5rem);
+  border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+.mega-menu__pane-title {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.mega-menu__pane-view-all {
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+
+.mega-menu__pane-view-all:hover {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-copper);
+  text-decoration-thickness: 2px;
+}
+
+/* ── Promo area & promo card ─────────────────────────────────────────────── */
+
+.mega-menu__promo {
+  display: grid;
+  grid-template-columns: repeat(var(--promo-count, 1), minmax(14rem, 20rem));
+  gap: var(--space-4, 1rem);
+  align-items: start;
+}
+
+.mega-menu__promo-link,
+.mega-menu__promo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: 0;
+  min-inline-size: 0;
+}
+
+.mega-menu__promo-media {
+  overflow: hidden;
+  border-radius: 0;
+  background-color: var(--color-mineral-1);
+}
+
+.mega-menu__promo-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition: transform 220ms ease-out;
+}
+
+.mega-menu__promo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
 }
 
 .mega-menu__promo-heading {
   margin: 0;
+  color: var(--color-ink);
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.6;
+  background-image: linear-gradient(var(--color-copper), var(--color-copper));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+  transition: background-size 220ms ease-out;
+}
+
+[dir="rtl"] .mega-menu__promo-heading {
+  background-position: right bottom;
+}
+
+.mega-menu__promo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  background-color: transparent;
+  opacity: 0;
+  transition:
+    opacity 220ms ease-out,
+    background-color 220ms ease-out,
+    border-color 220ms ease-out;
+}
+
+.mega-menu__promo-arrow {
+  display: block;
+  transition: transform 220ms ease-out;
+}
+
+[dir="rtl"] .mega-menu__promo-arrow {
+  transform: scaleX(-1);
+}
+
+.mega-menu__promo-link:hover .mega-menu__promo-media img,
+.mega-menu__promo-link:focus-visible .mega-menu__promo-media img {
+  transform: scale(1.03);
+}
+
+.mega-menu__promo-link:hover .mega-menu__promo-heading,
+.mega-menu__promo-link:focus-visible .mega-menu__promo-heading {
+  background-size: 100% 2px;
+}
+
+.mega-menu__promo-link:hover .mega-menu__promo-badge,
+.mega-menu__promo-link:focus-visible .mega-menu__promo-badge {
+  opacity: 1;
+  background-color: var(--color-copper);
+  border-color: var(--color-copper);
+  color: var(--color-ink);
+}
+
+.mega-menu__promo-link:hover .mega-menu__promo-arrow,
+.mega-menu__promo-link:focus-visible .mega-menu__promo-arrow {
+  transform: translate(2px, -2px);
+}
+
+[dir="rtl"] .mega-menu__promo-link:hover .mega-menu__promo-arrow,
+[dir="rtl"] .mega-menu__promo-link:focus-visible .mega-menu__promo-arrow {
+  transform: scaleX(-1) translate(2px, -2px);
+}
+
+/* ── Tablet-desktop (1024-1279px): promo row moves below main area ───────── */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mega-menu__inner--with-promo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mega-menu__promo {
+    grid-template-columns: repeat(var(--promo-count, 1), minmax(0, 20rem));
+  }
 }
 
 @media (max-width: 1023px) {
@@ -171,10 +452,42 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
   }
 }
 
+@media (hover: none) {
+  .mega-menu__promo-badge {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .mega-menu__promo-badge {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mega-menu__toggle,
   .mega-menu__chevron,
-  .mega-menu__link {
+  .mega-menu__link,
+  .mega-menu__card-media img,
+  .mega-menu__rail-link,
+  .mega-menu__promo-media img,
+  .mega-menu__promo-heading,
+  .mega-menu__promo-badge,
+  .mega-menu__promo-arrow {
     transition: none;
+  }
+
+  .mega-menu__card:hover .mega-menu__card-media img,
+  .mega-menu__promo-link:hover .mega-menu__promo-media img,
+  .mega-menu__promo-link:focus-visible .mega-menu__promo-media img,
+  .mega-menu__promo-link:hover .mega-menu__promo-arrow,
+  .mega-menu__promo-link:focus-visible .mega-menu__promo-arrow {
+    transform: none;
+  }
+
+  [dir="rtl"] .mega-menu__promo-link:hover .mega-menu__promo-arrow,
+  [dir="rtl"] .mega-menu__promo-link:focus-visible .mega-menu__promo-arrow {
+    transform: scaleX(-1);
   }
 }
