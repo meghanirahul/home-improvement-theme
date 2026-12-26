@@ -380,3 +380,9 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 **Gate:** `tests/node/palette-contrast.test.mjs` enforces WCAG >= 4.5:1 (text) and >= 3.0:1 (UI) per preset.
 **Deferred:** Fonts deferred to Batch 3F (owner chooses heading/body handles in editor).
 **Status:** ACCEPTED
+
+## ADR-018 -- Foundry Typography: Barlow Condensed + IBM Plex Sans (2026-12-26)
+**Decision:** Set heading font to Barlow Condensed (`barlow_condensed_n4`, weight `700`, scale `100`, case `none`) and body font to IBM Plex Sans (`ibm_plex_sans_n4`, scale `100`, line-height `160`), matching owner editor choices in defaults and all 3 presets.
+**Loading:** `snippets/css-variables.liquid` loads the real configured heading weight via `font_modify: 'weight'` plus body regular and bold with `font_display: 'swap'`; heading stack includes `'Arial Narrow'` fallback.
+**Rules:** Fluid `clamp()` heading tokens, `line-height` 1.05 (h1-h2) / 1.15 (h3-h6), `letter-spacing: 0.01em`, `text-wrap: balance`; `tabular-nums` on price/quantity/totals; uppercase labels use body family, 12px, weight 600, `--label-letter-spacing: 0.08em`.
+**Status:** ACCEPTED (live verified on Foundry 1440/360; `layout/theme.liquid:21` preloads unused `n4`, guarded).

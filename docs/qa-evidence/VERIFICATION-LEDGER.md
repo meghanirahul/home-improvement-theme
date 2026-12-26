@@ -39,17 +39,7 @@
 
 > Manual rows archived in `docs/archive/LEDGER-DETAIL.md` (`M-NoJS` NOT STALE; `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth` P10).
 
-## Batch 2a / 2b (all NOT STALE)
-|Row|Proves|Files|At|Status|
-|-|-|-|-|-|
-|2a|Bootstrap|assets/theme.js, snippets/theme-i18n.liquid, layout/theme.liquid|2132b9e (PASS)|NOT STALE|
-|2b-1|Abort|assets/core--request.js|2132b9e (PASS)|NOT STALE|
-|2b-2|Eviction|assets/core--cache.js|2132b9e (PASS)|NOT STALE|
-|2b-3|TTL|assets/core--cache.js|2132b9e (PASS)|NOT STALE|
-|2b-4|Versioned|assets/core--storage.js|2132b9e (PASS)|NOT STALE|
-|2b-5|Bad JSON|assets/core--storage.js|2132b9e (PASS)|NOT STALE|
-|2b-6|Fallback|assets/core--storage.js|2132b9e (PASS)|NOT STALE|
-|2b-7|Privacy|assets/core--privacy.js|2132b9e (PASS)|NOT STALE|
+> Batch 2a/2b (8 rows, NOT STALE) and restored refs (`bf94f62`, 5 rows) archived in `docs/archive/LEDGER-DETAIL.md` (`bf94f62`: 71 old = 50 current + 21 archived).
 
 ## Phase 3 Rows
 |Row|Proves|Files|At|Status|
@@ -61,17 +51,6 @@
 |CC.2|1x chevron|assets/component--mobile-nav.css|1e57ace|VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; `.mobile-nav__summary::after` `content: none`)|
 |3.4|Mega menu|assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid|fc0a59c|CODE_WRITTEN / UNVERIFIED|
 |3.5|Footer|sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json|6d9b859|VISUALLY_VERIFIED layout; defaults/newsletter INTEGRATED|
-
-## Restored Refs (`bf94f62`)
-|Row|Proves|Files|At|Status|
-|-|-|-|-|-|
-|3.2-D1|AA header link|assets/section--header.css|5315ed5|Ref (in 3.2 `553761b`)|
-|3.2-D3|Mobile divider|assets/section--header.css|0b91989|Ref (in 3.2 `553761b`)|
-|3.5-sec|Footer base|sections/footer.liquid, assets/section--footer.css|b574a43|Ref (in 3.5 `6d9b859`)|
-|H14-ref|Consent test|tests/node/core-privacy.test.mjs|4faf76e|Ref (H14 SKIP)|
-|4.x-ref|`cart_type`|config/settings_schema.json:483-490, config/settings_data.json|bf94f62|Ref (inert P4)|
-
-> `bf94f62`: 71 old = 50 current + 21 `docs/archive/LEDGER-DETAIL.md` (16 3A + 5 D2).
 
 ## Batch 3D1 / 3E & Owner-Verified
 |Row|Proves|Files|At|Status|
@@ -93,13 +72,19 @@
 |3D2.2b|a:hover|assets/base.css|a44c196|INTEGRATED (header/footer/component hover rules unaffected)|
 |3D2.2c|Token sweep|assets/component--dialog.css, assets/component--drawer.css, assets/component--loading-indicator.css, assets/component--quantity-selector.css|4b953c4|INTEGRATED (10 dead hex fallbacks removed; undefined tokens TODO)|
 |3D2.3|nextMegaPanel|assets/core--ui-logic.js, tests/node/ui-logic-3d.test.mjs|38e97bc|FUNCTIONALLY_VERIFIED (19 new tests; 173/173 node)|
-|3D2.4|Mega Liquid|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid, snippets/mega-promo.liquid, locales/en.default.schema.json, locales/en.default.json|051d484|UNVERIFIED (3D2.7 blocked: /password redirect)|
-|3D2.5|Mega CSS|assets/component--mega-menu.css|64cc043|UNVERIFIED (3D2.7 blocked: /password redirect)|
-|3D2.6|Mega JS+doc|assets/component--mega-menu.js, docs/WEB-COMPONENTS.md, .agents/rules/component-contract.md|9295f28|UNVERIFIED (contract-attrs 3/3 PASS; 3D2.7 blocked: /password redirect)|
+|3D2.4|Mega Liquid|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid, snippets/mega-promo.liquid, locales/en.default.schema.json, locales/en.default.json|051d484|VISUALLY_VERIFIED (cards/sidebar agent; owner pending; promo-1/2 UNVERIFIED: no block in `header-group.json`)|
+|3D2.5|Mega CSS|assets/component--mega-menu.css|64cc043|VISUALLY_VERIFIED (cards/sidebar 1024/1280/1440 agent; owner pending; promo-1/2 UNVERIFIED)|
+|3D2.6|Mega JS+doc|assets/component--mega-menu.js, docs/WEB-COMPONENTS.md, .agents/rules/component-contract.md|9295f28|VISUALLY_VERIFIED (hover + ArrowDown/Right/Left/Escape agent; owner pending; contract-attrs 3/3)|
+|3F.2|Font loading|snippets/css-variables.liquid|f5c88bf|FUNCTIONALLY_VERIFIED (live woff2: `barlowcondensed_n7`, `ibmplexsans_n4`/`n7`; `theme.liquid:21` preloads unused `n4`)|
+|3F.3|Font presets|config/settings_schema.json, config/settings_data.json|a5eb564|FUNCTIONALLY_VERIFIED (defaults + 3 presets; 173/173 node; 0 theme-check offenses)|
+|3F.4|Type rules|assets/tokens.css, assets/base.css|0a1773d|VISUALLY_VERIFIED (agent `g-3f-{1440,360}-*.png`; h1 lh 1.05, body lh 1.6, label 12/600/0.08em, price `tabular-nums`)|
+|3F.4b|Mega labels|sections/header.liquid, locales/en.default.schema.json|f62c57b|INTEGRATED (labels/info only; 0 theme-check offenses)|
+|3F.5|Img params|snippets/mega-card.liquid|5ee4b8a|FUNCTIONALLY_VERIFIED (hypothesis confirmed: theme-check 67 files, 0 offenses)|
+|3F.6c|P2 harness|sections/dev-harness.liquid, assets/component--{dialog,drawer,loading-indicator,quantity-selector}.css|HEAD|PASS (`ALL 22 CHECKS PASS (1 SKIP)` at 1920x1080)|
 
 ## Phase 10 Checklist & Deferred TODOs
-- theme-check non-deterministic (3B:4, 3C:0, 3E.1:4 UnusedDocParam); re-run P12.
+- theme-check after 3F.5: 67 files, 0 offenses (re-run P12).
 - `TODO H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
-- `TODO 3C-carry`: DONE (CC.1 `6bf1f6c`, CC.2 `1e57ace`).
 - `TODO 4.x`: `cart_type` inert (`config/settings_schema.json:483-490`). Defect `12a` (`H10`).
+- `TODO theme.liquid:21`: preload `heading_font` instead of `settings.type_heading_font` (avoid unused `n4`).
 - `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & CSP (ENV).

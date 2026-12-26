@@ -90,3 +90,26 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 |M-NoJS|No-JS|Liquid/CSS only|2132b9e (PASS)|NOT STALE|
 |M-BlockSelect|Block sel|assets/component--accordion.js, assets/component--tabs.js|2132b9e (FAIL)|STALE (H19)|
 |M-WpmGrowth|wpm check|Storefront wpm|Phase 10|Deferred (info)|
+
+## Overflow from VERIFICATION-LEDGER.md (Batch 3F.7, 2026-12-26)
+
+### Batch 2a / 2b (all NOT STALE)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|2a|Bootstrap|assets/theme.js, snippets/theme-i18n.liquid, layout/theme.liquid|2132b9e (PASS)|NOT STALE|
+|2b-1|Abort|assets/core--request.js|2132b9e (PASS)|NOT STALE|
+|2b-2|Eviction|assets/core--cache.js|2132b9e (PASS)|NOT STALE|
+|2b-3|TTL|assets/core--cache.js|2132b9e (PASS)|NOT STALE|
+|2b-4|Versioned|assets/core--storage.js|2132b9e (PASS)|NOT STALE|
+|2b-5|Bad JSON|assets/core--storage.js|2132b9e (PASS)|NOT STALE|
+|2b-6|Fallback|assets/core--storage.js|2132b9e (PASS)|NOT STALE|
+|2b-7|Privacy|assets/core--privacy.js|2132b9e (PASS)|NOT STALE|
+
+### Restored Refs (`bf94f62`)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|3.2-D1|AA header link|assets/section--header.css|5315ed5|Ref (in 3.2 `553761b`)|
+|3.2-D3|Mobile divider|assets/section--header.css|0b91989|Ref (in 3.2 `553761b`)|
+|3.5-sec|Footer base|sections/footer.liquid, assets/section--footer.css|b574a43|Ref (in 3.5 `6d9b859`)|
+|H14-ref|Consent test|tests/node/core-privacy.test.mjs|4faf76e|Ref (H14 SKIP)|
+|4.x-ref|`cart_type`|config/settings_schema.json:483-490, config/settings_data.json|bf94f62|Ref (inert P4)|
