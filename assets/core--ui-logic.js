@@ -348,3 +348,22 @@ export function nextMegaPanel(state, event) {
 
   return unchanged();
 }
+
+// ─── Direction-aware arrow key helper (Batch 3H) ────────────────────────────
+
+/**
+ * Normalizes ArrowLeft/ArrowRight for RTL layouts so consumers can keep
+ * logical horizontal transitions (ArrowRight = forward, ArrowLeft = back).
+ *
+ * @param {string} key
+ * @param {string} dir
+ * @returns {string}
+ */
+export function normalizeArrowKey(key, dir) {
+  if (typeof key !== 'string') return key;
+  if (dir === 'rtl') {
+    if (key === 'ArrowLeft') return 'ArrowRight';
+    if (key === 'ArrowRight') return 'ArrowLeft';
+  }
+  return key;
+}

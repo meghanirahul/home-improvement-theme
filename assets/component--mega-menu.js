@@ -20,7 +20,7 @@
  */
 
 import { BaseElement, registerElement } from './core--base-element.js';
-import { nextMenuState, nextMegaPanel } from './core--ui-logic.js';
+import { nextMenuState, nextMegaPanel, normalizeArrowKey } from './core--ui-logic.js';
 
 const HOVER_INTENT_MS = 90;
 
@@ -161,9 +161,10 @@ export class IronwoodMegaMenu extends BaseElement {
       });
 
       this.on(link, 'keydown', (e) => {
-        if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'ArrowRight'].includes(e.key)) return;
+        const key = normalizeArrowKey(e.key, getComputedStyle(this).direction);
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'ArrowRight'].includes(key)) return;
         ctrl.state.zone = 'rail';
-        const result = nextMegaPanel(ctrl.state, { type: 'key', key: e.key });
+        const result = nextMegaPanel(ctrl.state, { type: 'key', key });
         if (result.focus !== null) {
           e.preventDefault();
           this._applySidebarResult(ctrl, result);
@@ -177,9 +178,10 @@ export class IronwoodMegaMenu extends BaseElement {
       });
 
       this.on(pane, 'keydown', (e) => {
-        if (e.key !== 'ArrowLeft') return;
+        const key = normalizeArrowKey(e.key, getComputedStyle(this).direction);
+        if (key !== 'ArrowLeft') return;
         ctrl.state.zone = 'pane';
-        const result = nextMegaPanel(ctrl.state, { type: 'key', key: e.key });
+        const result = nextMegaPanel(ctrl.state, { type: 'key', key });
         if (result.focus !== null) {
           e.preventDefault();
           this._applySidebarResult(ctrl, result);
