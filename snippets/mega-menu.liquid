@@ -23,7 +23,6 @@
     assign resolved_layout = promo_block.settings.layout
   endif
 
-  assign resolved_cols = cards_per_row | default: 4
   assign resolved_ratio = image_ratio | default: '4/3'
 
   assign has_promo_1 = false
@@ -54,7 +53,7 @@
   >
     {%- case resolved_layout -%}
       {%- when 'cards' -%}
-        <div class="mega-menu__cards" style="--mega-cols: {{ resolved_cols }};">
+        <div class="mega-menu__cards">
           {%- for child_link in link.links limit: 8 -%}
             <div class="mega-menu__card-group">
               {%- render 'mega-card', link: child_link, ratio: resolved_ratio -%}
@@ -108,7 +107,7 @@
                     {{ 'sections.header.mega_menu.view_all' | t }}
                   </a>
                 </div>
-                <div class="mega-menu__cards mega-menu__pane-cards" style="--mega-cols: {{ resolved_cols }};">
+                <div class="mega-menu__cards mega-menu__pane-cards">
                   {%- if child_link.links.size > 0 -%}
                     {%- for grandchild_link in child_link.links limit: 8 -%}
                       {%- render 'mega-card', link: grandchild_link, ratio: resolved_ratio -%}
