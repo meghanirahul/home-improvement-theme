@@ -39,7 +39,5 @@ Remove-Item "r:\home-improvement-theme\tests\node\dev-listener-logic.test.mjs"
 
 ## Dev-Store-Only Config & Data
 
-- `sections/header-group.json`: menu `"ironwood-main"` (commit `0ca828a`, dev-store-only handle) must revert to `"main-menu"`.
-- `config/settings_data.json`: written by the Shopify GitHub bot (leading comment header + expanded `current`; commit `4dbb672`). At Phase 12 reset `current` to `"Foundry"` and remove store-specific values.
-- Server-side editor JSON (header-group promo block `"Table Cover"`) is not in git: decide in Phase 7 demo preset.
+- `sections/header-group.json` and `config/settings_data.json` are bot-synced and carry dev values (menu `"ironwood-main"`, test promos, expanded `current`): at Phase 12 reset menu to `"main-menu"`, remove demo promos (or move them into the Phase 7 demo preset), and reset `current` to `"Foundry"`.
 - Seed data lives only in the dev store (`docs/qa-evidence/SEED-MANIFEST.md`); nothing to ship in the theme package.

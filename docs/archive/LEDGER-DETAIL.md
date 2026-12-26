@@ -113,3 +113,33 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 |3.5-sec|Footer base|sections/footer.liquid, assets/section--footer.css|b574a43|Ref (in 3.5 `6d9b859`)|
 |H14-ref|Consent test|tests/node/core-privacy.test.mjs|4faf76e|Ref (H14 SKIP)|
 |4.x-ref|`cart_type`|config/settings_schema.json:483-490, config/settings_data.json|bf94f62|Ref (inert P4)|
+
+## Archived Phase 3 Rows (3D1 / 3E / 3D2 / 3F)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|D1.2|Header 320|assets/section--header.css|d177568|VISUALLY_VERIFIED (agent; RTL owner)|
+|D1.3|Harness 1920|assets/dev--harness.js|9732e11|PASS 22/1 SKIP (agent)|
+|D1.4|Brief/map|docs/DESIGN-BRIEF.md, .agents/rules/read-map.md|dff1327|DONE|
+|3.3-ov|Drawer 360|snippets/mobile-nav-drawer.liquid, assets/component--drawer.css|1e57ace|Owner (LTR+RTL)|
+|3.4-ov|Mega/nav|assets/component--mega-menu.js, assets/component--mega-menu.css|fc0a59c|Owner (1440, 1024/1280)|
+|3.5-ov|Newsletter|sections/footer.liquid|6d9b859|Owner (preview URL)|
+|3E.1|Presets+test|config/settings_schema.json, config/settings_data.json, locales/en.default.schema.json, tests/node/palette-contrast.test.mjs|df82596|FUNCTIONALLY_VERIFIED (10/10; B/C owner)|
+|3E.2|CSS vars|snippets/css-variables.liquid, assets/tokens.css|90a7688|INTEGRATED|
+|3E.3|Announce|assets/section--announcement-bar.css|42c4bdf|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-top.png`)|
+|3E.4|Header|assets/section--header.css|10c8a3d|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-top.png`)|
+|3E.5|Footer|assets/section--footer.css|d33a9cd|VISUALLY_VERIFIED (agent; `g-3e-A-{1440,360}-footer.png`; input bg `base.css:93`)|
+|3D2.0a|Guard rule|.agents/rules/00-bootstrap.md|a56c2e4|DONE (5786 B <= 6437 B)|
+|3D2.0b|Palette test|tests/node/palette-contrast.test.mjs|1d7a87a|FUNCTIONALLY_VERIFIED (154/154 node)|
+|3D2.2a|Footer input|assets/section--footer.css|fcd8a3b|FUNCTIONALLY_VERIFIED (live 1440)|
+|3D2.2b|a:hover|assets/base.css|a44c196|INTEGRATED|
+|3D2.2c|Token sweep|assets/component--dialog.css, assets/component--drawer.css, assets/component--loading-indicator.css, assets/component--quantity-selector.css|4b953c4|INTEGRATED (10 dead hex fallbacks removed)|
+|3D2.3|nextMegaPanel|assets/core--ui-logic.js, tests/node/ui-logic-3d.test.mjs|38e97bc|FUNCTIONALLY_VERIFIED (19 new tests; 173/173 node)|
+|3D2.4|Mega Liquid|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid, snippets/mega-promo.liquid, locales/en.default.schema.json, locales/en.default.json|051d484|VISUALLY_VERIFIED (cards/sidebar agent)|
+|3D2.5|Mega CSS|assets/component--mega-menu.css|64cc043|VISUALLY_VERIFIED (cards/sidebar 1024/1280/1440 agent)|
+|3D2.6|Mega JS+doc|assets/component--mega-menu.js, docs/WEB-COMPONENTS.md, .agents/rules/component-contract.md|9295f28|VISUALLY_VERIFIED (hover + keys agent; contract-attrs 3/3)|
+|3F.2|Font loading|snippets/css-variables.liquid|f5c88bf|FUNCTIONALLY_VERIFIED (`barlowcondensed_n7`, `ibmplexsans_n4`/`n7`)|
+|3F.3|Font presets|config/settings_schema.json, config/settings_data.json|a5eb564|FUNCTIONALLY_VERIFIED (defaults + 3 presets; 173/173 node)|
+|3F.4|Type rules|assets/tokens.css, assets/base.css|0a1773d|VISUALLY_VERIFIED (agent `g-3f-{1440,360}-*.png`)|
+|3F.4b|Mega labels|sections/header.liquid, locales/en.default.schema.json|f62c57b|INTEGRATED (0 theme-check offenses)|
+|3F.5|Img params|snippets/mega-card.liquid|5ee4b8a|FUNCTIONALLY_VERIFIED (67 files, 0 offenses)|
+|3F.6c|P2 harness|sections/dev-harness.liquid, assets/component--{dialog,drawer,loading-indicator,quantity-selector}.css|HEAD|PASS (22/22, 1 SKIP at 1920x1080)|
