@@ -24,7 +24,6 @@
       "blocks": {
         "mega_menu_promo_43mjpY": {
           "type": "mega_menu_promo",
-          "disabled": true,
           "settings": {
             "menu_item": "shop",
             "layout": "columns",
