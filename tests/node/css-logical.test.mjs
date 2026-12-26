@@ -26,9 +26,6 @@ const SHELL_FILES = new Set([
 const KNOWN_DEBT = {
   'base.css': 1,
   'component--drawer.css': 8,
-  // Temporary pre-3H.2a entries (removed in 3H.2a):
-  'component--mega-menu.css': 4,
-  'section--footer.css': 1,
 };
 
 const PATTERNS = [
@@ -127,5 +124,6 @@ test('assets/*.css (excluding dev--*) avoid physical-direction CSS beyond KNOWN_
 
   console.log(`css-logical: ${files.length} CSS files scanned, ${totalHits} total hit(s), shell=${shellHits}, KNOWN_DEBT total = ${totalKnownDebt}`);
   assert.ok(files.length > 0, 'Expected CSS files (vacuous-pass guard)');
+  assert.equal(shellHits, 0, 'Expected 0 physical-direction hits in the five shell CSS files');
   assert.deepEqual(regressions, []);
 });

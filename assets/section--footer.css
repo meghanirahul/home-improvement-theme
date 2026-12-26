@@ -32,7 +32,7 @@
       transparent 1px 8px
     );
   background-size: 40px 10px, 8px 5px;
-  background-position: top left, top left;
+  background-position: 0 0, 0 0;
   background-repeat: repeat-x, repeat-x;
 }
 

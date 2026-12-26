@@ -11,10 +11,17 @@
 }
 
 .header {
+  --dir: 1;
+  --start: 0%;
   position: relative;
   background-color: var(--header-bg, var(--color-background));
   color: var(--header-fg, var(--color-foreground));
   border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
+}
+
+:where([dir="rtl"]) .header {
+  --dir: -1;
+  --start: 100%;
 }
 
 .header__inner {
@@ -103,7 +110,7 @@
   block-size: 2px;
   background-color: var(--header-accent);
   transform: scaleX(0);
-  transform-origin: inline-start;
+  transform-origin: var(--start, 0%) center;
   transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
 }
 
