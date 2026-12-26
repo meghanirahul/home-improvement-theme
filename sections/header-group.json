@@ -21,6 +21,24 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "mega_menu_promo_43mjpY": {
+          "type": "mega_menu_promo",
+          "settings": {
+            "menu_item": "Lighting",
+            "layout": "inherit",
+            "image": "shopify://shop_images/decor-final-c95b4941-2706-4f0e-99ab-a8a54c641c32.png",
+            "heading": "title",
+            "link": "",
+            "image_2": "shopify://shop_images/decor-final-9fc5c9fa-b48f-4c2f-a144-5009832cd2a9.png",
+            "heading_2": "TItle",
+            "link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_promo_43mjpY"
+      ],
       "settings": {
         "logo_width": 150,
         "logo_height": 40,
