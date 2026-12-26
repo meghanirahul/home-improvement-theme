@@ -345,7 +345,7 @@
           "label": "Enable sticky header"
         },
         "mega_layout": {
-          "label": "Mega menu layout",
+          "label": "Default mega menu layout",
           "options": {
             "columns": {
               "label": "Columns"
@@ -385,7 +385,8 @@
               "info": "Must match the top-level menu item title."
             },
             "layout": {
-              "label": "Layout override",
+              "label": "Layout for this menu item",
+              "info": "Inherit uses the header's default layout.",
               "options": {
                 "inherit": {
                   "label": "Use header default"
