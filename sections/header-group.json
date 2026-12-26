@@ -45,7 +45,7 @@
         "logo_height": 40,
         "menu": "ironwood-main",
         "sticky_header": true,
-        "mega_layout": "sidebar",
+        "mega_layout": "cards",
         "mega_image_ratio": "4/3"
       }
     }
