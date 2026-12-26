@@ -27,7 +27,7 @@
           "disabled": true,
           "settings": {
             "menu_item": "shop",
-            "layout": "sidebar",
+            "layout": "columns",
             "image": "shopify://shop_images/decor-final-c95b4941-2706-4f0e-99ab-a8a54c641c32.png",
             "heading": "title",
             "link": "",
