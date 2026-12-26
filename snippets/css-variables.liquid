@@ -7,10 +7,13 @@
 
 {% style %}
   {% comment %} Font face declarations {% endcomment %}
-  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
-  {{ settings.type_heading_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {%- assign heading_font = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font -%}
+  {%- assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold' -%}
+  {{ heading_font | font_face: font_display: 'swap' }}
   {{ settings.type_body_font | font_face: font_display: 'swap' }}
-  {{ settings.type_body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {%- if body_font_bold -%}
+    {{ body_font_bold | font_face: font_display: 'swap' }}
+  {%- endif -%}
 
   :root {
     {% comment %} ─── COLOUR TOKENS ─── {% endcomment %}
@@ -54,9 +57,9 @@
     --color-error: {{ settings.color_error }};
 
     {% comment %} ─── TYPOGRAPHY TOKENS ─── {% endcomment %}
-    --font-heading-family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
-    --font-heading-style: {{ settings.type_heading_font.style }};
-    --font-heading-weight: {{ settings.type_heading_font.weight }};
+    --font-heading-family: {{ settings.type_heading_font.family }}, 'Arial Narrow', {{ settings.type_heading_font.fallback_families }};
+    --font-heading-style: {{ heading_font.style }};
+    --font-heading-weight: {{ heading_font.weight }};
     --font-heading-weight-override: {{ settings.type_heading_weight }};
     --font-heading-case: {{ settings.type_heading_case }};
     {% assign heading_scale = settings.type_heading_scale | divided_by: 100.0 %}
