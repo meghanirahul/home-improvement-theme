@@ -21,3 +21,4 @@ Never scan the whole repo; open only what the item names; use Select-String on a
 - Status: `docs/IMPLEMENTATION-STATUS.md`
 - Tests: run once per batch; never open unless named
 - any visual/CSS item -> docs/DESIGN-BRIEF.md (read once)
+- any schema/settings item -> docs/MERCHANT-UX.md (read once)
