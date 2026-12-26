@@ -17,11 +17,12 @@
 
     {%- comment -%} Font preloading {%- endcomment -%}
     {%- unless settings.type_heading_font.system? -%}
+      {%- assign preload_heading_font = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-      {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+      {{ preload_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {%- endunless -%}
     {%- unless settings.type_body_font.system? -%}
-      {%- unless settings.type_body_font == settings.type_heading_font -%}
+      {%- unless settings.type_body_font == preload_heading_font -%}
         {{ settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
       {%- endunless -%}
     {%- endunless -%}
