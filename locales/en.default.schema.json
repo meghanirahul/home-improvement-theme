@@ -344,61 +344,67 @@
         "sticky_header": {
           "label": "Enable sticky header"
         },
+        "header_mega_menu": {
+          "content": "Mega menu"
+        },
         "mega_layout": {
-          "label": "Default mega menu layout",
+          "label": "Mega menu layout",
+          "info": "Used for every menu item that has sub-menus. Change one item with a Mega menu item block.",
           "options": {
             "columns": {
-              "label": "Columns"
+              "label": "Dropdown columns"
             },
             "cards": {
-              "label": "Cards grid"
+              "label": "Image cards"
             },
             "sidebar": {
-              "label": "Sidebar with cards"
+              "label": "Categories with preview"
             }
           }
         },
-        "mega_cards_per_row": {
-          "label": "Mega menu cards per row"
-        },
         "mega_image_ratio": {
-          "label": "Mega menu card image ratio",
+          "label": "Card image shape",
           "options": {
             "landscape": {
-              "label": "Landscape (4:3)"
+              "label": "Landscape"
             },
             "square": {
-              "label": "Square (1:1)"
+              "label": "Square"
             },
             "portrait": {
-              "label": "Portrait (3:4)"
+              "label": "Portrait"
             }
           }
         }
       },
       "blocks": {
         "mega_menu_promo": {
-          "name": "Mega menu promotion",
+          "name": "Mega menu item",
           "settings": {
+            "header_menu_item": {
+              "content": "Menu item"
+            },
             "menu_item": {
-              "label": "Menu item title",
-              "info": "Must match the top-level menu item title."
+              "label": "Menu item name",
+              "info": "Type the top-level link exactly as in your menu, for example Shop."
+            },
+            "header_layout": {
+              "content": "Layout"
             },
             "layout": {
-              "label": "Layout for this menu item",
-              "info": "Inherit uses the header's default layout.",
+              "label": "Layout for this item",
               "options": {
                 "inherit": {
-                  "label": "Use header default"
+                  "label": "Same as header"
                 },
                 "columns": {
-                  "label": "Columns"
+                  "label": "Dropdown columns"
                 },
                 "cards": {
-                  "label": "Cards grid"
+                  "label": "Image cards"
                 },
                 "sidebar": {
-                  "label": "Sidebar with cards"
+                  "label": "Categories with preview"
                 }
               }
             },
