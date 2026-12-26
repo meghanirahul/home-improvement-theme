@@ -21,22 +21,6 @@
     },
     "header": {
       "type": "header",
-      "blocks": {
-        "mega_menu_promo_UKEf7C": {
-          "type": "mega_menu_promo",
-          "settings": {
-            "menu_item": "Shop",
-            "layout": "cards",
-            "heading": "TITLE",
-            "link": "",
-            "heading_2": "Title",
-            "link_2": ""
-          }
-        }
-      },
-      "block_order": [
-        "mega_menu_promo_UKEf7C"
-      ],
       "settings": {
         "logo_width": 150,
         "logo_height": 40,
