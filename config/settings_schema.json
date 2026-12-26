@@ -203,7 +203,7 @@
         "type": "font_picker",
         "id": "type_heading_font",
         "label": "t:settings_schema.typography.settings.type_heading_font.label",
-        "default": "assistant_n7"
+        "default": "barlow_condensed_n4"
       },
       {
         "type": "range",
@@ -246,7 +246,7 @@
         "type": "font_picker",
         "id": "type_body_font",
         "label": "t:settings_schema.typography.settings.type_body_font.label",
-        "default": "assistant_n4"
+        "default": "ibm_plex_sans_n4"
       },
       {
         "type": "range",
