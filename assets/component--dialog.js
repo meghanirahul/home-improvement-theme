@@ -27,9 +27,9 @@
  * @module component--dialog
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
-import { dispatch, EVENTS } from './core--events.js';
-import { lockScroll, unlockScroll } from './core--utils.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
+import { dispatch, EVENTS } from '@ironwood/core--events';
+import { lockScroll, unlockScroll } from '@ironwood/core--utils';
 
 /** Warn once per element if accessible name is missing. */
 const _warnedMissingLabel = new WeakSet();

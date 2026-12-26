@@ -28,9 +28,9 @@
  * @module component--drawer
  */
 
-import { IronwoodDialog } from './component--dialog.js';
-import { registerElement } from './core--base-element.js';
-import { dispatch, EVENTS } from './core--events.js';
+import { IronwoodDialog } from '@ironwood/component--dialog';
+import { registerElement } from '@ironwood/core--base-element';
+import { dispatch, EVENTS } from '@ironwood/core--events';
 
 class IronwoodDrawer extends IronwoodDialog {
   init() {

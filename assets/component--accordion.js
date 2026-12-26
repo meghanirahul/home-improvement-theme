@@ -28,7 +28,7 @@
  * @module component--accordion
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
 
 /**
  * Pure helper — returns indices of items to close when item at openedIndex opens.

@@ -26,7 +26,7 @@
  * @module component--loading-indicator
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
 
 /** Retrieve an i18n string. */
 function t(key) {

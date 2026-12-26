@@ -34,8 +34,8 @@
  * @module component--tabs
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
-import { firstSelectedIndex } from './core--ui-logic.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
+import { firstSelectedIndex } from '@ironwood/core--ui-logic';
 
 /**
  * Pure helper — returns next roving tab index.

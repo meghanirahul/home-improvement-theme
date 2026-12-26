@@ -12,6 +12,18 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const ASSETS_DIR = path.join(ROOT, 'assets');
+const THEME_LIQUID_PATH = path.join(ROOT, 'layout/theme.liquid');
+
+function parseImportMap(liquidSrc) {
+  const m = liquidSrc.match(/<script\s+type=["']importmap["']>([\s\S]*?)<\/script>/i);
+  assert.ok(m, 'layout/theme.liquid must define a <script type="importmap">');
+  const map = new Map();
+  for (const entry of m[1].matchAll(/"(@ironwood\/[^"]+)"\s*:\s*"\{\{\s*'([^']+)'\s*\|\s*asset_url\s*\}\}"/g)) {
+    map.set(entry[1], entry[2]);
+  }
+  assert.ok(map.size > 0, 'importmap must contain at least one @ironwood/* mapping');
+  return map;
+}
 
 function stripComments(src) {
   return src
@@ -86,14 +98,23 @@ function parseExports(src) {
   return { names, hasDefault };
 }
 
-test('assets/*.js (excluding dev--*) relative module graph is valid', () => {
+test('assets/*.js (excluding dev--*) module graph and importmap are valid', () => {
+  const importMap = parseImportMap(fs.readFileSync(THEME_LIQUID_PATH, 'utf8'));
+  const findings = [];
+
+  for (const [spec, fileName] of importMap.entries()) {
+    const target = path.join(ASSETS_DIR, fileName);
+    if (!fs.existsSync(target)) {
+      findings.push(`importmap: "${spec}" maps to missing asset "${fileName}"`);
+    }
+  }
+
   const files = fs
     .readdirSync(ASSETS_DIR)
     .filter((f) => f.endsWith('.js') && !f.startsWith('dev--'))
     .sort();
 
   const exportCache = new Map();
-  const findings = [];
   let checkedEdges = 0;
 
   function getExports(filePath) {
@@ -108,11 +129,23 @@ test('assets/*.js (excluding dev--*) relative module graph is valid', () => {
     const imports = parseImports(fs.readFileSync(abs, 'utf8'));
 
     for (const imp of imports) {
-      if (!imp.spec.startsWith('./') && !imp.spec.startsWith('../')) continue;
-      checkedEdges += 1;
+      let resolved = null;
 
-      const noQuery = imp.spec.split('?')[0].split('#')[0];
-      const resolved = path.resolve(path.dirname(abs), noQuery);
+      if (imp.spec.startsWith('./') || imp.spec.startsWith('../')) {
+        const noQuery = imp.spec.split('?')[0].split('#')[0];
+        resolved = path.resolve(path.dirname(abs), noQuery);
+      } else if (imp.spec.startsWith('@ironwood/')) {
+        const mapped = importMap.get(imp.spec);
+        if (!mapped) {
+          findings.push(`${file}: unmapped bare import "${imp.spec}"`);
+          continue;
+        }
+        resolved = path.join(ASSETS_DIR, mapped);
+      } else {
+        continue;
+      }
+
+      checkedEdges += 1;
 
       if (!fs.existsSync(resolved)) {
         findings.push(`${file}: missing target for ${imp.kind} import "${imp.spec}"`);
@@ -131,9 +164,9 @@ test('assets/*.js (excluding dev--*) relative module graph is valid', () => {
     }
   }
 
-  console.log(`module-graph: ${files.length} files scanned, ${checkedEdges} relative edges checked, ${findings.length} finding(s)`);
+  console.log(`module-graph: ${files.length} files scanned, ${importMap.size} importmap entries, ${checkedEdges} edges checked, ${findings.length} finding(s)`);
   for (const f of findings) console.log(`  FINDING: ${f}`);
 
-  assert.ok(checkedEdges > 0, 'Expected at least one relative import edge (vacuous-pass guard)');
+  assert.ok(checkedEdges > 0, 'Expected at least one import edge (vacuous-pass guard)');
   assert.deepEqual(findings, []);
 });

@@ -19,8 +19,8 @@
  * @module component--mega-menu
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
-import { nextMenuState, nextMegaPanel, normalizeArrowKey } from './core--ui-logic.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
+import { nextMenuState, nextMegaPanel, normalizeArrowKey } from '@ironwood/core--ui-logic';
 
 const HOVER_INTENT_MS = 90;
 

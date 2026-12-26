@@ -27,10 +27,10 @@
  * @module component--quantity-selector
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
-import { dispatch, EVENTS } from './core--events.js';
-import { clampQuantity, stepQuantity } from './core--ui-logic.js';
-import { announcePolitely } from './core--utils.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
+import { dispatch, EVENTS } from '@ironwood/core--events';
+import { clampQuantity, stepQuantity } from '@ironwood/core--ui-logic';
+import { announcePolitely } from '@ironwood/core--utils';
 
 /** Retrieve a string from the theme i18n bridge with simple {{ key }} interpolation. */
 function t(key, vars = {}) {

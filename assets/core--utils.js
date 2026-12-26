@@ -208,7 +208,7 @@ export function announcePolitely(message, delay = 50) {
 // Pure counter lives in core--ui-logic.js (Node-safe). These wrappers handle
 // the DOM side-effects: data-scroll-locked attribute + scrollbar gap variable.
 
-import { acquireScrollLock, releaseScrollLock } from './core--ui-logic.js';
+import { acquireScrollLock, releaseScrollLock } from '@ironwood/core--ui-logic';
 
 /**
  * Lock page scroll on behalf of `owner`.
@@ -244,7 +244,7 @@ export function unlockScroll(owner) {
 
 // ─── Busy state (aria-busy ref-counted per element) ──────────────────────────
 
-import { createOwnerCounter } from './core--ui-logic.js';
+import { createOwnerCounter } from '@ironwood/core--ui-logic';
 
 /**
  * WeakMap<Element, { counter: ReturnType<createOwnerCounter> }>

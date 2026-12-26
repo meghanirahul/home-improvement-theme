@@ -11,7 +11,7 @@
  * @module core--editor
  */
 
-import { dispatch, EVENTS } from './core--events.js';
+import { dispatch, EVENTS } from '@ironwood/core--events';
 
 // ─── Init guard ───────────────────────────────────────────────────────────────
 // Prevents duplicate listener registration if initEditorBridge() is somehow

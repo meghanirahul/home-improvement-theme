@@ -35,10 +35,10 @@
  * @module component--toast
  */
 
-import { BaseElement, registerElement } from './core--base-element.js';
-import { dispatch, EVENTS } from './core--events.js';
-import { createToastQueue } from './core--ui-logic.js';
-import { uid } from './core--utils.js';
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
+import { dispatch, EVENTS } from '@ironwood/core--events';
+import { createToastQueue } from '@ironwood/core--ui-logic';
+import { uid } from '@ironwood/core--utils';
 
 /** Singleton guard: only the first region handles document events. */
 let _primaryRegion = null;

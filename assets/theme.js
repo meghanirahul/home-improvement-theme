@@ -10,7 +10,7 @@
  * @module theme
  */
 
-import { initEditorBridge } from './core--editor.js';
+import { initEditorBridge } from '@ironwood/core--editor';
 
 // ─── Guard against double-init (e.g. HMR or accidental double-include) ───────
 if (window.__ironwoodInitialised) {

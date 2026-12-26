@@ -38,6 +38,20 @@
     {{ 'tokens.css' | asset_url | stylesheet_tag }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
+    {%- comment -%} Import map: pins cross-module ES imports to asset_url versions {%- endcomment -%}
+    <script type="importmap">
+      {
+        "imports": {
+          "@ironwood/core--base-element": "{{ 'core--base-element.js' | asset_url }}",
+          "@ironwood/core--editor": "{{ 'core--editor.js' | asset_url }}",
+          "@ironwood/core--events": "{{ 'core--events.js' | asset_url }}",
+          "@ironwood/core--ui-logic": "{{ 'core--ui-logic.js' | asset_url }}",
+          "@ironwood/core--utils": "{{ 'core--utils.js' | asset_url }}",
+          "@ironwood/component--dialog": "{{ 'component--dialog.js' | asset_url }}"
+        }
+      }
+    </script>
+
     {%- comment -%} SEO & social meta {%- endcomment -%}
     {% render 'meta-tags' %}
 
