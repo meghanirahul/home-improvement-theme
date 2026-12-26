@@ -68,6 +68,19 @@
   --transition-transform: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease);
   --transition-opacity: opacity var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
 
+  /* ─── Typography Scale ──────────────────────────────────────────────────── */
+  --font-size-h1: clamp(2rem, 1.55rem + 1.8vw, 2.75rem);
+  --font-size-h2: clamp(1.625rem, 1.3rem + 1.25vw, 2.125rem);
+  --font-size-h3: clamp(1.375rem, 1.2rem + 0.65vw, 1.625rem);
+  --font-size-h4: 1.25rem;
+  --font-size-h5: 1rem;
+  --font-size-h6: 0.875rem;
+  --font-size-label: 0.75rem;
+  --line-height-heading-tight: 1.05;
+  --line-height-heading: 1.15;
+  --letter-spacing-heading: 0.01em;
+  --label-letter-spacing: 0.08em;
+
   /* ─── Grid Columns (structural; gap driven by settings --spacing-grid-gap) */
   --grid-cols-mobile: 2;
   --grid-cols-tablet: 3;

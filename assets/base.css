@@ -29,31 +29,61 @@ h6 {
   font-style: var(--font-heading-style);
   font-weight: var(--font-heading-weight-override, var(--font-heading-weight));
   text-transform: var(--font-heading-case, none);
-  line-height: 1.2;
+  line-height: var(--line-height-heading, 1.15);
+  letter-spacing: var(--letter-spacing-heading, 0.01em);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  line-height: var(--line-height-heading-tight, 1.05);
 }
 
 h1 {
-  font-size: calc(2.5rem * var(--font-heading-scale, 1));
+  font-size: calc(var(--font-size-h1) * var(--font-heading-scale, 1));
 }
 
 h2 {
-  font-size: calc(2rem * var(--font-heading-scale, 1));
+  font-size: calc(var(--font-size-h2) * var(--font-heading-scale, 1));
 }
 
 h3 {
-  font-size: calc(1.5rem * var(--font-heading-scale, 1));
+  font-size: calc(var(--font-size-h3) * var(--font-heading-scale, 1));
 }
 
 h4 {
-  font-size: calc(1.25rem * var(--font-heading-scale, 1));
+  font-size: calc(var(--font-size-h4) * var(--font-heading-scale, 1));
 }
 
 h5 {
-  font-size: calc(1rem * var(--font-heading-scale, 1));
+  font-size: calc(var(--font-size-h5) * var(--font-heading-scale, 1));
 }
 
 h6 {
-  font-size: calc(0.875rem * var(--font-heading-scale, 1));
+  font-size: calc(var(--font-size-h6) * var(--font-heading-scale, 1));
+}
+
+/* Tabular figures for prices, quantities, and totals */
+.price,
+.price__compare,
+.price__current,
+.price__unit,
+.cart-item__price,
+.main-cart__totals,
+.quantity-input,
+quantity-selector input[type="number"],
+.main-product__price,
+.product-card__price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small uppercase editorial labels (body family, 12px, 600, tracked) */
+.footer .footer__heading {
+  font-family: var(--font-body-family);
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
 }
 
 /* ─────────────────────────────────────────────
