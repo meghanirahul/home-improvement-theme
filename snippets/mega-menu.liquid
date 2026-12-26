@@ -56,7 +56,24 @@
       {%- when 'cards' -%}
         <div class="mega-menu__cards" style="--mega-cols: {{ resolved_cols }};">
           {%- for child_link in link.links limit: 8 -%}
-            {%- render 'mega-card', link: child_link, ratio: resolved_ratio -%}
+            <div class="mega-menu__card-group">
+              {%- render 'mega-card', link: child_link, ratio: resolved_ratio -%}
+              {%- if child_link.links.size > 0 -%}
+                <ul class="mega-menu__list mega-menu__card-links">
+                  {%- for grandchild_link in child_link.links limit: 5 -%}
+                    <li>
+                      <a
+                        href="{{ grandchild_link.url }}"
+                        class="mega-menu__link{% if grandchild_link.active %} mega-menu__link--active{% endif %}"
+                        {% if grandchild_link.active %}aria-current="page"{% endif %}
+                      >
+                        {{ grandchild_link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
           {%- endfor -%}
         </div>
 
