@@ -499,6 +499,17 @@
     "main_page": {
       "name": "Page"
     },
+    "main_password": {
+      "name": "Password page",
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Logo width"
+        }
+      }
+    },
     "main_product": {
       "name": "Product information",
       "blocks": {

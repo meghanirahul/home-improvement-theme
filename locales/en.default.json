@@ -122,6 +122,7 @@
   "password": {
     "title": "This shop is private",
     "password": "Password",
+    "placeholder": "Enter store password",
     "enter": "Enter"
   },
   "product": {
