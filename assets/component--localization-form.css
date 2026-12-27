@@ -1,0 +1,208 @@
+/**
+ * component--localization-form.css -- Ironwood Theme
+ * Scoped styles for snippets/localization-form.liquid and <ironwood-localization>.
+ * Logical properties only (RTL-safe). Role tokens only. No !important.
+ */
+
+.localization {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+}
+
+.localization__form {
+  margin: 0;
+}
+
+.localization__disclosure {
+  --loc-bg: var(--color-paper);
+  --loc-text: var(--color-ink);
+  --loc-border: var(--color-line-strong);
+  --loc-hover-bg: var(--color-mineral-1);
+  --loc-accent: var(--color-copper);
+  --loc-focus: var(--color-ink);
+
+  position: relative;
+  display: inline-block;
+  color: var(--loc-text);
+}
+
+.localization__disclosure[data-context="dark"] {
+  --loc-bg: var(--color-structure);
+  --loc-text: var(--color-structure-text);
+  --loc-border: var(--color-structure-line);
+  --loc-hover-bg: var(--color-structure-line);
+  --loc-accent: var(--color-accent-on-dark);
+  --loc-focus: var(--color-accent-on-dark);
+}
+
+.localization__details {
+  position: relative;
+}
+
+.localization__summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  min-block-size: 2.75rem;
+  padding-block: var(--space-1, 0.25rem);
+  padding-inline: var(--space-3, 0.75rem);
+  color: var(--loc-text);
+  background-color: var(--loc-bg);
+  border: var(--input-border-width, 1px) solid var(--loc-border);
+  border-radius: var(--input-radius, 2px);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.localization__summary::-webkit-details-marker {
+  display: none;
+}
+
+.localization__summary::marker {
+  content: '';
+}
+
+.localization__summary:hover {
+  background-color: var(--loc-hover-bg);
+}
+
+.localization__summary:focus-visible {
+  outline: 2px solid var(--loc-focus);
+  outline-offset: 2px;
+}
+
+.localization__summary-text {
+  min-inline-size: 0;
+}
+
+.localization__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 180ms ease-out;
+}
+
+.localization__details[open] > .localization__summary .localization__chevron {
+  transform: rotate(180deg);
+}
+
+.localization__panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + var(--space-1, 0.25rem));
+  z-index: var(--z-dropdown, 100);
+  min-inline-size: 14rem;
+  max-block-size: 16rem;
+  margin: 0;
+  padding-block: var(--space-1, 0.25rem);
+  padding-inline: 0;
+  list-style: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--loc-bg);
+  color: var(--loc-text);
+  border: var(--border-width-thin, 1px) solid var(--loc-border);
+  border-radius: var(--input-radius, 2px);
+  box-shadow: var(--shadow-md);
+}
+
+.localization__disclosure[data-placement="top"] .localization__panel {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--space-1, 0.25rem));
+}
+
+.localization__option-item {
+  margin: 0;
+  padding: 0;
+}
+
+.localization__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-block: var(--space-2, 0.5rem);
+  padding-inline: var(--space-3, 0.75rem);
+  color: var(--loc-text);
+  background-color: transparent;
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.localization__option:hover {
+  background-color: var(--loc-hover-bg);
+  border-inline-start-color: var(--loc-accent);
+}
+
+.localization__option--current {
+  font-weight: 600;
+  border-inline-start-color: var(--loc-accent);
+}
+
+.localization__option:focus-visible {
+  outline: 2px solid var(--loc-focus);
+  outline-offset: -2px;
+}
+
+.localization__option:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.localization__option-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.localization__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--loc-accent);
+}
+
+@media (forced-colors: active) {
+  .localization__summary,
+  .localization__panel {
+    border-color: CanvasText;
+  }
+
+  .localization__option:hover,
+  .localization__option--current {
+    border-inline-start-color: Highlight;
+  }
+
+  .localization__summary:focus-visible,
+  .localization__option:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .localization__summary,
+  .localization__chevron,
+  .localization__option {
+    transition: none;
+  }
+}

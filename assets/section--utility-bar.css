@@ -11,8 +11,6 @@
   --utility-divider: var(--color-border-alpha);
   --utility-focus: var(--color-ink);
   --utility-underline: var(--color-ink);
-  --utility-submit-hover-bg: var(--color-ink);
-  --utility-submit-hover-text: var(--color-mineral-1);
 
   background-color: var(--utility-bg);
   color: var(--utility-text);
@@ -28,8 +26,6 @@
   --utility-divider: var(--color-structure-line);
   --utility-focus: var(--color-accent-on-dark);
   --utility-underline: var(--color-accent-on-dark);
-  --utility-submit-hover-bg: var(--color-accent-on-dark);
-  --utility-submit-hover-text: var(--color-ink);
 }
 
 .utility-bar__inner {
@@ -91,84 +87,8 @@
   margin-inline-start: auto;
 }
 
-/* Override shared footer localization-form styles cleanly for both Light/Dark */
-.utility-bar__selectors .footer__localization {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
-}
-
-.utility-bar__selectors .footer__localization-form {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-2, 0.5rem);
-  margin: 0;
-}
-
-.utility-bar__selectors .footer__localization-label {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.utility-bar__selectors .footer__localization-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2, 0.5rem);
-}
-
-.utility-bar__selectors .footer__localization-select {
-  inline-size: auto;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  min-block-size: 2.75rem;
-  padding-block: var(--space-1, 0.25rem);
-  padding-inline: var(--space-2, 0.5rem);
-  color: var(--utility-text);
-  background-color: var(--utility-bg);
-  border: var(--input-border-width, 1px) solid var(--utility-border);
-  border-radius: var(--input-radius, 2px);
+.utility-bar__selectors .localization__summary {
   font-size: 0.75rem;
-  line-height: 1.4;
-}
-
-.utility-bar__selectors .footer__localization-select option {
-  color: var(--utility-text);
-  background-color: var(--utility-bg);
-}
-
-.utility-bar__selectors .footer__localization-submit {
-  min-block-size: 2.75rem;
-  padding-block: var(--space-1, 0.25rem);
-  padding-inline: var(--space-3, 0.75rem);
-  color: var(--utility-text);
-  background-color: transparent;
-  border: var(--input-border-width, 1px) solid var(--utility-border);
-  border-radius: var(--input-radius, 2px);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  cursor: pointer;
-}
-
-.utility-bar__selectors .footer__localization-submit:hover {
-  color: var(--utility-submit-hover-text);
-  background-color: var(--utility-submit-hover-bg);
-  border-color: var(--utility-submit-hover-bg);
-}
-
-.utility-bar__selectors .footer__localization-select:focus-visible,
-.utility-bar__selectors .footer__localization-submit:focus-visible {
-  outline: 2px solid var(--utility-focus);
-  outline-offset: 2px;
 }
 
 @media (max-width: 767px) {
@@ -184,12 +104,6 @@
 
   .utility-bar__links {
     gap: 0 var(--space-3, 0.75rem);
-  }
-
-  .utility-bar__selectors .footer__localization-controls,
-  .utility-bar__selectors .footer__localization-select,
-  .utility-bar__selectors .footer__localization-submit {
-    min-block-size: 2.75rem;
   }
 }
 

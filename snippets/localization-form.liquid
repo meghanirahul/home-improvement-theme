@@ -1,19 +1,34 @@
 {% doc %}
   Renders native Shopify localization forms for country/currency and language
-  selectors. Gated on available_countries/languages.size > 1. Works without JS
-  via native submit buttons.
+  selectors as one-step disclosure menus (<details> with submit-button options).
+  No <select>, no Update button; works natively without JS.
 
   @param {boolean} [enable_country_selector]  - Show the country/currency selector.
   @param {boolean} [enable_language_selector] - Show the language selector.
-  @param {string}  [id_prefix]                - Prefix for form/select IDs (blank defaults to 'Footer').
+  @param {string}  [id_prefix]                - Prefix for all IDs (blank defaults to 'Footer').
+  @param {string}  [class]                    - Optional extra CSS class on the wrapper.
+  @param {string}  [placement]                - Panel direction: 'bottom' (default) or 'top'.
+  @param {string}  [context]                  - Surface context: 'light' (default) or 'dark'.
 {% enddoc %}
 
 {%- liquid
   assign id_prefix = id_prefix | strip | default: 'Footer'
   assign country_form_id = id_prefix | append: 'CountryForm'
-  assign country_select_id = id_prefix | append: 'CountrySelect'
+  assign country_summary_id = id_prefix | append: 'CountrySummary'
+  assign country_panel_id = id_prefix | append: 'CountryPanel'
   assign language_form_id = id_prefix | append: 'LanguageForm'
-  assign language_select_id = id_prefix | append: 'LanguageSelect'
+  assign language_summary_id = id_prefix | append: 'LanguageSummary'
+  assign language_panel_id = id_prefix | append: 'LanguagePanel'
+
+  assign resolved_placement = placement | strip | default: 'bottom'
+  if resolved_placement != 'top'
+    assign resolved_placement = 'bottom'
+  endif
+
+  assign resolved_context = context | strip | default: 'light'
+  if resolved_context != 'dark'
+    assign resolved_context = 'light'
+  endif
 
   assign show_country = false
   if enable_country_selector and localization.available_countries.size > 1
@@ -27,61 +42,117 @@
 -%}
 
 {%- if show_country or show_language -%}
-  <div class="footer__localization">
+  {{ 'component--localization-form.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--localization-form.js' | asset_url }}" type="module"></script>
+
+  <div class="localization{% if class != blank %} {{ class }}{% endif %}" data-context="{{ resolved_context }}">
     {%- if show_country -%}
-      {%- form 'localization', id: country_form_id, class: 'footer__localization-form' -%}
-        <label for="{{ country_select_id }}" class="footer__localization-label">
-          {{ 'sections.footer.localization.country_label' | t }}
-        </label>
-        <div class="footer__localization-controls">
-          <select
-            id="{{ country_select_id }}"
-            name="country_code"
-            class="footer__localization-select"
-            aria-label="{{ 'sections.footer.localization.country_label' | t }}"
-          >
-            {%- for country in localization.available_countries -%}
-              <option
-                value="{{ country.iso_code }}"
-                {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
-              >
-                {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
-              </option>
-            {%- endfor -%}
-          </select>
-          <button type="submit" class="btn btn--secondary footer__localization-submit">
-            {{ 'sections.footer.localization.update_country' | t }}
-          </button>
-        </div>
+      {%- form 'localization', id: country_form_id, class: 'localization__form' -%}
+        <ironwood-localization
+          class="localization__disclosure"
+          data-placement="{{ resolved_placement }}"
+          data-context="{{ resolved_context }}"
+        >
+          <details class="localization__details">
+            <summary id="{{ country_summary_id }}" class="localization__summary">
+              <span class="localization__summary-text">
+                <span class="visually-hidden">{{ 'sections.footer.localization.country_label' | t }}: </span>
+                {{ localization.country.name }} ({{ localization.country.currency.iso_code }})
+              </span>
+              <span class="localization__chevron" aria-hidden="true">
+                {%- render 'icon', name: 'chevron-down' -%}
+              </span>
+            </summary>
+
+            <ul
+              id="{{ country_panel_id }}"
+              class="localization__panel"
+              role="list"
+              aria-labelledby="{{ country_summary_id }}"
+            >
+              {%- for country in localization.available_countries -%}
+                {%- assign is_current = false -%}
+                {%- if country.iso_code == localization.country.iso_code -%}
+                  {%- assign is_current = true -%}
+                {%- endif -%}
+                <li class="localization__option-item">
+                  <button
+                    type="submit"
+                    name="country_code"
+                    value="{{ country.iso_code }}"
+                    class="localization__option{% if is_current %} localization__option--current{% endif %}"
+                    data-localization-option
+                    {% if is_current %}aria-current="true"{% endif %}
+                  >
+                    <span class="localization__option-label">
+                      {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                    </span>
+                    {%- if is_current -%}
+                      <span class="localization__check" aria-hidden="true">
+                        {%- render 'icon', name: 'check' -%}
+                      </span>
+                    {%- endif -%}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </details>
+        </ironwood-localization>
       {%- endform -%}
     {%- endif -%}
 
     {%- if show_language -%}
-      {%- form 'localization', id: language_form_id, class: 'footer__localization-form' -%}
-        <label for="{{ language_select_id }}" class="footer__localization-label">
-          {{ 'sections.footer.localization.language_label' | t }}
-        </label>
-        <div class="footer__localization-controls">
-          <select
-            id="{{ language_select_id }}"
-            name="locale_code"
-            class="footer__localization-select"
-            aria-label="{{ 'sections.footer.localization.language_label' | t }}"
-          >
-            {%- for language in localization.available_languages -%}
-              <option
-                value="{{ language.iso_code }}"
-                lang="{{ language.iso_code }}"
-                {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
-              >
-                {{ language.endonym_name | capitalize }}
-              </option>
-            {%- endfor -%}
-          </select>
-          <button type="submit" class="btn btn--secondary footer__localization-submit">
-            {{ 'sections.footer.localization.update_language' | t }}
-          </button>
-        </div>
+      {%- form 'localization', id: language_form_id, class: 'localization__form' -%}
+        <ironwood-localization
+          class="localization__disclosure"
+          data-placement="{{ resolved_placement }}"
+          data-context="{{ resolved_context }}"
+        >
+          <details class="localization__details">
+            <summary id="{{ language_summary_id }}" class="localization__summary">
+              <span class="localization__summary-text">
+                <span class="visually-hidden">{{ 'sections.footer.localization.language_label' | t }}: </span>
+                <span lang="{{ localization.language.iso_code }}">{{ localization.language.endonym_name | capitalize }}</span>
+              </span>
+              <span class="localization__chevron" aria-hidden="true">
+                {%- render 'icon', name: 'chevron-down' -%}
+              </span>
+            </summary>
+
+            <ul
+              id="{{ language_panel_id }}"
+              class="localization__panel"
+              role="list"
+              aria-labelledby="{{ language_summary_id }}"
+            >
+              {%- for language in localization.available_languages -%}
+                {%- assign is_current = false -%}
+                {%- if language.iso_code == localization.language.iso_code -%}
+                  {%- assign is_current = true -%}
+                {%- endif -%}
+                <li class="localization__option-item">
+                  <button
+                    type="submit"
+                    name="language_code"
+                    value="{{ language.iso_code }}"
+                    class="localization__option{% if is_current %} localization__option--current{% endif %}"
+                    data-localization-option
+                    {% if is_current %}aria-current="true"{% endif %}
+                  >
+                    <span class="localization__option-label" lang="{{ language.iso_code }}">
+                      {{ language.endonym_name | capitalize }}
+                    </span>
+                    {%- if is_current -%}
+                      <span class="localization__check" aria-hidden="true">
+                        {%- render 'icon', name: 'check' -%}
+                      </span>
+                    {%- endif -%}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </details>
+        </ironwood-localization>
       {%- endform -%}
     {%- endif -%}
   </div>

@@ -107,9 +107,7 @@
 .footer__nav-link:focus-visible,
 .footer__copyright a:focus-visible,
 .footer__newsletter-input:focus-visible,
-.footer__newsletter-submit:focus-visible,
-.footer__localization-select:focus-visible,
-.footer__localization-submit:focus-visible {
+.footer__newsletter-submit:focus-visible {
   outline: 2px solid var(--color-accent-on-dark);
   outline-offset: 2px;
   border-radius: var(--radius-xs, 2px);
@@ -175,59 +173,9 @@
   list-style: none;
 }
 
-/* Localization */
-.footer__localization {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6, 1.5rem);
-}
-
-.footer__localization-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2, 0.5rem);
-}
-
-.footer__localization-label {
-  color: var(--color-structure-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.footer__localization-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2, 0.5rem);
-}
-
-.footer__localization-select {
-  inline-size: auto;
-  min-inline-size: 12rem;
-  min-block-size: 2.75rem;
-  padding-inline: var(--space-3, 0.75rem);
-  padding-block: var(--space-2, 0.5rem);
-  color: var(--color-structure-text);
-  background-color: var(--color-structure);
-  border: var(--input-border-width, 1px) solid var(--color-structure-line);
-  border-radius: var(--input-radius, 2px);
-}
-
-.footer__localization-select option {
-  color: var(--color-structure-text);
-  background-color: var(--color-structure);
-}
-
-.footer__localization-submit {
-  min-block-size: 2.75rem;
-  color: var(--color-structure-text);
-  border-color: var(--color-structure-line);
-}
-
-.footer__localization-submit:hover {
-  background-color: var(--color-copper);
-  border-color: var(--color-copper);
-  color: var(--color-ink);
+/* Localization (shared <ironwood-localization> styles live in component--localization-form.css) */
+.footer__meta .localization {
+  gap: var(--space-3, 0.75rem) var(--space-4, 1rem);
 }
 
 /* Bottom bar */
