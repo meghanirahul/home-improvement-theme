@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 3 - IN_PROGRESS (phase3 tagged; 3J owner-verified except selector panel positioning; 3K = CODE_WRITTEN)
+**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K owner checks OPEN; 4A = CODE_WRITTEN)
 **Last Updated:** 2026-12-27
-**Last Commit:** Batch 3K (base `967ab40`; `b47c037`..`2dc8643` + 3K.6 docs)
+**Last Commit:** Batch 4A (base `e9592bb`; `3e8f8e2`, `19c6d44`, `8d1ecf9` + 4A.4 docs)
 
 > Batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md`.
 
@@ -18,7 +18,8 @@
 | 1 | Core Architecture & Global Config | DONE | Tagged `phase1`; 0 offenses |
 | 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Harness 1920 owner-verified: 22 pass, 1 skip |
 | 3 | Global Shell & Navigation | IN_PROGRESS | `phase3` tagged; 3K = CODE_WRITTEN (owner checks OPEN) |
-| 4-12 | Commerce through Submission | NOT_STARTED | Phase 4 planned in `docs/BATCH-4-PLAN.md` |
+| 4 | Commerce Foundations (4A) | IN_PROGRESS | 4A = CODE_WRITTEN (no visual level claimed) |
+| 5-12 | Collections through Submission | NOT_STARTED | Phase 4 planned in `docs/BATCH-4-PLAN.md` |
 
 ## STATUS (Batch 3J, base `5345865`; 202/202 node, theme-check 70/1 warn)
 - `3J.1` (`0f65f1e`): `text-direction.liquid` + `<html dir>`, `rtl-direction` 1/1 (owner-verified manual).
@@ -41,8 +42,18 @@
   3. Footer panel opens upward unclipped.
   4. Keyboard navigation and Back (bfcache `pageshow`) still work.
 
+## STATUS (Batch 4A, base `e9592bb`; 252/252 node, theme-check 70/4 warn)
+- `4A.0` (read-only): ADR-011 reviewed; Skeleton blob diff completed (`templates/password.liquid:3` has `{% block %}`); commerce tag grep completed.
+- `4A.1` (`3e8f8e2`): `assets/core--commerce-logic.js` + `tests/node/commerce-logic.test.mjs` (30/30 node); no importmap edit needed.
+- `4A.2` (`19c6d44`): `snippets/price.liquid` (`is_card` From-price, guarded compare-at, unit price, sr labels) + `locales/en.default.json`.
+- `4A.3` (`8d1ecf9`): `snippets/product-card.liquid` + `assets/component--product-card.css` + `locales/en.default.json` (CODE_WRITTEN; no browser).
+- `4A.4` (docs): `BATCH-4-PLAN.md`, `ARCHITECTURE-DECISIONS.md` (ADR-019), `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.
+
 ## Open TODOs
-- `phase3` tagged (3K owner checks OPEN before starting Batch `4A.1`).
+- `phase3` tagged (3K owner checks OPEN).
+- `shopify-account`, Follow on Shop, featured product section (`BATCH-4-PLAN.md`).
+- Free-delivery bar (`cart_show_free_shipping`): OWNER DECISION PENDING.
+- `templates/password.liquid:3`: Skeleton v2 `{% block %}` tag present.
 - `css-layout` debt: `section--footer.css:48` (1).
 - `dev--harness.js:38-39`: relative imports (fix at next harness edit).
 - Locale files for storefront strings in `ar`/`hi` (Phase 9).
@@ -50,4 +61,4 @@
 - `cart_type`: inert (`config/settings_schema.json:531-539`); wire in Phase 4 (`4B`).
 - `H6-360`: HARNESS-BUG (`dev--harness.js:383,422` vs `component--drawer.css:56,84-85`).
 - `KNOWN_DEBT`: `encoding`=0, `module-graph`=2, `schema-lint`=12, `css-logical`=9, `css-layout`=1.
-- **NEXT:** Owner runs 3K OWNER CHECK rows, then start Batch `4A.1`.
+- **NEXT:** Owner verifies 3K checks and 4A visual review; proceed to Batch `4B` when ready.

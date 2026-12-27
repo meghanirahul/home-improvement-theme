@@ -89,6 +89,15 @@
 |3K-ov-ftr|Footer panel opens upward unclipped|OPEN|
 |3K-ov-kbd|Keyboard navigation and Back (bfcache pageshow re-enable) still work|OPEN|
 
+## Batch 4A (base `e9592bb`; 252/252 node, theme-check 70/4 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|4A.0|Skeleton + tag audit|read-only (ADR-011, blob diff vs v2/v1.0.0, commerce grep)|e9592bb|CODE_WRITTEN|
+|4A.1|Commerce pure logic|assets/core--commerce-logic.js, tests/node/commerce-logic.test.mjs|3e8f8e2|CODE_WRITTEN (30/30 node)|
+|4A.2|Price snippet|snippets/price.liquid, locales/en.default.json|19c6d44|CODE_WRITTEN|
+|4A.3|Product card + badges|snippets/product-card.liquid, assets/component--product-card.css, locales/en.default.json|8d1ecf9|CODE_WRITTEN|
+|4A.4|Plan, ADR-019, status|docs/BATCH-4-PLAN.md, docs/ARCHITECTURE-DECISIONS.md, docs/IMPLEMENTATION-STATUS.md, docs/qa-evidence/VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
+
 ## Automated Guardrails (Batch 3K, 222/222 node, theme-check 70 files / 1 warn)
 - `encoding`: 109 files, KNOWN_DEBT=0, 0 findings.
 - `module-graph`: 19 prod (22 total), 6 importmap, 26 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).

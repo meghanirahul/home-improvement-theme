@@ -33,28 +33,28 @@ SHP-031 | ATC/checkout/plans/pickup/unit/media | `price.liquid:23-27`
 
 ## c) Batches (1 commit/item; pure logic FIRST)
 **4A Foundations**
-1. `4A.1` `core--commerce-logic.js`+`tests/node/commerce-logic.test.mjs`: `resolveVariant(vs,opts)`, `getOptionAvailability(vs,sel,i)`, `extractSectionHtml(secs,id)`, `clampCartQty(q,max)`, `buildCartError(r)`. Cases: OOS, 3-opt partial, null qty, DENY.
-2. `4A.2` `price.liquid`,`product-card.liquid`,locales: alt fallback, sr labels, `show_vendor`.
-3. `4A.3` `component--product-card.css`,`product-card.liquid`: hairline sale/OOS badges.
+1. `4A.1` `core--commerce-logic.js`+`tests/node/commerce-logic.test.mjs`: `buildSectionUrl(productUrl,sectionId,optionValueIds)`, `isSameProductUrl(current,next)`, `buildVariantUrl(currentUrl,variantId)`, `extractSectionHtml(sections,id)`, `clampCartQty(qty,{min,max,step})`, `buildCartError(status,body)`. Dropped `resolveVariant`/`getOptionAvailability` (option values + Section Rendering replaces client-side variant resolution).
+2. `4A.2` `price.liquid`, `locales/en.default.json`: `is_card` + `price_varies` "From {price_min}" (no compare-at), guarded compare-at (`compare_at_price > price`), unit price line, visually hidden labels (`Regular price`, `Sale price`, `Unit price`).
+3. `4A.3` `component--product-card.css`, `product-card.liquid`, `locales/en.default.json`: square `--color-mineral-1` contain plate via `responsive-image` (alt fallback to title), single badge (Sold out wins over Sale), `show_vendor` (default false), full-wrapping title with single stretched link, shelf-tag heading price, logical CSS only.
 Checks: alt=title; sale sr; OOS badge; 12-var vs 1-var; RTL.
 
 **4B Cart & Drawer**
 1. `4B.1` `core--cart.js`+`tests/node/core-cart.test.mjs`: `reconcileCartSnapshot(s,srv)`+serial add/change/update+Section Rendering; uncertain POST->`/cart.js`.
-2. `4B.2` `cart-drawer.liquid`,`section--cart-drawer.css`,`component--cart-drawer.js`,`theme.liquid`,locales. Settings: `cart_show_note` (Show note), `cart_show_free_shipping` (Free-delivery bar), `cart_free_shipping_threshold` (Threshold,0=off).
-3. `4B.3` `main-cart.liquid`,`section--main-cart.css`: remove/disc/note/plans/`quantity-selector`/no-JS.
+2. `4B.2` `cart-drawer.liquid`,`section--cart-drawer.css`,`component--cart-drawer.js`,`theme.liquid`,locales. Settings: `cart_show_note` (Show note), `cart_show_free_shipping` (`OWNER DECISION PENDING`), `cart_free_shipping_threshold` (`OWNER DECISION PENDING`, 0=off). Include: accelerated checkout on cart (on by default), `taxes_included` note, applied-discount display only (NO code input), selling plan names, unit price.
+3. `4B.3` `main-cart.liquid`,`section--main-cart.css`: remove/applied-discount display only (NO code input)/note/selling plan names/unit price/`taxes_included` note/accelerated checkout (on by default)/`quantity-selector`/no-JS.
 Checks: JS drawer; no-JS cart; DENY 422; count sync; `cart_type=page`.
 
 **4C PDP & Media**
-1. `4C.1` `variant-picker.liquid`,`component--variant-picker.js`: `picker_style`, `?variant=` `replaceState`, price/SKU/weight/ATC.
-2. `4C.2` `product-gallery.liquid`,`component--product-gallery.js`,`section--main-product.css`: 3-img thumbs, variant jump, RTL keys, swipe, zoom.
-3. `4C.3` `main-product.liquid`,locales: blocks `variant_picker`,`sku_weight`,`pickup_availability`,`sticky_atc`,`accordion` (metafields); wire `show_dynamic_checkout`+variant avail.
-Checks: 3-opt matrix; colour->img; `?variant=`; OOS disabled; sale compare-at.
+1. `4C.1` `variant-picker.liquid`,`component--variant-picker.js`: `options_with_values` + `product_option_value` + `section_id`/`option_values` fetch (no variant loop or variant JSON; null variant = unavailable state; no no-JS picker); `picker_style` incl. swatches (`swatch.color`/`swatch.image`); `?variant=` via `replaceState`; price/SKU/weight/ATC sync.
+2. `4C.2` `product-gallery.liquid`,`component--product-gallery.js`,`section--main-product.css`: 3-img thumbs, video/external video/3D media support, variant jump, RTL keys, swipe, zoom.
+3. `4C.3` `main-product.liquid`,locales: blocks `variant_picker`,`sku_weight`,`pickup_availability`,`sticky_atc`,`accordion` (metafields); `payment_terms`; gift card recipient form; `structured_data`; `taxes_included`; wire `show_dynamic_checkout`+variant avail.
+Checks: 3-opt matrix; colour->img; `?variant=`; null variant unavailable; OOS disabled; sale compare-at; swatches; video/3D; recipient form; `payment_terms`.
 
 **4D Info & Recs**
 1. `4D.1` `pickup-availability.liquid`,`component--pickup-availability.js`.
-2. `4D.2` `product-recommendations.liquid` (hide empty).
+2. `4D.2` `product-recommendations.liquid` (hide empty; add complementary products).
 3. `4D.3` `component--quick-add.js` (1-var direct add).
-Checks: pickup; empty recs; quick add; 360/1440; theme-check 0.
+Checks: pickup; empty recs; complementary products; quick add; 360/1440; theme-check 0.
 
 ## d) CATALOGUE FACTS (Dec 2026, 27 items, HD-001..HD-027)
 - **12-var (Color x Size x Weight):** `round-tie-on-dining-seat-pad`, `quilted-reversible-bed-runner` (OOS), `channel-stitch-floor-cushion` (OOS), `textured-cube-pouf-ottoman`, `velvet-cylindrical-bolster-cushion` (all sale), `linen-look-dining-tablecloth`, `tufted-border-cotton-bath-mat` (all sale), `herringbone-fabric-doorstop` (DRAFT), `padded-geometric-textile-wall-panel` (UNLISTED).
@@ -78,3 +78,10 @@ Shopify=truth (cart/price/avail); never blind-retry `POST /cart/add.js`, reconci
 6. Recommendations never link a draft product; unlisted products are reachable by direct URL only.
 7. Image alt falls back to the product title everywhere.
 8. Owner accepted the five recommended defaults: drawer, quick add on single variants, buttons, sticky add-to-cart off, `?variant=` via `replaceState`.
+9. Free-delivery bar (`cart_show_free_shipping` / `cart_free_shipping_threshold`): `OWNER DECISION PENDING`.
+
+## h) Open TODOs (tracked from 4A)
+- `shopify-account` / customer account button integration.
+- Follow on Shop integration.
+- Featured product section (`@app` block required per ADR-011).
+- `templates/password.liquid:3` retains Skeleton v2 `{% block 'container', alignment: 'center' %}` (audit/replace outside 4A).

@@ -386,3 +386,11 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 **Loading:** `snippets/css-variables.liquid` loads the real configured heading weight via `font_modify: 'weight'` plus body regular and bold with `font_display: 'swap'`; heading stack includes `'Arial Narrow'` fallback.
 **Rules:** Fluid `clamp()` heading tokens, `line-height` 1.05 (h1-h2) / 1.15 (h3-h6), `letter-spacing: 0.01em`, `text-wrap: balance`; `tabular-nums` on price/quantity/totals; uppercase labels use body family, 12px, weight 600, `--label-letter-spacing: 0.08em`.
 **Status:** ACCEPTED (live verified on Foundry 1440/360; `layout/theme.liquid:21` preloads unused `n4`, guarded).
+
+## ADR-019 -- Variant Selection via Option Values and Section Rendering (2026-12-27)
+**Decision:** Product variant selection uses Liquid `product.options_with_values` and `product_option_value` paired with Section Rendering requests carrying `section_id` and `option_values`.
+**Rules:**
+- Do not emit full variant JSON payloads or loop `product.variants` in Liquid or JS for availability resolution (removes `resolveVariant` and `getOptionAvailability`).
+- When the fetched option combination resolves to a null variant, render an unavailable state rather than falling back to another variant.
+- Do not ship a separate no-JS variant picker fallback in Phase 4C; update the canonical URL with `?variant=` via `replaceState` (dropping `section_id` and `option_values`).
+**Status:** ACCEPTED
