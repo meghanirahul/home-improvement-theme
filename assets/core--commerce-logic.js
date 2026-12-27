@@ -233,3 +233,100 @@ export function buildCartError(status, body) {
 
   return { type, message };
 }
+
+/**
+ * Batch 4B1.1 additions:
+ *   lineQuantity, reconcileCartSnapshot, coalesceQtyOps.
+ */
+
+/**
+ * Sum the quantity of all cart lines matching the given key and/or variantId.
+ * Returns 0 if no lines match or if inputs are missing/invalid.
+ *
+ * @param {{ items?: Array<Record<string, unknown>> } | null | undefined} cart
+ * @param {{ key?: string | null, variantId?: string | number | null } | null | undefined} matcher
+ * @returns {number}
+ */
+export function lineQuantity(cart, matcher) {
+  if (!cart || typeof cart !== 'object' || !Array.isArray(cart.items)) return 0;
+  if (!matcher || typeof matcher !== 'object') return 0;
+
+  const hasKey = typeof matcher.key === 'string' && matcher.key.length > 0;
+  const rawVariant = matcher.variantId;
+  const hasVariant =
+    rawVariant !== null &&
+    rawVariant !== undefined &&
+    typeof rawVariant !== 'boolean' &&
+    typeof rawVariant !== 'object' &&
+    String(rawVariant).trim() !== '';
+
+  if (!hasKey && !hasVariant) return 0;
+
+  const targetVariant = hasVariant ? String(rawVariant).trim() : null;
+  let total = 0;
+
+  for (const item of cart.items) {
+    if (!item || typeof item !== 'object') continue;
+    if (hasKey && item.key !== matcher.key) continue;
+    if (hasVariant) {
+      const itemVariant = item.variant_id ?? item.id;
+      if (itemVariant === null || itemVariant === undefined) continue;
+      if (String(itemVariant).trim() !== targetVariant) continue;
+    }
+    const qty = toFiniteNumber(item.quantity);
+    if (qty !== null && qty > 0) {
+      total += qty;
+    }
+  }
+
+  return total;
+}
+
+/**
+ * Compare an actual server cart quantity against a before/expected snapshot.
+ * - actual === expected -> 'applied'
+ * - actual === before   -> 'not_applied'
+ * - otherwise           -> 'adjusted'
+ *
+ * @param {{ before?: unknown, expected?: unknown } | null | undefined} snapshot
+ * @param {unknown} actual
+ * @returns {'applied' | 'not_applied' | 'adjusted'}
+ */
+export function reconcileCartSnapshot(snapshot, actual) {
+  const before = snapshot && typeof snapshot === 'object' ? toFiniteNumber(snapshot.before) : null;
+  const expected = snapshot && typeof snapshot === 'object' ? toFiniteNumber(snapshot.expected) : null;
+  const actualNum = toFiniteNumber(actual);
+
+  if (actualNum !== null && expected !== null && actualNum === expected) {
+    return 'applied';
+  }
+  if (actualNum !== null && before !== null && actualNum === before) {
+    return 'not_applied';
+  }
+  return 'adjusted';
+}
+
+/**
+ * Coalesce a pending quantity operation into a queue so at most one op exists
+ * per line key. The latest op wins and preserves the original queue position.
+ * Always returns a new array without mutating inputs.
+ *
+ * @param {Array<Record<string, unknown>> | null | undefined} queue
+ * @param {Record<string, unknown> | null | undefined} op
+ * @returns {Array<Record<string, unknown>>}
+ */
+export function coalesceQtyOps(queue, op) {
+  const list = Array.isArray(queue) ? queue.map((entry) => (entry && typeof entry === 'object' ? { ...entry } : entry)) : [];
+  if (!op || typeof op !== 'object' || typeof op.key !== 'string' || !op.key.trim()) {
+    return list;
+  }
+
+  const idx = list.findIndex((entry) => entry && typeof entry === 'object' && entry.key === op.key);
+  if (idx !== -1) {
+    list[idx] = { ...list[idx], ...op };
+    return list;
+  }
+
+  list.push({ ...op });
+  return list;
+}
