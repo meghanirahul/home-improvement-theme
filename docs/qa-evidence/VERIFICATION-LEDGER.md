@@ -58,31 +58,49 @@
 ## Batch 3J (base `5345865`; 202/202 node, theme-check 70/1 warn)
 |Row|Proves|Files|At|Status|
 |-|-|-|-|-|
-|3J.1|HTML dir|layout/theme.liquid, snippets/text-direction.liquid|0f65f1e|CODE_WRITTEN / UNVERIFIED|
-|3J.1-t|RTL list test|tests/node/rtl-direction.test.mjs|0f65f1e|FUNCTIONALLY_VERIFIED (1/1 node)|
-|3J.2|Reserved IDs|12 sections (shopify-section- -> section.id-root)|f74c5f7|CODE_WRITTEN / UNVERIFIED|
-|3J.2-t|Reserved test|tests/node/liquid-ids.test.mjs|f74c5f7|FUNCTIONALLY_VERIFIED (2/2 node)|
-|3J.3|nextOptionIdx|assets/core--ui-logic.js|79a3220|CODE_WRITTEN / UNVERIFIED|
-|3J.3-t|Option tests|tests/node/ui-logic-3j.test.mjs|79a3220|FUNCTIONALLY_VERIFIED (10/10 node)|
-|3J.4a|Loc markup/CSS|localization-form.liquid, component--localization-form.css, footer/util CSS|1ad49fa|CODE_WRITTEN / UNVERIFIED|
-|3J.4b|Loc JS/docs|component--localization-form.js, WEB-COMPONENTS.md, component-contract.md|08f5bde|CODE_WRITTEN / UNVERIFIED|
-|3J.4c|Loc tests|tests/node/localization-markup.test.mjs, liquid-ids.test.mjs|1776826|FUNCTIONALLY_VERIFIED (4/4 node)|
-|3J.5|Announce sel|announcement-bar, section--announcement-bar.css, utility-bar, footer, schema|ad51e92|CODE_WRITTEN / UNVERIFIED|
-|3J.6|Roadmap P5|docs/specs/10-phased-roadmap.md:94 (ECM-012..014)|3b70e36|CODE_WRITTEN|
-|3J.7a|Child markup|snippets/mega-child.liquid, snippets/mega-menu.liquid|6227b29|CODE_WRITTEN / UNVERIFIED|
-|3J.7b|Child CSS|assets/component--mega-menu.css|51af4c6|CODE_WRITTEN / UNVERIFIED|
+|3J.1|HTML dir|layout/theme.liquid, snippets/text-direction.liquid|0f65f1e|owner-verified (manual)|
+|3J.1-t|RTL list test|tests/node/rtl-direction.test.mjs|0f65f1e|owner-verified (manual); 1/1 node|
+|3J.2|Reserved IDs|12 sections (shopify-section- -> section.id-root)|f74c5f7|owner-verified (manual)|
+|3J.2-t|Reserved test|tests/node/liquid-ids.test.mjs|f74c5f7|owner-verified (manual); 2/2 node|
+|3J.3|nextOptionIdx|assets/core--ui-logic.js|79a3220|owner-verified (manual)|
+|3J.3-t|Option tests|tests/node/ui-logic-3j.test.mjs|79a3220|owner-verified (manual); 10/10 node|
+|3J.4a|Loc markup/CSS|localization-form.liquid, component--localization-form.css, footer/util CSS|1ad49fa|OPEN (selector panel positioning pending 3K check)|
+|3J.4b|Loc JS/docs|component--localization-form.js, WEB-COMPONENTS.md, component-contract.md|08f5bde|OPEN (selector panel positioning pending 3K check)|
+|3J.4c|Loc tests|tests/node/localization-markup.test.mjs, liquid-ids.test.mjs|1776826|owner-verified (manual); 4/4 node|
+|3J.5|Announce sel|announcement-bar, section--announcement-bar.css, utility-bar, footer, schema|ad51e92|OPEN (selector panel positioning pending 3K check)|
+|3J.6|Roadmap P5|docs/specs/10-phased-roadmap.md:94 (ECM-012..014)|3b70e36|owner-verified (manual)|
+|3J.7a|Child markup|snippets/mega-child.liquid, snippets/mega-menu.liquid|6227b29|owner-verified (manual)|
+|3J.7b|Child CSS|assets/component--mega-menu.css|51af4c6|owner-verified (manual)|
 
-## Automated Guardrails (Batch 3J, 202/202 node, theme-check 70 files / 1 warn)
+## Batch 3K (base `967ab40`; 222/222 node, theme-check 70/1 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|3K.1|Stacking audit|read-only (header 200 vs panel 100; no overflow clip)|967ab40|CODE_WRITTEN (read-only complete)|
+|3K.2|UnusedDocParam|snippets/localization-form.liquid:9,48 (`class` already used; no caller passes it)|967ab40|CODE_WRITTEN (no change)|
+|3K.3|Pure logic|assets/core--ui-logic.js, tests/node/ui-logic-3k.test.mjs|b47c037|CODE_WRITTEN (16/16 node)|
+|3K.4|Clamp/flip/Back|component--localization-form.{js,css}, WEB-COMPONENTS.md, component-contract.md|229c521|CODE_WRITTEN / UNVERIFIED|
+|3K.5|Stacking CSS|section--{announcement-bar,utility-bar,footer}.css, tests/node/css-stacking.test.mjs|2dc8643|CODE_WRITTEN (4/4 node) / UNVERIFIED|
+
+## OWNER CHECK (Batch 3K)
+|Row|Check|Status|
+|-|-|-|
+|3K-ov-vis|Panels fully visible at 320/360/414/768/1024, LTR+RTL, 1 and 2 selectors|OPEN|
+|3K-ov-ann|Announcement panel opens above sticky header|OPEN|
+|3K-ov-ftr|Footer panel opens upward unclipped|OPEN|
+|3K-ov-kbd|Keyboard navigation and Back (bfcache pageshow re-enable) still work|OPEN|
+
+## Automated Guardrails (Batch 3K, 222/222 node, theme-check 70 files / 1 warn)
 - `encoding`: 109 files, KNOWN_DEBT=0, 0 findings.
 - `module-graph`: 19 prod (22 total), 6 importmap, 26 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
 - `schema-lint`: 23 sections, 12 total, KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
 - `css-logical`: 18 CSS files, 9 total, shell=0, KNOWN_DEBT=9 (`base`:1, `drawer`:8).
 - `css-layout`: 18 CSS files, 1 total, mega-menu=0, KNOWN_DEBT=1 (`section--footer.css`:1).
-- `liquid-ids`: 2/2 pass (derived=6, forms=2, labelledBy=2, ids=4, Utility).
+- `ui-logic-3k`: 16/16 pass. `css-stacking`: 4/4 pass.
+- `liquid-ids`: 2/2 pass. `contract-attrs`: 3/3 pass. `localization-markup`: 2/2 pass.
 - `theme check`: 70 files, 0 errors, 1 warning (`UnusedDocParam`: `class` in `localization-form.liquid:9`).
 
 ## Deferred TODOs
-- Tag `phase3` after owner verification (local `phase-3` at HEAD~3 is wrong; delete it).
+- `phase3` tagged (3J owner-verified except selector panel positioning; 3K owner checks OPEN).
 - `section--footer.css:48`: `css-layout` debt (`auto-fit` minmax).
 - `dev--harness.js:38-39`: relative imports -> `@ironwood/*` at next harness edit.
 - Locale files for storefront strings in `ar`/`hi` (Phase 9).
