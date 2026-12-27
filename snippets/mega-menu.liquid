@@ -58,18 +58,19 @@
             <div class="mega-menu__card-group">
               {%- render 'mega-card', link: child_link, ratio: resolved_ratio -%}
               {%- if child_link.links.size > 0 -%}
-                <ul class="mega-menu__list mega-menu__card-links">
-                  {%- for grandchild_link in child_link.links limit: 5 -%}
-                    <li>
-                      <a
-                        href="{{ grandchild_link.url }}"
-                        class="mega-menu__link{% if grandchild_link.active %} mega-menu__link--active{% endif %}"
-                        {% if grandchild_link.active %}aria-current="page"{% endif %}
-                      >
-                        {{ grandchild_link.title | escape }}
-                      </a>
+                <ul class="mega-menu__children" role="list">
+                  {%- for grandchild_link in child_link.links limit: 3 -%}
+                    <li class="mega-menu__child-item">
+                      {%- render 'mega-child', link: grandchild_link -%}
                     </li>
                   {%- endfor -%}
+                  {%- if child_link.links.size > 3 -%}
+                    <li class="mega-menu__child-item mega-menu__child-item--more">
+                      <a href="{{ child_link.url }}" class="mega-menu__child-view-all">
+                        {{ 'sections.header.mega_menu.view_all' | t }}
+                      </a>
+                    </li>
+                  {%- endif -%}
                 </ul>
               {%- endif -%}
             </div>

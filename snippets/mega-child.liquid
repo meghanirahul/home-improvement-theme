@@ -1,0 +1,41 @@
+{% doc %}
+  Renders a single level-3 child row under a mega-menu card in the cards layout.
+  One anchor wraps a 56x56 thumbnail (or SVG placeholder) and the link title.
+
+  @param {object} link - Shopify link object (level-3 menu item).
+{% enddoc %}
+
+{%- liquid
+  assign child_image = nil
+  if link.type == 'collection_link' or link.type == 'product_link'
+    if link.object != nil and link.object.featured_image != blank
+      assign child_image = link.object.featured_image
+    endif
+  endif
+-%}
+
+<a
+  href="{{ link.url }}"
+  class="mega-menu__child{% if link.active %} mega-menu__child--active{% endif %}"
+  {% if link.active %}aria-current="page"{% endif %}
+>
+  <span class="mega-menu__child-media">
+    {%- if child_image != blank -%}
+      {%- render 'responsive-image',
+        image: child_image,
+        ratio: '1/1',
+        sizes: '56px',
+        widths: '112,168',
+        fit: 'cover',
+        class: 'mega-menu__child-image',
+        loading: 'lazy',
+        alt: ''
+      -%}
+    {%- else -%}
+      <span class="mega-menu__child-placeholder" aria-hidden="true">
+        {{- 'image' | placeholder_svg_tag: 'mega-menu__child-placeholder-svg' -}}
+      </span>
+    {%- endif -%}
+  </span>
+  <span class="mega-menu__child-title">{{ link.title | escape }}</span>
+</a>
