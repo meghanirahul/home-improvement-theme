@@ -1,0 +1,235 @@
+/**
+ * core--commerce-logic.js -- Pure commerce state and URL logic with no DOM or fetch.
+ *
+ * Safe to import in Node.js (no top-level document/window/fetch access).
+ * All exported functions are pure and never throw on invalid inputs.
+ *
+ * Batch 4A.1 additions:
+ *   buildSectionUrl, isSameProductUrl, buildVariantUrl,
+ *   extractSectionHtml, clampCartQty, buildCartError.
+ *
+ * @module core--commerce-logic
+ */
+
+const _BASE_ORIGIN = 'http://local.invalid';
+const _HTML_TAG_RE = /<[^>]+>|<!--|-->/;
+
+/**
+ * Coerce a value to a finite number, rejecting booleans, null, undefined,
+ * and empty/whitespace-only strings.
+ *
+ * @param {unknown} value
+ * @returns {number | null}
+ */
+function toFiniteNumber(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    typeof value === 'boolean' ||
+    typeof value === 'symbol' ||
+    typeof value === 'object'
+  ) {
+    return null;
+  }
+  if (typeof value === 'string' && value.trim() === '') return null;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : null;
+}
+
+/**
+ * Safely parse a URL string relative to a sentinel origin.
+ *
+ * @param {string} raw
+ * @returns {URL | null}
+ */
+function parseUrl(raw) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    return new URL(trimmed, _BASE_ORIGIN);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Build a relative Section Rendering URL for a product option selection.
+ * Preserves existing query parameters, sets `section_id`, and sets
+ * `option_values=a,b` (unencoded commas, in the given order) when IDs exist.
+ *
+ * @param {string} productUrl - Root-relative product URL (e.g. "/products/lamp").
+ * @param {string} sectionId - Shopify section ID.
+ * @param {Array<string | number>} [optionValueIds] - Selected option value IDs in order.
+ * @returns {string | null} Relative URL, or null if productUrl/sectionId is invalid.
+ */
+export function buildSectionUrl(productUrl, sectionId, optionValueIds) {
+  if (typeof productUrl !== 'string' || typeof sectionId !== 'string') return null;
+  const trimmedUrl = productUrl.trim();
+  const trimmedSection = sectionId.trim();
+  if (!trimmedUrl || !trimmedSection) return null;
+  if (!trimmedUrl.startsWith('/') || trimmedUrl.startsWith('//')) return null;
+
+  const parsed = parseUrl(trimmedUrl);
+  if (!parsed || parsed.origin !== _BASE_ORIGIN) return null;
+
+  const parts = [];
+  for (const [key, val] of parsed.searchParams.entries()) {
+    if (key === 'section_id' || key === 'option_values') continue;
+    parts.push(`${encodeURIComponent(key)}=${encodeURIComponent(val)}`);
+  }
+
+  parts.push(`section_id=${encodeURIComponent(trimmedSection)}`);
+
+  if (Array.isArray(optionValueIds)) {
+    const cleanIds = [];
+    for (const id of optionValueIds) {
+      if (id === null || id === undefined || typeof id === 'object' || typeof id === 'boolean') continue;
+      const s = String(id).trim();
+      if (s) cleanIds.push(encodeURIComponent(s));
+    }
+    if (cleanIds.length > 0) {
+      parts.push(`option_values=${cleanIds.join(',')}`);
+    }
+  }
+
+  return `${parsed.pathname}?${parts.join('&')}${parsed.hash}`;
+}
+
+/**
+ * Check whether two URLs refer to the same product by comparing pathnames only.
+ * Empty/missing `next` returns true (stay on current product).
+ *
+ * @param {string} current
+ * @param {string | null | undefined} next
+ * @returns {boolean}
+ */
+export function isSameProductUrl(current, next) {
+  if (next === null || next === undefined) return true;
+  if (typeof next !== 'string') return false;
+  if (next.trim() === '') return true;
+  if (typeof current !== 'string' || current.trim() === '') return false;
+
+  const currentUrl = parseUrl(current);
+  const nextUrl = parseUrl(next);
+  if (!currentUrl || !nextUrl) return false;
+
+  return currentUrl.pathname === nextUrl.pathname;
+}
+
+/**
+ * Build a relative URL for a selected variant: keeps path, remaining query
+ * parameters, and hash; drops `option_values` and `section_id`; sets
+ * `variant=id` when provided, or drops `variant` when empty/missing.
+ *
+ * @param {string} currentUrl
+ * @param {string | number | null | undefined} variantId
+ * @returns {string | null}
+ */
+export function buildVariantUrl(currentUrl, variantId) {
+  const parsed = parseUrl(currentUrl);
+  if (!parsed) return null;
+
+  const params = parsed.searchParams;
+  params.delete('option_values');
+  params.delete('section_id');
+
+  const hasVariant =
+    variantId !== null &&
+    variantId !== undefined &&
+    typeof variantId !== 'boolean' &&
+    typeof variantId !== 'object' &&
+    String(variantId).trim() !== '';
+
+  if (hasVariant) {
+    params.set('variant', String(variantId).trim());
+  } else {
+    params.delete('variant');
+  }
+
+  const query = params.toString();
+  return `${parsed.pathname}${query ? `?${query}` : ''}${parsed.hash}`;
+}
+
+/**
+ * Extract rendered HTML string for a given section ID from a Section Rendering map.
+ *
+ * @param {Record<string, unknown> | null | undefined} sections
+ * @param {string} id
+ * @returns {string | null}
+ */
+export function extractSectionHtml(sections, id) {
+  if (!sections || typeof sections !== 'object' || Array.isArray(sections)) return null;
+  if (typeof id !== 'string' || !id) return null;
+  if (!Object.prototype.hasOwnProperty.call(sections, id)) return null;
+  const html = sections[id];
+  return typeof html === 'string' ? html : null;
+}
+
+/**
+ * Clamp a cart quantity to an integer on the step grid starting at `min`,
+ * rounded down, and bounded by `max`.
+ * - Non-numeric `qty` returns `min` (or 0 if `max < min`).
+ * - `max < min` returns 0.
+ *
+ * @param {unknown} qty
+ * @param {{ min?: number, max?: number | null, step?: number }} [rules]
+ * @returns {number}
+ */
+export function clampCartQty(qty, rules) {
+  const opts = rules && typeof rules === 'object' ? rules : {};
+  const rawMin = toFiniteNumber(opts.min);
+  const rawStep = toFiniteNumber(opts.step);
+  const rawMax = toFiniteNumber(opts.max);
+
+  const minVal = rawMin !== null ? Math.floor(rawMin) : 1;
+  const stepVal = rawStep !== null && rawStep >= 1 ? Math.floor(rawStep) : 1;
+  const maxVal = rawMax !== null ? Math.floor(rawMax) : null;
+
+  if (maxVal !== null && maxVal < minVal) return 0;
+
+  const rawQty = toFiniteNumber(qty);
+  if (rawQty === null) return minVal;
+  if (rawQty < minVal) return minVal;
+
+  let snapped = minVal + Math.floor((rawQty - minVal) / stepVal) * stepVal;
+  if (maxVal !== null && snapped > maxVal) {
+    snapped = minVal + Math.floor((maxVal - minVal) / stepVal) * stepVal;
+  }
+  return snapped;
+}
+
+/**
+ * Normalize a Shopify cart API error into a typed, safe shape.
+ * - status 422 -> type 'rejected'
+ * - status 0   -> type 'network'
+ * - other      -> type 'http'
+ * - message uses body.description || body.message || null
+ * - strings containing HTML tags/comments become null
+ *
+ * @param {unknown} status
+ * @param {unknown} body
+ * @returns {{ type: 'rejected' | 'http' | 'network', message: string | null }}
+ */
+export function buildCartError(status, body) {
+  const code = toFiniteNumber(status);
+  let type = 'http';
+  if (code === 422) {
+    type = 'rejected';
+  } else if (code === 0) {
+    type = 'network';
+  }
+
+  let message = null;
+  if (body && typeof body === 'object') {
+    const candidate = body.description || body.message || null;
+    if (typeof candidate === 'string') {
+      const trimmed = candidate.trim();
+      if (trimmed && !_HTML_TAG_RE.test(trimmed)) {
+        message = trimmed;
+      }
+    }
+  }
+
+  return { type, message };
+}
