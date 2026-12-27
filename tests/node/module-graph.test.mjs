@@ -14,25 +14,51 @@ const ROOT = path.resolve(__dirname, '../..');
 const ASSETS_DIR = path.join(ROOT, 'assets');
 const THEME_LIQUID_PATH = path.join(ROOT, 'layout/theme.liquid');
 
+// Known pre-existing module-identity offenders (file:line -> specifier).
+const KNOWN_DEBT = new Map([
+  ['dev--harness.js:38', './core--utils.js'],
+  ['dev--harness.js:39', './core--events.js'],
+]);
+
 function parseImportMap(liquidSrc) {
   const m = liquidSrc.match(/<script\s+type=["']importmap["']>([\s\S]*?)<\/script>/i);
   assert.ok(m, 'layout/theme.liquid must define a <script type="importmap">');
   const map = new Map();
-  for (const entry of m[1].matchAll(/"(@ironwood\/[^"]+)"\s*:\s*"\{\{\s*'([^']+)'\s*\|\s*asset_url\s*\}\}"/g)) {
-    map.set(entry[1], entry[2]);
+  const rawEntries = [...m[1].matchAll(/"([^"]+)"\s*:\s*"([^"]+)"/g)].filter(
+    (entry) => entry[1] !== 'imports',
+  );
+  assert.ok(rawEntries.length > 0, 'importmap must contain at least one entry');
+  const assetUrlRe = /^\{\{\s*'([^']+)'\s*\|\s*asset_url\s*\}\}$/;
+  const badValues = [];
+  for (const [, key, value] of rawEntries) {
+    const valMatch = value.match(assetUrlRe);
+    if (!valMatch) {
+      badValues.push(`importmap: "${key}" value does not use asset_url: "${value}"`);
+      continue;
+    }
+    map.set(key, valMatch[1]);
   }
+  assert.deepEqual(badValues, [], `Invalid importmap entries: ${badValues.join('; ')}`);
   assert.ok(map.size > 0, 'importmap must contain at least one @ironwood/* mapping');
   return map;
 }
 
-function stripComments(src) {
+function stripCommentsPreserveLines(src) {
   return src
-    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, ''))
     .replace(/(^|[^:])\/\/.*$/gm, '$1');
 }
 
+function lineAt(src, index) {
+  let line = 1;
+  for (let i = 0; i < index; i += 1) {
+    if (src.charCodeAt(i) === 10) line += 1;
+  }
+  return line;
+}
+
 function parseImports(src) {
-  const clean = stripComments(src);
+  const clean = stripCommentsPreserveLines(src);
   const imports = [];
 
   // Static imports: import ... from 'spec'; or import 'spec';
@@ -61,20 +87,20 @@ function parseImports(src) {
       }
     }
 
-    imports.push({ kind: 'static', spec, names, needsDefault });
+    imports.push({ kind: 'static', spec, names, needsDefault, line: lineAt(clean, m.index) });
   }
 
   // Dynamic imports: import('spec')
   const dynRe = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
   for (const m of clean.matchAll(dynRe)) {
-    imports.push({ kind: 'dynamic', spec: m[1], names: [], needsDefault: false });
+    imports.push({ kind: 'dynamic', spec: m[1], names: [], needsDefault: false, line: lineAt(clean, m.index) });
   }
 
-  return imports;
+  return imports.sort((a, b) => a.line - b.line);
 }
 
 function parseExports(src) {
-  const clean = stripComments(src);
+  const clean = stripCommentsPreserveLines(src);
   const names = new Set();
   let hasDefault = false;
 
@@ -100,21 +126,26 @@ function parseExports(src) {
 
 test('assets/*.js (excluding dev--*) module graph and importmap are valid', () => {
   const importMap = parseImportMap(fs.readFileSync(THEME_LIQUID_PATH, 'utf8'));
+  const mappedFiles = new Map();
   const findings = [];
 
   for (const [spec, fileName] of importMap.entries()) {
+    mappedFiles.set(fileName, spec);
     const target = path.join(ASSETS_DIR, fileName);
     if (!fs.existsSync(target)) {
       findings.push(`importmap: "${spec}" maps to missing asset "${fileName}"`);
     }
   }
 
-  const files = fs
+  const allFiles = fs
     .readdirSync(ASSETS_DIR)
-    .filter((f) => f.endsWith('.js') && !f.startsWith('dev--'))
+    .filter((f) => f.endsWith('.js'))
     .sort();
+  const prodFiles = allFiles.filter((f) => !f.startsWith('dev--'));
 
   const exportCache = new Map();
+  const edges = [];
+  const seenDebt = new Set();
   let checkedEdges = 0;
 
   function getExports(filePath) {
@@ -124,7 +155,39 @@ test('assets/*.js (excluding dev--*) module graph and importmap are valid', () =
     return exportCache.get(filePath);
   }
 
-  for (const file of files) {
+  // Module identity check across ALL assets/*.js (including dev--*)
+  for (const file of allFiles) {
+    const abs = path.join(ASSETS_DIR, file);
+    const imports = parseImports(fs.readFileSync(abs, 'utf8'));
+
+    for (const imp of imports) {
+      if (imp.spec.startsWith('./') || imp.spec.startsWith('../')) {
+        const noQuery = imp.spec.split('?')[0].split('#')[0];
+        const targetBase = path.basename(path.resolve(path.dirname(abs), noQuery));
+        if (mappedFiles.has(targetBase)) {
+          const debtKey = `${file}:${imp.line}`;
+          if (KNOWN_DEBT.get(debtKey) === imp.spec) {
+            seenDebt.add(debtKey);
+          } else {
+            findings.push(
+              `${debtKey}: relative import "${imp.spec}" duplicates mapped module "${mappedFiles.get(targetBase)}"`,
+            );
+          }
+        }
+      }
+      if (!file.startsWith('dev--')) {
+        edges.push(`${file} -> ${imp.spec}`);
+      }
+    }
+  }
+
+  for (const [debtKey, spec] of KNOWN_DEBT.entries()) {
+    if (!seenDebt.has(debtKey)) {
+      findings.push(`stale KNOWN_DEBT: ${debtKey} -> "${spec}" no longer occurs`);
+    }
+  }
+
+  for (const file of prodFiles) {
     const abs = path.join(ASSETS_DIR, file);
     const imports = parseImports(fs.readFileSync(abs, 'utf8'));
 
@@ -164,7 +227,10 @@ test('assets/*.js (excluding dev--*) module graph and importmap are valid', () =
     }
   }
 
-  console.log(`module-graph: ${files.length} files scanned, ${importMap.size} importmap entries, ${checkedEdges} edges checked, ${findings.length} finding(s)`);
+  console.log(
+    `module-graph: ${prodFiles.length} prod files (${allFiles.length} total incl. dev--*), ${importMap.size} importmap entries, ${checkedEdges} prod edges checked, ${seenDebt.size} KNOWN_DEBT, ${findings.length} finding(s)`,
+  );
+  for (const edge of edges) console.log(`  EDGE: ${edge}`);
   for (const f of findings) console.log(`  FINDING: ${f}`);
 
   assert.ok(checkedEdges > 0, 'Expected at least one import edge (vacuous-pass guard)');
