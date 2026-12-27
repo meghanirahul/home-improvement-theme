@@ -90,7 +90,7 @@
 
 - [RDM-018] [S3§P5] Implement: collection templates, collection banners, collection navigation, product card system, responsive product grid, native storefront filtering, sorting, active filter controls, filter drawer, pagination, collection promotional content, quick add, product card animation, empty states, search results and search filtering.
 - [RDM-019] [S3§P5] Gate: test with real collections, multiple products, variants, active filters and large catalogues.
-- **Requirements assigned:** PRD-013–016, ECM-010–011, ECM-015–017
+- **Requirements assigned:** PRD-013–016, ECM-010–011, ECM-012–014 (predictive search), ECM-015–017
 
 ---
 
