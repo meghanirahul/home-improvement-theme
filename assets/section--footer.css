@@ -5,6 +5,11 @@
  * No !important.
  */
 
+.section-footer:has(ironwood-localization details[open]) {
+  position: relative;
+  z-index: var(--z-overlay, 300);
+}
+
 .footer {
   --footer-label-tracking: 0.08em;
   position: relative;

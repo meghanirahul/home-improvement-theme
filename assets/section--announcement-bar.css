@@ -4,6 +4,11 @@
  * Logical properties only (RTL-safe). Tokens from css-variables.liquid / tokens.css.
  */
 
+.section-announcement-bar:has(ironwood-localization details[open]) {
+  position: relative;
+  z-index: var(--z-overlay, 300);
+}
+
 .announcement-bar {
   background-color: var(--color-structure);
   color: var(--color-structure-text);

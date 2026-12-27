@@ -4,6 +4,11 @@
  * Logical properties only (RTL-safe). Role tokens only. No hard-coded colours.
  */
 
+.section-utility-bar:has(ironwood-localization details[open]) {
+  position: relative;
+  z-index: var(--z-overlay, 300);
+}
+
 .utility-bar {
   --utility-bg: var(--color-mineral-1);
   --utility-text: var(--color-ink);
