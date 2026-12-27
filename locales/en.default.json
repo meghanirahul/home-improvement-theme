@@ -141,6 +141,9 @@
       "regular_price": "Regular price",
       "sale_price": "Sale price",
       "unit_price": "Unit price"
+    },
+    "badges": {
+      "sale": "Sale"
     }
   },
   "search": {

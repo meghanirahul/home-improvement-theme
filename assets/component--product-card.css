@@ -1,0 +1,199 @@
+/**
+ * component--product-card.css -- Product card component styles.
+ *
+ * Uses existing Ironwood design tokens only; logical properties throughout.
+ * No shadows, lift, zoom, or title truncation.
+ *
+ * Batch: 4A.3
+ */
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--color-ink);
+}
+
+/* ── Media plate ───────────────────────────────────────────────────────────── */
+
+.product-card__media {
+  position: relative;
+  background-color: var(--color-mineral-1);
+}
+
+/* Self-contained square contain rules so cards render cleanly without component--media.css */
+.product-card__media .media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-mineral-1);
+}
+
+.product-card__media .media > .media__img,
+.product-card__media .media > .media__placeholder {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.product-card__media .media > .media__img {
+  object-fit: contain;
+}
+
+.product-card__media .media__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-mineral-1);
+}
+
+.product-card__media .media__placeholder-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  color: var(--color-ink-muted);
+}
+
+/* ── Single corner badge (Sold out wins over Sale) ─────────────────────────── */
+
+.product-card__badge {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-base);
+  display: inline-block;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: 0;
+  font-family: var(--font-body-family);
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.product-card__badge--sold-out {
+  background-color: var(--color-paper);
+  border: var(--border-width-thin) solid var(--color-line-strong);
+  color: var(--color-ink-muted);
+}
+
+.product-card__badge--sale {
+  background-color: var(--color-copper);
+  border: var(--border-width-thin) solid transparent;
+  color: var(--color-ink);
+}
+
+/* ── Card text stack ───────────────────────────────────────────────────────── */
+
+.product-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.product-card__vendor {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.product-card__title {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: calc(1rem * var(--font-body-scale, 1));
+  font-weight: var(--font-body-weight, 400);
+  line-height: var(--font-body-line-height, 1.5);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.product-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch single link across the entire card */
+.product-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+}
+
+.product-card:hover .product-card__link,
+.product-card__link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-decoration-thickness: var(--border-width-thin);
+  text-underline-offset: 0.2em;
+}
+
+.product-card__link:focus-visible {
+  outline: none;
+}
+
+.product-card:has(.product-card__link:focus-visible) {
+  outline: var(--border-width-thick) solid var(--color-copper);
+  outline-offset: var(--space-1);
+}
+
+@supports not selector(:has(*)) {
+  .product-card__link:focus-visible {
+    outline: var(--border-width-thick) solid var(--color-copper);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Shelf-tag price block ─────────────────────────────────────────────────── */
+
+.product-card__price {
+  margin-block-start: var(--space-1);
+  color: var(--color-ink);
+}
+
+.product-card__price .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+}
+
+.product-card__price .price__current {
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  font-weight: 700;
+  line-height: var(--line-height-heading, 1.15);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.product-card__price .price__compare {
+  font-family: var(--font-body-family);
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-body-weight, 400);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+
+.product-card__price .price__unit {
+  flex-basis: 100%;
+  font-family: var(--font-body-family);
+  font-size: var(--font-size-label, 0.75rem);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
+}
