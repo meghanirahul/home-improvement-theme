@@ -1,66 +1,72 @@
 {%- comment -%}
-  Section: Main Cart
-  Phase 4 will expand to full cart page with line items, quantities, discounts.
+  Section: Main Cart (Batch 4B-1)
+  Order-slip layout using shared snippets/cart-line.liquid and
+  snippets/cart-summary.liquid. Progressive enhancement via
+  <ironwood-cart-items> and Section Rendering.
 {%- endcomment -%}
 
+{{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+{{ 'section--main-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--cart-items.js' | asset_url }}" type="module"></script>
+
 <section
-  class="main-cart"
+  class="main-cart section-padding"
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="container">
-    <h1 class="main-cart__title">{{ 'cart.title' | t }}</h1>
+  <div class="page-width">
+    <header class="main-cart__header">
+      <h1 class="main-cart__title">{{ 'cart.title' | t }}</h1>
+    </header>
 
-    {%- if cart.item_count > 0 -%}
-      {%- form 'cart', cart -%}
-        <div class="main-cart__items">
-          {%- for line_item in cart.items -%}
-            <div class="cart-item">
-              {%- if line_item.image -%}
-                <a href="{{ line_item.url }}" class="cart-item__image-link">
-                  {{
-                    line_item.image
-                    | image_url: width: 150
-                    | image_tag: loading: 'lazy', alt: line_item.image.alt | default: line_item.title, class: 'cart-item__image'
-                  }}
-                </a>
-              {%- endif -%}
-              <div class="cart-item__details">
-                <a href="{{ line_item.url }}" class="cart-item__name">{{ line_item.product_title | escape }}</a>
-                {%- unless line_item.product.has_only_default_variant -%}
-                  <p class="cart-item__variant">{{ line_item.variant_title | escape }}</p>
-                {%- endunless -%}
-                <div class="cart-item__price">{{ line_item.final_line_price | money }}</div>
-                <div class="cart-item__quantity">
-                  <input
-                    type="number"
-                    name="updates[]"
-                    id="updates_{{ line_item.key }}"
-                    value="{{ line_item.quantity }}"
-                    min="0"
-                    class="quantity-input"
-                    aria-label="{{ 'cart.quantity' | t: title: line_item.title }}"
-                  >
-                </div>
-              </div>
-            </div>
-          {%- endfor -%}
-        </div>
+    <ironwood-cart-items
+      data-section-id="{{ section.id }}"
+      data-cart-url="{{ routes.cart_url }}"
+      data-cart-add-url="{{ routes.cart_add_url }}"
+      data-cart-change-url="{{ routes.cart_change_url }}"
+      data-cart-update-url="{{ routes.cart_update_url }}"
+      data-label-updated="{{ 'cart.quantity_updated' | t | escape }}"
+      data-label-adjusted="{{ 'cart.quantity_adjusted' | t | escape }}"
+      data-label-removed="{{ 'cart.item_removed' | t | escape }}"
+      data-label-note-saved="{{ 'cart.note_saved' | t | escape }}"
+      data-label-error="{{ 'cart.update_error' | t | escape }}"
+    >
+      <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-cart-live></div>
 
-        <div class="main-cart__footer">
-          <div class="main-cart__totals">
-            <span>{{ 'cart.subtotal' | t }}</span>
-            <span>{{ cart.total_price | money }}</span>
+      <div data-cart-region>
+        {%- if cart.item_count > 0 -%}
+          {%- form 'cart', cart, class: 'main-cart__form', id: 'cart-form' -%}
+            <ul class="main-cart__list" role="list">
+              {%- for line_item in cart.items -%}
+                {%- render 'cart-line', item: line_item, id_prefix: section.id -%}
+              {%- endfor -%}
+            </ul>
+
+            <aside class="main-cart__summary">
+              {%- render 'cart-summary', cart: cart, section_id: section.id -%}
+            </aside>
+          {%- endform -%}
+        {%- else -%}
+          <div class="main-cart__empty">
+            <h2 class="main-cart__empty-heading">{{ 'cart.empty' | t }}</h2>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+              {{ 'cart.continue_shopping' | t }}
+            </a>
           </div>
-          <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.update' | t }}</button>
-          <button type="submit" name="checkout" class="btn btn--primary">{{ 'cart.checkout' | t }}</button>
-          {{ form | payment_button }}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_accelerated_checkout and additional_checkout_buttons -%}
+        <div
+          class="main-cart__accelerated"
+          data-cart-accelerated
+          {% if cart.item_count == 0 %}hidden{% endif %}
+        >
+          {{ content_for_additional_checkout_buttons }}
         </div>
-      {%- endform -%}
-    {%- else -%}
-      <p class="main-cart__empty">{{ 'cart.empty' | t }}</p>
-      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue_shopping' | t }}</a>
-    {%- endif -%}
+      {%- endif -%}
+    </ironwood-cart-items>
   </div>
 </section>
 
@@ -69,7 +75,14 @@
   "name": "t:sections.main_cart.name",
   "tag": "section",
   "class": "section-main-cart",
-  "settings": [],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "label": "t:sections.main_cart.settings.show_accelerated_checkout.label",
+      "default": true
+    }
+  ],
   "blocks": [
     { "type": "@app" }
   ],

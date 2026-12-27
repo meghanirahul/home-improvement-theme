@@ -210,6 +210,9 @@
         "cart_type": {
           "label": "Cart style",
           "info": "Drawer cart requires JavaScript enabled. Page cart works without JS."
+        },
+        "cart_show_note": {
+          "label": "Show order note"
         }
       },
       "options": {
@@ -477,7 +480,12 @@
       "name": "Blog posts"
     },
     "main_cart": {
-      "name": "Cart"
+      "name": "Cart",
+      "settings": {
+        "show_accelerated_checkout": {
+          "label": "Show accelerated checkout buttons"
+        }
+      }
     },
     "main_collection": {
       "name": "Collection",
