@@ -1,0 +1,13 @@
+{% doc %}
+  Outputs text direction ("rtl" or "ltr") derived from the primary subtag of
+  request.locale.iso_code.
+{% enddoc %}
+{%- liquid
+  assign rtl_languages = 'ar,he,iw,fa,ur,ps,sd,ug,yi,ckb,dv' | split: ','
+  assign primary_subtag = request.locale.iso_code | downcase | strip | split: '-' | first
+  if rtl_languages contains primary_subtag
+    echo 'rtl'
+  else
+    echo 'ltr'
+  endif
+-%}
