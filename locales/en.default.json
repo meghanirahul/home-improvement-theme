@@ -95,9 +95,17 @@
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
+    "balance": "Remaining balance",
     "card": "Gift card",
+    "code_label": "Gift card code",
+    "disabled": "This gift card is disabled",
     "expired": "This gift card has expired",
     "expires_on": "Expires on {{ expires_on }}",
+    "initial_value": "Initial value {{ value }}",
+    "print": "Print gift card",
+    "qr_label": "QR code for this gift card",
+    "shop_link": "Visit store",
+    "title": "Your {{ shop }} gift card",
     "use_at_checkout": "Use this gift card at checkout"
   },
   "hello_world": {
