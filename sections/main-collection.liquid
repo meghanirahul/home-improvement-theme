@@ -7,7 +7,7 @@
 {%- paginate collection.products by section.settings.products_per_page -%}
 <section
   class="main-collection"
-  id="shopify-section-{{ section.id }}"
+  id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
   <div class="container">

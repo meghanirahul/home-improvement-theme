@@ -52,3 +52,26 @@ test('localization-form derives all IDs from id_prefix and utility-bar uses a di
 
   console.log(`liquid-ids: snippet derived=${derivedVars.length}, forms=${formIds.length}, labels=${forIds.length}, selects=${elIds.length}, utility id_prefix='${prefixMatch[1]}'`);
 });
+
+test('no section or snippet outputs a reserved shopify-section- id', () => {
+  const dirs = ['sections', 'snippets'];
+  const reservedIdRe = /\bid\s*=\s*["']shopify-section-/gi;
+  const hits = [];
+
+  for (const dir of dirs) {
+    const fullDir = path.join(ROOT, dir);
+    for (const entry of fs.readdirSync(fullDir)) {
+      if (!entry.endsWith('.liquid')) continue;
+      const content = fs.readFileSync(path.join(fullDir, entry), 'utf8');
+      const lines = content.split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        if (reservedIdRe.test(line)) {
+          hits.push(`${dir}/${entry}:${idx + 1}: ${line.trim()}`);
+        }
+        reservedIdRe.lastIndex = 0;
+      });
+    }
+  }
+
+  assert.deepEqual(hits, [], `Found reserved shopify-section- id(s):\n${hits.join('\n')}`);
+});
