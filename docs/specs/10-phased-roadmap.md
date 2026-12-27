@@ -13,7 +13,7 @@
 | 0 | Project Audit | Foundation, research, environment verification |
 | 1 | Core Architecture & Global Config | Design system, settings, CSS tokens, locales |
 | 2 | JS Engine & Reusable Components | Request layer, Web Components, state utils, caches |
-| 3 | Global Shell & Navigation | Header, mega menu, footer, predictive search entry points |
+| 3 | Global Shell & Navigation | Header, mega menu, footer, search entry points |
 | 4 | Commerce Engine | Variants, ATC, cart drawer/page, accelerated checkout, selling plans |
 | 5 | Product Discovery | Collections, product cards, filters, sorting, quick add, search results |
 | 6 | Industry-Specific | Technical specs, metafields, downloads, project discovery, industry sections |
@@ -67,9 +67,9 @@
 
 **Objective:** Global storefront experience.
 
-- [RDM-013] [S3§P3] Implement: theme layout/global wrappers, announcement bar, header, utility navigation, desktop navigation, advanced mega menu, mobile navigation drawer, search interface, predictive search integration, account access, cart access, localization selectors, sticky header, footer, social/payment information.
+- [RDM-013] [S3§P3] Implement: theme layout/global wrappers, announcement bar, header, utility navigation, desktop navigation, advanced mega menu, mobile navigation drawer, search entry point (header search link + search page), account access, cart access, localization selectors, sticky header, footer, social/payment information.
 - [RDM-014] [S3§P3] Gate: navigation, search entry points, mobile menu, and global layout work across all supported viewport sizes.
-- **Requirements assigned:** PRD-008–010, ECM-012–014 (search), DSN-022, SHP-033–035 (markets/localisation)
+- **Requirements assigned:** PRD-008–010, DSN-022, SHP-033–035 (markets/localisation) (ECM-012–014 predictive search moved to Phase 5)
 
 ---
 
