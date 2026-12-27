@@ -63,7 +63,9 @@
           {%- render 'localization-form',
             enable_country_selector: section.settings.show_localization,
             enable_language_selector: section.settings.show_localization,
-            id_prefix: 'Utility'
+            id_prefix: 'Utility',
+            placement: 'bottom',
+            context: bar_style
           -%}
         </div>
       {%- endif -%}

@@ -138,7 +138,9 @@
       <div class="footer__meta">
         {%- render 'localization-form',
           enable_country_selector: section.settings.enable_country_selector,
-          enable_language_selector: section.settings.enable_language_selector
+          enable_language_selector: section.settings.enable_language_selector,
+          placement: 'top',
+          context: 'dark'
         -%}
 
         {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}

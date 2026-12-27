@@ -3,7 +3,25 @@
   Displays a dismissable or persistent announcement banner site-wide via the header section group.
 {%- endcomment -%}
 
-{%- if section.settings.text != blank -%}
+{%- liquid
+  assign show_country = false
+  assign show_language = false
+  if section.settings.show_localization
+    if localization.available_countries.size > 1
+      assign show_country = true
+    endif
+    if localization.available_languages.size > 1
+      assign show_language = true
+    endif
+  endif
+
+  assign show_selectors = false
+  if show_country or show_language
+    assign show_selectors = true
+  endif
+-%}
+
+{%- if section.settings.text != blank or show_selectors -%}
   {{ 'section--announcement-bar.css' | asset_url | stylesheet_tag }}
   <div
     class="announcement-bar{% if section.settings.show_divider %} announcement-bar--divider{% endif %}"
@@ -11,13 +29,29 @@
     role="region"
     aria-label="{{ 'sections.announcement_bar.name' | t }}"
   >
-    <div class="page-width announcement-bar__inner">
-      {%- if section.settings.link != blank -%}
-        <a href="{{ section.settings.link }}" class="announcement-bar__link">
-          {{ section.settings.text | escape }}
-        </a>
-      {%- else -%}
-        <p class="announcement-bar__text">{{ section.settings.text | escape }}</p>
+    <div class="page-width announcement-bar__inner{% if show_selectors %} announcement-bar__inner--with-selectors{% endif %}">
+      {%- if section.settings.text != blank -%}
+        <div class="announcement-bar__content">
+          {%- if section.settings.link != blank -%}
+            <a href="{{ section.settings.link }}" class="announcement-bar__link">
+              {{ section.settings.text | escape }}
+            </a>
+          {%- else -%}
+            <p class="announcement-bar__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if show_selectors -%}
+        <div class="announcement-bar__selectors">
+          {%- render 'localization-form',
+            enable_country_selector: section.settings.show_localization,
+            enable_language_selector: section.settings.show_localization,
+            id_prefix: 'Announcement',
+            placement: 'bottom',
+            context: 'dark'
+          -%}
+        </div>
       {%- endif -%}
     </div>
   </div>
@@ -45,6 +79,12 @@
       "id": "show_divider",
       "default": false,
       "label": "t:sections.announcement_bar.settings.show_divider.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "default": false,
+      "label": "t:sections.announcement_bar.settings.show_localization.label"
     }
   ],
   "presets": [

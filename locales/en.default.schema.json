@@ -259,6 +259,9 @@
         },
         "show_divider": {
           "label": "Show bottom divider"
+        },
+        "show_localization": {
+          "label": "Show country and language selectors"
         }
       }
     },
