@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K owner checks OPEN; 4A = CODE_WRITTEN)
+**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K owner checks OPEN; 4A = CODE_WRITTEN; 4A-R = CODE_WRITTEN)
 **Last Updated:** 2026-12-27
-**Last Commit:** Batch 4A (base `e9592bb`; `3e8f8e2`, `19c6d44`, `8d1ecf9` + 4A.4 docs)
+**Last Commit:** Batch 4A-R (base `69a7f1c`; `337cd53`, `3a0653f`, `cc248db`, `4a860f2` + 4A-R.5 docs)
 
 > Batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md`.
 
@@ -49,11 +49,23 @@
 - `4A.3` (`8d1ecf9`): `snippets/product-card.liquid` + `assets/component--product-card.css` + `locales/en.default.json` (CODE_WRITTEN; no browser).
 - `4A.4` (docs): `BATCH-4-PLAN.md`, `ARCHITECTURE-DECISIONS.md` (ADR-019), `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.
 
+## STATUS (Batch 4A-R, base `69a7f1c`; 256/256 node, theme-check 70/4 warn)
+- `4A-R.1` (`337cd53`): `layout/password.liquid`, `templates/password.json` (`layout: password`), `sections/main-password.liquid`, `assets/section--password.css`, locales; deleted `templates/password.liquid`.
+- `4A-R.2` (`3a0653f`): `templates/gift_card.liquid`, `assets/section--gift-card.css`, locales (`layout none`, `noindex`, QR, Apple Wallet, print).
+- `4A-R.3` (`cc248db`): deleted unused `snippets/image.liquid` (0 callers).
+- `4A-R.4` (`4a860f2`): `tests/node/template-contract.test.mjs` (4/4 node; `page.contact.json` present).
+- `4A-R.5` (docs): `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.
+- **OWNER CHECK (4A-R):**
+  1. Password page layout, contrast, logo/shop.name, message, hairline rule.
+  2. Wrong-password error displays below field with `aria-describedby`.
+  3. Gift card page (theme editor): balance, code, 160px QR, Apple Wallet, expiry, print.
+  4. RTL layout (`dir="rtl"`) on password and gift card pages.
+  5. 360px viewport: stacked password form row and unclipped gift card.
+
 ## Open TODOs
 - `phase3` tagged (3K owner checks OPEN).
 - `shopify-account`, Follow on Shop, featured product section (`BATCH-4-PLAN.md`).
 - Free-delivery bar (`cart_show_free_shipping`): OWNER DECISION PENDING.
-- `templates/password.liquid:3`: Skeleton v2 `{% block %}` tag present.
 - `css-layout` debt: `section--footer.css:48` (1).
 - `dev--harness.js:38-39`: relative imports (fix at next harness edit).
 - Locale files for storefront strings in `ar`/`hi` (Phase 9).

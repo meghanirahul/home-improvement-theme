@@ -98,6 +98,24 @@
 |4A.3|Product card + badges|snippets/product-card.liquid, assets/component--product-card.css, locales/en.default.json|8d1ecf9|CODE_WRITTEN|
 |4A.4|Plan, ADR-019, status|docs/BATCH-4-PLAN.md, docs/ARCHITECTURE-DECISIONS.md, docs/IMPLEMENTATION-STATUS.md, docs/qa-evidence/VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
 
+## Batch 4A-R (base `69a7f1c`; 256/256 node, theme-check 70/4 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|4A-R.1|Password OS 2.0|layout/password.liquid, templates/password.json, sections/main-password.liquid, assets/section--password.css, locales (deleted templates/password.liquid)|337cd53|CODE_WRITTEN|
+|4A-R.2|Gift card page|templates/gift_card.liquid, assets/section--gift-card.css, locales|3a0653f|CODE_WRITTEN|
+|4A-R.3|Remove image.liquid|deleted snippets/image.liquid (0 callers)|cc248db|CODE_WRITTEN|
+|4A-R.4|Template contract|tests/node/template-contract.test.mjs|4a860f2|CODE_WRITTEN (4/4 node)|
+|4A-R.5|Status and ledger|docs/IMPLEMENTATION-STATUS.md, docs/qa-evidence/VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
+
+## OWNER CHECK (Batch 4A-R)
+|Row|Check|Status|
+|-|-|-|
+|4A-R-ov-pw|Password page (structure field, start column, logo/name, message, rule, copper CTA)|OPEN|
+|4A-R-ov-err|Wrong-password error shown under field via `aria-describedby`|OPEN|
+|4A-R-ov-gc|Gift card page in theme editor (balance, code, 160px QR, Apple Wallet, expiry, print)|OPEN|
+|4A-R-ov-rtl|RTL layout on password and gift card pages|OPEN|
+|4A-R-ov-360|360px layout (password form stacked below 30rem, gift card fits cleanly)|OPEN|
+
 ## Automated Guardrails (Batch 3K, 222/222 node, theme-check 70 files / 1 warn)
 - `encoding`: 109 files, KNOWN_DEBT=0, 0 findings.
 - `module-graph`: 19 prod (22 total), 6 importmap, 26 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
