@@ -99,7 +99,7 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 
 .mega-menu__columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); /* fit-ok: text link columns fill panel */
   gap: var(--space-6, 1.5rem);
   min-inline-size: 0;
 }
@@ -170,8 +170,10 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 
 .mega-menu__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 16rem));
   gap: var(--space-5, 1.25rem);
+  justify-content: start;
+  align-content: start;
   min-inline-size: 0;
 }
 
@@ -350,7 +352,7 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
 
 .mega-menu__promo {
   display: grid;
-  grid-template-columns: repeat(var(--promo-count, 1), minmax(0, 20rem));
+  grid-template-columns: repeat(var(--promo-count, 1), minmax(14rem, 20rem));
   gap: var(--space-4, 1rem);
   align-items: start;
 }
@@ -462,7 +464,11 @@ ironwood-mega-menu[data-mega-menu-upgraded] .mega-menu__toggle {
   }
 
   .mega-menu__promo {
-    grid-template-columns: repeat(var(--promo-count, 1), minmax(12.5rem, 16rem));
+    grid-template-columns: minmax(14rem, 20rem);
+  }
+
+  .mega-menu__promo:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(12.5rem, 16rem));
   }
 }
 
