@@ -52,36 +52,31 @@
 |3.4|Mega menu|assets/component--mega-menu.js, assets/component--mega-menu.css, snippets/mega-menu.liquid, assets/core--ui-logic.js, tests/node/ui-logic-3a.test.mjs, sections/header.liquid|fc0a59c|CODE_WRITTEN / UNVERIFIED|
 |3.5|Footer|sections/footer.liquid, assets/section--footer.css, snippets/localization-form.liquid, sections/footer-group.json|6d9b859|VISUALLY_VERIFIED layout; defaults/newsletter INTEGRATED|
 
-## Batch 3H & Owner-Verified (Manual)
-> 3D1/3E/3D2/3F rows archived in `docs/archive/LEDGER-DETAIL.md`.
+## Batch 3H/3G & Owner-Verified (Manual)
+> 3D1/3E/3D2/3F and 3H.0-3H.5 rows archived in `docs/archive/LEDGER-DETAIL.md`.
 > Note: Phase 2 harness rows (H0-H19, L1) are STALE after `74847d7` (import line switch to `@ironwood/*`); owner re-runs harness manually.
 
 |Row|Proves|Files|At|Status|
 |-|-|-|-|-|
-|3H-ov-lay|Header layouts|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid|3764f4b|Owner-verified (manual; columns/cards/sidebar in Theme Editor, synced theme)|
-|3H-ov-pro|Promo 1+2|snippets/mega-promo.liquid, sections/header-group.json|3764f4b|Owner-verified (manual; Theme Editor, synced theme)|
-|3H-ov-hov|Promo hover|assets/component--mega-menu.css|3764f4b|Owner-verified (manual; Theme Editor, synced theme)|
-|3H.0|Rule lines|.agents/rules/00-bootstrap.md, .agents/rules/read-map.md|6eeb324|CODE_WRITTEN (always-on 6048 B <= 6437 B; read-map 1329 B)|
-|3H.1a|Module graph|tests/node/module-graph.test.mjs|fdb2aaa|FUNCTIONALLY_VERIFIED (1/1 node; updated in `74847d7`: 18 files, 6 map, 24 edges, 0 findings)|
-|3H.1b|Schema lint|tests/node/schema-lint.test.mjs|c64490b|FUNCTIONALLY_VERIFIED (1/1 node; 22 sections, KNOWN_DEBT=12, header=0)|
-|3H.1c|CSS logical|tests/node/css-logical.test.mjs|a4eca3c|FUNCTIONALLY_VERIFIED (1/1 node; 16 files, KNOWN_DEBT=9 after 3H.2a, shell=0)|
-|3H.2a|RTL shell CSS|assets/component--mega-menu.css, assets/section--header.css, assets/section--footer.css, tests/node/css-logical.test.mjs|f900852|CODE_WRITTEN (css-logical shell=0, KNOWN_DEBT=9; no visual claim)|
-|3H.2b|RTL arrow keys|assets/core--ui-logic.js, assets/component--mega-menu.js, tests/node/ui-logic-3h.test.mjs|8575178|CODE_WRITTEN / tests FUNCTIONALLY_VERIFIED (9/9 node; contract-attrs 3/3)|
-|3H.2c|Cards + depth|snippets/mega-menu.liquid, assets/component--mega-menu.css|318bb06|CODE_WRITTEN (max 5 L3 links under card group; no visual claim)|
-|3H.2d|Panel rules|assets/component--mega-menu.css, snippets/mega-menu.liquid|2acd4cc|CODE_WRITTEN (container query 75.5rem, 100dvh scroll cap, auto-fit 12rem; no visual claim)|
-|3H.3|Merchant UX|docs/MERCHANT-UX.md, sections/header.liquid, locales/en.default.schema.json|302dfad|CODE_WRITTEN (schema-lint header=0; theme-check 67 files, 0 offenses; visible_if accepted)|
-|3H.4|Font preload|layout/theme.liquid|b4e9675|CODE_WRITTEN (preloads configured heading weight, drops unused n4)|
-|3H.5|Dead rule|assets/section--footer.css|14e86f2|CODE_WRITTEN (removed overridden typography; base.css:81 wins)|
-|3H.6|Import map|layout/theme.liquid, assets/theme.js, assets/core--{editor,utils}.js, assets/component--*.js, tests/node/module-graph.test.mjs|74847d7|CODE_WRITTEN (185/185 node; theme-check 67 files, 0 offenses; P2 harness STALE)|
+|3H-ov-lay|Header layouts|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid|3764f4b|Owner-verified (manual; columns/cards/sidebar in Theme Editor)|
+|3H-ov-pro|Promo 1+2|snippets/mega-promo.liquid, sections/header-group.json|3764f4b|Owner-verified (manual; Theme Editor)|
+|3H-ov-hov|Promo hover|assets/component--mega-menu.css|3764f4b|Owner-verified (manual; Theme Editor)|
+|3H.6|Import map|layout/theme.liquid, assets/theme.js, assets/core--*.js, assets/component--*.js, tests/node/module-graph.test.mjs|74847d7|CODE_WRITTEN (185/185 node; theme-check 67 files, 0 offenses; P2 harness STALE)|
+|3G.1a|UTF-8 byte fix|assets/component--quantity-selector.js|01a6afd|CODE_WRITTEN (replaced 0x97 with ASCII `-` in comment L103; fatal UTF-8 OK)|
+|3G.1b|Encoding test|tests/node/encoding.test.mjs|7076b5b|FUNCTIONALLY_VERIFIED (1/1 node; 103 files, 0 debt, 0 findings)|
+|3G.2a|Module identity|tests/node/module-graph.test.mjs|1c8ad18|FUNCTIONALLY_VERIFIED (1/1 node; 18 prod/21 total, 24 edges, KNOWN_DEBT=2 `dev--harness.js:38-39`)|
+|3G.3|Utility bar|sections/utility-bar.liquid, assets/section--utility-bar.css, locales/en.default*.json|6751096|CODE_WRITTEN / UNVERIFIED (schema-lint 0 new, css-logical 0 new, encoding 0 findings)|
 
 ## Automated Guardrails
-- `module-graph.test.mjs`: 18 JS files, 6 importmap entries, 24 edges, 0 findings.
-- `schema-lint.test.mjs`: 22 sections, header=0, KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
-- `css-logical.test.mjs`: 16 CSS files, shell=0, KNOWN_DEBT=9 (`base`:1, `component--drawer`:8).
+- `encoding.test.mjs`: 105 files, KNOWN_DEBT=0, 0 findings.
+- `module-graph.test.mjs`: 18 prod (21 total incl. `dev--*`), 6 importmap (`asset_url`), 24 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
+- `schema-lint.test.mjs`: 23 sections, header=0, utility-bar=0, KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
+- `css-logical.test.mjs`: 17 CSS files, shell=0, utility-bar=0, KNOWN_DEBT=9 (`base`:1, `component--drawer`:8).
 
 ## Phase 10 Checklist & Deferred TODOs
-- theme-check after 3H.6: 67 files, 0 offenses (re-run P12).
-- `TODO H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
-- `TODO 4.x`: `cart_type` inert (`config/settings_schema.json:483-490`). Defect `12a` (`H10`).
-- `TODO 3H-rtl`: owner manual RTL combination checklist; re-run P2 harness after `74847d7`.
-- `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & CSP (ENV).
+- `Owner manual`: preview/local mega menu after importmap, harness 1920 expect 22/1, RTL combinations, console clean on home/collection/product, add utility-bar in Theme Editor (note: dup localization IDs if both utility-bar and footer render selectors).
+- `3G.2b`: at 1200px inner width with 2 promos, `@container (min-width: 75.5rem)` caps promos at `16rem` (main `40.5rem >= 36rem`, holds at 1440/1280); `20rem` fallback would be `32.5rem` (fails; not active at >=75.5rem).
+- `P7-contact`: contact template + `{% form 'contact' %}` section, verify on preview URL.
+- `4.x`: `cart_type` inert (`config/settings_schema.json:483-490`); `12a` (`H10`).
+- `H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
+- `Phase 10/12`: `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & CSP (ENV); roadmap lines `10-phased-roadmap.md:16,70,72` pending owner edit approval.

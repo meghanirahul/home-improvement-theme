@@ -1,5 +1,7 @@
 # SEED-MANIFEST
 
+SUPERSEDED: since Dec 2026 the dev store holds 27 Home & Decor products (SKUs HD-001..HD-027); this hardware seed no longer exists. See CATALOGUE FACTS in docs/BATCH-4-PLAN.md.
+
 SEED (facts; store theme-dev-frptbhox, INR, stock at "Shop location"; all ACTIVE, published to Online Store, tag ironwood-seed, vendor "Ironwood Demo", NO images (ADR-010), no metafields; 73 pre-existing test products (snowboards/apparel, some draft/archived) remain, so /collections/all is mixed; use the 5 collections for QA):
  cordless-drill-driver-18v: Kit x3, 5499/7999/9499
  orbital-sander-300w: 3299 was 3999 (sale)

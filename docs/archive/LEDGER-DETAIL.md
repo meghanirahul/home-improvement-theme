@@ -143,3 +143,14 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 |3F.4b|Mega labels|sections/header.liquid, locales/en.default.schema.json|f62c57b|INTEGRATED (0 theme-check offenses)|
 |3F.5|Img params|snippets/mega-card.liquid|5ee4b8a|FUNCTIONALLY_VERIFIED (67 files, 0 offenses)|
 |3F.6c|P2 harness|sections/dev-harness.liquid, assets/component--{dialog,drawer,loading-indicator,quantity-selector}.css|HEAD|PASS (22/22, 1 SKIP at 1920x1080)|
+|3H.0|Rule lines|.agents/rules/00-bootstrap.md, .agents/rules/read-map.md|6eeb324|CODE_WRITTEN (always-on 6048 B <= 6437 B; read-map 1329 B)|
+|3H.1a|Module graph|tests/node/module-graph.test.mjs|fdb2aaa|FUNCTIONALLY_VERIFIED (1/1 node; updated in `74847d7`: 18 files, 6 map, 24 edges, 0 findings)|
+|3H.1b|Schema lint|tests/node/schema-lint.test.mjs|c64490b|FUNCTIONALLY_VERIFIED (1/1 node; 22 sections, KNOWN_DEBT=12, header=0)|
+|3H.1c|CSS logical|tests/node/css-logical.test.mjs|a4eca3c|FUNCTIONALLY_VERIFIED (1/1 node; 16 files, KNOWN_DEBT=9 after 3H.2a, shell=0)|
+|3H.2a|RTL shell CSS|assets/component--mega-menu.css, assets/section--header.css, assets/section--footer.css, tests/node/css-logical.test.mjs|f900852|CODE_WRITTEN (css-logical shell=0, KNOWN_DEBT=9; no visual claim)|
+|3H.2b|RTL arrow keys|assets/core--ui-logic.js, assets/component--mega-menu.js, tests/node/ui-logic-3h.test.mjs|8575178|CODE_WRITTEN / tests FUNCTIONALLY_VERIFIED (9/9 node; contract-attrs 3/3)|
+|3H.2c|Cards + depth|snippets/mega-menu.liquid, assets/component--mega-menu.css|318bb06|CODE_WRITTEN (max 5 L3 links under card group; no visual claim)|
+|3H.2d|Panel rules|assets/component--mega-menu.css, snippets/mega-menu.liquid|2acd4cc|CODE_WRITTEN (container query 75.5rem, 100dvh scroll cap, auto-fit 12rem; no visual claim)|
+|3H.3|Merchant UX|docs/MERCHANT-UX.md, sections/header.liquid, locales/en.default.schema.json|302dfad|CODE_WRITTEN (schema-lint header=0; theme-check 67 files, 0 offenses; visible_if accepted)|
+|3H.4|Font preload|layout/theme.liquid|b4e9675|CODE_WRITTEN (preloads configured heading weight, drops unused n4)|
+|3H.5|Dead rule|assets/section--footer.css|14e86f2|CODE_WRITTEN (removed overridden typography; base.css:81 wins)|

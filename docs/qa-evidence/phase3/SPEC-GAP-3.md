@@ -6,18 +6,26 @@
 
 | ID | Requirement (<=10 words) | Status & Evidence |
 |---|---|---|
-| RDM-013 | Implement shell, nav, mega menu, search, localisation, footer | PARTIAL — shell built; missing utility bar, transparent/scroll header, predictive search |
-| RDM-014 | Gate: nav, search, mobile menu work across all viewports | PARTIAL — F0 BLOCKED; 1024/1280/drawer/mega/newsletter live checks pending |
-| PRD-008 | Header: announcement, utility, logo, nav, mega, search, selectors, sticky | PARTIAL — built: `sections/announcement-bar.liquid:6-24`, `sections/header.liquid:26,45-126`, `snippets/mega-menu.liquid:22-81`, `assets/section--header.css:7-11`; missing: utility info bar, predictive search, header country/language selectors, transparent header, scroll-state transitions, desktop/mobile layout selector |
-| PRD-009 | Mobile header: nav drawer, nested nav, accessible controls | IMPLEMENTED — `snippets/mobile-nav-drawer.liquid:14-117`, `sections/header.liquid:32-41`, `assets/component--drawer.css:33-46` (live re-shot pending after `5402d19`) |
-| PRD-010 | Footer: columns, newsletter, social, payment, selectors, support, legal | PARTIAL — built: `sections/footer.liquid:29-166`, `sections/footer-group.json:7-42`; missing: dedicated support-info block (`text` covers generically) |
-| ECM-012 | Predictive search `search/suggest.json` and structured groups | MISSING — only static link `sections/header.liquid:111-113` |
-| ECM-013 | Predictive search UI, keyboard nav, announcements, mobile view | MISSING |
-| ECM-014 | Predictive search debounce, AbortController, seq IDs, cache | MISSING |
-| DSN-022 | Cohesive visual consistency across shell components | PARTIAL — tokens used in `assets/section--*.css` and `assets/component--*.css`; owner judged header/footer minimal (3B review); elevation planned in 3D |
-| SHP-033 | Multi-language/currency, country/lang selectors, localized URLs/strings | PARTIAL — footer selector `snippets/localization-form.liquid:20-78`; not in header; multi-market live check pending |
+| RDM-013 | Implement shell, nav, mega menu, search, localisation, footer | PARTIAL -- shell + utility bar built (`6751096`); predictive search moved to Phase 5, transparent header moved to Phase 7, header condense dropped (owner decision, Batch 3G) |
+| RDM-014 | Gate: nav, search, mobile menu work across all viewports | PARTIAL -- F0 BLOCKED; 1024/1280/drawer/mega/newsletter live checks pending |
+| PRD-008 | Header: announcement, utility, logo, nav, mega, search, selectors, sticky | PARTIAL -- utility bar + selectors done in 3G.3 (`sections/utility-bar.liquid`, `6751096`); sticky keeps one height; transparent header -> Phase 7; header condense DROPPED (layout shift); predictive search -> Phase 5 (owner decision, Batch 3G) |
+| PRD-009 | Mobile header: nav drawer, nested nav, accessible controls | IMPLEMENTED -- `snippets/mobile-nav-drawer.liquid:14-117`, `sections/header.liquid:32-41`, `assets/component--drawer.css:33-46` (live re-shot pending after `5402d19`) |
+| PRD-010 | Footer: columns, newsletter, social, payment, selectors, support, legal | PARTIAL -- built: `sections/footer.liquid:29-166`, `sections/footer-group.json:7-42`; missing: dedicated support-info block (`text` covers generically) |
+| ECM-012 | Predictive search `search/suggest.json` and structured groups | DEFERRED TO PHASE 5 (owner decision, Batch 3G) -- static link `sections/header.liquid:111-113` |
+| ECM-013 | Predictive search UI, keyboard nav, announcements, mobile view | DEFERRED TO PHASE 5 (owner decision, Batch 3G) |
+| ECM-014 | Predictive search debounce, AbortController, seq IDs, cache | DEFERRED TO PHASE 5 (owner decision, Batch 3G) |
+| DSN-022 | Cohesive visual consistency across shell components | PARTIAL -- tokens used in `assets/section--*.css` and `assets/component--*.css`; owner judged header/footer minimal (3B review); elevation planned in 3D |
+| SHP-033 | Multi-language/currency, country/lang selectors, localized URLs/strings | PARTIAL -- selectors in footer (`snippets/localization-form.liquid:20-78`) and utility bar (`sections/utility-bar.liquid:60-66`, `6751096`); note duplicate hardcoded form/select IDs if both render on one page; multi-market live check pending |
 | SHP-034 | Native `localization` object/form, no fake JS conversion | IMPLEMENTED — `snippets/localization-form.liquid:9-18,23-77` |
 | SHP-035 | Do not assume merchant enabled all markets/languages | IMPLEMENTED — `snippets/localization-form.liquid:10-17` |
+
+## Batch 3G Roadmap Note (Owner Decision)
+
+Lines in `docs/specs/10-phased-roadmap.md` placing predictive search in Phase 3 (not edited here; outside Batch 3G EDITABLE list, pending owner approval):
+- `:16`: `| 3 | Global Shell & Navigation | Header, mega menu, footer, predictive search entry points |`
+- `:70`: `[RDM-013]` includes `predictive search integration`
+- `:72`: `Requirements assigned: PRD-008-010, ECM-012-014 (search), DSN-022, SHP-033-035`
+Transparent header appears in `docs/specs/01-product-requirements.md:27` (`PRD-008`), not in `10-phased-roadmap.md`. Owner decisions (Batch 3G): ECM-012..014 -> Phase 5; transparent header -> Phase 7; header condense -> DROPPED.
 
 ## 3C.1 Read-Only Audit Notes
 

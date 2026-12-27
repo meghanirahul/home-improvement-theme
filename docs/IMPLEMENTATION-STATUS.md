@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED)
-**Last Updated:** 2026-12-26
-**Last Commit:** Batch 3H (base `3764f4b`; `6eeb324`, `fdb2aaa`, `c64490b`, `a4eca3c`, `f900852`, `8575178`, `318bb06`, `2acd4cc`, `302dfad`, `b4e9675`, `14e86f2`, `74847d7` + 3H.7 docs)
+**Current Phase:** 3 - IN_PROGRESS (Phase 2 FUNCTIONALLY_VERIFIED STALE after `74847d7`)
+**Last Updated:** 2026-12-27
+**Last Commit:** Batch 3G (base `a285093`; `01a6afd`, `7076b5b`, `1c8ad18`, `6751096` + 3G.4 docs + 3G.6 plan)
 
 > Batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md`.
 
@@ -16,27 +16,27 @@
 |---|---|---|---|
 | 0 | Project Audit & Technical Research | CODE_WRITTEN | Batch A, B, 0 (ADR-011) |
 | 1 | Core Architecture & Global Config | DONE | Tagged `phase1`; 0 offenses |
-| 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED (STALE) | Gate-9 PASS `4faf76e`; JS import lines changed in `74847d7`, re-run harness |
-| 3 | Global Shell & Navigation | IN_PROGRESS | Layouts/promos/promo hover owner-verified in Theme Editor; 3H RTL/importmap CODE_WRITTEN |
-| 4-12 | Commerce through Submission | NOT_STARTED | Customer stubs are PLACEHOLDER (Phase 7) |
+| 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED (STALE) | Gate-9 PASS `4faf76e`; re-run harness after `74847d7` |
+| 3 | Global Shell & Navigation | IN_PROGRESS | 3H layouts/promos owner-verified; 3G utility bar CODE_WRITTEN/UNVERIFIED |
+| 4-12 | Commerce through Submission | NOT_STARTED | Phase 4 planned in `docs/BATCH-4-PLAN.md` |
 
-## STATUS (Batch 3H, base `3764f4b`)
-- `3H.0` (`6eeb324`): verification rule line (`00-bootstrap.md`) + `MERCHANT-UX.md` read-map entry; always-on 6048 B.
-- `3H.1` (`fdb2aaa`/`c64490b`/`a4eca3c`): guardrails `module-graph`, `schema-lint` (KNOWN_DEBT=12, header=0), `css-logical` (KNOWN_DEBT=9, shell=0).
-- `3H.2a-b` (`f900852`/`8575178`): logical RTL shell CSS (`--dir`/`--start`, valid `transform-origin`) + `normalizeArrowKey` (9/9 node).
-- `3H.2c-d` (`318bb06`/`2acd4cc`): up to 5 level-3 links below cards; container query `75.5rem`, `100dvh` cap, auto-fit `12rem` cards.
-- `3H.3` (`302dfad`): `docs/MERCHANT-UX.md` + header schema simplified (`mega_cards_per_row` dropped; `visible_if` accepted by theme-check).
-- `3H.4-5` (`b4e9675`/`14e86f2`): preload configured heading weight; removed dead overridden typography in `section--footer.css:59`.
-- `3H.6` (`74847d7`): diagnosed stale unversioned ES import (`core--ui-logic.js` missing `nextMegaPanel`); fixed via `<script type="importmap">` + `@ironwood/*`.
-- Node: 185/185 pass (+12 over baseline 173). `shopify theme check`: 67 files, 0 offenses. No browser/visual claims in 3H.
+## STATUS (Batch 3G, base `a285093`)
+- `3G.1a` (`01a6afd`): fixed stray `0x97` byte -> ASCII `-` in `assets/component--quantity-selector.js:103`.
+- `3G.1b` (`7076b5b`): added `tests/node/encoding.test.mjs` (fatal UTF-8, U+FFFD, C1; 105 files, 0 debt).
+- `3G.2a` (`1c8ad18`): extended `module-graph.test.mjs` (all assets incl. `dev--*`, `asset_url`; KNOWN_DEBT=2).
+- `3G.2b`: read-only promo grid math; `@container (75.5rem)` caps 16rem (main 40.5rem >= 36rem at 1440/1280).
+- `3G.3` (`6751096`): added `sections/utility-bar.liquid` + `assets/section--utility-bar.css` + locale keys (UNVERIFIED).
+- `3G.4`: DESIGN-BRIEF (sticky one-height), SPEC-GAP-3, SEED-MANIFEST superseded, ledger/status updated.
+- `3G.6`: created `docs/BATCH-4-PLAN.md` (Phase 4 plan + HD-001..HD-027 catalogue facts). No browser/visual claims.
 
 ## Open TODOs
-- `Owner manual`: RTL combination checklist (layouts + promos + depth + arrows); re-run P2 harness after `74847d7`; verify preview/local mega menu fix.
-- `Diagnosis`: preview/local error confirmed stale ES module (`core--ui-logic.js` missing `nextMegaPanel`); fixed by importmap (`74847d7`).
-- `3G`: utility bar + condensed/sticky header + predictive search (RDM-013, PRD-008, ECM-012..014).
+- `Owner manual`: preview/local mega menu after importmap, harness 1920 expect 22/1, RTL combinations, console clean on home/collection/product.
+- `3G.2b`: 2x16rem holds >=36rem (40.5rem); 2x20rem fallback would fail (32.5rem), inactive at >=75.5rem.
+- `KNOWN_DEBT`: `module-graph`=2 (`dev--harness.js:38,39`), `encoding`=0, `schema-lint`=12 (`custom-liquid`:2, `dev-harness`:10), `css-logical`=9 (`base`:1, `component--drawer`:8).
+- `Dup IDs`: `snippets/localization-form.liquid` uses hardcoded IDs if both utility-bar and footer render selectors.
 - `P7-contact`: contact template + `{% form 'contact' %}` section, verify on preview URL.
-- `4.x`: `cart_type` inert (`config/settings_schema.json:483-490`); undefined legacy tokens (`component--{dialog,media,quantity-selector,toast}.css`).
+- `4.x`: `cart_type` inert (`config/settings_schema.json:483-490`); `12a` (`H10`).
 - `H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
-- `KNOWN_DEBT`: `schema-lint`=12 (`custom-liquid`:2, `dev-harness`:10), `css-logical`=9 (`base`:1, `component--drawer`:8), shell=0.
+- `Roadmap`: `docs/specs/10-phased-roadmap.md:16,70,72` pending owner approval to move ECM-012..014 -> Phase 5.
 - `Phase 10/12`: `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; bot-synced `header-group.json` + `settings_data.json` reset (`REMOVE-BEFORE-RELEASE.md`).
-- **NEXT:** Owner verifies preview/local importmap + RTL combinations + P2 harness, then start `3G`.
+- **NEXT:** Owner verifies 3G utility bar + importmap + RTL + harness, approves roadmap line edit, then start Batch 4A.
