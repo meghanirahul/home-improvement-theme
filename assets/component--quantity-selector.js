@@ -100,7 +100,7 @@ export class IronwoodQuantitySelector extends BaseElement {
     this._programmatic = false;
 
     if (newVal === previous) {
-      // No real change — sync DOM (done above) and button states, skip events + announce.
+      // No real change - sync DOM (done above) and button states, skip events + announce.
       this._syncButtonStates();
       return;
     }
