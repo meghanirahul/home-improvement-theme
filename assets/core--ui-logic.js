@@ -390,3 +390,75 @@ export function nextOptionIndex(count, index, key) {
   if (key === 'End') return max;
   return index;
 }
+
+// ─── Disclosure panel placement & clamping helpers (Batch 3K) ────────────────
+
+/**
+ * Computes the horizontal physical-px shift needed to keep a floating panel
+ * inside [margin, viewportWidth - margin]. Positive shifts right.
+ * Never throws; no DOM access.
+ *
+ * @param {{ left: number, width: number }} rect
+ * @param {number} viewportWidth
+ * @param {number} margin
+ * @param {string} [dir='ltr']
+ * @returns {number} Physical px offset (positive = right).
+ */
+export function clampPanelOffset(rect, viewportWidth, margin, dir = 'ltr') {
+  if (!rect || typeof rect !== 'object') return 0;
+  const { left, width } = rect;
+  if (
+    !Number.isFinite(left) ||
+    !Number.isFinite(width) ||
+    !Number.isFinite(viewportWidth) ||
+    !Number.isFinite(margin)
+  ) {
+    return 0;
+  }
+  if (width <= 0 || viewportWidth <= 0 || margin < 0) return 0;
+
+  const right = left + width;
+  const minLeft = margin;
+  const maxRight = viewportWidth - margin;
+
+  let shift = 0;
+  if (width > viewportWidth - 2 * margin) {
+    shift = dir === 'rtl' ? maxRight - right : minLeft - left;
+  } else if (left < minLeft) {
+    shift = minLeft - left;
+  } else if (right > maxRight) {
+    shift = maxRight - right;
+  }
+
+  return shift === 0 ? 0 : shift;
+}
+
+/**
+ * Chooses 'top' or 'bottom' placement for a floating panel. Flips only when
+ * the preferred side does not fit and the opposite side does.
+ * Never throws; no DOM access.
+ *
+ * @param {number} spaceAbove
+ * @param {number} spaceBelow
+ * @param {number} panelHeight
+ * @param {string} preferred - 'top' or 'bottom'.
+ * @returns {'top'|'bottom'}
+ */
+export function choosePlacement(spaceAbove, spaceBelow, panelHeight, preferred) {
+  const pref = preferred === 'top' ? 'top' : 'bottom';
+  if (
+    !Number.isFinite(spaceAbove) ||
+    !Number.isFinite(spaceBelow) ||
+    !Number.isFinite(panelHeight)
+  ) {
+    return pref;
+  }
+
+  const aboveFits = spaceAbove >= panelHeight;
+  const belowFits = spaceBelow >= panelHeight;
+
+  if (pref === 'bottom') {
+    return !belowFits && aboveFits ? 'top' : 'bottom';
+  }
+  return !aboveFits && belowFits ? 'bottom' : 'top';
+}
