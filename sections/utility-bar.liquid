@@ -62,7 +62,8 @@
         <div class="utility-bar__selectors">
           {%- render 'localization-form',
             enable_country_selector: section.settings.show_localization,
-            enable_language_selector: section.settings.show_localization
+            enable_language_selector: section.settings.show_localization,
+            id_prefix: 'Utility'
           -%}
         </div>
       {%- endif -%}

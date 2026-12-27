@@ -1,11 +1,20 @@
-{%- comment -%}
-  Snippet: localization-form
-  BATCH-3A item 3.5: native Shopify localization form for country/currency
-  and language selectors. Gated on available_countries/languages.size > 1.
-  Works without JS via native submit buttons.
-{%- endcomment -%}
+{% doc %}
+  Renders native Shopify localization forms for country/currency and language
+  selectors. Gated on available_countries/languages.size > 1. Works without JS
+  via native submit buttons.
+
+  @param {boolean} [enable_country_selector]  - Show the country/currency selector.
+  @param {boolean} [enable_language_selector] - Show the language selector.
+  @param {string}  [id_prefix]                - Prefix for form/select IDs (blank defaults to 'Footer').
+{% enddoc %}
 
 {%- liquid
+  assign id_prefix = id_prefix | strip | default: 'Footer'
+  assign country_form_id = id_prefix | append: 'CountryForm'
+  assign country_select_id = id_prefix | append: 'CountrySelect'
+  assign language_form_id = id_prefix | append: 'LanguageForm'
+  assign language_select_id = id_prefix | append: 'LanguageSelect'
+
   assign show_country = false
   if enable_country_selector and localization.available_countries.size > 1
     assign show_country = true
@@ -20,13 +29,13 @@
 {%- if show_country or show_language -%}
   <div class="footer__localization">
     {%- if show_country -%}
-      {%- form 'localization', id: 'FooterCountryForm', class: 'footer__localization-form' -%}
-        <label for="FooterCountrySelect" class="footer__localization-label">
+      {%- form 'localization', id: country_form_id, class: 'footer__localization-form' -%}
+        <label for="{{ country_select_id }}" class="footer__localization-label">
           {{ 'sections.footer.localization.country_label' | t }}
         </label>
         <div class="footer__localization-controls">
           <select
-            id="FooterCountrySelect"
+            id="{{ country_select_id }}"
             name="country_code"
             class="footer__localization-select"
             aria-label="{{ 'sections.footer.localization.country_label' | t }}"
@@ -48,13 +57,13 @@
     {%- endif -%}
 
     {%- if show_language -%}
-      {%- form 'localization', id: 'FooterLanguageForm', class: 'footer__localization-form' -%}
-        <label for="FooterLanguageSelect" class="footer__localization-label">
+      {%- form 'localization', id: language_form_id, class: 'footer__localization-form' -%}
+        <label for="{{ language_select_id }}" class="footer__localization-label">
           {{ 'sections.footer.localization.language_label' | t }}
         </label>
         <div class="footer__localization-controls">
           <select
-            id="FooterLanguageSelect"
+            id="{{ language_select_id }}"
             name="locale_code"
             class="footer__localization-select"
             aria-label="{{ 'sections.footer.localization.language_label' | t }}"
