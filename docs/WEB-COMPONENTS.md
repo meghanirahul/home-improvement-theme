@@ -152,6 +152,7 @@ Custom element names must contain a hyphen (Custom Elements v1 requirement).
 | Loading Indicator | `component--loading-indicator.js` | 2d | NOT_STARTED |
 | Responsive Media | `component--responsive-media.js` | 2d | NOT_STARTED |
 | Mega Menu | `component--mega-menu.js` | 3a | CODE_WRITTEN |
+| Localization | `component--localization-form.js` | 3j | CODE_WRITTEN |
 
 ---
 
@@ -584,6 +585,31 @@ Pure Liquid/HTML — works without JS.
 - Sidebar layout (`nextMegaPanel()` in `core--ui-logic.js`): 90ms hover-intent on rail `pointerenter` (cancelled on rail/panel `pointerleave` and disconnect); `focusin` activates pane; `ArrowDown`/`ArrowUp`/`Home`/`End` navigate rail with roving `tabindex` (set only after upgrade); `ArrowRight` moves focus into pane, `ArrowLeft` returns to rail; first touch tap on an inactive rail link activates its pane, second tap navigates.
 - Panel open resets sidebar state via `{ type: 'open' }`.
 - Editor `shopify:block:select` opens owning panel; `shopify:block:deselect` closes it.
+
+---
+
+## ironwood-localization
+
+**File:** `assets/component--localization-form.js`  
+**CSS:** `assets/component--localization-form.css`  
+**No-JS fallback:** Native `<details>`/`<summary>` disclosure opens without JS; each option is a `<button type="submit">` inside a native `{% form 'localization' %}` so selection submits in one step.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-placement` | `<ironwood-localization>` | Panel direction: `bottom` (default) or `top` |
+| `data-context` | `<ironwood-localization>` | Surface context: `light` (default) or `dark` |
+| `data-localization-option` | `<button type="submit">` | Option buttons queried for focus/arrow navigation and submit disabling |
+| `data-localization-upgraded` | `<ironwood-localization>` | Internal upgrade marker set after `init()` |
+
+### Keyboard & dismissal
+
+- Opening closes other open `ironwood-localization` disclosures and focuses the current option (`aria-current="true"`), else the first option.
+- `Escape` closes and returns focus to `<summary>`.
+- `pointerdown` outside closes without stealing focus.
+- `ArrowDown` / `ArrowUp` / `Home` / `End` move focus among option buttons via `nextOptionIndex()` in `core--ui-logic.js`.
+- On `submit`: sets `aria-busy="true"` on the form, blocks duplicate submissions, and disables option buttons (clicked submitter deferred to next tick so its `name`/`value` stays in the POST body).
 
 ---
 
