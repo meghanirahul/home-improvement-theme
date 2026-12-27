@@ -367,3 +367,26 @@ export function normalizeArrowKey(key, dir) {
   }
   return key;
 }
+
+// ─── Option list keyboard navigation helper (Batch 3J) ───────────────────────
+
+/**
+ * Pure clamped keyboard navigation for option button lists (e.g. localization
+ * disclosure panels). Never wraps, never throws, no DOM access.
+ *
+ * @param {number} count - Total number of option buttons.
+ * @param {number} index - Currently focused option index.
+ * @param {string} key   - Keyboard event key.
+ * @returns {number} Next option index, -1 when count <= 0/invalid, or index unchanged.
+ */
+export function nextOptionIndex(count, index, key) {
+  if (!Number.isInteger(count) || count <= 0) return -1;
+  if (!Number.isInteger(index) || typeof key !== 'string') return index;
+  const max = count - 1;
+  const cur = Math.max(0, Math.min(max, index));
+  if (key === 'ArrowDown') return Math.min(max, cur + 1);
+  if (key === 'ArrowUp') return Math.max(0, cur - 1);
+  if (key === 'Home') return 0;
+  if (key === 'End') return max;
+  return index;
+}
