@@ -154,3 +154,11 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 |3H.3|Merchant UX|docs/MERCHANT-UX.md, sections/header.liquid, locales/en.default.schema.json|302dfad|CODE_WRITTEN (schema-lint header=0; theme-check 67 files, 0 offenses; visible_if accepted)|
 |3H.4|Font preload|layout/theme.liquid|b4e9675|CODE_WRITTEN (preloads configured heading weight, drops unused n4)|
 |3H.5|Dead rule|assets/section--footer.css|14e86f2|CODE_WRITTEN (removed overridden typography; base.css:81 wins)|
+
+## Archived from VERIFICATION-LEDGER.md at Batch 3I (base 37e15ff)
+- `3H.6` (`74847d7`): Import map (`layout/theme.liquid`, `assets/theme.js`, `assets/core--*.js`, `assets/component--*.js`, `tests/node/module-graph.test.mjs`) - CODE_WRITTEN (185/185 node; theme-check 67 files, 0 offenses; P2 harness later owner-verified at 1920 = ALL 22 CHECKS PASS (1 SKIP)).
+- `3G.1a` (`01a6afd`): UTF-8 byte fix (`assets/component--quantity-selector.js:103`) - CODE_WRITTEN (replaced 0x97 with ASCII `-`).
+- `3G.1b` (`7076b5b`): Encoding test (`tests/node/encoding.test.mjs`) - FUNCTIONALLY_VERIFIED (1/1 node; 105 files, 0 debt, 0 findings).
+- `3G.2a` (`1c8ad18`): Module identity (`tests/node/module-graph.test.mjs`) - FUNCTIONALLY_VERIFIED (1/1 node; 18 prod/21 total, 24 edges, KNOWN_DEBT=2 `dev--harness.js:38-39`).
+- `CC.1` (`6bf1f6c`): Drawer bg/flex (`assets/component--drawer.css`) - VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; open bg `rgba(0,0,0,0)`, `display:flex`, pad/border `0px`; closed dialog not in a11y tree).
+- `CC.2` (`1e57ace`): 1x chevron (`assets/component--mobile-nav.css`) - VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; `.mobile-nav__summary::after` `content: none`).
