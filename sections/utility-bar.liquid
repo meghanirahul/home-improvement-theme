@@ -1,0 +1,130 @@
+{%- comment -%}
+  Section: Utility Bar
+  Optional header-group strip with up to 4 merchant links at inline-start
+  and native country/language selectors at inline-end. Renders nothing when
+  no valid links and no selectors are available.
+{%- endcomment -%}
+
+{%- liquid
+  assign has_links = false
+  for block in section.blocks
+    if block.type == 'link' and block.settings.label != blank and block.settings.url != blank
+      assign has_links = true
+      break
+    endif
+  endfor
+
+  assign show_country = false
+  assign show_language = false
+  if section.settings.show_localization
+    if localization.available_countries.size > 1
+      assign show_country = true
+    endif
+    if localization.available_languages.size > 1
+      assign show_language = true
+    endif
+  endif
+
+  assign show_selectors = false
+  if show_country or show_language
+    assign show_selectors = true
+  endif
+
+  assign bar_style = section.settings.style | default: 'light'
+-%}
+
+{%- if has_links or show_selectors -%}
+  {{ 'section--utility-bar.css' | asset_url | stylesheet_tag }}
+  <div
+    class="utility-bar utility-bar--{{ bar_style }}"
+    {{ section.shopify_attributes }}
+    role="region"
+    aria-label="{{ 'sections.utility_bar.name' | t }}"
+  >
+    <div class="page-width utility-bar__inner">
+      {%- if has_links -%}
+        <nav class="utility-bar__nav" aria-label="{{ 'sections.utility_bar.nav_label' | t }}">
+          <ul class="utility-bar__links" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'link' and block.settings.label != blank and block.settings.url != blank -%}
+                <li class="utility-bar__item" {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.url }}" class="utility-bar__link">
+                    {{ block.settings.label | escape }}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if show_selectors -%}
+        <div class="utility-bar__selectors">
+          {%- render 'localization-form',
+            enable_country_selector: section.settings.show_localization,
+            enable_language_selector: section.settings.show_localization
+          -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.utility_bar.name",
+  "class": "section-utility-bar",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.utility_bar.settings.style.label",
+      "default": "light",
+      "options": [
+        {
+          "value": "light",
+          "label": "t:sections.utility_bar.settings.style.options.light"
+        },
+        {
+          "value": "dark",
+          "label": "t:sections.utility_bar.settings.style.options.dark"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:sections.utility_bar.settings.show_localization.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "t:sections.utility_bar.blocks.link.name",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.utility_bar.blocks.link.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:sections.utility_bar.blocks.link.settings.url.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.utility_bar.name"
+    }
+  ]
+}
+{% endschema %}

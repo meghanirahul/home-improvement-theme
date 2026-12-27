@@ -262,6 +262,34 @@
         }
       }
     },
+    "utility_bar": {
+      "name": "Utility bar",
+      "settings": {
+        "style": {
+          "label": "Style",
+          "options": {
+            "light": "Light",
+            "dark": "Dark"
+          }
+        },
+        "show_localization": {
+          "label": "Show country and language selectors"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Link",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
     "custom_liquid": {
       "name": "Custom Liquid",
       "settings": {

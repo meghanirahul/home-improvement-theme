@@ -1,0 +1,200 @@
+/**
+ * section--utility-bar.css -- Ironwood Theme
+ * Scoped styles for sections/utility-bar.liquid.
+ * Logical properties only (RTL-safe). Role tokens only. No hard-coded colours.
+ */
+
+.utility-bar {
+  --utility-bg: var(--color-mineral-1);
+  --utility-text: var(--color-ink);
+  --utility-border: var(--color-line-strong);
+  --utility-divider: var(--color-border-alpha);
+  --utility-focus: var(--color-ink);
+  --utility-underline: var(--color-ink);
+  --utility-submit-hover-bg: var(--color-ink);
+  --utility-submit-hover-text: var(--color-mineral-1);
+
+  background-color: var(--utility-bg);
+  color: var(--utility-text);
+  border-block-end: var(--border-width-thin, 1px) solid var(--utility-divider);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.utility-bar--dark {
+  --utility-bg: var(--color-structure);
+  --utility-text: var(--color-structure-text);
+  --utility-border: var(--color-structure-line);
+  --utility-divider: var(--color-structure-line);
+  --utility-focus: var(--color-accent-on-dark);
+  --utility-underline: var(--color-accent-on-dark);
+  --utility-submit-hover-bg: var(--color-accent-on-dark);
+  --utility-submit-hover-text: var(--color-ink);
+}
+
+.utility-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem) var(--space-6, 1.5rem);
+  min-block-size: 2.75rem;
+  padding-block: var(--space-1, 0.25rem);
+}
+
+.utility-bar__nav {
+  min-inline-size: 0;
+  margin-inline-end: auto;
+}
+
+.utility-bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utility-bar__item {
+  min-inline-size: 0;
+}
+
+.utility-bar__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-block: var(--space-1, 0.25rem);
+  color: var(--utility-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.utility-bar__link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--utility-underline);
+}
+
+.utility-bar__link:focus-visible {
+  outline: 2px solid var(--utility-focus);
+  outline-offset: 2px;
+}
+
+.utility-bar__selectors {
+  min-inline-size: 0;
+  margin-inline-start: auto;
+}
+
+/* Override shared footer localization-form styles cleanly for both Light/Dark */
+.utility-bar__selectors .footer__localization {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+}
+
+.utility-bar__selectors .footer__localization-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  margin: 0;
+}
+
+.utility-bar__selectors .footer__localization-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.utility-bar__selectors .footer__localization-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+.utility-bar__selectors .footer__localization-select {
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-block: var(--space-1, 0.25rem);
+  padding-inline: var(--space-2, 0.5rem);
+  color: var(--utility-text);
+  background-color: var(--utility-bg);
+  border: var(--input-border-width, 1px) solid var(--utility-border);
+  border-radius: var(--input-radius, 2px);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.utility-bar__selectors .footer__localization-select option {
+  color: var(--utility-text);
+  background-color: var(--utility-bg);
+}
+
+.utility-bar__selectors .footer__localization-submit {
+  min-block-size: 2.75rem;
+  padding-block: var(--space-1, 0.25rem);
+  padding-inline: var(--space-3, 0.75rem);
+  color: var(--utility-text);
+  background-color: transparent;
+  border: var(--input-border-width, 1px) solid var(--utility-border);
+  border-radius: var(--input-radius, 2px);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.utility-bar__selectors .footer__localization-submit:hover {
+  color: var(--utility-submit-hover-text);
+  background-color: var(--utility-submit-hover-bg);
+  border-color: var(--utility-submit-hover-bg);
+}
+
+.utility-bar__selectors .footer__localization-select:focus-visible,
+.utility-bar__selectors .footer__localization-submit:focus-visible {
+  outline: 2px solid var(--utility-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .utility-bar__inner {
+    align-items: flex-start;
+    gap: var(--space-1, 0.25rem) var(--space-4, 1rem);
+  }
+
+  .utility-bar__nav,
+  .utility-bar__selectors {
+    margin-inline: 0;
+  }
+
+  .utility-bar__links {
+    gap: 0 var(--space-3, 0.75rem);
+  }
+
+  .utility-bar__selectors .footer__localization-controls,
+  .utility-bar__selectors .footer__localization-select,
+  .utility-bar__selectors .footer__localization-submit {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .utility-bar {
+    border-block-end-color: CanvasText;
+  }
+}

@@ -148,6 +148,10 @@
     "announcement_bar": {
       "name": "Announcement bar"
     },
+    "utility_bar": {
+      "name": "Utility bar",
+      "nav_label": "Utility links"
+    },
     "header": {
       "mega_menu": {
         "toggle_label": "Toggle {{ title }} menu",
