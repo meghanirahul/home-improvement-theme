@@ -37,48 +37,56 @@
 |compare()|Key delta|dev--instrument.js, core--base-element.js, dev--harness.js|2132b9e -> 4faf76e|STALE (not gate)|
 |D1|Editor probe|dev--instrument.js, accordion.js, tabs.js, dev-harness.liquid|f2f7852|PASS, NOT STALE (owner)|
 
-> Manual/2a/2b/3D/3E/3F/3H.0-3H.6/3G.1-3G.2 rows archived in `docs/archive/LEDGER-DETAIL.md`.
+> Archived rows (2a/2b/3D/3E/3F/3H/3G): `docs/archive/LEDGER-DETAIL.md`.
 
-## Phase 3 Rows
+## Phase 3 & Owner-Verified (Manual)
 |Row|Proves|Files|At|Status|
 |-|-|-|-|-|
-|3.1|Announce|sections/announcement-bar.liquid, assets/section--announcement-bar.css|553761b|VISUALLY_VERIFIED (agent)|
-|3.2|Header/D1-3|sections/header.liquid, assets/section--header.css|553761b|VISUALLY_VERIFIED (agent)|
-|3.3|Mob nav|mobile-nav-drawer.liquid, component--mobile-nav.css, component--drawer.css, header|1e57ace|VISUALLY_VERIFIED (LTR 360; RTL manual)|
-|CC.1|Drawer bg/flex|assets/component--drawer.css|6bf1f6c|VISUALLY_VERIFIED (archived detail)|
-|CC.2|1x chevron|assets/component--mobile-nav.css|1e57ace|VISUALLY_VERIFIED (archived detail)|
-|3.4|Mega menu|component--mega-menu.{js,css}, mega-menu.liquid, core--ui-logic.js, header.liquid|fc0a59c|CODE_WRITTEN / UNVERIFIED|
-|3.5|Footer|footer.liquid, section--footer.css, localization-form.liquid, footer-group.json|6d9b859|VISUALLY_VERIFIED layout; defaults INT|
-|3G.3|Utility bar|sections/utility-bar.liquid, assets/section--utility-bar.css, locales|6751096|CODE_WRITTEN / UNVERIFIED|
+|3.1|Announce|sections/announcement-bar.liquid, section--announcement-bar.css|553761b|VISUALLY_VERIFIED (agent)|
+|3.2|Header/D1-3|sections/header.liquid, section--header.css|553761b|VISUALLY_VERIFIED (agent)|
+|3.3|Mob nav|mobile-nav-drawer, component--mobile-nav.css, drawer.css, header|1e57ace|VISUALLY_VERIFIED (LTR 360)|
+|CC.1-2|Drawer/chev|component--drawer.css, component--mobile-nav.css|6bf1f6c/1e57ace|VISUALLY_VERIFIED|
+|3.4|Mega menu|component--mega-menu.{js,css}, mega-menu.liquid, ui-logic, header|fc0a59c|CODE_WRITTEN / UNVERIFIED|
+|3.5|Footer|footer.liquid, section--footer.css, localization-form, footer-group|6d9b859|VISUALLY_VERIFIED layout|
+|3G.3|Utility bar|utility-bar.liquid, section--utility-bar.css, locales|6751096|CODE_WRITTEN / UNVERIFIED|
+|3I-ov-card|Card sizing|mega-menu.css, mega-card.liquid|3cd8e20|Owner-verified (manual; single card)|
+|3I-ov-util|Utility bar|utility-bar.liquid, section--utility-bar.css|ecb47c8|Owner-verified (manual)|
+|3I-ov-dup|Dup ID check|FooterCountry fixed; shopify-section dups -> 3J.2|ecb47c8|Owner-verified (manual)|
+|3I-ov-harn|Harness 1920|dev-harness.liquid, dev--harness.js|37e15ff|Owner-verified (22 PASS, 1 SKIP)|
+|3I-ov-cons|Console|home, coll, prod|37e15ff|Owner-verified (clean)|
 
-## Batch 3I & Owner-Verified (Manual)
+## Batch 3J (base `5345865`; 202/202 node, theme-check 70/1 warn)
 |Row|Proves|Files|At|Status|
 |-|-|-|-|-|
-|3H-ov-lay|Header layouts|sections/header.liquid, snippets/mega-menu.liquid, snippets/mega-card.liquid|3764f4b|Owner-verified (manual; Theme Editor)|
-|3H-ov-pro|Promo 1+2|snippets/mega-promo.liquid, sections/header-group.json|3764f4b|Owner-verified (manual; Theme Editor)|
-|3H-ov-hov|Promo hover|assets/component--mega-menu.css|3764f4b|Owner-verified (manual; Theme Editor)|
-|3I-ov-menu|Incognito preview|mega menu + importmap (`74847d7`)|37e15ff|Owner-verified (manual; works after importmap fix)|
-|3I-ov-harn|Harness 1920|sections/dev-harness.liquid, assets/dev--harness.js|37e15ff|Owner-verified (manual; ALL 22 CHECKS PASS (1 SKIP))|
-|3I-ov-cons|Console clean|home, collection, product pages|37e15ff|Owner-verified (manual; console clean)|
-|3I.1|Card+promo cap|assets/component--mega-menu.css, snippets/mega-card.liquid, snippets/mega-promo.liquid|3cd8e20|CODE_WRITTEN / UNVERIFIED|
-|3I.2|Layout guard|tests/node/css-layout.test.mjs|64a5059|FUNCTIONALLY_VERIFIED (1/1 node; 17 CSS, mega-menu=0, KNOWN_DEBT=1)|
-|3I.3|ID prefix|snippets/localization-form.liquid, sections/utility-bar.liquid|ecb47c8|CODE_WRITTEN / UNVERIFIED|
-|3I.3-t|ID prefix test|tests/node/liquid-ids.test.mjs|ecb47c8|FUNCTIONALLY_VERIFIED (1/1 node; derived=4, Utility)|
-|3I.4|Roadmap lines|docs/specs/10-phased-roadmap.md (lines 16, 70, 72)|e26b1a4|CODE_WRITTEN (ECM-012..014 -> Phase 5)|
+|3J.1|HTML dir|layout/theme.liquid, snippets/text-direction.liquid|0f65f1e|CODE_WRITTEN / UNVERIFIED|
+|3J.1-t|RTL list test|tests/node/rtl-direction.test.mjs|0f65f1e|FUNCTIONALLY_VERIFIED (1/1 node)|
+|3J.2|Reserved IDs|12 sections (shopify-section- -> section.id-root)|f74c5f7|CODE_WRITTEN / UNVERIFIED|
+|3J.2-t|Reserved test|tests/node/liquid-ids.test.mjs|f74c5f7|FUNCTIONALLY_VERIFIED (2/2 node)|
+|3J.3|nextOptionIdx|assets/core--ui-logic.js|79a3220|CODE_WRITTEN / UNVERIFIED|
+|3J.3-t|Option tests|tests/node/ui-logic-3j.test.mjs|79a3220|FUNCTIONALLY_VERIFIED (10/10 node)|
+|3J.4a|Loc markup/CSS|localization-form.liquid, component--localization-form.css, footer/util CSS|1ad49fa|CODE_WRITTEN / UNVERIFIED|
+|3J.4b|Loc JS/docs|component--localization-form.js, WEB-COMPONENTS.md, component-contract.md|08f5bde|CODE_WRITTEN / UNVERIFIED|
+|3J.4c|Loc tests|tests/node/localization-markup.test.mjs, liquid-ids.test.mjs|1776826|FUNCTIONALLY_VERIFIED (4/4 node)|
+|3J.5|Announce sel|announcement-bar, section--announcement-bar.css, utility-bar, footer, schema|ad51e92|CODE_WRITTEN / UNVERIFIED|
+|3J.6|Roadmap P5|docs/specs/10-phased-roadmap.md:94 (ECM-012..014)|3b70e36|CODE_WRITTEN|
+|3J.7a|Child markup|snippets/mega-child.liquid, snippets/mega-menu.liquid|6227b29|CODE_WRITTEN / UNVERIFIED|
+|3J.7b|Child CSS|assets/component--mega-menu.css|51af4c6|CODE_WRITTEN / UNVERIFIED|
 
-## Automated Guardrails (Batch 3I, 188/188 node, theme-check 68 files / 0 offenses)
-- `encoding.test.mjs`: 105 files, KNOWN_DEBT=0, 0 findings.
-- `module-graph.test.mjs`: 18 prod (21 total incl. `dev--*`), 6 importmap (`asset_url`), 24 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
-- `schema-lint.test.mjs`: 23 sections, header=0, utility-bar=0, KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
-- `css-logical.test.mjs`: 17 CSS files, shell=0, utility-bar=0, KNOWN_DEBT=9 (`base`:1, `component--drawer`:8).
-- `css-layout.test.mjs`: 17 CSS files, mega-menu=0, KNOWN_DEBT=1 (`section--footer.css`:1).
-- `liquid-ids.test.mjs`: 1/1 pass (derived=4, utility `id_prefix='Utility'`).
+## Automated Guardrails (Batch 3J, 202/202 node, theme-check 70 files / 1 warn)
+- `encoding`: 109 files, KNOWN_DEBT=0, 0 findings.
+- `module-graph`: 19 prod (22 total), 6 importmap, 26 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
+- `schema-lint`: 23 sections, 12 total, KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
+- `css-logical`: 18 CSS files, 9 total, shell=0, KNOWN_DEBT=9 (`base`:1, `drawer`:8).
+- `css-layout`: 18 CSS files, 1 total, mega-menu=0, KNOWN_DEBT=1 (`section--footer.css`:1).
+- `liquid-ids`: 2/2 pass (derived=6, forms=2, labelledBy=2, ids=4, Utility).
+- `theme check`: 70 files, 0 errors, 1 warning (`UnusedDocParam`: `class` in `localization-form.liquid:9`).
 
 ## Deferred TODOs
-- `dev--harness.js:38-39`: relative imports; switch to `@ironwood/*` at next harness edit.
+- Tag `phase3` after owner verification (local `phase-3` at HEAD~3 is wrong; delete it).
+- `section--footer.css:48`: `css-layout` debt (`auto-fit` minmax).
+- `dev--harness.js:38-39`: relative imports -> `@ironwood/*` at next harness edit.
+- Locale files for storefront strings in `ar`/`hi` (Phase 9).
 - `P7-contact`: contact template + `{% form 'contact' %}` section, verify on preview URL.
 - `cart_type`: inert (`config/settings_schema.json:531-539`); wire in Phase 4 (`4B`).
-- `H6-360`: HARNESS-BUG (`assets/dev--harness.js:383,422` vs `assets/component--drawer.css:56,84-85`).
-- `Transparent header`: deferred to Phase 7.
-- `Predictive search`: ECM-012..014 moved to Phase 5 (roadmap line 94 pending owner approval).
-- `Phase 10/12`: `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`; `/favicon.ico` 404 & CSP (ENV).
+- `H6-360`: HARNESS-BUG (`dev--harness.js:383,422` vs `component--drawer.css:56,84-85`).
+- `Transparent header`: deferred to Phase 7. `Phase 10/12`: `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`.

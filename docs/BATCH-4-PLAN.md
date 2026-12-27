@@ -68,3 +68,13 @@ Risks: dup `localization-form` IDs; empty alt; DENY 422; DRAFT/UNLISTED leaks.
 
 ## f) Rules
 Shopify=truth (cart/price/avail); never blind-retry `POST /cart/add.js`, reconcile `/cart.js`; Section Rendering updates; no cart/customer browser storage; form posts `/cart/add` without JS; locale keys; Web Component contract; reduced motion; RTL-safe logical CSS.
+
+## g) PLANNER CORRECTIONS (Batch 3J)
+1. Free-shipping bar shows only when `cart.currency.iso_code == shop.currency`; hidden otherwise.
+2. PDP gallery: first media eager + `fetchpriority="high"`, explicit `aspect-ratio`, no CLS on variant switch.
+3. Reuse the existing queue in `assets/core--request.js` (API-014); no second queue.
+4. Quick add only for single-variant products; multi-variant links to PDP; quick view = Phase 5.
+5. `cart_type` defaults to `drawer`; `page` remains selectable.
+6. Recommendations never link a draft product; unlisted products are reachable by direct URL only.
+7. Image alt falls back to the product title everywhere.
+8. Owner accepted the five recommended defaults: drawer, quick add on single variants, buttons, sticky add-to-cart off, `?variant=` via `replaceState`.
