@@ -598,18 +598,21 @@ Pure Liquid/HTML — works without JS.
 
 | Attribute | Target | Notes |
 |---|---|---|
-| `data-placement` | `<ironwood-localization>` | Panel direction: `bottom` (default) or `top` |
+| `data-placement` | `<ironwood-localization>` | Preferred panel direction: `bottom` (default) or `top` |
+| `data-active-placement` | `<ironwood-localization>` | Written by JS only when vertical placement flips (`top` or `bottom`) via `choosePlacement()`; cleared on close and disconnect |
 | `data-context` | `<ironwood-localization>` | Surface context: `light` (default) or `dark` |
-| `data-localization-option` | `<button type="submit">` | Option buttons queried for focus/arrow navigation and submit disabling |
+| `data-localization-option` | `<button type="submit">` | Option buttons queried for focus/arrow navigation, submit disabling, and `pageshow` re-enable |
 | `data-localization-upgraded` | `<ironwood-localization>` | Internal upgrade marker set after `init()` |
 
-### Keyboard & dismissal
+### Keyboard, positioning & dismissal
 
-- Opening closes other open `ironwood-localization` disclosures and focuses the current option (`aria-current="true"`), else the first option.
+- Opening closes other open `ironwood-localization` disclosures, resets `--panel-shift` to `0px` and removes `data-active-placement`, measures against `document.documentElement.clientWidth` (8px margin), applies `choosePlacement()` (flip written only to `data-active-placement`) and `clampPanelOffset()` (`--panel-shift`), and focuses the current option (`aria-current="true"`), else the first option.
+- While open, `resize` and `orientationchange` re-measure once per animation frame; listeners are aborted on close and disconnect.
 - `Escape` closes and returns focus to `<summary>`.
 - `pointerdown` outside closes without stealing focus.
 - `ArrowDown` / `ArrowUp` / `Home` / `End` move focus among option buttons via `nextOptionIndex()` in `core--ui-logic.js`.
 - On `submit`: sets `aria-busy="true"` on the form, blocks duplicate submissions, and disables option buttons (clicked submitter deferred to next tick so its `name`/`value` stays in the POST body).
+- On `pageshow`: cancels any pending disable timer, clears `aria-busy`, and re-enables option buttons (bfcache Back recovery).
 
 ---
 

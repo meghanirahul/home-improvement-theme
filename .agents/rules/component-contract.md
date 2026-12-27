@@ -16,4 +16,4 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 
 **`ironwood-mega-menu` attributes read by JS:** `data-mega-menu-trigger`, `data-mega-menu-panel`, `data-mega-layout`, `data-mega-rail`, `data-mega-pane`, `data-active`, `data-mega-menu-upgraded` (plus CSS-only `data-ratio` on `.mega-menu__card-media`).
 
-**`ironwood-localization` attributes read by JS:** `data-placement`, `data-context`, `data-localization-option`, `data-localization-upgraded`.
+**`ironwood-localization` attributes read or written by JS:** `data-placement`, `data-active-placement`, `data-context`, `data-localization-option`, `data-localization-upgraded`.

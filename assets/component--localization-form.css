@@ -101,7 +101,9 @@
   inset-inline-end: 0;
   inset-block-start: calc(100% + var(--space-1, 0.25rem));
   z-index: var(--z-dropdown, 100);
-  min-inline-size: 14rem;
+  translate: var(--panel-shift, 0px) 0; /* rtl-ok: physical px computed in JS */
+  min-inline-size: min(14rem, calc(100vw - 3rem));
+  max-inline-size: min(20rem, calc(100vw - 3rem));
   max-block-size: 16rem;
   margin: 0;
   padding-block: var(--space-1, 0.25rem);
@@ -119,6 +121,16 @@
 .localization__disclosure[data-placement="top"] .localization__panel {
   inset-block-start: auto;
   inset-block-end: calc(100% + var(--space-1, 0.25rem));
+}
+
+.localization__disclosure[data-active-placement="top"] .localization__panel {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--space-1, 0.25rem));
+}
+
+.localization__disclosure[data-active-placement="bottom"] .localization__panel {
+  inset-block-start: calc(100% + var(--space-1, 0.25rem));
+  inset-block-end: auto;
 }
 
 .localization__option-item {
