@@ -1,28 +1,55 @@
-{%- comment -%}
-  Snippet: price
-  Renders product price with compare-at and unit pricing.
-  Usage: {%- render 'price', product: product -%}
-         {%- render 'price', product: product, variant: variant -%}
-{%- endcomment -%}
+{% doc %}
+  Renders a product price with optional compare-at and unit pricing.
+
+  When `is_card` is true and `product.price_varies` is true, renders
+  "From {price_min}" with no struck compare-at price.
+  Otherwise renders the target price, plus a struck compare-at price only
+  when `compare_at_price > price`. Includes visually hidden locale labels
+  for regular price, sale price, and unit price.
+
+  @param {object} product - Required. Shopify product object.
+  @param {object} [variant] - Optional. Specific variant to display. Defaults to `product.selected_or_first_available_variant`.
+  @param {boolean} [is_card] - Optional. Set true for product cards so varying prices show "From {price_min}". Default: false.
+
+  @example
+  {%- render 'price', product: product -%}
+  {%- render 'price', product: product, variant: variant -%}
+  {%- render 'price', product: product, is_card: true -%}
+{% enddoc %}
 
 {%- liquid
   assign target = variant | default: product.selected_or_first_available_variant
   assign compare_at = target.compare_at_price
   assign price = target.price
+  assign show_from = false
+  if is_card and product.price_varies
+    assign show_from = true
+  endif
   assign on_sale = false
-  if compare_at > price
+  if show_from == false and compare_at != blank and compare_at > price
     assign on_sale = true
   endif
+  assign price_min_formatted = product.price_min | money
 -%}
 
-<div class="price{% if on_sale %} price--on-sale{% endif %}{% unless target.available %} price--sold-out{% endunless %}">
-  {%- if on_sale -%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% if show_from %} price--from{% endif %}{% unless target.available %} price--sold-out{% endunless %}">
+  {%- if show_from -%}
+    <span class="visually-hidden">{{ 'product.price.regular_price' | t }}</span>
+    <span class="price__current">{{ 'product.price.from_price' | t: price: price_min_formatted }}</span>
+  {%- elsif on_sale -%}
+    <span class="visually-hidden">{{ 'product.price.sale_price' | t }}</span>
+    <span class="price__current">{{ price | money }}</span>
+    <span class="visually-hidden">{{ 'product.price.regular_price' | t }}</span>
     <s class="price__compare">{{ compare_at | money }}</s>
+  {%- else -%}
+    <span class="visually-hidden">{{ 'product.price.regular_price' | t }}</span>
+    <span class="price__current">{{ price | money }}</span>
   {%- endif -%}
-  <span class="price__current">{{ price | money }}</span>
+
   {%- if target.unit_price_measurement -%}
     <span class="price__unit">
-      {{ target.unit_price | money }}/{{ target.unit_price_measurement.reference_value }}{{ target.unit_price_measurement.reference_unit }}
+      <span class="visually-hidden">{{ 'product.price.unit_price' | t }}</span>
+      {{- target.unit_price | money }}/{% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }}{% endif %}{{ target.unit_price_measurement.reference_unit -}}
     </span>
   {%- endif -%}
 </div>
