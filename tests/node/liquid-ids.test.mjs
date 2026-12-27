@@ -27,19 +27,19 @@ test('localization-form derives all IDs from id_prefix and utility-bar uses a di
   const badHits = snippet.match(literalFooterIdRe) || [];
   assert.deepEqual(badHits, [], `Found literal Footer-prefixed ID(s): ${badHits.join(', ')}`);
 
-  // Vacuous-pass guard: verify all derived ID vars come from id_prefix and are wired into forms/labels/selects.
+  // Vacuous-pass guard: verify all derived ID vars come from id_prefix and are wired into forms/summaries/panels.
   const derivedVars = [...snippet.matchAll(/assign\s+(\w+_id)\s*=\s*id_prefix\s*\|\s*append:/g)].map((m) => m[1]);
-  assert.equal(derivedVars.length, 4, `Expected 4 id_prefix-derived ID vars, found ${derivedVars.length}: ${derivedVars.join(', ')}`);
+  assert.equal(derivedVars.length, 6, `Expected 6 id_prefix-derived ID vars, found ${derivedVars.length}: ${derivedVars.join(', ')}`);
 
   const formIds = [...snippet.matchAll(/form\s+'localization'\s*,\s*id:\s*(\w+_id)/g)].map((m) => m[1]);
-  const forIds = [...snippet.matchAll(/\bfor="\{\{\s*(\w+_id)\s*\}\}"/g)].map((m) => m[1]);
+  const labelledByIds = [...snippet.matchAll(/\baria-labelledby="\{\{\s*(\w+_id)\s*\}\}"/g)].map((m) => m[1]);
   const elIds = [...snippet.matchAll(/\bid="\{\{\s*(\w+_id)\s*\}\}"/g)].map((m) => m[1]);
 
   assert.equal(formIds.length, 2, 'Expected 2 localization forms using derived ID vars');
-  assert.equal(forIds.length, 2, 'Expected 2 label for attrs using derived ID vars');
-  assert.equal(elIds.length, 2, 'Expected 2 select id attrs using derived ID vars');
+  assert.equal(labelledByIds.length, 2, 'Expected 2 panel aria-labelledby attrs using derived ID vars');
+  assert.equal(elIds.length, 4, 'Expected 4 element id attrs (2 summaries + 2 panels) using derived ID vars');
 
-  for (const idVar of [...formIds, ...forIds, ...elIds]) {
+  for (const idVar of [...formIds, ...labelledByIds, ...elIds]) {
     assert.ok(derivedVars.includes(idVar), `ID var "${idVar}" is not derived from id_prefix`);
   }
 
@@ -50,7 +50,7 @@ test('localization-form derives all IDs from id_prefix and utility-bar uses a di
   assert.ok(prefixMatch, 'sections/utility-bar.liquid must pass id_prefix to localization-form');
   assert.notEqual(prefixMatch[1], 'Footer', 'sections/utility-bar.liquid id_prefix must differ from Footer');
 
-  console.log(`liquid-ids: snippet derived=${derivedVars.length}, forms=${formIds.length}, labels=${forIds.length}, selects=${elIds.length}, utility id_prefix='${prefixMatch[1]}'`);
+  console.log(`liquid-ids: snippet derived=${derivedVars.length}, forms=${formIds.length}, labelledBy=${labelledByIds.length}, ids=${elIds.length}, utility id_prefix='${prefixMatch[1]}'`);
 });
 
 test('no section or snippet outputs a reserved shopify-section- id', () => {
