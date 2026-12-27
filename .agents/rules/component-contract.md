@@ -17,3 +17,5 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 **`ironwood-mega-menu` attributes read by JS:** `data-mega-menu-trigger`, `data-mega-menu-panel`, `data-mega-layout`, `data-mega-rail`, `data-mega-pane`, `data-active`, `data-mega-menu-upgraded` (plus CSS-only `data-ratio` on `.mega-menu__card-media`).
 
 **`ironwood-localization` attributes read or written by JS:** `data-placement`, `data-active-placement`, `data-context`, `data-localization-option`, `data-localization-upgraded`.
+
+**`ironwood-cart-items` attributes read or targeted by JS:** `data-section-id`, `data-cart-url`, `data-cart-add-url`, `data-cart-change-url`, `data-cart-update-url`, `data-label-updated`, `data-label-adjusted`, `data-label-removed`, `data-label-note-saved`, `data-label-error`, `data-cart-region`, `data-cart-live`, `data-cart-accelerated`, `data-cart-update-btn`, `data-cart-line`, `data-line-key`, `data-cart-line-input`, `data-cart-line-error`, `data-cart-error`, `data-cart-remove`, `data-cart-note`.

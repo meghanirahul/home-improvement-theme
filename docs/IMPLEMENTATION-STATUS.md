@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K owner checks OPEN; 4A = CODE_WRITTEN; 4A-R = CODE_WRITTEN)
+**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K owner checks OPEN; 4A = CODE_WRITTEN; 4A-R = CODE_WRITTEN; 4B-1 = CODE_WRITTEN)
 **Last Updated:** 2026-12-27
-**Last Commit:** Batch 4A-R (base `69a7f1c`; `337cd53`, `3a0653f`, `cc248db`, `4a860f2` + 4A-R.5 docs)
+**Last Commit:** Batch 4B-1 (base `20321c0`; `74d11e8`, `c32ba88`, `c66454f` + 4B1.4 docs)
 
 > Batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md`.
 
@@ -18,7 +18,7 @@
 | 1 | Core Architecture & Global Config | DONE | Tagged `phase1`; 0 offenses |
 | 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Harness 1920 owner-verified: 22 pass, 1 skip |
 | 3 | Global Shell & Navigation | IN_PROGRESS | `phase3` tagged; 3K = CODE_WRITTEN (owner checks OPEN) |
-| 4 | Commerce Foundations (4A) | IN_PROGRESS | 4A = CODE_WRITTEN (no visual level claimed) |
+| 4 | Commerce Foundations (4A, 4B-1) | IN_PROGRESS | 4A, 4A-R, 4B-1 = CODE_WRITTEN (no visual level claimed) |
 | 5-12 | Collections through Submission | NOT_STARTED | Phase 4 planned in `docs/BATCH-4-PLAN.md` |
 
 ## STATUS (Batch 3J, base `5345865`; 202/202 node, theme-check 70/1 warn)
@@ -62,15 +62,29 @@
   4. RTL layout (`dir="rtl"`) on password and gift card pages.
   5. 360px viewport: stacked password form row and unclipped gift card.
 
+## STATUS (Batch 4B-1, base `20321c0`; cart logic + cart page; no visual level claimed)
+- `4B1.1` (`74d11e8`): `lineQuantity`, `reconcileCartSnapshot`, `coalesceQtyOps` in `assets/core--commerce-logic.js` + `tests/node/cart-logic.test.mjs` (19/19 node).
+- `4B1.2` (`c32ba88`): `assets/core--cart.js` (`createCart` using Liquid routes + `.js`, existing `core--request` queue, reconcile on uncertain failure, coalescing, `core--events`) + `tests/node/core-cart.test.mjs` (8/8 node).
+- `4B1.3` (`c66454f`): `snippets/cart-line.liquid`, `snippets/cart-summary.liquid`, `sections/main-cart.liquid`, `assets/section--main-cart.css`, `assets/component--cart-items.js`, `layout/theme.liquid` (importmap), `config/settings_schema.json` (`cart_show_note`), locales (CODE_WRITTEN; no browser).
+- `4B1.4` (docs): `BATCH-4-PLAN.md`, `WEB-COMPONENTS.md`, `component-contract.md`, `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.
+- **OWNER CHECK (4B-1):**
+  1. Change quantity and remove line item (with JS and without JS).
+  2. Order note persists across reload and checkout.
+  3. Stock-limit adjustment / DENY 422 message appears inline with `role="alert"`.
+  4. Checkout button navigates to checkout with current items and note.
+  5. Accelerated checkout buttons render unstyled outside form and hide when cart empties.
+  6. RTL layout (`dir="rtl"`) on cart page.
+  7. 360px viewport: order-slip rows and summary stack cleanly with no horizontal overflow.
+
 ## Open TODOs
 - `phase3` tagged (3K owner checks OPEN).
 - `shopify-account`, Follow on Shop, featured product section (`BATCH-4-PLAN.md`).
-- Free-delivery bar (`cart_show_free_shipping`): OWNER DECISION PENDING.
+- Free-delivery bar: DROPPED by owner decision (4B-1). No discount-code input.
 - `css-layout` debt: `section--footer.css:48` (1).
 - `dev--harness.js:38-39`: relative imports (fix at next harness edit).
 - Locale files for storefront strings in `ar`/`hi` (Phase 9).
 - `P7-contact`: contact template + `{% form 'contact' %}` section, verify on preview URL.
-- `cart_type`: inert (`config/settings_schema.json:531-539`); wire in Phase 4 (`4B`).
+- `cart_type`: inert (`config/settings_schema.json:531-539`); wire in Batch `4B-2`.
 - `H6-360`: HARNESS-BUG (`dev--harness.js:383,422` vs `component--drawer.css:56,84-85`).
 - `KNOWN_DEBT`: `encoding`=0, `module-graph`=2, `schema-lint`=12, `css-logical`=9, `css-layout`=1.
-- **NEXT:** Owner verifies 3K checks and 4A visual review; proceed to Batch `4B` when ready.
+- **NEXT:** Owner verifies 3K, 4A-R, and 4B-1 checks; proceed to Batch `4B-2` (cart drawer + header count) when ready.

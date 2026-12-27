@@ -153,6 +153,7 @@ Custom element names must contain a hyphen (Custom Elements v1 requirement).
 | Responsive Media | `component--responsive-media.js` | 2d | NOT_STARTED |
 | Mega Menu | `component--mega-menu.js` | 3a | CODE_WRITTEN |
 | Localization | `component--localization-form.js` | 3j | CODE_WRITTEN |
+| Cart Items | `component--cart-items.js` | 4b-1 | CODE_WRITTEN |
 
 ---
 
@@ -613,6 +614,47 @@ Pure Liquid/HTML — works without JS.
 - `ArrowDown` / `ArrowUp` / `Home` / `End` move focus among option buttons via `nextOptionIndex()` in `core--ui-logic.js`.
 - On `submit`: sets `aria-busy="true"` on the form, blocks duplicate submissions, and disables option buttons (clicked submitter deferred to next tick so its `name`/`value` stays in the POST body).
 - On `pageshow`: cancels any pending disable timer, clears `aria-busy`, and re-enables option buttons (bfcache Back recovery).
+
+---
+
+## ironwood-cart-items
+
+**File:** `assets/component--cart-items.js`  
+**CSS:** `assets/section--main-cart.css` (shared `snippets/cart-line.liquid` + `snippets/cart-summary.liquid`)  
+**No-JS fallback:** Native `{% form 'cart', cart %}` with `updates[]` inputs, `Update` button, `item.url_to_remove` links, and `Checkout` button work without JS.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-cart-items>` | Shopify section ID requested via Section Rendering |
+| `data-cart-url` | `<ironwood-cart-items>` | Liquid `routes.cart_url` (`.js` appended by `core--cart.js`) |
+| `data-cart-add-url` | `<ironwood-cart-items>` | Liquid `routes.cart_add_url` |
+| `data-cart-change-url` | `<ironwood-cart-items>` | Liquid `routes.cart_change_url` |
+| `data-cart-update-url` | `<ironwood-cart-items>` | Liquid `routes.cart_update_url` |
+| `data-label-updated` | `<ironwood-cart-items>` | Localized status announcement when quantity updates |
+| `data-label-adjusted` | `<ironwood-cart-items>` | Localized announcement when server adjusts quantity (`{{ count }}`) |
+| `data-label-removed` | `<ironwood-cart-items>` | Localized announcement when an item is removed |
+| `data-label-note-saved` | `<ironwood-cart-items>` | Localized announcement when order note saves |
+| `data-label-error` | `<ironwood-cart-items>` | Localized fallback error message |
+| `data-cart-region` | `<div>` | Only region replaced by Section Rendering HTML |
+| `data-cart-live` | `<div>` | Single `aria-live="polite"` region outside `[data-cart-region]` |
+| `data-cart-accelerated` | `<div>` | Accelerated checkout wrapper outside form and `[data-cart-region]`; hidden when empty |
+| `data-cart-update-btn` | `<button>` | No-JS update button, hidden on JS upgrade |
+| `data-cart-line` | `<li>` | Line item row; receives `aria-busy="true"` while pending |
+| `data-line-key` | `<li>`, `<input>`, `<a>` | Shopify cart line key used for requests, errors, and focus restore |
+| `data-cart-line-input` | `<input type="number">` | Line quantity input inside `<quantity-selector>` |
+| `data-cart-line-error` | `<p role="alert">` | Inline line-level error/adjustment slot |
+| `data-cart-error` | `<p role="alert">` | Inline summary/form-level error slot |
+| `data-cart-remove` | `<a>` | Remove link (`item.url_to_remove`); intercepted by JS |
+| `data-cart-note` | `<textarea>` | Cart note input saved via `updateNote()` without replacing DOM |
+
+### Behavior
+
+- Uses `createCart()` from `core--cart.js` (existing `core--request.js` serial queue, never aborted, reconcile via single GET on uncertain failure).
+- Replaces only `[data-cart-region]` innerHTML on quantity/remove responses; hides `[data-cart-update-btn]`; keeps `[data-cart-accelerated]` untouched and toggles its `hidden` state from `cart.item_count`.
+- Restores focus to the matching control (or neighbor remove link / fallback control when removed or empty).
+- Dispatches `theme:cart:updated` and `theme:cart:error` through `core--events.js`.
 
 ---
 

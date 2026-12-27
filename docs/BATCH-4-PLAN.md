@@ -38,11 +38,13 @@ SHP-031 | ATC/checkout/plans/pickup/unit/media | `price.liquid:23-27`
 3. `4A.3` `component--product-card.css`, `product-card.liquid`, `locales/en.default.json`: square `--color-mineral-1` contain plate via `responsive-image` (alt fallback to title), single badge (Sold out wins over Sale), `show_vendor` (default false), full-wrapping title with single stretched link, shelf-tag heading price, logical CSS only.
 Checks: alt=title; sale sr; OOS badge; 12-var vs 1-var; RTL.
 
-**4B Cart & Drawer**
-1. `4B.1` `core--cart.js`+`tests/node/core-cart.test.mjs`: `reconcileCartSnapshot(s,srv)`+serial add/change/update+Section Rendering; uncertain POST->`/cart.js`.
-2. `4B.2` `cart-drawer.liquid`,`section--cart-drawer.css`,`component--cart-drawer.js`,`theme.liquid`,locales. Settings: `cart_show_note` (Show note), `cart_show_free_shipping` (`OWNER DECISION PENDING`), `cart_free_shipping_threshold` (`OWNER DECISION PENDING`, 0=off). Include: accelerated checkout on cart (on by default), `taxes_included` note, applied-discount display only (NO code input), selling plan names, unit price.
-3. `4B.3` `main-cart.liquid`,`section--main-cart.css`: remove/applied-discount display only (NO code input)/note/selling plan names/unit price/`taxes_included` note/accelerated checkout (on by default)/`quantity-selector`/no-JS.
-Checks: JS drawer; no-JS cart; DENY 422; count sync; `cart_type=page`.
+**4B Cart & Drawer** (split into 4B-1 and 4B-2; free-delivery bar dropped, no discount-code input)
+1. `4B-1` (cart logic + cart page):
+   - `4B1.1` `core--commerce-logic.js`+`tests/node/cart-logic.test.mjs`: `lineQuantity(cart,{key,variantId})`, `reconcileCartSnapshot({before,expected},actual)`, `coalesceQtyOps(queue,op)`.
+   - `4B1.2` `core--cart.js`+`tests/node/core-cart.test.mjs`: `createCart({request,routes,emit})` using Liquid routes + `.js`, existing `core--request` queue, reconcile on uncertain failure with 1 GET (never re-POST), `adjusted` status when server qty < requested, `core--events` emission.
+   - `4B1.3` `snippets/cart-line.liquid`, `snippets/cart-summary.liquid`, `sections/main-cart.liquid`, `assets/section--main-cart.css`, `assets/component--cart-items.js`, `layout/theme.liquid` (importmap), `config/settings_schema.json` (`cart_show_note`, default true), locales. Order-slip layout, `quantity-selector` with `variant.quantity_rule`, Remove link, `taxes_included` note, applied-discount display only (NO code input), selling plan names, unit price, accelerated checkout outside form and re-rendered region (hidden when empty, unstyled), no-JS fallback (`updates[]`, Update button, Remove, Checkout).
+2. `4B-2` (drawer + header count, next batch): `cart-drawer.liquid`, `section--cart-drawer.css`, `component--cart-drawer.js`, header cart count badge, locales. Reuses `cart-line.liquid` and `cart-summary.liquid`. No free-delivery bar, no discount-code input.
+Checks: JS cart page; no-JS cart; DENY 422; stock-limit adjustment; accelerated buttons; RTL; 360px. (Drawer + count sync checked in 4B-2.)
 
 **4C PDP & Media**
 1. `4C.1` `variant-picker.liquid`,`component--variant-picker.js`: `options_with_values` + `product_option_value` + `section_id`/`option_values` fetch (no variant loop or variant JSON; null variant = unavailable state; no no-JS picker); `picker_style` incl. swatches (`swatch.color`/`swatch.image`); `?variant=` via `replaceState`; price/SKU/weight/ATC sync.
@@ -70,7 +72,7 @@ Risks: dup `localization-form` IDs; empty alt; DENY 422; DRAFT/UNLISTED leaks.
 Shopify=truth (cart/price/avail); never blind-retry `POST /cart/add.js`, reconcile `/cart.js`; Section Rendering updates; no cart/customer browser storage; form posts `/cart/add` without JS; locale keys; Web Component contract; reduced motion; RTL-safe logical CSS.
 
 ## g) PLANNER CORRECTIONS (Batch 3J)
-1. Free-shipping bar shows only when `cart.currency.iso_code == shop.currency`; hidden otherwise.
+1. Free-delivery bar: DROPPED by owner decision (4B-1). No discount-code input.
 2. PDP gallery: first media eager + `fetchpriority="high"`, explicit `aspect-ratio`, no CLS on variant switch.
 3. Reuse the existing queue in `assets/core--request.js` (API-014); no second queue.
 4. Quick add only for single-variant products; multi-variant links to PDP; quick view = Phase 5.
@@ -78,7 +80,7 @@ Shopify=truth (cart/price/avail); never blind-retry `POST /cart/add.js`, reconci
 6. Recommendations never link a draft product; unlisted products are reachable by direct URL only.
 7. Image alt falls back to the product title everywhere.
 8. Owner accepted the five recommended defaults: drawer, quick add on single variants, buttons, sticky add-to-cart off, `?variant=` via `replaceState`.
-9. Free-delivery bar (`cart_show_free_shipping` / `cart_free_shipping_threshold`): `OWNER DECISION PENDING`.
+9. Free-delivery bar (`cart_show_free_shipping` / `cart_free_shipping_threshold`): DROPPED by owner decision (4B-1).
 
 ## h) Open TODOs (tracked from 4A)
 - `shopify-account` / customer account button integration.

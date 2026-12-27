@@ -116,6 +116,25 @@
 |4A-R-ov-rtl|RTL layout on password and gift card pages|OPEN|
 |4A-R-ov-360|360px layout (password form stacked below 30rem, gift card fits cleanly)|OPEN|
 
+## Batch 4B-1 (base `20321c0`; cart logic + cart page; no visual level claimed)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|4B1.1|Pure cart logic|assets/core--commerce-logic.js, tests/node/cart-logic.test.mjs|74d11e8|CODE_WRITTEN (19/19 node)|
+|4B1.2|Cart API client|assets/core--cart.js, tests/node/core-cart.test.mjs|c32ba88|CODE_WRITTEN (8/8 node)|
+|4B1.3|Order-slip cart page|sections/main-cart.liquid, snippets/cart-{line,summary}.liquid, assets/component--cart-items.js, assets/section--main-cart.css, layout/theme.liquid, config/settings_schema.json, locales|c66454f|CODE_WRITTEN|
+|4B1.4|Docs and contracts|docs/BATCH-4-PLAN.md, docs/WEB-COMPONENTS.md, .agents/rules/component-contract.md, docs/IMPLEMENTATION-STATUS.md, docs/qa-evidence/VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
+
+## OWNER CHECK (Batch 4B-1)
+|Row|Check|Status|
+|-|-|-|
+|4B1-ov-qty|Change quantity and remove item (JS and no-JS)|OPEN|
+|4B1-ov-note|Order note persists across reload and checkout|OPEN|
+|4B1-ov-stock|Stock-limit adjustment and DENY 422 message inline via `role="alert"`|OPEN|
+|4B1-ov-chk|Checkout proceeds with updated lines and note|OPEN|
+|4B1-ov-acc|Accelerated checkout buttons unstyled outside form and hidden when empty|OPEN|
+|4B1-ov-rtl|RTL layout (`dir="rtl"`) on cart page|OPEN|
+|4B1-ov-360|360px viewport layout without horizontal overflow|OPEN|
+
 ## Automated Guardrails (Batch 3K, 222/222 node, theme-check 70 files / 1 warn)
 - `encoding`: 109 files, KNOWN_DEBT=0, 0 findings.
 - `module-graph`: 19 prod (22 total), 6 importmap, 26 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
