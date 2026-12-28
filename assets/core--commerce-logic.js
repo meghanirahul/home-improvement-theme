@@ -330,3 +330,91 @@ export function coalesceQtyOps(queue, op) {
   list.push({ ...op });
   return list;
 }
+
+/**
+ * Batch L1 / C1 additions:
+ *   galleryKeyIndex, mediaIndexForId, createSequence.
+ */
+
+/**
+ * Compute the next gallery thumbnail index for a keyboard navigation key.
+ * RTL swaps ArrowLeft and ArrowRight. Clamps to [0, count - 1].
+ * Returns -1 for invalid/empty count; returns current index for unknown keys.
+ *
+ * @param {unknown} key
+ * @param {unknown} index
+ * @param {unknown} count
+ * @param {'ltr' | 'rtl' | string} [dir='ltr']
+ * @returns {number}
+ */
+export function galleryKeyIndex(key, index, count, dir = 'ltr') {
+  const n = toFiniteNumber(count);
+  if (n === null || !Number.isInteger(n) || n <= 0) return -1;
+
+  const cur = toFiniteNumber(index);
+  if (cur === null || !Number.isInteger(cur)) return -1;
+  const clampedCur = Math.min(Math.max(cur, 0), n - 1);
+
+  if (typeof key !== 'string') return clampedCur;
+
+  const isRtl = dir === 'rtl';
+  let step = 0;
+  if (key === 'Home') return 0;
+  if (key === 'End') return n - 1;
+  if (key === 'ArrowDown') step = 1;
+  else if (key === 'ArrowUp') step = -1;
+  else if (key === 'ArrowRight') step = isRtl ? -1 : 1;
+  else if (key === 'ArrowLeft') step = isRtl ? 1 : -1;
+  else return clampedCur;
+
+  return Math.min(Math.max(clampedCur + step, 0), n - 1);
+}
+
+/**
+ * Find the 0-based index of a media ID within an ordered list of media IDs.
+ * Matches after string coercion and trimming. Returns -1 when absent or invalid.
+ *
+ * @param {Array<string | number> | null | undefined} ids
+ * @param {string | number | null | undefined} id
+ * @returns {number}
+ */
+export function mediaIndexForId(ids, id) {
+  if (!Array.isArray(ids) || ids.length === 0) return -1;
+  if (
+    id === null ||
+    id === undefined ||
+    typeof id === 'boolean' ||
+    typeof id === 'object'
+  ) {
+    return -1;
+  }
+  const target = String(id).trim();
+  if (!target) return -1;
+
+  for (let i = 0; i < ids.length; i += 1) {
+    const entry = ids[i];
+    if (entry === null || entry === undefined || typeof entry === 'boolean' || typeof entry === 'object') {
+      continue;
+    }
+    if (String(entry).trim() === target) return i;
+  }
+  return -1;
+}
+
+/**
+ * Create a monotonic sequence guard so only the latest async response renders.
+ *
+ * @returns {{ next: () => number, isCurrent: (token: unknown) => boolean }}
+ */
+export function createSequence() {
+  let latest = 0;
+  return {
+    next() {
+      latest += 1;
+      return latest;
+    },
+    isCurrent(token) {
+      return typeof token === 'number' && token === latest && latest > 0;
+    },
+  };
+}
