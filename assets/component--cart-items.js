@@ -15,6 +15,7 @@
 import { BaseElement, registerElement } from '@ironwood/core--base-element';
 import { createCart } from '@ironwood/core--cart';
 import { extractSectionHtml } from '@ironwood/core--commerce-logic';
+import { get as requestGet } from '@ironwood/core--request';
 import { clearBusy, setBusy } from '@ironwood/core--utils';
 
 const BUSY_OWNER = 'cart-items';
@@ -136,6 +137,15 @@ export class IronwoodCartItems extends BaseElement {
     return true;
   }
 
+  async _refreshSection() {
+    if (!this._sectionId || !this._routes.cart_url) return false;
+    const sep = this._routes.cart_url.includes('?') ? '&' : '?';
+    const url = `${this._routes.cart_url}${sep}sections=${encodeURIComponent(this._sectionId)}`;
+    const res = await requestGet(url, `cart-section:${this._sectionId}`);
+    if (!this.isConnected || !res.ok || !res.data) return false;
+    return this._replaceRegion(res.data);
+  }
+
   _syncAccelerated(cart) {
     const acc = this._accelerated();
     if (!acc || !cart) return;
@@ -186,6 +196,9 @@ export class IronwoodCartItems extends BaseElement {
 
     if (res.sections) {
       this._replaceRegion(res.sections);
+    } else if (!res.ok) {
+      await this._refreshSection();
+      if (!this.isConnected) return;
     }
     this._syncAccelerated(res.cart);
 
@@ -210,7 +223,7 @@ export class IronwoodCartItems extends BaseElement {
     const errMsg = res.error || this._labels.error;
     this._setRowError(lineKey, errMsg);
     this._announce(errMsg);
-    if (!res.sections && res.cart && currentRow) {
+    if (currentRow) {
       const currentInput = currentRow.querySelector('[data-cart-line-input]');
       if (currentInput && typeof res.quantity === 'number') {
         currentInput.value = String(res.quantity);
@@ -234,10 +247,15 @@ export class IronwoodCartItems extends BaseElement {
 
     if (res.sections) {
       this._replaceRegion(res.sections);
+    } else if (!res.ok) {
+      await this._refreshSection();
+      if (!this.isConnected) return;
     }
     this._syncAccelerated(res.cart);
 
-    if (row) clearBusy(row, BUSY_OWNER);
+    const currentRow = this._findRow(lineKey);
+    if (currentRow) clearBusy(currentRow, BUSY_OWNER);
+    else if (row) clearBusy(row, BUSY_OWNER);
 
     if (res.ok) {
       this._announce(this._labels.removed);

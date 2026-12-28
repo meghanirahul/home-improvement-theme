@@ -104,8 +104,8 @@ function _ok(data) {
 }
 
 /** @returns {RequestResult} */
-function _fail(message, aborted = false) {
-  return { ok: false, data: null, error: message, aborted };
+function _fail(message, aborted = false, status = 0, data = null) {
+  return { ok: false, data, error: message, aborted, status };
 }
 
 // ─── Timeout helper ───────────────────────────────────────────────────────────
@@ -156,16 +156,17 @@ function _withTimeout(signal, ms) {
  */
 async function _parseResponse(response) {
   if (!response.ok) {
-    // Attempt to read a Shopify-formatted error body for dev diagnostics only.
+    // Parse Shopify-formatted error body so callers can surface description/message.
+    let body = null;
     let detail = '';
     try {
-      const body = await response.json();
+      body = await response.json();
       detail = body?.description ?? body?.message ?? JSON.stringify(body);
     } catch (_) {
-      // body unreadable — that's fine
+      body = null;
     }
     _devError(`HTTP ${response.status} ${response.url}`, detail);
-    throw Object.assign(new Error(_genericError()), { httpStatus: response.status });
+    throw Object.assign(new Error(_genericError()), { httpStatus: response.status, body });
   }
 
   const contentType = response.headers.get('content-type') ?? '';
@@ -238,9 +239,9 @@ export async function get(url, key = url, { timeout = DEFAULT_TIMEOUT_MS, fetchO
     }
 
     if (err.name === 'AbortError' || err.name === 'TimeoutError') {
-      return _fail(null, true);
+      return _fail(null, true, 0, null);
     }
-    return _fail(err.message || _genericError());
+    return _fail(err.message || _genericError(), false, err.httpStatus ?? 0, err.body ?? null);
   }
 }
 
@@ -267,17 +268,30 @@ export function post(url, body, queueKey = url, { timeout = DEFAULT_TIMEOUT_MS, 
     const controller = new AbortController();
     const { combined, clearTimeout: clear } = _withTimeout(controller.signal, timeout);
 
-    const isFormData = body instanceof FormData;
-    const headers = isFormData
-      ? {}
-      : { 'Content-Type': 'application/json', Accept: 'application/json' };
+    const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+    const { headers: extraHeaders, ...restFetchOptions } = fetchOptions;
+    let headers;
+    if (isFormData) {
+      headers = {};
+      if (extraHeaders && typeof extraHeaders === 'object') {
+        for (const [k, v] of Object.entries(extraHeaders)) {
+          if (k.toLowerCase() !== 'content-type') headers[k] = v;
+        }
+      }
+    } else {
+      headers = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(extraHeaders || {}),
+      };
+    }
 
     try {
       const response = await fetch(url, {
         method: 'POST',
         headers,
         body: isFormData ? body : JSON.stringify(body),
-        ...fetchOptions,
+        ...restFetchOptions,
         signal: combined,
       });
       clear();
@@ -288,7 +302,7 @@ export function post(url, body, queueKey = url, { timeout = DEFAULT_TIMEOUT_MS, 
       // POSTs return failure but are NEVER marked aborted — the outcome is uncertain.
       // Caller must reconcile via GET /cart.js.
       _devError('POST failed', url, err.message);
-      return _fail(err.message || _genericError(), false);
+      return _fail(err.message || _genericError(), false, err.httpStatus ?? 0, err.body ?? null);
     }
   });
 

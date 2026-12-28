@@ -171,33 +171,23 @@ export function createCart({
       };
     }
 
-    if (isRejectedHttp(res)) {
-      const body = res.data ?? { description: res.error };
-      const err = emitError(res.status, body, res.error);
-      return {
-        ok: false,
-        status: 'error',
-        reconciled: false,
-        data: null,
-        cart: lastCart,
-        sections: null,
-        error: err.message,
-        errorType: err.type,
-        httpStatus: res.status,
-      };
-    }
-
-    // Network/timeout/uncertain outcome: exactly 1 GET, reconcile, NEVER re-POST.
+    // Any failed mutation (4xx, 5xx, network, timeout): exactly 1 GET cart.js, NEVER re-POST.
+    // If GET succeeds, emit cart:updated then cart:error (unless uncertain failure was applied).
+    // If GET fails, emit cart:error only.
+    const rejected = isRejectedHttp(res);
+    const httpStatus = res?.status ?? 0;
+    const errorBody = res?.data ?? { description: res?.error };
     const getRes = await fetchCart();
+
     if (getRes && getRes.ok && getRes.data) {
       const serverCart = getRes.data;
-      let status = 'not_applied';
-      if (variantId && before !== null) {
+      let status = rejected ? 'error' : 'not_applied';
+      if (!rejected && variantId && before !== null) {
         const actual = lineQuantity(serverCart, { variantId });
         status = reconcileCartSnapshot({ before, expected: before + quantity }, actual);
       }
       safeEmit(EVENTS.CART_UPDATED, { cart: serverCart, reconciled: true, status });
-      if (status === 'applied') {
+      if (!rejected && status === 'applied') {
         return {
           ok: true,
           status,
@@ -208,7 +198,7 @@ export function createCart({
           error: null,
         };
       }
-      const err = emitError(res?.status ?? 0, res?.data ?? { description: res?.error }, res?.error);
+      const err = emitError(httpStatus, errorBody, res?.error);
       return {
         ok: false,
         status,
@@ -218,19 +208,21 @@ export function createCart({
         sections: null,
         error: err.message,
         errorType: err.type,
+        httpStatus,
       };
     }
 
-    const err = emitError(res?.status ?? 0, res?.data ?? { description: res?.error }, res?.error);
+    const err = emitError(httpStatus, errorBody, res?.error);
     return {
       ok: false,
-      status: 'not_applied',
+      status: rejected ? 'error' : 'not_applied',
       reconciled: true,
       data: null,
       cart: null,
       sections: null,
       error: err.message,
       errorType: err.type,
+      httpStatus,
     };
   }
 
@@ -268,28 +260,18 @@ export function createCart({
       };
     }
 
-    if (isRejectedHttp(res)) {
-      const body = res.data ?? { description: res.error };
-      const err = emitError(res.status, body, res.error);
-      return {
-        ok: false,
-        status: 'error',
-        reconciled: false,
-        data: null,
-        cart: lastCart,
-        sections: null,
-        error: err.message,
-        errorType: err.type,
-        httpStatus: res.status,
-      };
-    }
-
-    // Network/timeout/uncertain outcome: exactly 1 GET, reconcile, NEVER re-POST.
+    // Any failed mutation (4xx, 5xx, network, timeout): exactly 1 GET cart.js, NEVER re-POST.
+    // If GET succeeds, emit cart:updated then cart:error (unless uncertain failure was applied).
+    // If GET fails, emit cart:error only.
+    const rejected = isRejectedHttp(res);
+    const httpStatus = res?.status ?? 0;
+    const errorBody = res?.data ?? { description: res?.error };
     const getRes = await fetchCart();
+
     if (getRes && getRes.ok && getRes.data) {
       const serverCart = getRes.data;
       const actual = lineQuantity(serverCart, { key: op.key });
-      const outcome = reconcileCartSnapshot({ before, expected: op.quantity }, actual);
+      const outcome = rejected ? 'error' : reconcileCartSnapshot({ before, expected: op.quantity }, actual);
       safeEmit(EVENTS.CART_UPDATED, {
         cart: serverCart,
         reconciled: true,
@@ -298,7 +280,7 @@ export function createCart({
         quantity: actual,
         requestedQuantity: op.quantity,
       });
-      if (outcome === 'applied') {
+      if (!rejected && outcome === 'applied') {
         return {
           ok: true,
           status: outcome,
@@ -311,7 +293,7 @@ export function createCart({
           error: null,
         };
       }
-      const err = emitError(res?.status ?? 0, res?.data ?? { description: res?.error }, res?.error);
+      const err = emitError(httpStatus, errorBody, res?.error);
       return {
         ok: false,
         status: outcome,
@@ -323,19 +305,21 @@ export function createCart({
         requestedQuantity: op.quantity,
         error: err.message,
         errorType: err.type,
+        httpStatus,
       };
     }
 
-    const err = emitError(res?.status ?? 0, res?.data ?? { description: res?.error }, res?.error);
+    const err = emitError(httpStatus, errorBody, res?.error);
     return {
       ok: false,
-      status: 'not_applied',
+      status: rejected ? 'error' : 'not_applied',
       reconciled: true,
       data: null,
       cart: null,
       sections: null,
       error: err.message,
       errorType: err.type,
+      httpStatus,
     };
   }
 
@@ -359,30 +343,20 @@ export function createCart({
       };
     }
 
-    if (isRejectedHttp(res)) {
-      const body = res.data ?? { description: res.error };
-      const err = emitError(res.status, body, res.error);
-      return {
-        ok: false,
-        status: 'error',
-        reconciled: false,
-        data: null,
-        cart: lastCart,
-        sections: null,
-        error: err.message,
-        errorType: err.type,
-        httpStatus: res.status,
-      };
-    }
-
-    // Network/timeout/uncertain outcome: exactly 1 GET, reconcile, NEVER re-POST.
+    // Any failed mutation (4xx, 5xx, network, timeout): exactly 1 GET cart.js, NEVER re-POST.
+    // If GET succeeds, emit cart:updated then cart:error (unless uncertain failure was applied).
+    // If GET fails, emit cart:error only.
+    const rejected = isRejectedHttp(res);
+    const httpStatus = res?.status ?? 0;
+    const errorBody = res?.data ?? { description: res?.error };
     const getRes = await fetchCart();
+
     if (getRes && getRes.ok && getRes.data) {
       const serverCart = getRes.data;
       const applied = (serverCart.note ?? '') === noteText;
-      const status = applied ? 'applied' : 'not_applied';
+      const status = rejected ? 'error' : (applied ? 'applied' : 'not_applied');
       safeEmit(EVENTS.CART_UPDATED, { cart: serverCart, reconciled: true, status });
-      if (applied) {
+      if (!rejected && applied) {
         return {
           ok: true,
           status,
@@ -393,7 +367,7 @@ export function createCart({
           error: null,
         };
       }
-      const err = emitError(res?.status ?? 0, res?.data ?? { description: res?.error }, res?.error);
+      const err = emitError(httpStatus, errorBody, res?.error);
       return {
         ok: false,
         status,
@@ -403,19 +377,21 @@ export function createCart({
         sections: null,
         error: err.message,
         errorType: err.type,
+        httpStatus,
       };
     }
 
-    const err = emitError(res?.status ?? 0, res?.data ?? { description: res?.error }, res?.error);
+    const err = emitError(httpStatus, errorBody, res?.error);
     return {
       ok: false,
-      status: 'not_applied',
+      status: rejected ? 'error' : 'not_applied',
       reconciled: true,
       data: null,
       cart: null,
       sections: null,
       error: err.message,
       errorType: err.type,
+      httpStatus,
     };
   }
 

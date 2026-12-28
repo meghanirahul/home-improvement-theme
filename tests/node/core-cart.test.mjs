@@ -161,7 +161,7 @@ test('timeout/uncertain failure without status performs 1 POST + 1 GET (core--re
   assert.equal(res.reconciled, true);
 });
 
-test('422 rejection emits cart:error with no retry and no GET', async () => {
+test('422 rejection performs 1 GET, emits cart:updated then cart:error, with no retry', async () => {
   const calls = [];
   const events = [];
   const request = {
@@ -188,14 +188,15 @@ test('422 rejection emits cart:error with no retry and no GET', async () => {
   });
 
   const res = await cart.change('1:a', 5);
-  assert.deepEqual(calls, ['POST:/en/cart/change.js']);
+  assert.deepEqual(calls, ['POST:/en/cart/change.js', 'GET:/en/cart.js']);
   assert.equal(res.ok, false);
   assert.equal(res.status, 'error');
   assert.equal(res.errorType, 'rejected');
   assert.equal(res.error, 'You can only add 2 of this item to the cart.');
-  assert.equal(events.length, 1);
-  assert.equal(events[0].name, EVENTS.CART_ERROR);
-  assert.equal(events[0].detail.status, 422);
+  assert.equal(events.length, 2);
+  assert.equal(events[0].name, EVENTS.CART_UPDATED);
+  assert.equal(events[1].name, EVENTS.CART_ERROR);
+  assert.equal(events[1].detail.status, 422);
 });
 
 test('server quantity below requested returns adjusted with server value', async () => {
