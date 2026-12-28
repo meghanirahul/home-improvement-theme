@@ -15,10 +15,7 @@ const ASSETS_DIR = path.join(ROOT, 'assets');
 const THEME_LIQUID_PATH = path.join(ROOT, 'layout/theme.liquid');
 
 // Known pre-existing module-identity offenders (file:line -> specifier).
-const KNOWN_DEBT = new Map([
-  ['dev--harness.js:38', './core--utils.js'],
-  ['dev--harness.js:39', './core--events.js'],
-]);
+const KNOWN_DEBT = new Map();
 
 function parseImportMap(liquidSrc) {
   const m = liquidSrc.match(/<script\s+type=["']importmap["']>([\s\S]*?)<\/script>/i);

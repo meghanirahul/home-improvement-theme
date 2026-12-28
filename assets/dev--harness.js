@@ -32,11 +32,11 @@
  * @module dev--harness
  */
 
-import { get as coreGet, buildUrl as coreBuildUrl } from './core--request.js';
+import { get as coreGet, buildUrl as coreBuildUrl } from '@ironwood/core--request';
 import { createStore } from './core--storage.js';
 import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
-import { setBusy, clearBusy } from './core--utils.js';
-import { EVENTS } from './core--events.js';
+import { setBusy, clearBusy } from '@ironwood/core--utils';
+import { EVENTS } from '@ironwood/core--events';
 import { classifyStack, diffByOrigin } from './dev--listener-logic.js?v=2m';
 
 // ─── Helper utilities ─────────────────────────────────────────────────────────
@@ -380,8 +380,8 @@ async function _h6_drawerSideEnd() {
       panelComputed: ltrPanelExtra,
       matchedSelectors: ltrMatchedSelectors,
     };
-    // LTR side=end: panel left edge >= vw/2 - 1
-    const ltrPass = ltrRect.left >= ltrVw / 2 - 1;
+    // LTR side=end: panel right edge touches viewport inline-end (+-1px)
+    const ltrPass = Math.abs(ltrRect.right - ltrVw) <= 1;
     if (closeBtn) closeBtn.click(); else drawerEl.close?.();
     await _sleep(450);
 
@@ -421,8 +421,8 @@ async function _h6_drawerSideEnd() {
       panelComputed: rtlPanelExtra,
       matchedSelectors: rtlMatchedSelectors,
     };
-    // RTL side=end: panel right edge <= vw/2 + 1
-    const rtlPass = rtlRect.right <= rtlVw / 2 + 1;
+    // RTL side=end: panel left edge touches viewport inline-end (0 +-1px)
+    const rtlPass = Math.abs(rtlRect.left) <= 1;
     if (closeBtn) closeBtn.click(); else drawerEl.close?.();
     await _sleep(450);
 
@@ -439,8 +439,8 @@ async function _h6_drawerSideEnd() {
     }
     const pass = ltrPass && rtlPass;
     return _row('H6 drawer side=end', pass ? 'PASS' : 'FAIL',
-      `LTR left=${ltrResult.left} vw=${ltrResult.vw} (need >=${Math.round(ltrResult.vw / 2 - 1)}): ${ltrPass}` +
-      ` | RTL right=${rtlResult.right} vw=${rtlResult.vw} (need <=${Math.round(rtlResult.vw / 2 + 1)}): ${rtlPass}`);
+      `LTR right=${ltrResult.right} vw=${ltrResult.vw} (need ${ltrResult.vw}+-1): ${ltrPass}` +
+      ` | RTL left=${rtlResult.left} (need 0+-1): ${rtlPass}`);
   } finally {
     document.documentElement.dir = origDir;
     // Close if still open
