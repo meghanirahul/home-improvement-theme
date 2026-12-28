@@ -165,11 +165,32 @@
       "add_to_cart": "Add to cart",
       "adding": "Adding...",
       "added": "Added to cart",
-      "sold_out": "Sold out"
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable"
     },
     "general": {
       "vendor": "Vendor",
-      "sku": "SKU"
+      "sku": "SKU",
+      "weight": "Weight",
+      "specs": "Specifications"
+    },
+    "variant": {
+      "unavailable": "Unavailable",
+      "options": "Options"
+    },
+    "media": {
+      "gallery_label": "Product media",
+      "thumbnails_label": "Product thumbnails",
+      "view_media": "View media {{ index }}",
+      "zoom": "Zoom image",
+      "close_zoom": "Close zoomed image"
+    },
+    "recipient": {
+      "checkbox": "Send as a gift",
+      "email_label": "Recipient email",
+      "name_label": "Recipient name (optional)",
+      "message_label": "Message (optional)",
+      "send_on_label": "Send on (optional)"
     },
     "price": {
       "from_price": "From {{ price }}",

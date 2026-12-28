@@ -539,17 +539,49 @@
         "price": {
           "name": "Price"
         },
+        "tax_note": {
+          "name": "Tax note"
+        },
+        "variant_picker": {
+          "name": "Variant picker"
+        },
         "quantity_selector": {
           "name": "Quantity selector"
         },
+        "sku_weight": {
+          "name": "Specifications table"
+        },
         "description": {
           "name": "Description"
+        },
+        "collapsible_row": {
+          "name": "Collapsible row",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "content": {
+              "label": "Row content"
+            }
+          }
+        },
+        "custom_liquid": {
+          "name": "Custom code",
+          "settings": {
+            "custom_liquid": {
+              "label": "Custom code",
+              "info": "Add custom markup or snippets."
+            }
+          }
         },
         "buy_buttons": {
           "name": "Buy buttons",
           "settings": {
             "show_dynamic_checkout": {
               "label": "Show dynamic checkout button"
+            },
+            "show_gift_card_recipient": {
+              "label": "Show gift card recipient form"
             }
           }
         }

@@ -15,22 +15,45 @@
           "type": "price",
           "settings": {}
         },
-        "quantity_selector": {
-          "type": "quantity_selector",
+        "tax_note": {
+          "type": "tax_note",
           "settings": {}
         },
-        "description": {
-          "type": "description",
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
           "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
           }
+        },
+        "sku_weight": {
+          "type": "sku_weight",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
         }
       },
-      "block_order": ["vendor", "title", "price", "quantity_selector", "description", "buy_buttons"],
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "tax_note",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "sku_weight",
+        "description"
+      ],
       "settings": {}
     }
   },
