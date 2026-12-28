@@ -305,6 +305,9 @@
         }
       }
     },
+    "cart_drawer": {
+      "name": "Cart drawer"
+    },
     "footer": {
       "name": "Footer",
       "settings": {
@@ -322,6 +325,9 @@
         },
         "enable_language_selector": {
           "label": "Enable language selector"
+        },
+        "show_follow_on_shop": {
+          "label": "Show Follow on Shop button"
         }
       },
       "blocks": {
@@ -377,6 +383,9 @@
         },
         "sticky_header": {
           "label": "Enable sticky header"
+        },
+        "customer_account_menu": {
+          "label": "Account menu"
         },
         "header_mega_menu": {
           "content": "Mega menu"

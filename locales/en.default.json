@@ -44,7 +44,8 @@
     "item_removed": "Item removed from cart.",
     "update_error": "Could not update cart. Please try again.",
     "empty": "Your cart is empty.",
-    "continue_shopping": "Continue shopping"
+    "continue_shopping": "Continue shopping",
+    "view_cart": "View cart"
   },
   "collection": {
     "general": {
@@ -100,6 +101,9 @@
       "nav_footer": "Footer navigation",
       "account": "Account",
       "cart_count": "Cart ({{ count }} items)",
+      "cart_count_zero": "Cart (0 items)",
+      "cart_count_one": "Cart ({{ count }} item)",
+      "cart_count_other": "Cart ({{ count }} items)",
       "skip_to_content": "Skip to content",
       "close": "Close",
       "menu": "Menu",
@@ -159,6 +163,8 @@
     },
     "buy_buttons": {
       "add_to_cart": "Add to cart",
+      "adding": "Adding...",
+      "added": "Added to cart",
       "sold_out": "Sold out"
     },
     "general": {

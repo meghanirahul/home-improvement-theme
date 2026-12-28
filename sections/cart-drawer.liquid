@@ -1,0 +1,95 @@
+{%- comment -%}
+  Section: Cart Drawer (Batch L1 / B1)
+  Reuses snippets/cart-line.liquid, snippets/cart-summary.liquid, and
+  <ironwood-cart-items>. Rendered from layout/theme.liquid only when
+  settings.cart_type == 'drawer' and template.name != 'cart'.
+  No express checkout buttons inside the drawer.
+{%- endcomment -%}
+
+{{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+{{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+{{ 'section--main-cart.css' | asset_url | stylesheet_tag }}
+{{ 'section--cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--cart-items.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--cart-drawer.js' | asset_url }}" type="module"></script>
+
+<ironwood-cart-drawer
+  id="cart-drawer"
+  class="cart-drawer"
+  data-side="end"
+  data-section-id="{{ section.id }}"
+  data-cart-url="{{ routes.cart_url }}"
+>
+  <dialog aria-labelledby="cart-drawer-title">
+    <div class="drawer__panel cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h2 id="cart-drawer-title" class="cart-drawer__title">
+          {{ 'cart.title' | t }}
+          <span class="cart-drawer__count" data-cart-drawer-count>({{ cart.item_count }})</span>
+        </h2>
+        <button
+          type="button"
+          class="cart-drawer__close"
+          data-dialog-close
+          aria-label="{{ 'js.drawer.close' | t }}"
+        >
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+
+      <ironwood-cart-items
+        class="cart-drawer__items"
+        data-section-id="{{ section.id }}"
+        data-cart-url="{{ routes.cart_url }}"
+        data-cart-add-url="{{ routes.cart_add_url }}"
+        data-cart-change-url="{{ routes.cart_change_url }}"
+        data-cart-update-url="{{ routes.cart_update_url }}"
+        data-label-updated="{{ 'cart.quantity_updated' | t | escape }}"
+        data-label-adjusted="{{ 'cart.quantity_adjusted' | t | escape }}"
+        data-label-removed="{{ 'cart.item_removed' | t | escape }}"
+        data-label-note-saved="{{ 'cart.note_saved' | t | escape }}"
+        data-label-error="{{ 'cart.update_error' | t | escape }}"
+      >
+        <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-cart-live></div>
+
+        <div class="cart-drawer__region" data-cart-region data-cart-count="{{ cart.item_count }}">
+          {%- if cart.item_count > 0 -%}
+            <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__form" id="cart-drawer-form">
+              <div class="cart-drawer__scroll">
+                <ul class="cart-drawer__list" role="list">
+                  {%- for line_item in cart.items -%}
+                    {%- render 'cart-line', item: line_item, id_prefix: section.id -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+
+              <div class="cart-drawer__footer">
+                {%- render 'cart-summary', cart: cart, section_id: section.id -%}
+                <a href="{{ routes.cart_url }}" class="btn btn--secondary cart-drawer__view-cart">
+                  {{ 'cart.view_cart' | t }}
+                </a>
+              </div>
+            </form>
+          {%- else -%}
+            <div class="cart-drawer__empty">
+              <p class="cart-drawer__empty-heading">{{ 'cart.empty' | t }}</p>
+              <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary cart-drawer__continue">
+                {{ 'cart.continue_shopping' | t }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </ironwood-cart-items>
+    </div>
+  </dialog>
+</ironwood-cart-drawer>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "class": "section-cart-drawer",
+  "settings": []
+}
+{% endschema %}
