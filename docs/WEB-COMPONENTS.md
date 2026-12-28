@@ -655,6 +655,72 @@ Pure Liquid/HTML — works without JS.
 - Replaces only `[data-cart-region]` innerHTML on quantity/remove responses; hides `[data-cart-update-btn]`; keeps `[data-cart-accelerated]` untouched and toggles its `hidden` state from `cart.item_count`.
 - Restores focus to the matching control (or neighbor remove link / fallback control when removed or empty).
 - Dispatches `theme:cart:updated` and `theme:cart:error` through `core--events.js`.
+- On any failed mutation, refreshes `[data-cart-region]` via Section Rendering GET (`?sections=`) and displays the error AFTER redraw.
+- Syncs header cart badge and plural accessible label via `data-header-cart`, `data-header-cart-count`, `data-label-zero`, `data-label-one`, `data-label-other`.
+
+---
+
+## ironwood-cart-drawer
+
+**File:** `assets/component--cart-drawer.js`  
+**CSS:** `assets/section--cart-drawer.css` (reuses `snippets/cart-line.liquid`, `snippets/cart-summary.liquid`, and `<ironwood-cart-items>`)  
+**Extends:** `IronwoodDrawer` (`assets/component--drawer.js`)  
+**No-JS fallback:** Header cart link keeps `href="{{ routes.cart_url }}"` and navigates to `/cart`.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-cart-drawer>` | Shopify section ID for Section Rendering updates |
+| `data-cart-url` | `<ironwood-cart-drawer>` | Locale-aware `routes.cart_url` for Section Rendering GET fallback |
+| `data-side` | `<ironwood-cart-drawer>` | Inherited from `IronwoodDrawer` (`end`) |
+| `data-cart-drawer-upgraded` | `<ironwood-cart-drawer>` | Internal upgrade marker set after `init()` |
+| `data-cart-drawer-count` | `<span>` | Drawer header item count `(N)` synced on `theme:cart:updated` |
+| `data-cart-region` | `<div>` | Region replaced by Section Rendering HTML |
+| `data-cart-count` | `<div>` | Numeric count read from `[data-cart-region]` during Section Rendering swaps |
+| `data-cart-update-btn` | `<button>` | No-JS update button hidden after region swap |
+| `data-cart-line` | `<li>` | Checked for `aria-busy="true"` to avoid racing with in-drawer mutations |
+| `data-header-cart` | `<a>` | Header cart link intercepted to open drawer (preserves modified clicks) |
+| `data-header-cart-count` | `<span>` | Header cart badge count updated on `theme:cart:updated` |
+| `data-label-zero` | `<a>` | Accessible label when cart count is 0 |
+| `data-label-one` | `<a>` | Accessible label when cart count is 1 |
+| `data-label-other` | `<a>` | Accessible label template (`__COUNT__`) when cart count > 1 |
+
+### Behavior
+
+- Never calls `open()` on `theme:cart:updated` alone; opens only via an explicit trigger (`[data-header-cart]`, `[data-dialog-open]`) or successful add from `<ironwood-product-form>`.
+- Uses `detail.sections` when present; otherwise performs a Section Rendering GET (`?sections=`) unless an in-drawer `[data-cart-line][aria-busy="true"]` mutation owns the redraw.
+
+---
+
+## ironwood-product-form
+
+**File:** `assets/component--product-form.js`  
+**No-JS fallback:** Native `<form>` POSTs directly to `/cart/add`. When `<ironwood-cart-drawer>` is absent, JS does not intercept submit.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-cart-url` | `<ironwood-product-form>` | Locale-aware `routes.cart_url` |
+| `data-cart-add-url` | `<ironwood-product-form>` | Locale-aware `routes.cart_add_url` |
+| `data-cart-change-url` | `<ironwood-product-form>` | Locale-aware `routes.cart_change_url` |
+| `data-cart-update-url` | `<ironwood-product-form>` | Locale-aware `routes.cart_update_url` |
+| `data-label-error` | `<ironwood-product-form>` | Fallback error text when server returns no message |
+| `data-product-form-error` | `<p role="alert">` | Inline form-level error container |
+| `data-unavailable` | `<button>` | Keeps submit disabled after async completion when variant does not exist |
+| `data-sold-out` | `<button>` | Keeps submit disabled after async completion when variant is sold out |
+| `data-recipient-toggle` | `<input type="checkbox">` | Gift card "Send as a gift" checkbox |
+| `data-recipient-fields` | `<div>` | Wrapper shown when gift card checkbox is checked |
+| `data-recipient-input` | `<input>/<textarea>` | Gift card recipient fields (`email`, `name`, `message`, `send_on`) disabled when unchecked |
+| `data-recipient-offset` | `<input type="hidden">` | Timezone offset input populated with `new Date().getTimezoneOffset()` |
+| `data-recipient-error` | `<p role="alert">` | Field-level error container (`email`, `send_on`) |
+
+### Behavior
+
+- Never intercepts dynamic checkout buttons inside `.shopify-payment-button`.
+- Disables submit button and sets `aria-busy="true"` while `cart.add(new FormData(form), [drawerSectionId])` is pending.
+- Opens `<ironwood-cart-drawer>` only on success (`res.ok`); displays server error inline with `role="alert"` on failure.
 
 ---
 
