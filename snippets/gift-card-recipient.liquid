@@ -1,0 +1,140 @@
+{% doc %}
+  Original gift card recipient form for product pages when `product.gift_card?`
+  is true. Disabled when unchecked so fields are not submitted. Populates
+  `properties[__shopify_offset]` via JS and displays field-level `form.errors`
+  or Ajax 422 errors.
+
+  @param {object} form - Required. Shopify product form object.
+  @param {string} section_id - Required. Owning Shopify section ID.
+
+  @example
+  {%- render 'gift-card-recipient', form: form, section_id: section.id -%}
+{% enddoc %}
+
+{%- liquid
+  assign email_id = 'Recipient-email-' | append: section_id
+  assign name_id = 'Recipient-name-' | append: section_id
+  assign message_id = 'Recipient-message-' | append: section_id
+  assign send_on_id = 'Recipient-send-on-' | append: section_id
+  assign toggle_id = 'Recipient-toggle-' | append: section_id
+  assign has_errors = false
+  if form.errors
+    assign has_errors = true
+  endif
+-%}
+
+<div class="gift-card-recipient">
+  <label class="gift-card-recipient__toggle" for="{{ toggle_id }}">
+    <input
+      id="{{ toggle_id }}"
+      type="checkbox"
+      class="gift-card-recipient__checkbox"
+      name="properties[__shopify_send_gift_card_to_recipient]"
+      value="on"
+      data-recipient-toggle
+      {% if has_errors %}checked{% endif %}
+    >
+    <span>{{ 'product.recipient.checkbox' | t }}</span>
+  </label>
+
+  <input
+    type="hidden"
+    name="properties[__shopify_offset]"
+    value=""
+    data-recipient-offset
+  >
+
+  <div class="gift-card-recipient__fields" data-recipient-fields{% unless has_errors %} hidden{% endunless %}>
+    <div class="gift-card-recipient__field">
+      <label class="gift-card-recipient__label" for="{{ email_id }}">
+        {{ 'product.recipient.email_label' | t }}
+      </label>
+      <input
+        id="{{ email_id }}"
+        type="email"
+        class="gift-card-recipient__input"
+        name="properties[Recipient email]"
+        value="{{ form.email | escape }}"
+        autocomplete="email"
+        data-recipient-input="email"
+        {% if form.errors contains 'email' %}
+          aria-invalid="true"
+          aria-describedby="{{ email_id }}-error"
+        {% endif %}
+        {% unless has_errors %}disabled{% endunless %}
+      >
+      <p
+        id="{{ email_id }}-error"
+        class="gift-card-recipient__error"
+        role="alert"
+        data-recipient-error="email"
+        {% unless form.errors contains 'email' %}hidden{% endunless %}
+      >
+        {%- if form.errors contains 'email' -%}
+          {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    <div class="gift-card-recipient__field">
+      <label class="gift-card-recipient__label" for="{{ name_id }}">
+        {{ 'product.recipient.name_label' | t }}
+      </label>
+      <input
+        id="{{ name_id }}"
+        type="text"
+        class="gift-card-recipient__input"
+        name="properties[Recipient name]"
+        value="{{ form.name | escape }}"
+        maxlength="255"
+        data-recipient-input="name"
+        {% unless has_errors %}disabled{% endunless %}
+      >
+    </div>
+
+    <div class="gift-card-recipient__field">
+      <label class="gift-card-recipient__label" for="{{ message_id }}">
+        {{ 'product.recipient.message_label' | t }}
+      </label>
+      <textarea
+        id="{{ message_id }}"
+        class="gift-card-recipient__input"
+        name="properties[Message]"
+        rows="3"
+        maxlength="200"
+        data-recipient-input="message"
+        {% unless has_errors %}disabled{% endunless %}
+      >{{ form.message | escape }}</textarea>
+    </div>
+
+    <div class="gift-card-recipient__field">
+      <label class="gift-card-recipient__label" for="{{ send_on_id }}">
+        {{ 'product.recipient.send_on_label' | t }}
+      </label>
+      <input
+        id="{{ send_on_id }}"
+        type="date"
+        class="gift-card-recipient__input"
+        name="properties[Send on]"
+        value="{{ form.send_on | escape }}"
+        data-recipient-input="send_on"
+        {% if form.errors contains 'send_on' %}
+          aria-invalid="true"
+          aria-describedby="{{ send_on_id }}-error"
+        {% endif %}
+        {% unless has_errors %}disabled{% endunless %}
+      >
+      <p
+        id="{{ send_on_id }}-error"
+        class="gift-card-recipient__error"
+        role="alert"
+        data-recipient-error="send_on"
+        {% unless form.errors contains 'send_on' %}hidden{% endunless %}
+      >
+        {%- if form.errors contains 'send_on' -%}
+          {{ form.errors.translated_fields.send_on | capitalize }} {{ form.errors.messages.send_on }}
+        {%- endif -%}
+      </p>
+    </div>
+  </div>
+</div>
