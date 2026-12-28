@@ -1,0 +1,80 @@
+{% doc %}
+  Renders option fieldsets from `product.options_with_values` using native radio
+  inputs styled as buttons. Skips rendering for `product.has_only_default_variant`.
+  No variant JSON and no `product.variants` loop.
+
+  @param {object} product - Required. Shopify product object.
+  @param {string} section_id - Required. Owning Shopify section ID.
+
+  @example
+  {%- render 'variant-picker', product: product, section_id: section.id -%}
+{% enddoc %}
+
+{%- unless product.has_only_default_variant -%}
+  <div class="variant-picker" data-variant-picker>
+    {%- for option in product.options_with_values -%}
+      {%- assign option_index = option.position -%}
+      <fieldset class="variant-picker__fieldset">
+        <legend class="variant-picker__legend">
+          {{ option.name | escape }}:
+          <span class="variant-picker__legend-value" data-option-selected-value>
+            {{ option.selected_value | escape }}
+          </span>
+        </legend>
+
+        <div class="variant-picker__values">
+          {%- for option_value in option.values -%}
+            {%- liquid
+              assign input_id = 'option-' | append: section_id | append: '-' | append: option_index | append: '-' | append: forloop.index0
+              assign swatch = option_value.swatch
+              assign is_unavailable = false
+              unless option_value.available
+                assign is_unavailable = true
+              endunless
+            -%}
+            <div class="variant-picker__item">
+              <input
+                type="radio"
+                id="{{ input_id }}"
+                class="variant-picker__input"
+                name="option-{{ section_id }}-{{ option_index }}"
+                value="{{ option_value.id }}"
+                data-option-value-id="{{ option_value.id }}"
+                data-option-position="{{ option_index }}"
+                {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %}
+                {% if option_value.selected %}checked{% endif %}
+              >
+              <label
+                for="{{ input_id }}"
+                class="variant-picker__label{% if is_unavailable %} variant-picker__label--unavailable{% endif %}"
+              >
+                {%- if swatch.image -%}
+                  <span class="variant-picker__swatch" aria-hidden="true">
+                    {{
+                      swatch.image
+                      | image_url: width: 64
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: '',
+                        class: 'variant-picker__swatch-img'
+                    }}
+                  </span>
+                {%- elsif swatch.color -%}
+                  <span
+                    class="variant-picker__swatch"
+                    style="--swatch-color: {{ swatch.color }};"
+                    aria-hidden="true"
+                  ></span>
+                {%- endif -%}
+                <span class="variant-picker__text">{{ option_value.name | escape }}</span>
+                {%- if is_unavailable -%}
+                  <span class="visually-hidden"> {{ 'product.variant.unavailable' | t }}</span>
+                {%- endif -%}
+              </label>
+            </div>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  </div>
+{%- endunless -%}
