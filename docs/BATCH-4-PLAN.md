@@ -82,8 +82,10 @@ Shopify=truth (cart/price/avail); never blind-retry `POST /cart/add.js`, reconci
 8. Owner accepted the five recommended defaults: drawer, quick add on single variants, buttons, sticky add-to-cart off, `?variant=` via `replaceState`.
 9. Free-delivery bar (`cart_show_free_shipping` / `cart_free_shipping_threshold`): DROPPED by owner decision (4B-1).
 
-## h) Open TODOs (tracked from 4A)
-- `shopify-account` / customer account button integration.
-- Follow on Shop integration.
+## h) Open TODOs (tracked from 4A / L1)
+- `shopify-account`: CODE_WRITTEN in Batch L1 (B3).
+- Follow on Shop: CODE_WRITTEN in Batch L1 (B4).
+- Cart drawer + product form + PDP blocks/picker/gallery/gift-card recipient: CODE_WRITTEN in Batch L1 (B1-B2, C1-C5).
 - Featured product section (`@app` block required per ADR-011).
-- `templates/password.liquid:3` retains Skeleton v2 `{% block 'container', alignment: 'center' %}` (audit/replace outside 4A).
+- Pickup availability (`4D.1`), product recommendations (`4D.2`), quick add (`4D.3`).
+- `templates/password.liquid:3` resolved in Batch 4A-R (deleted in favor of OS 2.0 `password.json`).

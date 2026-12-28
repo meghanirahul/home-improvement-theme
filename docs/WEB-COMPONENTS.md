@@ -724,6 +724,81 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-variant-picker
+
+**File:** `assets/component--variant-picker.js`  
+**CSS:** `assets/section--main-product.css` (`snippets/variant-picker.liquid`)  
+**No-JS fallback:** Skipped for `product.has_only_default_variant`; native radio inputs remain focusable.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-variant-picker>` | Shopify section ID for Section Rendering requests |
+| `data-product-url` | `<ironwood-variant-picker>` / `<input>` | Current product URL or alternate combined-listing `option_value.product_url` |
+| `data-product-id` | `<ironwood-variant-picker>` | Product ID included in `theme:variant:changed` |
+| `data-label-add` | `<ironwood-variant-picker>` | Localized "Add to cart" button label |
+| `data-label-sold-out` | `<ironwood-variant-picker>` | Localized "Sold out" button label |
+| `data-label-unavailable` | `<ironwood-variant-picker>` | Localized "Unavailable" button label |
+| `data-option-value-id` | `<input type="radio">` | Shopify `option_value.id` sent in `option_values=` |
+| `data-option-position` | `<input type="radio">` | 1-based option position used for focus restoration |
+| `data-option-selected-value` | `<span>` | Legend text showing the active option value |
+| `data-variant-picker` | `<div>` | Inner container swapped on same-product option changes |
+| `data-variant-state` | `<div hidden>` | Server-rendered state carrier (no variant JSON, no variants loop) |
+| `data-selected-variant-id` | `<div data-variant-state>` | Exact `product.selected_variant.id` (blank when combo does not exist) |
+| `data-variant-available` | `<div data-variant-state>` | `"true"` or `"false"` for selected variant |
+| `data-qty-min` | `<div data-variant-state>` | Quantity rule minimum |
+| `data-qty-max` | `<div data-variant-state>` | Quantity rule maximum (empty if unbounded) |
+| `data-qty-step` | `<div data-variant-state>` | Quantity rule increment |
+| `data-featured-media-id` | `<div data-variant-state>` | Selected variant's featured media ID |
+| `data-product-price` | `<div>` | Price container swapped on update; hidden when no matching variant |
+| `data-product-sku-weight` | `<div>` | Ruled SKU/weight/vendor data-sheet table swapped on update |
+
+### Behavior
+
+- Uses `AbortController` + `createSequence()` so only the latest GET response renders.
+- Never replaces `<ironwood-product-form>`; updates `input[name="id"]` and dispatches `change` so `payment_button` and `payment_terms` follow.
+- Updates submit label/disabled state and quantity `min`/`max`/`step`; replaces URL with `replaceState ?variant=`.
+- Dispatches `theme:variant:changed` with `{ variantId, productId, available, featuredMediaId }`.
+- Different `product_url`: replaces entire section content and updates URL via `replaceState`.
+
+---
+
+## ironwood-product-gallery
+
+**File:** `assets/component--product-gallery.js`  
+**CSS:** `assets/section--main-product.css` (`snippets/product-gallery.liquid`)  
+**No-JS fallback:** Media items stack vertically; thumbnails and zoom dialog degrade cleanly.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-product-id` | `<ironwood-product-gallery>` | Product ID matched against `theme:variant:changed` |
+| `data-zoom-dialog-id` | `<ironwood-product-gallery>` | ID of `<ironwood-dialog>` used for image zoom |
+| `data-media-ids` | `<ironwood-product-gallery>` | Comma-separated ordered media IDs |
+| `data-gallery-upgraded` | `<ironwood-product-gallery>` | Set after upgrade to enable horizontal scroll-snap carousel |
+| `data-gallery-viewport` | `<div>` | Scroll-snap viewport element |
+| `data-gallery-slide` | `<div>` | Individual media slide (`image`, `video`, `external_video`, `model`) |
+| `data-media-id` | `<div>`, `<button>` | Shopify media ID |
+| `data-media-index` | `<div>`, `<button>` | 0-based media index |
+| `data-media-type` | `<div>` | Shopify `media.media_type` |
+| `data-gallery-thumb` | `<button>` | Thumbnail button with `aria-current` |
+| `data-gallery-zoom` | `<button>` | Opens zoom dialog with `data-zoom-src` and `data-zoom-alt` |
+| `data-zoom-src` | `<button>` | High-res image URL loaded into zoom dialog |
+| `data-zoom-alt` | `<button>` | Alt text for zoomed image |
+| `data-zoom-body` | `<div>` | Mount container inside `<ironwood-dialog>` for zoomed `<img>` |
+| `data-zoom-image` | `<img>` | Dynamically created zoomed image element |
+
+### Behavior
+
+- RTL-aware arrow keys (`galleryKeyIndex()` from `core--commerce-logic.js`).
+- Pauses inactive `<video>`, `<model-viewer>`, and embedded video iframes on switch.
+- Switches active media on `theme:variant:changed` via `mediaIndexForId()`.
+- Loads Shopify model viewer UI CSS/feature only when a `model` media item exists.
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

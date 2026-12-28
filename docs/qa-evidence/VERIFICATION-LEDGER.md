@@ -98,6 +98,15 @@
 |4A.3|Product card + badges|snippets/product-card.liquid, assets/component--product-card.css, locales/en.default.json|8d1ecf9|CODE_WRITTEN|
 |4A.4|Plan, ADR-019, status|docs/BATCH-4-PLAN.md, docs/ARCHITECTURE-DECISIONS.md, docs/IMPLEMENTATION-STATUS.md, docs/qa-evidence/VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
 
+## OWNER CHECK (Batch 4A)
+|Row|Check|Status|
+|-|-|-|
+|4A-ov-alt|Product card image alt falls back to product title when empty|OPEN|
+|4A-ov-sale|Sale price and compare-at show visually hidden labels when compare-at > price|OPEN|
+|4A-ov-badge|Single card badge renders (Sold out wins over Sale)|OPEN|
+|4A-ov-from|Varying-price multi-variant card shows "From {price_min}" with no compare-at|OPEN|
+|4A-ov-rtl|Product card and price layout in RTL (`dir="rtl"`)|OPEN|
+
 ## Batch 4A-R (base `69a7f1c`; 256/256 node, theme-check 70/4 warn)
 |Row|Proves|Files|At|Status|
 |-|-|-|-|-|
@@ -135,15 +144,42 @@
 |4B1-ov-rtl|RTL layout (`dir="rtl"`) on cart page|OPEN|
 |4B1-ov-360|360px viewport layout without horizontal overflow|OPEN|
 
-## Automated Guardrails (Batch 3K, 222/222 node, theme-check 70 files / 1 warn)
-- `encoding`: 109 files, KNOWN_DEBT=0, 0 findings.
-- `module-graph`: 19 prod (22 total), 6 importmap, 26 edges, KNOWN_DEBT=2 (`dev--harness.js:38,39`).
-- `schema-lint`: 23 sections, 12 total, KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
-- `css-logical`: 18 CSS files, 9 total, shell=0, KNOWN_DEBT=9 (`base`:1, `drawer`:8).
-- `css-layout`: 18 CSS files, 1 total, mega-menu=0, KNOWN_DEBT=1 (`section--footer.css`:1).
-- `ui-logic-3k`: 16/16 pass. `css-stacking`: 4/4 pass.
-- `liquid-ids`: 2/2 pass. `contract-attrs`: 3/3 pass. `localization-markup`: 2/2 pass.
-- `theme check`: 70 files, 0 errors, 1 warning (`UnusedDocParam`: `class` in `localization-form.liquid:9`).
+## Batch L1 (base `4506fb4`; A1-A3, B1-B5, C1-C5; no visual level claimed)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|L1-A1|Harness imports + H6 edge|assets/dev--harness.js, tests/node/module-graph.test.mjs|c6de8c1|CODE_WRITTEN (module-graph debt 0)|
+|L1-A2|Request status/data + cart reconcile|assets/core--{request,cart}.js, assets/component--cart-items.js, tests/node/core-cart{,-integration}.test.mjs, tests/node/core-request.test.mjs|efe84a2, 146ee9a|CODE_WRITTEN|
+|L1-A3|CSS color tokens test|tests/node/css-tokens.test.mjs|29d6fc8|CODE_WRITTEN (0 missing)|
+|L1-B1|Cart drawer section/JS/CSS|sections/cart-drawer.liquid, assets/component--cart-drawer.js, assets/section--cart-drawer.css, layout/theme.liquid, locales|a15bd94|CODE_WRITTEN|
+|L1-B2|Product form wrapper|assets/component--product-form.js, sections/main-product.liquid|8281362|CODE_WRITTEN|
+|L1-B3|Header cart + account|sections/header.liquid, snippets/mobile-nav-drawer.liquid, assets/section--header.css, assets/component--cart-{drawer,items}.js|ad6f514|CODE_WRITTEN|
+|L1-B4|Footer Follow on Shop|sections/footer.liquid|161d031|CODE_WRITTEN|
+|L1-B5|Stage B docs|docs/WEB-COMPONENTS.md, .agents/rules/component-contract.md|c10cf81|CODE_WRITTEN|
+|L1-C1|Pure PDP logic|assets/core--commerce-logic.js, tests/node/pdp-logic.test.mjs|ec2eaba|CODE_WRITTEN (14/14 node)|
+|L1-C2|Main product blocks + CSS|sections/main-product.liquid, templates/product.json, snippets/price.liquid, assets/section--main-product.css, locales|b40d563|CODE_WRITTEN|
+|L1-C3|Variant picker|snippets/variant-picker.liquid, assets/component--variant-picker.js|867461e|CODE_WRITTEN|
+|L1-C4|Product gallery + zoom|snippets/product-gallery.liquid, assets/component--product-gallery.js|15fbf28|CODE_WRITTEN|
+|L1-C5|Gift card recipient|snippets/gift-card-recipient.liquid|5b22d83|CODE_WRITTEN|
+
+## OWNER CHECK (Batch L1 - B & C)
+|Row|Check|Status|
+|-|-|-|
+|L1-B-ov-drawer|Drawer opens on add only, slides inline-end (LTR/RTL), closes Escape/backdrop/button, returns focus|OPEN|
+|L1-B-ov-header|Header badge + plural label sync; `<shopify-account>` visible desktop + mobile; no 320px overflow|OPEN|
+|L1-B-ov-follow|Follow on Shop button renders unstyled in footer when enabled|OPEN|
+|L1-B-ov-err|Failed cart mutation (DENY 422 / offline) redraws server truth and shows error after redraw|OPEN|
+|L1-C-ov-layout|PDP >=62rem (7fr/5fr sticky info) and stacked below; thumbs inline-start >=62rem, row below|OPEN|
+|L1-C-ov-variant|Picker swaps price/picker/SKU/weight/media, handles unavailable combo, keeps focus, updates `?variant=` and checkout/terms|OPEN|
+|L1-C-ov-gift|Gift card recipient fields disabled when unchecked, submitted when checked, errors at field|OPEN|
+|L1-C-ov-media|Gallery swipe, thumbnails, RTL arrow keys, zoom dialog, pause media on switch, stacked no-JS|OPEN|
+
+## Automated Guardrails (Batch L1)
+- `encoding`: KNOWN_DEBT=0.
+- `module-graph`: KNOWN_DEBT=0.
+- `schema-lint`: KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
+- `css-logical`: KNOWN_DEBT=9 (`base`:1, `drawer`:8).
+- `css-layout`: KNOWN_DEBT=1 (`section--footer.css`:1).
+- `css-tokens`: 0 missing.
 
 ## Deferred TODOs
 - `phase3` tagged (3J owner-verified except selector panel positioning; 3K owner checks OPEN).

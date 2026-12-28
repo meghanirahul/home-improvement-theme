@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K owner checks OPEN; 4A = CODE_WRITTEN; 4A-R = CODE_WRITTEN; 4B-1 = CODE_WRITTEN)
-**Last Updated:** 2026-12-27
-**Last Commit:** Batch 4B-1 (base `20321c0`; `74d11e8`, `c32ba88`, `c66454f` + 4B1.4 docs)
+**Current Phase:** 4 - IN_PROGRESS (phase3 tagged; 3K/4A/4A-R/4B-1/L1 owner checks OPEN; 4A, 4A-R, 4B-1, L1 = CODE_WRITTEN)
+**Last Updated:** 2026-12-28
+**Last Commit:** Batch L1 (base `4506fb4`; A1-A3, B1-B5, C1-C5 + C6 docs)
 
 > Batch history (Phases 0-2): `docs/archive/STATUS-HISTORY.md`.
 
@@ -18,7 +18,7 @@
 | 1 | Core Architecture & Global Config | DONE | Tagged `phase1`; 0 offenses |
 | 2 | JS Engine & Reusable Components | FUNCTIONALLY_VERIFIED | Harness 1920 owner-verified: 22 pass, 1 skip |
 | 3 | Global Shell & Navigation | IN_PROGRESS | `phase3` tagged; 3K = CODE_WRITTEN (owner checks OPEN) |
-| 4 | Commerce Foundations (4A, 4B-1) | IN_PROGRESS | 4A, 4A-R, 4B-1 = CODE_WRITTEN (no visual level claimed) |
+| 4 | Commerce Foundations (4A, 4B-1, L1) | IN_PROGRESS | 4A, 4A-R, 4B-1, L1 = CODE_WRITTEN (no visual level claimed) |
 | 5-12 | Collections through Submission | NOT_STARTED | Phase 4 planned in `docs/BATCH-4-PLAN.md` |
 
 ## STATUS (Batch 3J, base `5345865`; 202/202 node, theme-check 70/1 warn)
@@ -76,15 +76,36 @@
   6. RTL layout (`dir="rtl"`) on cart page.
   7. 360px viewport: order-slip rows and summary stack cleanly with no horizontal overflow.
 
+## STATUS (Batch L1, base `4506fb4`; Stage A/B/C CODE_WRITTEN; no visual level claimed)
+- `L1-A1` (`c6de8c1`): `dev--harness.js` bare `@ironwood/*` imports + H6 inline-end edge check; `module-graph` `KNOWN_DEBT` = 0.
+- `L1-A2` (`efe84a2`, `146ee9a`): `core--request.js` returns `status` and parsed `data` on failures and keeps FormData without `Content-Type`; `core--cart.js` reconciles with 1 GET on ANY failed mutation (`cart:updated` then `cart:error`, never re-POST); `component--cart-items.js` redraws via Section Rendering GET and shows error after redraw; `core-cart-integration.test.mjs` (8/8 node); updated `core-cart.test.mjs` and `core-request.test.mjs`.
+- `L1-A3` (`29d6fc8`): `tests/node/css-tokens.test.mjs` (0 missing bare `var(--color-*)` refs).
+- `L1-B1` (`a15bd94`): `sections/cart-drawer.liquid`, `assets/component--cart-drawer.js`, `assets/section--cart-drawer.css`, `layout/theme.liquid`, locales (reuses `cart-line`, `cart-summary`, `ironwood-cart-items`; inline-end, no express buttons).
+- `L1-B2` (`8281362`): `assets/component--product-form.js` + minimal wrapper in `main-product.liquid` (drawer submit, disables + `aria-busy`, inline `role="alert"`, never intercepts dynamic checkout).
+- `L1-B3` (`ad6f514`): `sections/header.liquid`, `snippets/mobile-nav-drawer.liquid`, `assets/section--header.css`, cart badge + plural aria-label sync, `<shopify-account>`.
+- `L1-B4` (`161d031`): `sections/footer.liquid` `show_follow_on_shop` setting + `{{ shop | login_button: action: 'follow' }}`.
+- `L1-B5` (`c10cf81`): documented `ironwood-cart-drawer` and `ironwood-product-form` contracts.
+- `L1-C1` (`ec2eaba`): `galleryKeyIndex`, `mediaIndexForId`, `createSequence` in `core--commerce-logic.js` + `tests/node/pdp-logic.test.mjs` (14/14 node).
+- `L1-C2` (`b40d563`): `main-product.liquid` blocks (vendor, title, price, tax_note, variant_picker, quantity_selector, buy_buttons, sku_weight, description, collapsible_row, custom_liquid, @app), `templates/product.json`, `section--main-product.css`, `price.liquid` `no_fallback`, locales.
+- `L1-C3` (`867461e`): `snippets/variant-picker.liquid`, `assets/component--variant-picker.js` (option_values GET, abort + sequence, no variant JSON/loop, keeps buy-button container, updates `input[name="id"]`, `replaceState ?variant=`, focus restore).
+- `L1-C4` (`15fbf28`): `snippets/product-gallery.liquid`, `assets/component--product-gallery.js` (all media types, model viewer UI only if model exists, scroll-snap, thumbnails, RTL keys, pause on switch, existing `<ironwood-dialog>` zoom).
+- `L1-C5` (`5b22d83`): `snippets/gift-card-recipient.liquid` (original, disabled when unchecked, timezone offset, field errors).
+- **OWNER CHECK (L1):**
+  1. Cart drawer opens on add (never on `cart:updated` alone), slides from inline-end (LTR/RTL), closes via button/Escape/backdrop, returns focus.
+  2. Header cart badge + plural label update on add/change/remove; `<shopify-account>` visible desktop and mobile; no overflow at 320px.
+  3. Footer Follow on Shop button renders unstyled when enabled.
+  4. Failed cart mutation (DENY 422 / offline) redraws server truth and shows message inline after redraw.
+  5. PDP layout >=62rem (7fr media | 5fr sticky info) and stacked below; thumbnails inline-start >=62rem, row below; no overflow at 320px/360px.
+  6. Variant picker swaps price/picker/SKU/weight/media, hides price + sets Unavailable on missing combo, keeps focus, updates `?variant=`, updates dynamic checkout/payment_terms.
+  7. Gift card recipient form submits properties when checked, disables when unchecked, shows field errors.
+  8. Media gallery: swipe, thumbnails, RTL arrow keys, zoom dialog, video/3D pause on switch, stacked without JS.
+
 ## Open TODOs
 - `phase3` tagged (3K owner checks OPEN).
-- `shopify-account`, Follow on Shop, featured product section (`BATCH-4-PLAN.md`).
+- Featured product section, pickup availability, product recommendations, quick add (`BATCH-4-PLAN.md`).
 - Free-delivery bar: DROPPED by owner decision (4B-1). No discount-code input.
-- `css-layout` debt: `section--footer.css:48` (1).
-- `dev--harness.js:38-39`: relative imports (fix at next harness edit).
+- `css-layout` debt: `section--footer.css:53` (1).
 - Locale files for storefront strings in `ar`/`hi` (Phase 9).
 - `P7-contact`: contact template + `{% form 'contact' %}` section, verify on preview URL.
-- `cart_type`: inert (`config/settings_schema.json:531-539`); wire in Batch `4B-2`.
-- `H6-360`: HARNESS-BUG (`dev--harness.js:383,422` vs `component--drawer.css:56,84-85`).
-- `KNOWN_DEBT`: `encoding`=0, `module-graph`=2, `schema-lint`=12, `css-logical`=9, `css-layout`=1.
-- **NEXT:** Owner verifies 3K, 4A-R, and 4B-1 checks; proceed to Batch `4B-2` (cart drawer + header count) when ready.
+- `KNOWN_DEBT`: `encoding`=0, `module-graph`=0, `schema-lint`=12, `css-logical`=9, `css-layout`=1.
+- **NEXT:** Owner verifies 3K, 4A, 4A-R, 4B-1, and L1 checks; proceed to Batch 4D (pickup, recommendations, quick add).
