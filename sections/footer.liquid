@@ -134,6 +134,12 @@
       </ul>
     {%- endif -%}
 
+    {%- if shop.features.follow_on_shop? and section.settings.show_follow_on_shop -%}
+      <div class="footer__follow-on-shop">
+        {{ shop | login_button: action: 'follow' }}
+      </div>
+    {%- endif -%}
+
     <div class="footer__bottom">
       <div class="footer__meta">
         {%- render 'localization-form',
@@ -206,6 +212,12 @@
       "id": "enable_language_selector",
       "default": true,
       "label": "t:sections.footer.settings.enable_language_selector.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_follow_on_shop",
+      "default": true,
+      "label": "t:sections.footer.settings.show_follow_on_shop.label"
     }
   ],
   "blocks": [
