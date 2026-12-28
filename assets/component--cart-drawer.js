@@ -30,12 +30,38 @@ export class IronwoodCartDrawer extends IronwoodDrawer {
     this.on(document, EVENTS.CART_UPDATED, (e) => {
       this._handleCartUpdated(e.detail || {});
     });
+
+    this.on(document, 'click', (e) => {
+      const link = e.target.closest('[data-header-cart]');
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      this.open(link);
+    });
   }
 
   _updateCount(count) {
+    if (!Number.isFinite(count)) return;
     const el = this.qs('[data-cart-drawer-count]');
-    if (!el || !Number.isFinite(count)) return;
-    el.textContent = `(${count})`;
+    if (el) el.textContent = `(${count})`;
+
+    for (const link of document.querySelectorAll('[data-header-cart]')) {
+      const badge = link.querySelector('[data-header-cart-count]');
+      if (badge) {
+        badge.textContent = String(count);
+        badge.hidden = count <= 0;
+      }
+      if (count <= 0) {
+        const label = link.getAttribute('data-label-zero');
+        if (label) link.setAttribute('aria-label', label);
+      } else if (count === 1) {
+        const label = link.getAttribute('data-label-one');
+        if (label) link.setAttribute('aria-label', label);
+      } else {
+        const tpl = link.getAttribute('data-label-other');
+        if (tpl) link.setAttribute('aria-label', tpl.replace('__COUNT__', String(count)));
+      }
+    }
   }
 
   _replaceFromSections(sections) {

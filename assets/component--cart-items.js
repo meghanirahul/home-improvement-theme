@@ -148,8 +148,32 @@ export class IronwoodCartItems extends BaseElement {
 
   _syncAccelerated(cart) {
     const acc = this._accelerated();
-    if (!acc || !cart) return;
-    acc.hidden = !(Number(cart.item_count) > 0);
+    if (acc && cart) {
+      acc.hidden = !(Number(cart.item_count) > 0);
+    }
+    this._syncHeaderCart(cart);
+  }
+
+  _syncHeaderCart(cart) {
+    if (!cart || !Number.isFinite(Number(cart.item_count))) return;
+    const count = Number(cart.item_count);
+    for (const link of document.querySelectorAll('[data-header-cart]')) {
+      const badge = link.querySelector('[data-header-cart-count]');
+      if (badge) {
+        badge.textContent = String(count);
+        badge.hidden = count <= 0;
+      }
+      if (count <= 0) {
+        const label = link.getAttribute('data-label-zero');
+        if (label) link.setAttribute('aria-label', label);
+      } else if (count === 1) {
+        const label = link.getAttribute('data-label-one');
+        if (label) link.setAttribute('aria-label', label);
+      } else {
+        const tpl = link.getAttribute('data-label-other');
+        if (tpl) link.setAttribute('aria-label', tpl.replace('__COUNT__', String(count)));
+      }
+    }
   }
 
   _restoreFocus(target) {

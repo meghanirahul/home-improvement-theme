@@ -120,16 +120,37 @@
       </a>
 
       {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}" class="header__icon" aria-label="{{ 'general.accessibility.account' | t }}">
-          {%- render 'icon', name: 'account' -%}
-        </a>
+        <shopify-account
+          class="header__account"
+          menu="{{ section.settings.customer_account_menu }}"
+        ></shopify-account>
       {%- endif -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__cart" aria-label="{{ 'general.accessibility.cart_count' | t: count: cart.item_count }}">
+      {%- liquid
+        if cart.item_count == 0
+          assign cart_aria_label = 'general.accessibility.cart_count_zero' | t
+        elsif cart.item_count == 1
+          assign cart_aria_label = 'general.accessibility.cart_count_one' | t: count: cart.item_count
+        else
+          assign cart_aria_label = 'general.accessibility.cart_count_other' | t: count: cart.item_count
+        endif
+      -%}
+      <a
+        href="{{ routes.cart_url }}"
+        class="header__icon header__cart"
+        data-header-cart
+        data-label-zero="{{ 'general.accessibility.cart_count_zero' | t | escape }}"
+        data-label-one="{{ 'general.accessibility.cart_count_one' | t: count: 1 | escape }}"
+        data-label-other="{{ 'general.accessibility.cart_count_other' | t: count: '__COUNT__' | escape }}"
+        aria-label="{{ cart_aria_label }}"
+      >
         {%- render 'icon', name: 'cart' -%}
-        {%- if cart.item_count > 0 -%}
-          <span class="header__cart-count" aria-hidden="true">{{ cart.item_count }}</span>
-        {%- endif -%}
+        <span
+          class="header__cart-count"
+          data-header-cart-count
+          aria-hidden="true"
+          {% if cart.item_count == 0 %}hidden{% endif %}
+        >{{ cart.item_count }}</span>
       </a>
     </div>
   </div>
@@ -179,6 +200,12 @@
       "id": "sticky_header",
       "default": true,
       "label": "t:sections.header.settings.sticky_header.label"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "default": "customer-account-main-menu",
+      "label": "t:sections.header.settings.customer_account_menu.label"
     },
     {
       "type": "header",
