@@ -130,7 +130,8 @@ describe('request — HTTP 404 → ok:false typed error', () => {
     const result = await get('http://test/missing', key());
     assert.equal(result.ok, false);
     assert.equal(result.aborted, false);
-    assert.equal(result.data, null);
+    assert.equal(result.status, 404);
+    assert.deepEqual(result.data, { description: 'Not found' });
     // Message must be customer-safe (no "404", no "status", no stack trace)
     assert.ok(result.error, 'error message should be set');
     assert.ok(!result.error.includes('404'),    'no status code in customer message');
