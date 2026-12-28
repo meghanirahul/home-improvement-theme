@@ -4,6 +4,8 @@
   App blocks via @app type will be added in Phase 4.
 {%- endcomment -%}
 
+<script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+
 <section
   class="main-product"
   id="{{ section.id }}-root"
@@ -69,22 +71,31 @@
               </div>
             {%- when 'buy_buttons' -%}
               <div class="main-product__buy-buttons" {{ block.shopify_attributes }}>
-                {%- form 'product', product, id: "product-form-{{ section.id }}", novalidate: 'novalidate' -%}
-                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                  <button
-                    type="submit"
-                    name="add"
-                    class="btn btn--primary btn--full-width"
-                    {% unless product.available %} disabled{% endunless %}
-                  >
-                    {%- if product.available -%}
-                      {{ 'product.buy_buttons.add_to_cart' | t }}
-                    {%- else -%}
-                      {{ 'product.buy_buttons.sold_out' | t }}
-                    {%- endif -%}
-                  </button>
-                  {{ form | payment_button }}
-                {%- endform -%}
+                <ironwood-product-form
+                  data-cart-url="{{ routes.cart_url }}"
+                  data-cart-add-url="{{ routes.cart_add_url }}"
+                  data-cart-change-url="{{ routes.cart_change_url }}"
+                  data-cart-update-url="{{ routes.cart_update_url }}"
+                  data-label-error="{{ 'cart.update_error' | t | escape }}"
+                >
+                  {%- form 'product', product, id: "product-form-{{ section.id }}", novalidate: 'novalidate' -%}
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                    <p class="main-product__form-error" role="alert" data-product-form-error hidden></p>
+                    <button
+                      type="submit"
+                      name="add"
+                      class="btn btn--primary btn--full-width"
+                      {% unless product.available %} disabled data-sold-out{% endunless %}
+                    >
+                      {%- if product.available -%}
+                        {{ 'product.buy_buttons.add_to_cart' | t }}
+                      {%- else -%}
+                        {{ 'product.buy_buttons.sold_out' | t }}
+                      {%- endif -%}
+                    </button>
+                    {{ form | payment_button }}
+                  {%- endform -%}
+                </ironwood-product-form>
               </div>
             {%- when '@app' -%}
               {%- render block -%}
