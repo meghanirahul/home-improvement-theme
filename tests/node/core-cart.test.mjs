@@ -306,3 +306,79 @@ test('add sends FormData clone with sections and emits cart:updated', async () =
   assert.deepEqual(res.sections, { 'main-cart': '<div>ok</div>' });
   assert.equal(events[0].name, EVENTS.CART_UPDATED);
 });
+
+test('failed mutation never falls back to raw res.error when body has no message', async () => {
+  const events = [];
+  const request = {
+    async get() {
+      return { ok: true, data: makeCart([]), error: null, aborted: false };
+    },
+    async post() {
+      return { ok: false, status: 500, data: null, error: 'TypeError: raw internal failure', aborted: false };
+    },
+  };
+  const cart = createCart({
+    request,
+    routes: ROUTES,
+    emit: (name, detail) => events.push({ name, detail }),
+  });
+
+  const res = await cart.change('1:a', 2);
+  assert.equal(res.ok, false);
+  assert.equal(res.error, null);
+  const errEvt = events.find((e) => e.name === EVENTS.CART_ERROR);
+  assert.ok(errEvt);
+  assert.equal(errEvt.detail.message, null);
+});
+
+test('lost add response does not trust lastCart baseline and returns unknown when serverQty > 0', async () => {
+  const calls = [];
+  const request = {
+    async get(url) {
+      calls.push(`GET:${url}`);
+      return { ok: true, data: makeCart([{ key: '99:a', variant_id: 99, quantity: 1 }]), error: null, aborted: false };
+    },
+    async post(url) {
+      calls.push(`POST:${url}`);
+      return { ok: false, status: 0, data: null, error: 'Failed to fetch', aborted: false };
+    },
+  };
+  const cart = createCart({ request, routes: ROUTES, emit: () => {} });
+
+  await cart.get();
+  calls.length = 0;
+
+  const res = await cart.add({ id: 99, quantity: 1 });
+  assert.deepEqual(calls, ['POST:/en/cart/add.js', 'GET:/en/cart.js']);
+  assert.equal(res.ok, false);
+  assert.equal(res.status, 'unknown');
+  assert.equal(res.error, null);
+});
+
+test('lost add response returns not_applied when serverQty is 0 and unknown when GET fails', async () => {
+  const requestZero = {
+    async get() {
+      return { ok: true, data: makeCart([]), error: null, aborted: false };
+    },
+    async post() {
+      return { ok: false, status: 0, data: null, error: 'Timeout', aborted: false };
+    },
+  };
+  const cartZero = createCart({ request: requestZero, routes: ROUTES, emit: () => {} });
+  const rZero = await cartZero.add({ id: 99, quantity: 1 });
+  assert.equal(rZero.ok, false);
+  assert.equal(rZero.status, 'not_applied');
+
+  const requestFail = {
+    async get() {
+      return { ok: false, status: 500, data: null, error: 'Server error', aborted: false };
+    },
+    async post() {
+      return { ok: false, status: 0, data: null, error: 'Timeout', aborted: false };
+    },
+  };
+  const cartFail = createCart({ request: requestFail, routes: ROUTES, emit: () => {} });
+  const rFail = await cartFail.add({ id: 99, quantity: 1 });
+  assert.equal(rFail.ok, false);
+  assert.equal(rFail.status, 'unknown');
+});

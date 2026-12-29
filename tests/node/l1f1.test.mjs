@@ -45,3 +45,27 @@ test('F1.1: main-product passes data-label-error and en.default.json defines var
   assert.equal(locale.product.buy_buttons.variant_error, "Couldn't load that option. Please try again.");
   assert.equal(buyState({ pending: true, variantId: '1', available: true }), 'pending');
 });
+
+// ─── F1.2 Lost add response + raw errors ──────────────────────────────────────
+
+test('F1.2: core--cart uses addOutcome and never falls back to res.error', () => {
+  const src = read('assets/core--cart.js');
+  assert.match(src, /addOutcome\(\{/);
+  assert.doesNotMatch(src, /const before\s*=\s*variantId && lastCart/);
+  assert.doesNotMatch(src, /\{\s*description:\s*res\?\.error\s*\}/);
+  assert.doesNotMatch(src, /emitError\([^)]*res\?\.error/);
+  assert.match(src, /errorBody\s*=\s*res\?\.data\s*\?\?\s*null;/);
+});
+
+test('F1.2: product-form handles status unknown with data-label-unconfirmed and en.default.json defines add_unconfirmed', () => {
+  const src = read('assets/component--product-form.js');
+  assert.match(src, /data-label-unconfirmed/);
+  assert.match(src, /res\.status\s*===\s*'unknown'/);
+  const liquid = read('sections/main-product.liquid');
+  assert.match(liquid, /data-label-unconfirmed="\{\{\s*'product\.buy_buttons\.add_unconfirmed'/);
+  const locale = JSON.parse(read('locales/en.default.json'));
+  assert.equal(
+    locale.product.buy_buttons.add_unconfirmed,
+    "We couldn't confirm that. Check your cart before adding again."
+  );
+});

@@ -444,3 +444,23 @@ export function buyState(input) {
   if (!opts.available) return 'sold_out';
   return 'ready';
 }
+
+/**
+ * Determine the add-to-cart failure outcome without relying on a stale
+ * client-side cart baseline.
+ * - rejected -> 'error'
+ * - !serverOk -> 'unknown'
+ * - serverQty === 0 -> 'not_applied'
+ * - else -> 'unknown'
+ *
+ * @param {{ rejected?: unknown, serverOk?: unknown, serverQty?: unknown } | null | undefined} input
+ * @returns {'error' | 'not_applied' | 'unknown'}
+ */
+export function addOutcome(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  if (opts.rejected) return 'error';
+  if (!opts.serverOk) return 'unknown';
+  const qty = toFiniteNumber(opts.serverQty);
+  if (qty === 0) return 'not_applied';
+  return 'unknown';
+}

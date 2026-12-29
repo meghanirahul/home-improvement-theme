@@ -39,6 +39,7 @@ export class IronwoodProductForm extends BaseElement {
       cart_update_url: this.getAttribute('data-cart-update-url') || '',
     };
     this._fallbackError = this.getAttribute('data-label-error') || '';
+    this._unconfirmedError = this.getAttribute('data-label-unconfirmed') || '';
 
     if (this._routes.cart_add_url) {
       this._cart = createCart({ routes: this._routes });
@@ -165,6 +166,8 @@ export class IronwoodProductForm extends BaseElement {
 
       if (res.ok) {
         drawer.open(btn || submitter || null);
+      } else if (res.status === 'unknown') {
+        this._setError(this._unconfirmedError || this._fallbackError);
       } else {
         const msg = res.error || this._fallbackError;
         this._setError(msg);

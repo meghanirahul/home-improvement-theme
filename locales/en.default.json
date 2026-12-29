@@ -167,7 +167,8 @@
       "added": "Added to cart",
       "sold_out": "Sold out",
       "unavailable": "Unavailable",
-      "variant_error": "Couldn't load that option. Please try again."
+      "variant_error": "Couldn't load that option. Please try again.",
+      "add_unconfirmed": "We couldn't confirm that. Check your cart before adding again."
     },
     "general": {
       "vendor": "Vendor",

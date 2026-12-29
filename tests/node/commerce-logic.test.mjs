@@ -9,6 +9,7 @@ import {
   clampCartQty,
   buildCartError,
   buyState,
+  addOutcome,
 } from '../../assets/core--commerce-logic.js';
 
 // ─── buildSectionUrl ──────────────────────────────────────────────────────────
@@ -282,4 +283,30 @@ test('buyState: returns sold_out when variantId exists and available is falsy', 
 test('buyState: returns ready when not pending, variantId exists, and available is truthy', () => {
   assert.equal(buyState({ pending: false, variantId: '42', available: true }), 'ready');
   assert.equal(buyState({ variantId: 42, available: true }), 'ready');
+});
+
+// ─── addOutcome ───────────────────────────────────────────────────────────────
+
+test('addOutcome: rejected always returns error', () => {
+  assert.equal(addOutcome({ rejected: true, serverOk: true, serverQty: 0 }), 'error');
+  assert.equal(addOutcome({ rejected: true, serverOk: false, serverQty: null }), 'error');
+  assert.equal(addOutcome({ rejected: true, serverOk: true, serverQty: 2 }), 'error');
+});
+
+test('addOutcome: failed server GET returns unknown', () => {
+  assert.equal(addOutcome({ rejected: false, serverOk: false, serverQty: 0 }), 'unknown');
+  assert.equal(addOutcome({ rejected: false, serverOk: false, serverQty: null }), 'unknown');
+  assert.equal(addOutcome(null), 'unknown');
+  assert.equal(addOutcome(undefined), 'unknown');
+});
+
+test('addOutcome: serverOk with serverQty === 0 returns not_applied', () => {
+  assert.equal(addOutcome({ rejected: false, serverOk: true, serverQty: 0 }), 'not_applied');
+});
+
+test('addOutcome: serverOk with non-zero or missing serverQty returns unknown', () => {
+  assert.equal(addOutcome({ rejected: false, serverOk: true, serverQty: 1 }), 'unknown');
+  assert.equal(addOutcome({ rejected: false, serverOk: true, serverQty: 5 }), 'unknown');
+  assert.equal(addOutcome({ rejected: false, serverOk: true, serverQty: null }), 'unknown');
+  assert.equal(addOutcome({ rejected: false, serverOk: true }), 'unknown');
 });
