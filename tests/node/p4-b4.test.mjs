@@ -49,9 +49,10 @@ test('B4: sticky ATC CSS has safe-area padding, z-sticky, logical props, and red
 
 test('B4: main-product has sticky_atc block with no second form, and product.json omits it by default', () => {
   const liquid = read('sections/main-product.liquid');
-  assert.match(liquid, /when 'sticky_atc'/);
-  assert.match(liquid, /<ironwood-sticky-atc\b[\s\S]*?inert/);
-  assert.doesNotMatch(liquid.slice(liquid.indexOf("when 'sticky_atc'"), liquid.indexOf('</ironwood-sticky-atc>')), /<form\b|form 'product'/);
+  const productBlock = read('snippets/product-block.liquid');
+  assert.match(productBlock, /when 'sticky_atc'/);
+  assert.match(productBlock, /<ironwood-sticky-atc\b[\s\S]*?inert/);
+  assert.doesNotMatch(productBlock.slice(productBlock.indexOf("when 'sticky_atc'"), productBlock.indexOf('</ironwood-sticky-atc>')), /<form\b|form 'product'/);
   assert.match(liquid, /component--sticky-atc\.js/);
   const productJson = JSON.parse(read('templates/product.json'));
   assert.equal(productJson.sections.main.block_order.includes('sticky_atc'), false);

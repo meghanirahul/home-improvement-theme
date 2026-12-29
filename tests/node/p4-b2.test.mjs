@@ -44,9 +44,10 @@ test('B2: complementary-products section uses performed guard and has no script 
 
 test('B2: main-product complementary block uses intent=complementary and section_id=complementary-products', () => {
   const liquid = read('sections/main-product.liquid');
-  assert.match(liquid, /when 'complementary'/);
-  assert.match(liquid, /section_id=complementary-products/);
-  assert.match(liquid, /intent=complementary/);
+  const productBlock = read('snippets/product-block.liquid');
+  assert.match(productBlock, /when 'complementary'/);
+  assert.match(productBlock, /section_id=complementary-products/);
+  assert.match(productBlock, /intent=complementary/);
   assert.match(liquid, /component--product-recommendations\.js/);
 });
 

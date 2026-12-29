@@ -12,7 +12,7 @@ function read(rel) {
 }
 
 test('A2: main-product emits data-unavailable when no variant and data-sold-out when unavailable', () => {
-  const liquid = read('sections/main-product.liquid');
+  const liquid = read('snippets/product-block.liquid');
   assert.match(liquid, /current_variant == nil[\s\S]*?disabled data-unavailable/);
   assert.match(liquid, /current_variant\.available == false[\s\S]*?disabled data-sold-out/);
   assert.match(liquid, /product\.buy_buttons\.unavailable/);

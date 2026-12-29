@@ -60,7 +60,8 @@ test('B1: component--pickup-availability uses bare @ironwood imports, AbortContr
 
 test('B1: main-product block and product.json place pickup_availability after buy_buttons', () => {
   const mainProduct = read('sections/main-product.liquid');
-  assert.match(mainProduct, /when 'pickup_availability'/);
+  const productBlock = read('snippets/product-block.liquid');
+  assert.match(productBlock, /when 'pickup_availability'/);
   assert.match(mainProduct, /component--pickup-availability\.js/);
   const productJson = JSON.parse(read('templates/product.json'));
   const order = productJson.sections.main.block_order;

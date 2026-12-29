@@ -40,7 +40,7 @@ test('F1.1: product-form blocks submit when data-pending or id empty before draw
 });
 
 test('F1.1: main-product passes data-label-error and en.default.json defines variant_error', () => {
-  const liquid = read('sections/main-product.liquid');
+  const liquid = read('snippets/product-block.liquid');
   assert.match(liquid, /data-label-error="\{\{\s*'product\.buy_buttons\.variant_error'/);
   const locale = JSON.parse(read('locales/en.default.json'));
   assert.equal(locale.product.buy_buttons.variant_error, "Couldn't load that option. Please try again.");
@@ -62,7 +62,7 @@ test('F1.2: product-form handles status unknown with data-label-unconfirmed and 
   const src = read('assets/component--product-form.js');
   assert.match(src, /data-label-unconfirmed/);
   assert.match(src, /res\.status\s*===\s*'unknown'/);
-  const liquid = read('sections/main-product.liquid');
+  const liquid = read('snippets/product-block.liquid');
   assert.match(liquid, /data-label-unconfirmed="\{\{\s*'product\.buy_buttons\.add_unconfirmed'/);
   const locale = JSON.parse(read('locales/en.default.json'));
   assert.equal(
