@@ -397,6 +397,18 @@
   opacity: 0.7;
 }
 
+.main-product__submit[data-sold-out] ~ .shopify-payment-button,
+.main-product__submit[data-unavailable] ~ .shopify-payment-button,
+.main-product__submit[data-pending] ~ .shopify-payment-button {
+  display: none;
+}
+
+.shopify-payment-button__button[disabled],
+.shopify-payment-button button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .main-product__form-error {
   margin: 0;
   font-size: 0.875rem;
