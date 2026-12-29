@@ -162,7 +162,9 @@
                     </button>
 
                     {%- if block.settings.show_dynamic_checkout -%}
-                      {{ form | payment_button }}
+                      {%- unless product.gift_card? and block.settings.show_gift_card_recipient -%}
+                        {{ form | payment_button }}
+                      {%- endunless -%}
                     {%- endif -%}
 
                     <div class="main-product__payment-terms">

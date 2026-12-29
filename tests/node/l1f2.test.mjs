@@ -65,3 +65,40 @@ test('F2.1: product-gallery avoids scrollIntoView and uses viewport scrollBy + I
   assert.match(src, /this\._setActive\(nextIdx,\s*false\)/);
   assert.match(src, /disconnectedCallback\(\)[\s\S]*?_observer\?\.disconnect\(\)/);
 });
+
+// ─── F2.3 Gift card recipient without JS ─────────────────────────────────────
+
+test('F2.3: gift-card-recipient renders fields enabled/visible with if_present control and disabled checkbox/offset', () => {
+  const liquid = read('snippets/gift-card-recipient.liquid');
+  assert.match(liquid, /<label[^>]*class="gift-card-recipient__toggle"[^>]*\bhidden\b/);
+  assert.match(liquid, /data-recipient-toggle[\s\S]*?\bdisabled\b/);
+  assert.match(liquid, /name="properties\[__shopify_send_gift_card_to_recipient\]"\s*\r?\n\s*value="if_present"\s*\r?\n\s*data-recipient-control/);
+  assert.match(liquid, /data-recipient-offset[\s\S]*?\bdisabled\b/);
+  assert.match(liquid, /class="gift-card-recipient__fields" data-recipient-fields>/);
+  assert.equal(liquid.includes('{% unless has_errors %}disabled{% endunless %}'), false);
+  assert.match(liquid, /\{% if has_errors %\}checked\{% endif %\}/);
+});
+
+test('F2.3: CSS hides .gift-card-recipient__toggle[hidden]', () => {
+  const css = read('assets/section--main-product.css');
+  assert.match(css, /\.gift-card-recipient__toggle\[hidden\]\s*\{\s*display:\s*none;\s*\}/);
+});
+
+test('F2.3: product-form init shows/enables checkbox, disables if_present control, enables offset, and syncs fields', () => {
+  const src = read('assets/component--product-form.js');
+  assert.match(src, /this\._initRecipientForm\(\)/);
+  assert.match(src, /label\.hidden\s*=\s*false/);
+  assert.match(src, /toggle\.disabled\s*=\s*false/);
+  assert.match(src, /\[data-recipient-control\]/);
+  assert.match(src, /control\.disabled\s*=\s*true/);
+  assert.match(src, /offset\.disabled\s*=\s*false/);
+  assert.match(src, /this\._syncRecipientFields\(toggle\)/);
+});
+
+test('F2.3: main-product omits payment_button when gift card recipient form is active', () => {
+  const liquid = read('sections/main-product.liquid');
+  assert.match(
+    liquid,
+    /block\.settings\.show_dynamic_checkout[\s\S]*?unless product\.gift_card\? and block\.settings\.show_gift_card_recipient[\s\S]*?form \| payment_button[\s\S]*?endunless/
+  );
+});

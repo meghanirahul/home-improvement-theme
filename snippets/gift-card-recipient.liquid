@@ -1,8 +1,9 @@
 {% doc %}
   Original gift card recipient form for product pages when `product.gift_card?`
-  is true. Disabled when unchecked so fields are not submitted. Populates
-  `properties[__shopify_offset]` via JS and displays field-level `form.errors`
-  or Ajax 422 errors.
+  is true. Without JS, fields stay visible and enabled with an `if_present`
+  control input so native submission works. With JS, product-form reveals the
+  toggle checkbox, disables the `if_present` control, enables the timezone
+  offset input, and syncs field visibility/disabled state.
 
   @param {object} form - Required. Shopify product form object.
   @param {string} section_id - Required. Owning Shopify section ID.
@@ -24,7 +25,7 @@
 -%}
 
 <div class="gift-card-recipient">
-  <label class="gift-card-recipient__toggle" for="{{ toggle_id }}">
+  <label class="gift-card-recipient__toggle" for="{{ toggle_id }}" hidden>
     <input
       id="{{ toggle_id }}"
       type="checkbox"
@@ -32,6 +33,7 @@
       name="properties[__shopify_send_gift_card_to_recipient]"
       value="on"
       data-recipient-toggle
+      disabled
       {% if has_errors %}checked{% endif %}
     >
     <span>{{ 'product.recipient.checkbox' | t }}</span>
@@ -39,12 +41,20 @@
 
   <input
     type="hidden"
+    name="properties[__shopify_send_gift_card_to_recipient]"
+    value="if_present"
+    data-recipient-control
+  >
+
+  <input
+    type="hidden"
     name="properties[__shopify_offset]"
     value=""
     data-recipient-offset
+    disabled
   >
 
-  <div class="gift-card-recipient__fields" data-recipient-fields{% unless has_errors %} hidden{% endunless %}>
+  <div class="gift-card-recipient__fields" data-recipient-fields>
     <div class="gift-card-recipient__field">
       <label class="gift-card-recipient__label" for="{{ email_id }}">
         {{ 'product.recipient.email_label' | t }}
@@ -61,7 +71,6 @@
           aria-invalid="true"
           aria-describedby="{{ email_id }}-error"
         {% endif %}
-        {% unless has_errors %}disabled{% endunless %}
       >
       <p
         id="{{ email_id }}-error"
@@ -88,7 +97,6 @@
         value="{{ form.name | escape }}"
         maxlength="255"
         data-recipient-input="name"
-        {% unless has_errors %}disabled{% endunless %}
       >
     </div>
 
@@ -103,7 +111,6 @@
         rows="3"
         maxlength="200"
         data-recipient-input="message"
-        {% unless has_errors %}disabled{% endunless %}
       >{{ form.message | escape }}</textarea>
     </div>
 
@@ -122,7 +129,6 @@
           aria-invalid="true"
           aria-describedby="{{ send_on_id }}-error"
         {% endif %}
-        {% unless has_errors %}disabled{% endunless %}
       >
       <p
         id="{{ send_on_id }}-error"

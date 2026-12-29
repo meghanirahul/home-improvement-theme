@@ -45,7 +45,7 @@ export class IronwoodProductForm extends BaseElement {
       this._cart = createCart({ routes: this._routes });
     }
 
-    this._syncRecipientOffset();
+    this._initRecipientForm();
     this.on(this._form, 'submit', (e) => this._handleSubmit(e));
     this.on(this._form, 'change', (e) => {
       const toggle = e.target.closest('[data-recipient-toggle]');
@@ -105,6 +105,26 @@ export class IronwoodProductForm extends BaseElement {
       sendOnErr.textContent = message;
       sendOnErr.hidden = false;
     }
+  }
+
+  _initRecipientForm() {
+    const toggle = this._form.querySelector('[data-recipient-toggle]');
+    if (!toggle) {
+      this._syncRecipientOffset();
+      return;
+    }
+
+    const label = toggle.closest('label');
+    if (label) label.hidden = false;
+    toggle.disabled = false;
+
+    const control = this._form.querySelector('[data-recipient-control]');
+    if (control) control.disabled = true;
+
+    const offset = this._form.querySelector('[data-recipient-offset]');
+    if (offset) offset.disabled = false;
+
+    this._syncRecipientFields(toggle);
   }
 
   _syncRecipientOffset() {
