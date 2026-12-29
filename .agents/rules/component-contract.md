@@ -29,3 +29,5 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 **`ironwood-product-gallery` attributes read or written by JS:** `data-section-id`, `data-product-id`, `data-zoom-dialog-id`, `data-media-ids`, `data-gallery-upgraded`, `data-gallery-viewport`, `data-gallery-slide`, `data-media-id`, `data-media-index`, `data-media-type`, `data-gallery-thumb`, `data-gallery-zoom`, `data-zoom-src`, `data-zoom-alt`, `data-zoom-body`, `data-zoom-image`.
 
 **`ironwood-pickup-availability` attributes read or written by JS:** `data-section-id`, `data-root-url`, `data-variant-id`, `data-pickup-content`, `data-pickup-location`.
+
+**`ironwood-product-recommendations` attributes read or written by JS:** `data-section-id`, `data-url`, `data-recommendations-content`, `data-recommendations-item`.

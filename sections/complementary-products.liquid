@@ -1,0 +1,24 @@
+{%- comment -%}
+  Section: Complementary Products (Batch P4-FINAL / B2)
+  Fetched via routes.product_recommendations_url?section_id=complementary-products&intent=complementary.
+  Emits NO script tags: the host section loads all component JS/CSS.
+{%- endcomment -%}
+
+<div data-recommendations-content>
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <ul class="complementary-products__grid" role="list">
+      {%- for recommendation in recommendations.products -%}
+        <li data-recommendations-item>
+          {%- render 'product-card', product: recommendation -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.complementary_products.name",
+  "settings": []
+}
+{% endschema %}

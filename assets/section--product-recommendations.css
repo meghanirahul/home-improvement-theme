@@ -1,0 +1,58 @@
+/*
+ * section--product-recommendations.css -- Related & complementary product grids (Batch P4-FINAL / B2).
+ *
+ * Logical properties only. Fixed column tracks (safe down to 320px).
+ */
+
+.product-recommendations[hidden],
+.complementary-products[hidden] {
+  display: none;
+}
+
+.product-recommendations__heading,
+.complementary-products__heading {
+  margin-block: 0 var(--space-5);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink);
+}
+
+.complementary-products {
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+  padding-block-start: var(--space-4);
+}
+
+.complementary-products__heading {
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  color: var(--color-ink-muted);
+}
+
+.product-recommendations__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 62rem) {
+  .product-recommendations__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.complementary-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

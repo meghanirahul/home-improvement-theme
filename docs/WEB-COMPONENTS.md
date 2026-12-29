@@ -835,6 +835,30 @@ Pure Liquid/HTML — works without JS.
 - Hides host and clears content when variant ID is empty, response fails, or no `[data-pickup-location]` is returned.
 - Dialog opens via existing delegated `[data-dialog-open]` on `<ironwood-dialog>`.
 
+---
+
+## ironwood-product-recommendations
+
+**File:** `assets/component--product-recommendations.js`  
+**CSS:** `assets/section--product-recommendations.css` (`sections/product-recommendations.liquid`, `sections/complementary-products.liquid`)  
+**No-JS fallback:** Host starts `hidden` unless server-rendered with `recommendations.performed?`.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-product-recommendations>` | Owning section ID |
+| `data-url` | `<ironwood-product-recommendations>` | Relative `routes.product_recommendations_url` with `section_id`, `product_id`, `limit`, `intent` |
+| `data-recommendations-content` | `<div>` | Inner container replaced by fetched recommendation HTML |
+| `data-recommendations-item` | `<li>` | Presence marker confirming at least one recommendation product |
+
+### Behavior
+
+- Uses `shouldFetchRecommendations()` and `IntersectionObserver` (`rootMargin: '0px 0px 400px 0px'`) to fetch once when near the viewport.
+- Uses `AbortController` cleaned up in `disconnectedCallback()`.
+- Stays hidden on non-OK response, network error, or empty results.
+- Injected HTML emits no `<script>` tags; the host loads all component JS.
+
 ### Behavior
 
 - RTL-aware arrow keys (`galleryKeyIndex()` from `core--commerce-logic.js`).

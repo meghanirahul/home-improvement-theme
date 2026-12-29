@@ -588,3 +588,24 @@ export function pickupButtonLabel(count, singleLabel, multipleLabel) {
   if (n === 1) return typeof singleLabel === 'string' ? singleLabel : '';
   return typeof multipleLabel === 'string' ? multipleLabel : '';
 }
+
+/**
+ * Batch P4-FINAL / B2 additions:
+ *   shouldFetchRecommendations.
+ */
+
+/**
+ * Guard recommendation fetches so each element fetches once from a valid
+ * same-origin relative URL.
+ *
+ * @param {{ loaded?: unknown, inFlight?: unknown, url?: unknown } | null | undefined} input
+ * @returns {boolean}
+ */
+export function shouldFetchRecommendations(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  if (opts.loaded || opts.inFlight) return false;
+  if (typeof opts.url !== 'string') return false;
+  const trimmed = opts.url.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return false;
+  return true;
+}

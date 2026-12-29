@@ -587,11 +587,38 @@
         },
         "pickup_availability": {
           "name": "Pickup availability"
+        },
+        "complementary": {
+          "name": "Complementary products",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "default": "Pairs well with"
+            },
+            "products_to_show": {
+              "label": "Maximum products to show"
+            }
+          }
         }
       }
     },
     "pickup_availability": {
       "name": "Pickup availability"
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "You may also like"
+        },
+        "products_to_show": {
+          "label": "Maximum products to show"
+        }
+      }
+    },
+    "complementary_products": {
+      "name": "Complementary products"
     },
     "main_search": {
       "name": "Search results"

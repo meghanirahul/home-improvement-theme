@@ -1,0 +1,77 @@
+{%- comment -%}
+  Section: Product Recommendations (Batch P4-FINAL / B2)
+  Fetches related products once when near the viewport via Section Rendering API.
+  Host loads all component CSS/JS outside [data-recommendations-content].
+{%- endcomment -%}
+
+{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section--product-recommendations.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign rec_url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=' | append: section.settings.products_to_show | append: '&intent=related'
+  assign has_recs = false
+  if recommendations.performed? and recommendations.products_count > 0
+    assign has_recs = true
+  endif
+-%}
+
+<ironwood-product-recommendations
+  class="product-recommendations section-padding"
+  data-section-id="{{ section.id }}"
+  data-url="{{ rec_url }}"
+  {% unless has_recs %}hidden{% endunless %}
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width" data-recommendations-content>
+    {%- if has_recs -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-recommendations__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- endif -%}
+
+      <ul class="product-recommendations__grid" role="list">
+        {%- for recommendation in recommendations.products -%}
+          <li data-recommendations-item>
+            {%- render 'product-card', product: recommendation -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</ironwood-product-recommendations>
+
+{% schema %}
+{
+  "name": "t:sections.product_recommendations.name",
+  "tag": "section",
+  "class": "section-product-recommendations",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.product_recommendations.settings.heading.default",
+      "label": "t:sections.product_recommendations.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.product_recommendations.settings.products_to_show.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_recommendations.name"
+    }
+  ]
+}
+{% endschema %}
