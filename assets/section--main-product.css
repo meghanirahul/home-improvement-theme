@@ -583,3 +583,125 @@
     transition: none;
   }
 }
+
+/* ── Pickup availability ──────────────────────────────────────────────────── */
+
+.main-product__pickup[hidden] {
+  display: none;
+}
+
+.pickup-availability__summary {
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+  padding-block-start: var(--space-3);
+}
+
+.pickup-availability__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.pickup-availability__title,
+.pickup-availability__time,
+.pickup-availability__variant,
+.pickup-availability__status,
+.pickup-availability__address {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.pickup-availability__time,
+.pickup-availability__variant,
+.pickup-availability__address {
+  color: var(--color-ink-muted);
+  font-style: normal;
+}
+
+.pickup-availability__trigger {
+  min-block-size: 44px;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.pickup-availability__trigger:focus-visible,
+.pickup-availability__close:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.pickup-availability__panel {
+  inline-size: min(92vw, 32rem);
+  max-block-size: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-5);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pickup-availability__dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pickup-availability__dialog-title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  line-height: 1.2;
+}
+
+.pickup-availability__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pickup-availability__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.pickup-availability__item {
+  padding-block: var(--space-3);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pickup-availability__store-name {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pickup-availability__phone {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

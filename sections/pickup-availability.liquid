@@ -1,0 +1,113 @@
+{%- comment -%}
+  Section: Pickup Availability (Batch P4-FINAL / B1)
+  Fetched via {root}variants/{id}/?section_id=pickup-availability.
+  Renders summary + ironwood-dialog listing every pickup-enabled store.
+{%- endcomment -%}
+
+{%- liquid
+  assign pick_up_availabilities = product_variant.store_availabilities | where: 'pick_up_enabled', true
+  assign location_count = pick_up_availabilities.size
+-%}
+
+{%- if location_count > 0 -%}
+  {%- liquid
+    assign closest_location = pick_up_availabilities.first
+    assign dialog_id = 'pickup-availability-dialog-' | append: product_variant.id
+    assign dialog_title_id = 'pickup-availability-title-' | append: product_variant.id
+  -%}
+  <div data-pickup-content>
+    <div class="pickup-availability__summary" data-pickup-location>
+      <div class="pickup-availability__info">
+        {%- if closest_location.available -%}
+          <p class="pickup-availability__title">
+            {{ 'product.pickup_availability.pick_up_available_at_html' | t: location_name: closest_location.location.name }}
+          </p>
+          {%- if closest_location.pick_up_time != blank -%}
+            <p class="pickup-availability__time">
+              {{ closest_location.pick_up_time | escape }}
+            </p>
+          {%- endif -%}
+        {%- else -%}
+          <p class="pickup-availability__title">
+            {{ 'product.pickup_availability.pick_up_unavailable_at_html' | t: location_name: closest_location.location.name }}
+          </p>
+        {%- endif -%}
+
+        <button
+          type="button"
+          class="pickup-availability__trigger"
+          data-dialog-open="{{ dialog_id }}"
+        >
+          {%- if location_count == 1 -%}
+            {{ 'product.pickup_availability.view_store_info' | t }}
+          {%- else -%}
+            {{ 'product.pickup_availability.check_other_stores' | t }}
+          {%- endif -%}
+        </button>
+      </div>
+    </div>
+
+    <ironwood-dialog id="{{ dialog_id }}">
+      <dialog aria-labelledby="{{ dialog_title_id }}">
+        <div class="dialog__panel pickup-availability__panel">
+          <div class="pickup-availability__dialog-header">
+            <h2 id="{{ dialog_title_id }}" class="pickup-availability__dialog-title">
+              {{ product_variant.product.title | escape }}
+            </h2>
+            <button
+              type="button"
+              class="pickup-availability__close"
+              data-dialog-close
+              aria-label="{{ 'js.accessibility.close' | t }}"
+            >
+              {%- render 'icon', name: 'close' -%}
+            </button>
+          </div>
+
+          {%- unless product_variant.product.has_only_default_variant -%}
+            <p class="pickup-availability__variant">{{ product_variant.title | escape }}</p>
+          {%- endunless -%}
+
+          <ul class="pickup-availability__list" role="list">
+            {%- for availability in pick_up_availabilities -%}
+              <li class="pickup-availability__item">
+                <h3 class="pickup-availability__store-name">
+                  {{ availability.location.name | escape }}
+                </h3>
+                <p class="pickup-availability__status">
+                  {%- if availability.available -%}
+                    {{ 'product.pickup_availability.pick_up_available' | t }}
+                    {%- if availability.pick_up_time != blank -%}
+                      , {{ availability.pick_up_time | escape }}
+                    {%- endif -%}
+                  {%- else -%}
+                    {{ 'product.pickup_availability.pick_up_unavailable' | t }}
+                  {%- endif -%}
+                </p>
+                {%- assign address = availability.location.address -%}
+                {%- if address != blank -%}
+                  <address class="pickup-availability__address">
+                    {{ address | format_address }}
+                    {%- if address.phone != blank -%}
+                      <br>
+                      <a href="tel:{{ address.phone | escape }}" class="pickup-availability__phone">
+                        {{ address.phone | escape }}
+                      </a>
+                    {%- endif -%}
+                  </address>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </dialog>
+    </ironwood-dialog>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.pickup_availability.name",
+  "settings": []
+}
+{% endschema %}

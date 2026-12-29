@@ -537,3 +537,54 @@ export function isMatchingSection(listenerSectionId, eventSectionId) {
   if (!evt) return false;
   return own === evt;
 }
+
+/**
+ * Batch P4-FINAL / B1 additions:
+ *   buildPickupUrl, pickupButtonLabel.
+ */
+
+/**
+ * Build a locale-aware Section Rendering URL for pickup availability.
+ *
+ * @param {unknown} rootUrl - Locale root URL (e.g. "/" or "/en-gb/").
+ * @param {unknown} variantId - Shopify variant ID.
+ * @returns {string | null}
+ */
+export function buildPickupUrl(rootUrl, variantId) {
+  if (
+    variantId === null ||
+    variantId === undefined ||
+    typeof variantId === 'boolean' ||
+    typeof variantId === 'object'
+  ) {
+    return null;
+  }
+  const id = String(variantId).trim();
+  if (!id) return null;
+
+  let base = '/';
+  if (typeof rootUrl === 'string' && rootUrl.trim()) {
+    const trimmed = rootUrl.trim();
+    if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return null;
+    const parsed = parseUrl(trimmed);
+    if (!parsed || parsed.origin !== _BASE_ORIGIN) return null;
+    base = parsed.pathname.endsWith('/') ? parsed.pathname : `${parsed.pathname}/`;
+  }
+
+  return `${base}variants/${encodeURIComponent(id)}/?section_id=pickup-availability`;
+}
+
+/**
+ * Choose the pickup availability button label based on enabled store count.
+ *
+ * @param {unknown} count
+ * @param {string} singleLabel
+ * @param {string} multipleLabel
+ * @returns {string}
+ */
+export function pickupButtonLabel(count, singleLabel, multipleLabel) {
+  const n = toFiniteNumber(count);
+  if (n === null || n <= 0) return '';
+  if (n === 1) return typeof singleLabel === 'string' ? singleLabel : '';
+  return typeof multipleLabel === 'string' ? multipleLabel : '';
+}

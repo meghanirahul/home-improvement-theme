@@ -13,6 +13,7 @@
 <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--variant-picker.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--product-gallery.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--pickup-availability.js' | asset_url }}" type="module"></script>
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
@@ -176,6 +177,18 @@
                 </ironwood-product-form>
               </div>
 
+            {%- when 'pickup_availability' -%}
+              <ironwood-pickup-availability
+                class="main-product__pickup"
+                data-section-id="{{ section.id }}"
+                data-root-url="{{ routes.root_url }}"
+                data-variant-id="{{ current_variant.id }}"
+                hidden
+                {{ block.shopify_attributes }}
+              >
+                <div data-pickup-content></div>
+              </ironwood-pickup-availability>
+
             {%- when 'sku_weight' -%}
               <div data-product-sku-weight {{ block.shopify_attributes }}>
                 {%- if current_variant.sku != blank or current_variant.weight > 0 or product.vendor != blank -%}
@@ -281,6 +294,12 @@
     {
       "type": "quantity_selector",
       "name": "t:sections.main_product.blocks.quantity_selector.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "pickup_availability",
+      "name": "t:sections.main_product.blocks.pickup_availability.name",
       "limit": 1,
       "settings": []
     },

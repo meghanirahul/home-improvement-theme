@@ -584,8 +584,14 @@
               "label": "Show gift card recipient form"
             }
           }
+        },
+        "pickup_availability": {
+          "name": "Pickup availability"
         }
       }
+    },
+    "pickup_availability": {
+      "name": "Pickup availability"
     },
     "main_search": {
       "name": "Search results"

@@ -810,6 +810,31 @@ Pure Liquid/HTML — works without JS.
 - Uses `IntersectionObserver` (`root = viewport`, `threshold = 0.6`) with `activeSlideIndex()` from `core--commerce-logic.js` to sync `aria-current` and pause inactive media on swipe without scrolling; disconnected in `disconnectedCallback()`.
 | `data-zoom-image` | `<img>` | Dynamically created zoomed image element |
 
+---
+
+## ironwood-pickup-availability
+
+**File:** `assets/component--pickup-availability.js`  
+**CSS:** `assets/section--main-product.css` (`sections/pickup-availability.liquid`)  
+**No-JS fallback:** Host starts `hidden` and degrades cleanly without JS.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-pickup-availability>` | Owning section ID matched against `theme:variant:changed` |
+| `data-root-url` | `<ironwood-pickup-availability>` | Locale-aware `routes.root_url` |
+| `data-variant-id` | `<ironwood-pickup-availability>` | Initial selected variant ID |
+| `data-pickup-content` | `<div>` | Inner container replaced by fetched pickup availability HTML |
+| `data-pickup-location` | `<div>` | Presence marker confirming at least one pickup-enabled location |
+
+### Behavior
+
+- Fetches `{root}variants/{id}/?section_id=pickup-availability` on init and on matching `theme:variant:changed` events (`isMatchingSection`).
+- Uses `AbortController` + `createSequence()` to discard stale responses.
+- Hides host and clears content when variant ID is empty, response fails, or no `[data-pickup-location]` is returned.
+- Dialog opens via existing delegated `[data-dialog-open]` on `<ironwood-dialog>`.
+
 ### Behavior
 
 - RTL-aware arrow keys (`galleryKeyIndex()` from `core--commerce-logic.js`).
