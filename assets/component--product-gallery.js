@@ -13,7 +13,7 @@
  */
 
 import { BaseElement, registerElement } from '@ironwood/core--base-element';
-import { galleryKeyIndex, mediaIndexForId } from '@ironwood/core--commerce-logic';
+import { activeSlideIndex, galleryKeyIndex, mediaIndexForId } from '@ironwood/core--commerce-logic';
 import { EVENTS } from '@ironwood/core--events';
 
 export class IronwoodProductGallery extends BaseElement {
@@ -34,10 +34,18 @@ export class IronwoodProductGallery extends BaseElement {
     const currentThumbIdx = this._thumbs.findIndex((t) => t.getAttribute('aria-current') === 'true');
     if (currentThumbIdx >= 0) {
       this._activeIndex = currentThumbIdx;
+      this._scrollToSlide(currentThumbIdx, 'auto');
     }
 
+    this._observeSlides();
     this._initModelViewerUi();
     this._bindEvents();
+  }
+
+  disconnectedCallback() {
+    this._observer?.disconnect();
+    this._observer = null;
+    super.disconnectedCallback();
   }
 
   _dir() {
@@ -70,7 +78,40 @@ export class IronwoodProductGallery extends BaseElement {
     });
   }
 
-  _setActive(index, scroll = true) {
+  _scrollToSlide(index, behavior) {
+    const slide = this._slides[index];
+    if (!slide || !this._viewport) return;
+    const delta = slide.getBoundingClientRect().left - this._viewport.getBoundingClientRect().left;
+    if (delta === 0) return;
+    const resolved =
+      behavior ||
+      (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    this._viewport.scrollBy({ left: delta, behavior: resolved });
+  }
+
+  _observeSlides() {
+    if (typeof IntersectionObserver !== 'function' || this._slides.length <= 1) return;
+    this._observer?.disconnect();
+    this._observer = new IntersectionObserver(
+      (entries) => {
+        const mapped = entries.map((entry) => ({
+          index: this._slides.indexOf(entry.target),
+          intersectionRatio: entry.intersectionRatio,
+          isIntersecting: entry.isIntersecting,
+        }));
+        const nextIdx = activeSlideIndex(mapped, this._activeIndex);
+        if (nextIdx >= 0 && nextIdx !== this._activeIndex) {
+          this._setActive(nextIdx, false);
+        }
+      },
+      { root: this._viewport, threshold: 0.6 }
+    );
+    for (const slide of this._slides) {
+      this._observer.observe(slide);
+    }
+  }
+
+  _setActive(index, scroll = true, behavior) {
     if (index < 0 || index >= this._slides.length) return;
     this._activeIndex = index;
 
@@ -80,14 +121,8 @@ export class IronwoodProductGallery extends BaseElement {
 
     this._pauseOtherMedia(index);
 
-    const slide = this._slides[index];
-    if (scroll && slide && this._viewport) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      slide.scrollIntoView({
-        behavior: reduced ? 'auto' : 'smooth',
-        inline: 'start',
-        block: 'nearest',
-      });
+    if (scroll) {
+      this._scrollToSlide(index, behavior);
     }
   }
 

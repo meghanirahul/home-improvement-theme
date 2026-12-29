@@ -464,3 +464,40 @@ export function addOutcome(input) {
   if (qty === 0) return 'not_applied';
   return 'unknown';
 }
+
+/**
+ * Batch L1-F2 additions:
+ *   activeSlideIndex.
+ */
+
+/**
+ * Determine the active gallery slide index from IntersectionObserver-like entries.
+ * Picks the intersecting entry with the highest intersectionRatio >= 0.6.
+ * Falls back to `current` when valid, otherwise -1.
+ *
+ * @param {Array<{ index?: unknown, intersectionRatio?: unknown, isIntersecting?: unknown }> | null | undefined} entries
+ * @param {unknown} current
+ * @returns {number}
+ */
+export function activeSlideIndex(entries, current) {
+  const cur = toFiniteNumber(current);
+  const fallback = cur !== null && Number.isInteger(cur) && cur >= 0 ? cur : -1;
+  if (!Array.isArray(entries) || entries.length === 0) return fallback;
+
+  let bestIndex = -1;
+  let bestRatio = -1;
+  for (const entry of entries) {
+    if (!entry || typeof entry !== 'object') continue;
+    if (entry.isIntersecting === false) continue;
+    const idx = toFiniteNumber(entry.index);
+    const ratio = toFiniteNumber(entry.intersectionRatio);
+    if (idx === null || !Number.isInteger(idx) || idx < 0) continue;
+    if (ratio === null || ratio < 0.6) continue;
+    if (ratio > bestRatio) {
+      bestRatio = ratio;
+      bestIndex = idx;
+    }
+  }
+
+  return bestIndex >= 0 ? bestIndex : fallback;
+}
