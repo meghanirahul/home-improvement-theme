@@ -705,3 +705,89 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+/* ── Sticky add-to-cart ───────────────────────────────────────────────────── */
+
+.sticky-atc {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-paper);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+  padding-block-start: var(--space-3);
+  padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease),
+    opacity var(--motion-duration-short, 200ms) var(--motion-easing-default, ease),
+    visibility var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+}
+
+.sticky-atc[data-sticky-visible] {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.sticky-atc__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sticky-atc__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.sticky-atc__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sticky-atc__price .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sticky-atc__price .price__current {
+  font-family: var(--font-heading-family);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.sticky-atc__price .price__compare {
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.sticky-atc__price[hidden] {
+  display: none;
+}
+
+.sticky-atc__submit {
+  min-block-size: 44px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-atc {
+    transition: none;
+  }
+}

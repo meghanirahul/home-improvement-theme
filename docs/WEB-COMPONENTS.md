@@ -859,6 +859,30 @@ Pure Liquid/HTML — works without JS.
 - Stays hidden on non-OK response, network error, or empty results.
 - Injected HTML emits no `<script>` tags; the host loads all component JS.
 
+---
+
+## ironwood-sticky-atc
+
+**File:** `assets/component--sticky-atc.js`  
+**CSS:** `assets/section--main-product.css` (`main-product` block `sticky_atc`)  
+**No-JS fallback:** Renders with `inert` and stays hidden off-screen without JS.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-sticky-atc>` | Owning product section ID |
+| `data-sticky-visible` | `<ironwood-sticky-atc>` | Set when main add button has scrolled above viewport and no overlay is open |
+| `data-sticky-price` | `<div>` | Mirror target synced from `[data-product-price]` |
+| `data-sticky-submit` | `<button>` | Mirror button that triggers `mainForm.requestSubmit()` |
+
+### Behavior
+
+- Shows only when `shouldShowStickyAtc()` returns true (`targetBottom <= 0`, not intersecting, no drawer/dialog open).
+- Sets `inert` when hidden and applies `scroll-padding-bottom` on `<html>` while visible (restored on hide/disconnect).
+- Mirrors main button text/disabled state and price via `MutationObserver` and `theme:variant:changed`.
+- Never creates a second `<form>`.
+
 ### Behavior
 
 - RTL-aware arrow keys (`galleryKeyIndex()` from `core--commerce-logic.js`).

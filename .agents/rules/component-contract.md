@@ -31,3 +31,5 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 **`ironwood-pickup-availability` attributes read or written by JS:** `data-section-id`, `data-root-url`, `data-variant-id`, `data-pickup-content`, `data-pickup-location`.
 
 **`ironwood-product-recommendations` attributes read or written by JS:** `data-section-id`, `data-url`, `data-recommendations-content`, `data-recommendations-item`.
+
+**`ironwood-sticky-atc` attributes read or written by JS:** `data-section-id`, `data-sticky-visible`, `data-sticky-price`, `data-sticky-submit`.

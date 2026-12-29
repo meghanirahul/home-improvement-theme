@@ -475,3 +475,20 @@ export function quantityEvents(source) {
   if (source === 'button') return ['input', 'change'];
   return [];
 }
+
+/**
+ * Determine whether the sticky add-to-cart bar should be visible.
+ * Shown only when the main add button has scrolled above the viewport
+ * (targetBottom <= 0) and no drawer or dialog overlay is open.
+ *
+ * @param {{ targetBottom?: unknown, isIntersecting?: unknown, overlayOpen?: unknown } | null | undefined} input
+ * @returns {boolean}
+ */
+export function shouldShowStickyAtc(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  if (opts.overlayOpen) return false;
+  if (opts.isIntersecting) return false;
+  const bottom = opts.targetBottom;
+  if (typeof bottom !== 'number' || !Number.isFinite(bottom)) return false;
+  return bottom <= 0;
+}

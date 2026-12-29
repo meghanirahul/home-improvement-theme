@@ -17,6 +17,7 @@
 <script src="{{ 'component--product-gallery.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--pickup-availability.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--sticky-atc.js' | asset_url }}" type="module"></script>
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
@@ -209,6 +210,37 @@
                 <div data-recommendations-content></div>
               </ironwood-product-recommendations>
 
+            {%- when 'sticky_atc' -%}
+              <ironwood-sticky-atc
+                class="sticky-atc"
+                data-section-id="{{ section.id }}"
+                inert
+                {{ block.shopify_attributes }}
+              >
+                <div class="page-width sticky-atc__inner">
+                  <div class="sticky-atc__meta">
+                    <p class="sticky-atc__title">{{ product.title | escape }}</p>
+                    <div class="sticky-atc__price" data-sticky-price>
+                      {%- render 'price', product: product, variant: current_variant, no_fallback: true -%}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn--primary sticky-atc__submit"
+                    data-sticky-submit
+                    {%- if current_variant == nil or current_variant.available == false %} disabled{% endif %}
+                  >
+                    {%- if current_variant == nil -%}
+                      {{ 'product.buy_buttons.unavailable' | t }}
+                    {%- elsif current_variant.available -%}
+                      {{ 'product.buy_buttons.add_to_cart' | t }}
+                    {%- else -%}
+                      {{ 'product.buy_buttons.sold_out' | t }}
+                    {%- endif -%}
+                  </button>
+                </div>
+              </ironwood-sticky-atc>
+
             {%- when 'sku_weight' -%}
               <div data-product-sku-weight {{ block.shopify_attributes }}>
                 {%- if current_variant.sku != blank or current_variant.weight > 0 or product.vendor != blank -%}
@@ -344,6 +376,12 @@
           "label": "t:sections.main_product.blocks.complementary.settings.products_to_show.label"
         }
       ]
+    },
+    {
+      "type": "sticky_atc",
+      "name": "t:sections.main_product.blocks.sticky_atc.name",
+      "limit": 1,
+      "settings": []
     },
     {
       "type": "sku_weight",

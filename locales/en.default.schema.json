@@ -602,6 +602,9 @@
               "label": "Maximum products to show"
             }
           }
+        },
+        "sticky_atc": {
+          "name": "Sticky add to cart"
         }
       }
     },
