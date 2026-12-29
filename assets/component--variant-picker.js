@@ -21,6 +21,7 @@ import {
   buildSectionUrl,
   buildVariantUrl,
   buyState,
+  clampCartQty,
   createSequence,
   isSameProductUrl,
 } from '@ironwood/core--commerce-logic';
@@ -208,16 +209,24 @@ export class IronwoodVariantPicker extends BaseElement {
         buyState({ pending: false, variantId: selectedId, available })
       );
 
-      const qtyInput = root.querySelector(`[form="${form.id}"][name="quantity"]`) ||
+      const formId = form.getAttribute('id') || '';
+      const qtyInput = (formId && root.querySelector(`[form="${CSS.escape(formId)}"][name="quantity"]`)) ||
         form.querySelector('input[name="quantity"]');
       if (qtyInput) {
         qtyInput.min = qtyMin;
         qtyInput.step = qtyStep;
-        if (qtyMax) {
+        if (qtyMax !== '') {
           qtyInput.max = qtyMax;
         } else {
           qtyInput.removeAttribute('max');
         }
+        const clamped = clampCartQty(qtyInput.value, {
+          min: qtyMin,
+          max: qtyMax !== '' ? qtyMax : null,
+          step: qtyStep,
+        });
+        qtyInput.value = String(clamped);
+        qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
     }
 

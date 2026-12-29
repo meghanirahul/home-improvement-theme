@@ -69,3 +69,26 @@ test('F1.2: product-form handles status unknown with data-label-unconfirmed and 
     "We couldn't confirm that. Check your cart before adding again."
   );
 });
+
+// ─── F1.3 Quantity rules after variant change ─────────────────────────────────
+
+test('F1.3: no assets/component--*.js contains form.id', () => {
+  const dir = path.join(ROOT, 'assets');
+  const files = fs.readdirSync(dir).filter((f) => f.startsWith('component--') && f.endsWith('.js'));
+  assert.ok(files.length > 0);
+  const hits = [];
+  for (const file of files) {
+    const src = read(`assets/${file}`);
+    if (/\bform\.id\b/.test(src)) {
+      hits.push(`assets/${file}`);
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('F1.3: variant-picker uses form.getAttribute(id), clamps with clampCartQty, and dispatches change', () => {
+  const src = read('assets/component--variant-picker.js');
+  assert.match(src, /form\.getAttribute\('id'\)/);
+  assert.match(src, /clampCartQty\(qtyInput\.value/);
+  assert.match(src, /qtyInput\.dispatchEvent\(new Event\('change',\s*\{\s*bubbles:\s*true\s*\}\)\)/);
+});
