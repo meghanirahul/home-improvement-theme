@@ -162,3 +162,57 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 - `3G.2a` (`1c8ad18`): Module identity (`tests/node/module-graph.test.mjs`) - FUNCTIONALLY_VERIFIED (1/1 node; 18 prod/21 total, 24 edges, KNOWN_DEBT=2 `dev--harness.js:38-39`).
 - `CC.1` (`6bf1f6c`): Drawer bg/flex (`assets/component--drawer.css`) - VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; open bg `rgba(0,0,0,0)`, `display:flex`, pad/border `0px`; closed dialog not in a11y tree).
 - `CC.2` (`1e57ace`): 1x chevron (`assets/component--mobile-nav.css`) - VISUALLY_VERIFIED (agent screenshots; owner confirmation pending; `g-cc-drawer-360-ltr.png`; `.mobile-nav__summary::after` `content: none`).
+
+## Archived from VERIFICATION-LEDGER.md (Batch L1-F1)
+
+### Batch 3J (base `5345865`; 202/202 node, theme-check 70/1 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|3J.1|HTML dir|layout/theme.liquid, snippets/text-direction.liquid|0f65f1e|owner-verified (manual)|
+|3J.1-t|RTL list test|tests/node/rtl-direction.test.mjs|0f65f1e|owner-verified (manual); 1/1 node|
+|3J.2|Reserved IDs|12 sections (shopify-section- -> section.id-root)|f74c5f7|owner-verified (manual)|
+|3J.2-t|Reserved test|tests/node/liquid-ids.test.mjs|f74c5f7|owner-verified (manual); 2/2 node|
+|3J.3|nextOptionIdx|assets/core--ui-logic.js|79a3220|owner-verified (manual)|
+|3J.3-t|Option tests|tests/node/ui-logic-3j.test.mjs|79a3220|owner-verified (manual); 10/10 node|
+|3J.4a|Loc markup/CSS|localization-form.liquid, component--localization-form.css, footer/util CSS|1ad49fa|OPEN (pending 3K check)|
+|3J.4b|Loc JS/docs|component--localization-form.js, WEB-COMPONENTS.md, component-contract.md|08f5bde|OPEN (pending 3K check)|
+|3J.4c|Loc tests|tests/node/localization-markup.test.mjs, liquid-ids.test.mjs|1776826|owner-verified (manual); 4/4 node|
+|3J.5|Announce sel|announcement-bar, section--announcement-bar.css, utility-bar, footer, schema|ad51e92|OPEN (pending 3K check)|
+|3J.6|Roadmap P5|docs/specs/10-phased-roadmap.md:94 (ECM-012..014)|3b70e36|owner-verified (manual)|
+|3J.7a|Child markup|snippets/mega-child.liquid, snippets/mega-menu.liquid|6227b29|owner-verified (manual)|
+|3J.7b|Child CSS|assets/component--mega-menu.css|51af4c6|owner-verified (manual)|
+
+### Batch 3K (base `967ab40`; 222/222 node, theme-check 70/1 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|3K.1|Stacking audit|read-only (header 200 vs panel 100; no overflow clip)|967ab40|CODE_WRITTEN (read-only complete)|
+|3K.2|UnusedDocParam|snippets/localization-form.liquid:9,48|967ab40|CODE_WRITTEN (no change)|
+|3K.3|Pure logic|assets/core--ui-logic.js, tests/node/ui-logic-3k.test.mjs|b47c037|CODE_WRITTEN (16/16 node)|
+|3K.4|Clamp/flip/Back|component--localization-form.{js,css}, WEB-COMPONENTS.md, component-contract.md|229c521|CODE_WRITTEN / UNVERIFIED|
+|3K.5|Stacking CSS|section--{announcement-bar,utility-bar,footer}.css, tests/node/css-stacking.test.mjs|2dc8643|CODE_WRITTEN (4/4 node) / UNVERIFIED|
+
+### Batch 4A (base `e9592bb`; 252/252 node, theme-check 70/4 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|4A.0|Skeleton + tag audit|read-only|e9592bb|CODE_WRITTEN|
+|4A.1|Commerce pure logic|assets/core--commerce-logic.js, tests/node/commerce-logic.test.mjs|3e8f8e2|CODE_WRITTEN (30/30 node)|
+|4A.2|Price snippet|snippets/price.liquid, locales/en.default.json|19c6d44|CODE_WRITTEN|
+|4A.3|Product card + badges|snippets/product-card.liquid, assets/component--product-card.css, locales/en.default.json|8d1ecf9|CODE_WRITTEN|
+|4A.4|Plan, ADR-019, status|docs/BATCH-4-PLAN.md, ARCHITECTURE-DECISIONS.md, IMPLEMENTATION-STATUS.md, VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
+
+### Batch 4A-R (base `69a7f1c`; 256/256 node, theme-check 70/4 warn)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|4A-R.1|Password OS 2.0|layout/password.liquid, templates/password.json, sections/main-password.liquid, assets/section--password.css, locales|337cd53|CODE_WRITTEN|
+|4A-R.2|Gift card page|templates/gift_card.liquid, assets/section--gift-card.css, locales|3a0653f|CODE_WRITTEN|
+|4A-R.3|Remove image.liquid|deleted snippets/image.liquid|cc248db|CODE_WRITTEN|
+|4A-R.4|Template contract|tests/node/template-contract.test.mjs|4a860f2|CODE_WRITTEN (4/4 node)|
+|4A-R.5|Status and ledger|docs/IMPLEMENTATION-STATUS.md, docs/qa-evidence/VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
+
+### Batch 4B-1 (base `20321c0`; cart logic + cart page)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|4B1.1|Pure cart logic|assets/core--commerce-logic.js, tests/node/cart-logic.test.mjs|74d11e8|CODE_WRITTEN (19/19 node)|
+|4B1.2|Cart API client|assets/core--cart.js, tests/node/core-cart.test.mjs|c32ba88|CODE_WRITTEN (8/8 node)|
+|4B1.3|Order-slip cart page|sections/main-cart.liquid, snippets/cart-{line,summary}.liquid, assets/component--cart-items.js, assets/section--main-cart.css, layout/theme.liquid, config/settings_schema.json, locales|c66454f|CODE_WRITTEN|
+|4B1.4|Docs and contracts|docs/BATCH-4-PLAN.md, WEB-COMPONENTS.md, component-contract.md, IMPLEMENTATION-STATUS.md, VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|

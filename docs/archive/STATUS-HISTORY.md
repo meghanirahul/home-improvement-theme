@@ -81,3 +81,41 @@ Owner ran 7/7 F12 console checks PASS (abort/stale, eviction, TTL, versioned rea
 
 ## Phase 2 / Batch 2c ? CODE_WRITTEN (2026-11-21, commit fdce9d7)
 Created `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/component--accordion.js`, `assets/component--tabs.js`; updated `locales/en.default.json` and `snippets/theme-i18n.liquid`. theme check 59 files, 0 offenses.
+
+## Archived from IMPLEMENTATION-STATUS.md (Batch L1-F1)
+
+### Batch 3J (base `5345865`; 202/202 node, theme-check 70/1 warn)
+- `3J.1` (`0f65f1e`): `text-direction.liquid` + `<html dir>`, `rtl-direction` 1/1 (owner-verified manual).
+- `3J.2` (`f74c5f7`): 12 sections `shopify-section-` -> `section.id-root`, `liquid-ids` 2/2 (owner-verified manual).
+- `3J.3` (`79a3220`): `nextOptionIndex` in `core--ui-logic.js`, `ui-logic-3j` 10/10 (owner-verified manual).
+- `3J.4` (`1ad49fa`,`08f5bde`,`1776826`): one-step `<ironwood-localization>` + CSS + contract + tests 4/4 (OPEN: selector panel positioning).
+- `3J.5` (`ad51e92`): announcement `show_localization`, utility/footer context+placement (OPEN: selector panel positioning).
+- `3J.6` (`3b70e36`): `10-phased-roadmap.md:94` lists ECM-012..014 in Phase 5 (owner-verified manual).
+- `3J.7` (`6227b29`,`51af4c6`): `mega-child.liquid` (<=3 thumbs + View all) + hairline CSS (owner-verified manual).
+
+### Batch 3K (base `967ab40`; 222/222 node, theme-check 70/1 warn)
+- `3K.1` (read-only): header sticky `z-index: 200` beat panel `100`; no ancestor overflow clip; footer/util/announce narrow widths overflow inline-start.
+- `3K.2` (no change): `UnusedDocParam` `class` at `localization-form.liquid:9` is already used on line 48; no caller passes `class:`.
+- `3K.3` (`b47c037`): `clampPanelOffset` + `choosePlacement` in `core--ui-logic.js`, `ui-logic-3k` 16/16.
+- `3K.4` (`229c521`): JS clamp/flip/resize-RAF/pageshow + CSS `translate`/bounds/`data-active-placement` + docs (CODE_WRITTEN).
+- `3K.5` (`2dc8643`): `:has(ironwood-localization details[open])` z-index `--z-overlay` (300) on 3 section wrappers, `css-stacking` 4/4 (CODE_WRITTEN).
+- **OWNER CHECK (3K):** Panels visible 320-1024 LTR+RTL; announcement above sticky header; footer upward unclipped; keyboard + Back.
+
+### Batch 4A (base `e9592bb`; 252/252 node, theme-check 70/4 warn)
+- `4A.0` (read-only): ADR-011 reviewed; Skeleton blob diff completed; commerce tag grep completed.
+- `4A.1` (`3e8f8e2`): `assets/core--commerce-logic.js` + `tests/node/commerce-logic.test.mjs` (30/30 node).
+- `4A.2` (`19c6d44`): `snippets/price.liquid` (`is_card` From-price, guarded compare-at, unit price, sr labels) + `locales/en.default.json`.
+- `4A.3` (`8d1ecf9`): `snippets/product-card.liquid` + `assets/component--product-card.css` + `locales/en.default.json`.
+- `4A.4` (docs): `BATCH-4-PLAN.md`, `ARCHITECTURE-DECISIONS.md` (ADR-019), `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.
+
+### Batch 4A-R (base `69a7f1c`; 256/256 node, theme-check 70/4 warn)
+- `4A-R.1` (`337cd53`): `layout/password.liquid`, `templates/password.json`, `sections/main-password.liquid`, `assets/section--password.css`, locales.
+- `4A-R.2` (`3a0653f`): `templates/gift_card.liquid`, `assets/section--gift-card.css`, locales.
+- `4A-R.3` (`cc248db`): deleted unused `snippets/image.liquid`.
+- `4A-R.4` (`4a860f2`): `tests/node/template-contract.test.mjs` (4/4 node).
+
+### Batch 4B-1 (base `20321c0`; cart logic + cart page)
+- `4B1.1` (`74d11e8`): `lineQuantity`, `reconcileCartSnapshot`, `coalesceQtyOps` in `core--commerce-logic.js` + `cart-logic.test.mjs` (19/19 node).
+- `4B1.2` (`c32ba88`): `assets/core--cart.js` + `core-cart.test.mjs` (8/8 node).
+- `4B1.3` (`c66454f`): `snippets/cart-line.liquid`, `snippets/cart-summary.liquid`, `sections/main-cart.liquid`, `assets/section--main-cart.css`, `assets/component--cart-items.js`, `layout/theme.liquid`, `config/settings_schema.json`, locales.
+- `4B1.4` (docs): `BATCH-4-PLAN.md`, `WEB-COMPONENTS.md`, `component-contract.md`, `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.

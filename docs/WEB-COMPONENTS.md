@@ -391,7 +391,7 @@ None — controlled entirely by user interaction.
 |-------|----------|---------|--------|
 | `theme:quantity:changed` | `EVENTS.QUANTITY_CHANGED` | On real value change | `{ id, value, previous, min, max }` |
 
-Buttons also dispatch native `input` + `change` events on the `<input>` so cart code can listen without imports.
+Buttons dispatch native `input` + `change` events on the `<input>` so cart code can listen without imports. Native `change` events skip synthetic `input`/`change` (`quantityEvents('native') === []`) so downstream handlers fire once; `EVENTS.QUANTITY_CHANGED` still fires on real changes.
 
 ### No-JS fallback
 
@@ -707,7 +707,9 @@ Pure Liquid/HTML — works without JS.
 | `data-cart-change-url` | `<ironwood-product-form>` | Locale-aware `routes.cart_change_url` |
 | `data-cart-update-url` | `<ironwood-product-form>` | Locale-aware `routes.cart_update_url` |
 | `data-label-error` | `<ironwood-product-form>` | Fallback error text when server returns no message |
+| `data-label-unconfirmed` | `<ironwood-product-form>` | Customer text when add outcome is `unknown` after a lost response |
 | `data-product-form-error` | `<p role="alert">` | Inline form-level error container |
+| `data-pending` | `<button>` | Set by variant picker while an option GET is pending; blocks submit and prevents `finally` from re-enabling |
 | `data-unavailable` | `<button>` | Keeps submit disabled after async completion when variant does not exist |
 | `data-sold-out` | `<button>` | Keeps submit disabled after async completion when variant is sold out |
 | `data-recipient-toggle` | `<input type="checkbox">` | Gift card "Send as a gift" checkbox |
@@ -719,8 +721,9 @@ Pure Liquid/HTML — works without JS.
 ### Behavior
 
 - Never intercepts dynamic checkout buttons inside `.shopify-payment-button`.
-- Disables submit button and sets `aria-busy="true"` while `cart.add(new FormData(form), [drawerSectionId])` is pending.
-- Opens `<ironwood-cart-drawer>` only on success (`res.ok`); displays server error inline with `role="alert"` on failure.
+- If the submit button has `data-pending` or `input[name="id"]` is empty, calls `preventDefault()` and returns before checking for the drawer.
+- Disables submit button and sets `aria-busy="true"` while `cart.add(new FormData(form), [drawerSectionId])` is pending; `finally` does not re-enable a button with `data-pending`.
+- Opens `<ironwood-cart-drawer>` only on success (`res.ok`); on `res.status === 'unknown'` displays `data-label-unconfirmed` inline with drawer closed; on other failures displays server error (or `data-label-error`) inline with `role="alert"`.
 
 ---
 
@@ -740,6 +743,11 @@ Pure Liquid/HTML — works without JS.
 | `data-label-add` | `<ironwood-variant-picker>` | Localized "Add to cart" button label |
 | `data-label-sold-out` | `<ironwood-variant-picker>` | Localized "Sold out" button label |
 | `data-label-unavailable` | `<ironwood-variant-picker>` | Localized "Unavailable" button label |
+| `data-label-error` | `<ironwood-variant-picker>` | Localized error message shown when an option fetch fails |
+| `data-pending` | `<button>` | Set with `aria-busy="true"` on submit button while option GET is in flight; cleared on success or restored failure |
+| `data-unavailable` | `<button>` | Applied when `buyState()` returns `'unavailable'` |
+| `data-sold-out` | `<button>` | Applied when `buyState()` returns `'sold_out'` |
+| `data-product-form-error` | `<p role="alert">` | Inline error element populated with `data-label-error` on non-OK/network failure |
 | `data-option-value-id` | `<input type="radio">` | Shopify `option_value.id` sent in `option_values=` |
 | `data-option-position` | `<input type="radio">` | 1-based option position used for focus restoration |
 | `data-option-selected-value` | `<span>` | Legend text showing the active option value |
@@ -756,9 +764,11 @@ Pure Liquid/HTML — works without JS.
 
 ### Behavior
 
-- Uses `AbortController` + `createSequence()` so only the latest GET response renders.
+- Uses `AbortController` + `createSequence()` so only the latest GET response renders; superseded requests do nothing.
+- Before fetch, disables submit button, sets `data-pending` + `aria-busy="true"`, clears `input[name="id"]` to `""`, and dispatches `change`.
+- On non-OK or network error (not `AbortError`), re-checks last committed radios, restores `input[name="id"]` and button via `buyState()`, and displays `data-label-error` in `[data-product-form-error]`.
 - Never replaces `<ironwood-product-form>`; updates `input[name="id"]` and dispatches `change` so `payment_button` and `payment_terms` follow.
-- Updates submit label/disabled state and quantity `min`/`max`/`step`; replaces URL with `replaceState ?variant=`.
+- Reads `form.getAttribute('id')` (never `form.id`), updates quantity `min`/`max`/`step`, clamps value with `clampCartQty`, dispatches `change`, and replaces URL with `replaceState ?variant=`.
 - Dispatches `theme:variant:changed` with `{ variantId, productId, available, featuredMediaId }`.
 - Different `product_url`: replaces entire section content and updates URL via `replaceState`.
 
