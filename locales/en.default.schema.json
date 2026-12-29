@@ -255,7 +255,7 @@
       "settings": {
         "text": {
           "label": "Announcement text",
-          "default": "Free shipping on orders over $75"
+          "default": "Welcome to our store"
         },
         "link": {
           "label": "Link"
