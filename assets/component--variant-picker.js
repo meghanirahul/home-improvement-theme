@@ -24,6 +24,7 @@ import {
   clampCartQty,
   createSequence,
   isSameProductUrl,
+  shouldUpdateUrl,
 } from '@ironwood/core--commerce-logic';
 import { dispatch, EVENTS } from '@ironwood/core--events';
 
@@ -32,6 +33,7 @@ export class IronwoodVariantPicker extends BaseElement {
     this._sectionId = this.getAttribute('data-section-id') || '';
     this._productUrl = this.getAttribute('data-product-url') || '';
     this._productId = this.getAttribute('data-product-id') || '';
+    this._updateUrl = shouldUpdateUrl(this.getAttribute('data-update-url'));
     this._labels = {
       add: this.getAttribute('data-label-add') || '',
       soldOut: this.getAttribute('data-label-sold-out') || '',
@@ -236,6 +238,7 @@ export class IronwoodVariantPicker extends BaseElement {
     }
 
     dispatch(EVENTS.VARIANT_CHANGED, {
+      sectionId: this._sectionId || null,
       variantId: selectedId || null,
       productId: this._productId || null,
       available: Boolean(selectedId) && available,
@@ -308,8 +311,10 @@ export class IronwoodVariantPicker extends BaseElement {
       const nextRoot = doc.getElementById(`${this._sectionId}-root`);
       if (!nextRoot) return;
       root.innerHTML = nextRoot.innerHTML;
-      const nextUrl = buildVariantUrl(targetUrl, null) || targetUrl;
-      window.history.replaceState({}, '', nextUrl);
+      if (this._updateUrl) {
+        const nextUrl = buildVariantUrl(targetUrl, null) || targetUrl;
+        window.history.replaceState({}, '', nextUrl);
+      }
       const nextPicker = root.querySelector('ironwood-variant-picker');
       if (nextPicker) {
         const nextFocus = nextPicker.querySelector(
@@ -317,6 +322,12 @@ export class IronwoodVariantPicker extends BaseElement {
         );
         if (nextFocus) nextFocus.focus({ preventScroll: true });
       }
+      return;
+    }
+
+    const nextState = doc.querySelector('[data-variant-state]');
+    if (!nextState) {
+      this._restoreCommitted();
       return;
     }
 
@@ -338,20 +349,19 @@ export class IronwoodVariantPicker extends BaseElement {
       currentSpecs.innerHTML = nextSpecs.innerHTML;
     }
 
-    const nextState = doc.querySelector('[data-variant-state]');
-    if (nextState) {
-      const currentState = root.querySelector('[data-variant-state]');
-      if (currentState) {
-        currentState.replaceWith(nextState.cloneNode(true));
-      }
-      this._updateBuyControls(nextState);
-      const selectedId = nextState.getAttribute('data-selected-variant-id') || '';
-      const available = nextState.getAttribute('data-variant-available') === 'true';
-      this._committed = {
-        ids: this._selectedOptionValueIds(),
-        variantId: selectedId,
-        available,
-      };
+    const currentState = root.querySelector('[data-variant-state]');
+    if (currentState) {
+      currentState.replaceWith(nextState.cloneNode(true));
+    }
+    this._updateBuyControls(nextState);
+    const selectedId = nextState.getAttribute('data-selected-variant-id') || '';
+    const available = nextState.getAttribute('data-variant-available') === 'true';
+    this._committed = {
+      ids: this._selectedOptionValueIds(),
+      variantId: selectedId,
+      available,
+    };
+    if (this._updateUrl) {
       const nextBrowserUrl = buildVariantUrl(window.location.href, selectedId || null);
       if (nextBrowserUrl) {
         window.history.replaceState({}, '', nextBrowserUrl);

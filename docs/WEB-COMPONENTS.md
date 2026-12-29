@@ -740,6 +740,7 @@ Pure Liquid/HTML — works without JS.
 | Attribute | Target | Notes |
 |---|---|---|
 | `data-section-id` | `<ironwood-variant-picker>` | Shopify section ID for Section Rendering requests |
+| `data-update-url` | `<ironwood-variant-picker>` | Set `"false"` to disable `window.history.replaceState` on variant or combined-listing changes |
 | `data-product-url` | `<ironwood-variant-picker>` / `<input>` | Current product URL or alternate combined-listing `option_value.product_url` |
 | `data-product-id` | `<ironwood-variant-picker>` | Product ID included in `theme:variant:changed` |
 | `data-label-add` | `<ironwood-variant-picker>` | Localized "Add to cart" button label |
@@ -768,11 +769,11 @@ Pure Liquid/HTML — works without JS.
 
 - Uses `AbortController` + `createSequence()` so only the latest GET response renders; superseded requests do nothing.
 - Before fetch, disables submit button, sets `data-pending` + `aria-busy="true"`, clears `input[name="id"]` to `""`, and dispatches `change`.
-- On non-OK or network error (not `AbortError`), re-checks last committed radios, restores `input[name="id"]` and button via `buyState()`, and displays `data-label-error` in `[data-product-form-error]`.
+- On non-OK, network error (not `AbortError`), or OK response without `[data-variant-state]`, re-checks last committed radios, restores `input[name="id"]` and button via `buyState()`, and displays `data-label-error` in `[data-product-form-error]`.
 - Never replaces `<ironwood-product-form>`; updates `input[name="id"]` and dispatches `change` so `payment_button` and `payment_terms` follow.
-- Reads `form.getAttribute('id')` (never `form.id`), updates quantity `min`/`max`/`step`, clamps value with `clampCartQty`, dispatches `change`, and replaces URL with `replaceState ?variant=`.
-- Dispatches `theme:variant:changed` with `{ variantId, productId, available, featuredMediaId }`.
-- Different `product_url`: replaces entire section content and updates URL via `replaceState`.
+- Reads `form.getAttribute('id')` (never `form.id`), updates quantity `min`/`max`/`step`, clamps value with `clampCartQty`, dispatches `change`, and replaces URL with `replaceState ?variant=` unless `data-update-url="false"`.
+- Dispatches `theme:variant:changed` with `{ sectionId, variantId, productId, available, featuredMediaId }`.
+- Different `product_url`: replaces entire section content and updates URL via `replaceState` unless `data-update-url="false"`.
 
 ---
 
@@ -786,6 +787,7 @@ Pure Liquid/HTML — works without JS.
 
 | Attribute | Target | Notes |
 |---|---|---|
+| `data-section-id` | `<ironwood-product-gallery>` | Owning section ID matched against `theme:variant:changed` |
 | `data-product-id` | `<ironwood-product-gallery>` | Product ID matched against `theme:variant:changed` |
 | `data-zoom-dialog-id` | `<ironwood-product-gallery>` | ID of `<ironwood-dialog>` used for image zoom |
 | `data-media-ids` | `<ironwood-product-gallery>` | Comma-separated ordered media IDs |
@@ -827,7 +829,7 @@ Pure Liquid/HTML — works without JS.
 | `DRAWER_CLOSED` | `theme:drawer:closed` | 2c | `{ id, kind: 'drawer', trigger: null }` |
 | `DIALOG_OPENED` | `theme:dialog:opened` | 2c | `{ id, kind: 'dialog', trigger }` |
 | `DIALOG_CLOSED` | `theme:dialog:closed` | 2c | `{ id, kind: 'dialog', trigger: null }` |
-| `VARIANT_CHANGED` | `theme:variant:changed` | 4 | `{ variantId, productId, available }` |
+| `VARIANT_CHANGED` | `theme:variant:changed` | 4 | `{ sectionId, variantId, productId, available, featuredMediaId }` |
 | `SEARCH_OPENED` | `theme:search:opened` | 3 | `{}` |
 | `SEARCH_CLOSED` | `theme:search:closed` | 3 | `{}` |
 | `SECTION_REINIT` | `theme:section:reinit` | 2a | `{ sectionId }` |

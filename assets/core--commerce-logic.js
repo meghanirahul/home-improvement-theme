@@ -501,3 +501,39 @@ export function activeSlideIndex(entries, current) {
 
   return bestIndex >= 0 ? bestIndex : fallback;
 }
+
+/**
+ * Batch P4-FINAL / A1 additions:
+ *   shouldUpdateUrl, isMatchingSection.
+ */
+
+/**
+ * Decide whether a component should update the browser URL via replaceState.
+ * Only an explicit "false" (case-insensitive, trimmed) disables URL updates.
+ *
+ * @param {unknown} attr
+ * @returns {boolean}
+ */
+export function shouldUpdateUrl(attr) {
+  if (typeof attr === 'string' && attr.trim().toLowerCase() === 'false') {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Check whether an event's sectionId matches a listener's owning sectionId.
+ * When the listener has no sectionId, returns true (legacy fallback).
+ * When the listener has a sectionId, the event must carry the exact same ID.
+ *
+ * @param {unknown} listenerSectionId
+ * @param {unknown} eventSectionId
+ * @returns {boolean}
+ */
+export function isMatchingSection(listenerSectionId, eventSectionId) {
+  const own = typeof listenerSectionId === 'string' ? listenerSectionId.trim() : '';
+  if (!own) return true;
+  const evt = typeof eventSectionId === 'string' ? eventSectionId.trim() : '';
+  if (!evt) return false;
+  return own === evt;
+}

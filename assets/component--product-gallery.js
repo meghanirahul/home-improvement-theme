@@ -13,7 +13,12 @@
  */
 
 import { BaseElement, registerElement } from '@ironwood/core--base-element';
-import { activeSlideIndex, galleryKeyIndex, mediaIndexForId } from '@ironwood/core--commerce-logic';
+import {
+  activeSlideIndex,
+  galleryKeyIndex,
+  isMatchingSection,
+  mediaIndexForId,
+} from '@ironwood/core--commerce-logic';
 import { EVENTS } from '@ironwood/core--events';
 
 export class IronwoodProductGallery extends BaseElement {
@@ -21,6 +26,7 @@ export class IronwoodProductGallery extends BaseElement {
     this._viewport = this.qs('[data-gallery-viewport]');
     this._slides = this.qsa('[data-gallery-slide]');
     this._thumbs = this.qsa('[data-gallery-thumb]');
+    this._sectionId = this.getAttribute('data-section-id') || '';
     this._productId = this.getAttribute('data-product-id') || '';
     this._zoomDialogId = this.getAttribute('data-zoom-dialog-id') || '';
     const rawIds = this.getAttribute('data-media-ids') || '';
@@ -201,6 +207,9 @@ export class IronwoodProductGallery extends BaseElement {
 
     this.on(document, EVENTS.VARIANT_CHANGED, (e) => {
       const detail = e.detail || {};
+      if (!isMatchingSection(this._sectionId, detail.sectionId)) {
+        return;
+      }
       if (this._productId && detail.productId && String(detail.productId) !== String(this._productId)) {
         return;
       }

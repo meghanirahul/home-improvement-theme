@@ -40,6 +40,7 @@
 {%- if media_count > 0 -%}
   <ironwood-product-gallery
     class="product-gallery{% if has_thumbs %} product-gallery--has-thumbs{% endif %}"
+    data-section-id="{{ section_id }}"
     data-product-id="{{ product.id }}"
     data-zoom-dialog-id="{{ zoom_dialog_id }}"
     data-media-ids="{% for m in product.media %}{{ m.id }}{% unless forloop.last %},{% endunless %}{% endfor %}"
