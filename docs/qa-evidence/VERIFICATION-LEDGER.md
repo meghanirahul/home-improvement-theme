@@ -87,8 +87,21 @@
 |L1-F2-ov-1|Gallery thumb/variant switch does not jump page; init jumps to active slide; swipe syncs thumb & pauses media|OPEN|
 |L1-F2-ov-2|Cart drawer opens normally via @ironwood/component--drawer importmap entry|OPEN|
 |L1-F2-ov-3|Gift card recipient works without JS (fields visible, if_present), toggles with JS, hides dynamic checkout|OPEN|
+|P4-A1-ov|Missing variant-state restores radios/error; multi-section gallery ignores other sectionId; update-url=false skips replaceState|OPEN|
+|P4-A2-ov|Payment button hides on sold-out/unavailable/pending; disabled payment button looks disabled|OPEN|
+|P4-A3-ov|Schema default announcement is neutral; owner reviews guarded header-group.json:17|OPEN|
+|P4-B1-ov|Pickup summary + dialog (1 vs >1 label), address/phone, refetches on variant change, hides on empty/error|OPEN|
+|P4-B2-ov|Recommendations fetch once near viewport; complementary block works; no injected scripts|OPEN|
+|P4-B3-ov|Quick add on 1-variant available cards (collection/search/recs); Choose options multi/gift; none sold out|OPEN|
+|P4-B4-ov|Sticky ATC (when added) shows scrolled past, mirrors text/price/disabled, inert hidden, hides on drawer/dialog|OPEN|
+|P4-C1-ov|main-product renders identically via product-block snippet; @app blocks still render|OPEN|
+|P4-C2-ov|Two featured-product copies act independently; h2 link, lazy img, no URL change, placeholder no fake price|OPEN|
+|P4-D1-ov|Contact form labels/autocomplete, success status focus, linked error summary + aria-invalid|OPEN|
 
-## Automated Guardrails (Batch L1-F2)
+## P4-FINAL Commits (base `514127c`; CODE_WRITTEN)
+A1 `8c07e24` | A2 `728c828` | A3 `916d630` | B1 `c052a6c` | B2 `570adc5` | B3 `2a680ad` | B4 `7f033a7` | C1 `d42c4ad` | C2 `3e7dfdf` | D1 `a7c14a2`
+
+## Automated Guardrails (Batch P4-FINAL)
 - `encoding`: KNOWN_DEBT=0.
 - `module-graph`: KNOWN_DEBT=0.
 - `schema-lint`: KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
@@ -100,7 +113,7 @@
 - `phase3` tagged; H9 re-run (STALE after L1-F1.4).
 - `section--footer.css:48`: `css-layout` debt (`auto-fit` minmax).
 - `dev--harness.js:38-39`: relative imports -> `@ironwood/*` at next harness edit.
-- Locale files `ar`/`hi` (Phase 9); `P7-contact` (Phase 7).
+- Locale files `ar`/`hi` (Phase 9). `P7-contact`: DONE CODE_WRITTEN in P4-FINAL D1.
 - `cart_type`: inert (`config/settings_schema.json:531-539`); wire in Phase 4 (`4B`).
 - `H6-360`: HARNESS-BUG (`dev--harness.js:383,422` vs `component--drawer.css:56,84-85`).
 - `Transparent header`: deferred to Phase 7. `Phase 10/12`: `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`.

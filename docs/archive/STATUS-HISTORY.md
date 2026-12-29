@@ -128,3 +128,16 @@ Created `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/co
 - `L1-A3` (`29d6fc8`): `tests/node/css-tokens.test.mjs` (0 missing bare `--color-*`).
 - `L1-B1..B5` (`a15bd94`,`8281362`,`ad6f514`,`161d031`,`c10cf81`): cart drawer, product form, header badge/`<shopify-account>`, footer Follow on Shop, docs.
 - `L1-C1..C5` (`ec2eaba`,`b40d563`,`867461e`,`15fbf28`,`5b22d83`): PDP logic, `main-product` blocks, variant picker, product gallery, gift-card recipient.
+
+
+## Batch L1-F1 (archived from IMPLEMENTATION-STATUS.md)
+- `L1-F1.1` (`c7a7162`): `buyState` in `core--commerce-logic.js`; variant-picker pending/error/restore + `data-label-error`; product-form blocks pending/empty-id before drawer check and guards `finally`; `variant_error` locale.
+- `L1-F1.2` (`941f123`): `addOutcome` in `core--commerce-logic.js`; `core--cart.js` drops `res.error` fallback and `lastCart` baseline for `executeAdd`; product-form handles `unknown` with `data-label-unconfirmed`; `add_unconfirmed` locale.
+- `L1-F1.3` (`8b92499`): variant-picker uses `form.getAttribute('id')`, clamps qty with `clampCartQty`, dispatches `change`; test bans `form.id` in `component--*.js`.
+- `L1-F1.4` (`1494c1d`): `quantityEvents` in `core--ui-logic.js`; quantity-selector skips synthetic `input`/`change` on native changes while keeping `QUANTITY_CHANGED`.
+
+## Batch L1-F2 (archived from IMPLEMENTATION-STATUS.md)
+- `L1-F2.1` (`8b4ee32`): `activeSlideIndex` in `core--commerce-logic.js`; gallery uses viewport `scrollBy`, init `'auto'` jump, `IntersectionObserver` (0.6 threshold, disconnected on unmount); no `scrollIntoView`.
+- `L1-F2.2` (`557f1ed`): `module-graph.test.mjs` bans relative import/export-from/dynamic import in `core--*`/`component--*`/`theme.js`; `@ironwood/component--drawer` added to importmap and used by `component--cart-drawer.js`.
+- `L1-F2.3` (`2667f44`): gift-card recipient renders visible/enabled with `if_present` control and hidden/disabled toggle + disabled offset; JS reveals toggle, disables control, enables offset, syncs fields; `main-product` omits `payment_button` when active.
+- `L1-F2.4` (`8ebc2a9`): `core-request.test.mjs` tiny-timeout test holds ref'd `setInterval` cleared in `finally` (10/10 runs, cancelled=0).
