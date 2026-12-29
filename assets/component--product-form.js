@@ -131,6 +131,14 @@ export class IronwoodProductForm extends BaseElement {
     const submitter = e.submitter || null;
     if (submitter && submitter.closest('.shopify-payment-button')) return;
 
+    const btn = this._submitButton();
+    const idInput = this._form.querySelector('input[name="id"]');
+    const idValue = idInput ? String(idInput.value || '').trim() : '';
+    if ((btn && btn.hasAttribute('data-pending')) || idValue === '') {
+      e.preventDefault();
+      return;
+    }
+
     const drawer = this._drawer();
     if (!drawer || !this._cart) return;
 
@@ -142,7 +150,6 @@ export class IronwoodProductForm extends BaseElement {
     this._clearFieldErrors();
     this._syncRecipientOffset();
 
-    const btn = this._submitButton();
     if (btn) {
       btn.disabled = true;
       setBusy(btn, BUSY_OWNER);
@@ -167,7 +174,12 @@ export class IronwoodProductForm extends BaseElement {
       this._pending = false;
       if (btn) {
         clearBusy(btn, BUSY_OWNER);
-        btn.disabled = btn.hasAttribute('data-unavailable') || btn.hasAttribute('data-sold-out');
+        if (btn.hasAttribute('data-pending')) {
+          btn.setAttribute('aria-busy', 'true');
+          btn.disabled = true;
+        } else {
+          btn.disabled = btn.hasAttribute('data-unavailable') || btn.hasAttribute('data-sold-out');
+        }
       }
     }
   }

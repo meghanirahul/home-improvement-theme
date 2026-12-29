@@ -8,6 +8,7 @@ import {
   extractSectionHtml,
   clampCartQty,
   buildCartError,
+  buyState,
 } from '../../assets/core--commerce-logic.js';
 
 // ─── buildSectionUrl ──────────────────────────────────────────────────────────
@@ -251,4 +252,34 @@ test('buildCartError: never throws on null, undefined, or primitive body', () =>
   assert.deepEqual(buildCartError(undefined, undefined), { type: 'http', message: null });
   assert.deepEqual(buildCartError(503, 'raw text'), { type: 'http', message: null });
   assert.deepEqual(buildCartError(422, { description: 42 }), { type: 'rejected', message: null });
+});
+
+// ─── buyState ─────────────────────────────────────────────────────────────────
+
+test('buyState: returns pending when pending is truthy regardless of variant/availability', () => {
+  assert.equal(buyState({ pending: true, variantId: '123', available: true }), 'pending');
+  assert.equal(buyState({ pending: true, variantId: '', available: false }), 'pending');
+  assert.equal(buyState({ pending: true }), 'pending');
+});
+
+test('buyState: returns unavailable when variantId is missing, blank, boolean, or object', () => {
+  assert.equal(buyState({ pending: false, variantId: '', available: true }), 'unavailable');
+  assert.equal(buyState({ pending: false, variantId: '   ', available: true }), 'unavailable');
+  assert.equal(buyState({ pending: false, variantId: null, available: true }), 'unavailable');
+  assert.equal(buyState({ pending: false, variantId: undefined, available: true }), 'unavailable');
+  assert.equal(buyState({ pending: false, variantId: false, available: true }), 'unavailable');
+  assert.equal(buyState({ pending: false, variantId: {}, available: true }), 'unavailable');
+  assert.equal(buyState(null), 'unavailable');
+  assert.equal(buyState(undefined), 'unavailable');
+});
+
+test('buyState: returns sold_out when variantId exists and available is falsy', () => {
+  assert.equal(buyState({ pending: false, variantId: '42', available: false }), 'sold_out');
+  assert.equal(buyState({ pending: false, variantId: 42, available: false }), 'sold_out');
+  assert.equal(buyState({ pending: false, variantId: '42' }), 'sold_out');
+});
+
+test('buyState: returns ready when not pending, variantId exists, and available is truthy', () => {
+  assert.equal(buyState({ pending: false, variantId: '42', available: true }), 'ready');
+  assert.equal(buyState({ variantId: 42, available: true }), 'ready');
 });

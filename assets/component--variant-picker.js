@@ -20,6 +20,7 @@ import { BaseElement, registerElement } from '@ironwood/core--base-element';
 import {
   buildSectionUrl,
   buildVariantUrl,
+  buyState,
   createSequence,
   isSameProductUrl,
 } from '@ironwood/core--commerce-logic';
@@ -34,9 +35,11 @@ export class IronwoodVariantPicker extends BaseElement {
       add: this.getAttribute('data-label-add') || '',
       soldOut: this.getAttribute('data-label-sold-out') || '',
       unavailable: this.getAttribute('data-label-unavailable') || '',
+      error: this.getAttribute('data-label-error') || '',
     };
     this._seq = createSequence();
     this._controller = null;
+    this._committed = this._captureCommitted();
 
     if (!this._sectionId || !this._productUrl) return;
 
@@ -62,6 +65,124 @@ export class IronwoodVariantPicker extends BaseElement {
     return ids.filter(Boolean);
   }
 
+  _findForm(root) {
+    if (!root) return null;
+    return root.querySelector('ironwood-product-form form') || root.querySelector('form[action*="/cart/add"]');
+  }
+
+  _findSubmitButton(form) {
+    if (!form) return null;
+    return form.querySelector('button[type="submit"][name="add"], button[type="submit"]');
+  }
+
+  _captureCommitted() {
+    const root = this._sectionRoot();
+    const form = this._findForm(root);
+    const idInput = form ? form.querySelector('input[name="id"]') : null;
+    const state = root ? root.querySelector('[data-variant-state]') : null;
+    const variantId = idInput
+      ? (idInput.value || '')
+      : (state ? (state.getAttribute('data-selected-variant-id') || '') : '');
+    const btn = this._findSubmitButton(form);
+    let available = false;
+    if (state && state.hasAttribute('data-variant-available')) {
+      available = state.getAttribute('data-variant-available') === 'true';
+    } else if (btn) {
+      available = !btn.hasAttribute('data-sold-out') && !btn.hasAttribute('data-unavailable');
+    }
+    return {
+      ids: this._selectedOptionValueIds(),
+      variantId,
+      available,
+    };
+  }
+
+  _setFormError(message) {
+    const root = this._sectionRoot();
+    const el = root ? root.querySelector('[data-product-form-error]') : null;
+    if (!el) return;
+    if (message) {
+      el.textContent = message;
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
+  }
+
+  _applyButtonState(submitBtn, stateName) {
+    if (!submitBtn) return;
+    if (stateName === 'pending') {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('data-pending', '');
+      submitBtn.setAttribute('aria-busy', 'true');
+      return;
+    }
+
+    submitBtn.removeAttribute('data-pending');
+    submitBtn.removeAttribute('aria-busy');
+    submitBtn.removeAttribute('data-unavailable');
+    submitBtn.removeAttribute('data-sold-out');
+
+    if (stateName === 'unavailable') {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('data-unavailable', '');
+      if (this._labels.unavailable) submitBtn.textContent = this._labels.unavailable;
+    } else if (stateName === 'sold_out') {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('data-sold-out', '');
+      if (this._labels.soldOut) submitBtn.textContent = this._labels.soldOut;
+    } else {
+      submitBtn.disabled = false;
+      if (this._labels.add) submitBtn.textContent = this._labels.add;
+    }
+  }
+
+  _setPendingState() {
+    this._setFormError('');
+    const root = this._sectionRoot();
+    const form = this._findForm(root);
+    if (!form) return;
+
+    this._applyButtonState(this._findSubmitButton(form), buyState({ pending: true }));
+    const idInput = form.querySelector('input[name="id"]');
+    if (idInput) {
+      idInput.value = '';
+      idInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
+  _restoreCommitted() {
+    const committed = this._committed || { ids: [], variantId: '', available: false };
+    for (const id of committed.ids) {
+      const radio = this.querySelector(
+        `input[type="radio"][data-option-value-id="${CSS.escape(id)}"]`
+      );
+      if (radio) radio.checked = true;
+    }
+
+    const root = this._sectionRoot();
+    const form = this._findForm(root);
+    if (form) {
+      const idInput = form.querySelector('input[name="id"]');
+      if (idInput) {
+        idInput.value = committed.variantId;
+        idInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      this._applyButtonState(
+        this._findSubmitButton(form),
+        buyState({ pending: false, variantId: committed.variantId, available: committed.available })
+      );
+    }
+
+    const priceWrap = root ? root.querySelector('[data-product-price]') : null;
+    if (priceWrap) {
+      priceWrap.hidden = !committed.variantId;
+    }
+
+    this._setFormError(this._labels.error);
+  }
+
   _updateBuyControls(state) {
     const root = this._sectionRoot();
     if (!root) return;
@@ -73,7 +194,7 @@ export class IronwoodVariantPicker extends BaseElement {
     const qtyStep = state.getAttribute('data-qty-step') || '1';
     const mediaId = state.getAttribute('data-featured-media-id') || '';
 
-    const form = root.querySelector('ironwood-product-form form') || root.querySelector('form[action*="/cart/add"]');
+    const form = this._findForm(root);
     if (form) {
       const idInput = form.querySelector('input[name="id"]');
       if (idInput) {
@@ -81,24 +202,11 @@ export class IronwoodVariantPicker extends BaseElement {
         idInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      const submitBtn = form.querySelector('button[type="submit"][name="add"], button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.removeAttribute('data-unavailable');
-        submitBtn.removeAttribute('data-sold-out');
-
-        if (!selectedId) {
-          submitBtn.disabled = true;
-          submitBtn.setAttribute('data-unavailable', '');
-          if (this._labels.unavailable) submitBtn.textContent = this._labels.unavailable;
-        } else if (!available) {
-          submitBtn.disabled = true;
-          submitBtn.setAttribute('data-sold-out', '');
-          if (this._labels.soldOut) submitBtn.textContent = this._labels.soldOut;
-        } else {
-          submitBtn.disabled = false;
-          if (this._labels.add) submitBtn.textContent = this._labels.add;
-        }
-      }
+      const submitBtn = this._findSubmitButton(form);
+      this._applyButtonState(
+        submitBtn,
+        buyState({ pending: false, variantId: selectedId, available })
+      );
 
       const qtyInput = root.querySelector(`[form="${form.id}"][name="quantity"]`) ||
         form.querySelector('input[name="quantity"]');
@@ -158,6 +266,7 @@ export class IronwoodVariantPicker extends BaseElement {
     const controller = new AbortController();
     this._controller = controller;
     const token = this._seq.next();
+    this._setPendingState();
 
     let html = '';
     try {
@@ -165,10 +274,18 @@ export class IronwoodVariantPicker extends BaseElement {
         method: 'GET',
         signal: controller.signal,
       });
-      if (!response.ok) return;
+      if (!response.ok) {
+        if (this.isConnected && this._seq.isCurrent(token)) {
+          this._restoreCommitted();
+        }
+        return;
+      }
       html = await response.text();
     } catch (err) {
       if (err && err.name === 'AbortError') return;
+      if (this.isConnected && this._seq.isCurrent(token)) {
+        this._restoreCommitted();
+      }
       return;
     }
 
@@ -220,6 +337,12 @@ export class IronwoodVariantPicker extends BaseElement {
       }
       this._updateBuyControls(nextState);
       const selectedId = nextState.getAttribute('data-selected-variant-id') || '';
+      const available = nextState.getAttribute('data-variant-available') === 'true';
+      this._committed = {
+        ids: this._selectedOptionValueIds(),
+        variantId: selectedId,
+        available,
+      };
       const nextBrowserUrl = buildVariantUrl(window.location.href, selectedId || null);
       if (nextBrowserUrl) {
         window.history.replaceState({}, '', nextBrowserUrl);

@@ -91,6 +91,7 @@
                   data-label-add="{{ 'product.buy_buttons.add_to_cart' | t | escape }}"
                   data-label-sold-out="{{ 'product.buy_buttons.sold_out' | t | escape }}"
                   data-label-unavailable="{{ 'product.buy_buttons.unavailable' | t | escape }}"
+                  data-label-error="{{ 'product.buy_buttons.variant_error' | t | escape }}"
                 >
                   {%- render 'variant-picker', product: product, section_id: section.id -%}
                 </ironwood-variant-picker>

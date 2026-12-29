@@ -166,7 +166,8 @@
       "adding": "Adding...",
       "added": "Added to cart",
       "sold_out": "Sold out",
-      "unavailable": "Unavailable"
+      "unavailable": "Unavailable",
+      "variant_error": "Couldn't load that option. Please try again."
     },
     "general": {
       "vendor": "Vendor",

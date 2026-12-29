@@ -418,3 +418,29 @@ export function createSequence() {
     },
   };
 }
+
+/**
+ * Batch L1-F1 additions:
+ *   buyState.
+ */
+
+/**
+ * Compute the buy-button state from pending flag, variant ID, and availability.
+ *
+ * @param {{ pending?: unknown, variantId?: unknown, available?: unknown } | null | undefined} input
+ * @returns {'pending' | 'unavailable' | 'sold_out' | 'ready'}
+ */
+export function buyState(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  if (opts.pending) return 'pending';
+  const rawId = opts.variantId;
+  const hasId =
+    rawId !== null &&
+    rawId !== undefined &&
+    typeof rawId !== 'boolean' &&
+    typeof rawId !== 'object' &&
+    String(rawId).trim() !== '';
+  if (!hasId) return 'unavailable';
+  if (!opts.available) return 'sold_out';
+  return 'ready';
+}
