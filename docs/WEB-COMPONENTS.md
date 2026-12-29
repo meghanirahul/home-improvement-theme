@@ -712,15 +712,17 @@ Pure Liquid/HTML — works without JS.
 | `data-pending` | `<button>` | Set by variant picker while an option GET is pending; blocks submit and prevents `finally` from re-enabling |
 | `data-unavailable` | `<button>` | Keeps submit disabled after async completion when variant does not exist |
 | `data-sold-out` | `<button>` | Keeps submit disabled after async completion when variant is sold out |
-| `data-recipient-toggle` | `<input type="checkbox">` | Gift card "Send as a gift" checkbox |
-| `data-recipient-fields` | `<div>` | Wrapper shown when gift card checkbox is checked |
-| `data-recipient-input` | `<input>/<textarea>` | Gift card recipient fields (`email`, `name`, `message`, `send_on`) disabled when unchecked |
-| `data-recipient-offset` | `<input type="hidden">` | Timezone offset input populated with `new Date().getTimezoneOffset()` |
+| `data-recipient-toggle` | `<input type="checkbox">` | Gift card "Send as a gift" checkbox (disabled/hidden label without JS; enabled/shown by JS) |
+| `data-recipient-control` | `<input type="hidden">` | No-JS `properties[__shopify_send_gift_card_to_recipient]` `"if_present"` control (disabled by JS) |
+| `data-recipient-fields` | `<div>` | Wrapper visible/enabled without JS; synced to checkbox by JS |
+| `data-recipient-input` | `<input>/<textarea>` | Gift card recipient fields (`email`, `name`, `message`, `send_on`) enabled without JS; disabled when unchecked under JS |
+| `data-recipient-offset` | `<input type="hidden">` | Timezone offset input (disabled without JS; enabled and populated with `new Date().getTimezoneOffset()` by JS) |
 | `data-recipient-error` | `<p role="alert">` | Field-level error container (`email`, `send_on`) |
 
 ### Behavior
 
-- Never intercepts dynamic checkout buttons inside `.shopify-payment-button`.
+- Never intercepts dynamic checkout buttons inside `.shopify-payment-button`; `main-product` omits `payment_button` when the gift card recipient form is active.
+- On init with a recipient toggle, reveals its label, enables the checkbox (preserving server-rendered `checked` on `form.errors`), disables `[data-recipient-control]`, enables `[data-recipient-offset]`, and calls `_syncRecipientFields(toggle)`.
 - If the submit button has `data-pending` or `input[name="id"]` is empty, calls `preventDefault()` and returns before checking for the drawer.
 - Disables submit button and sets `aria-busy="true"` while `cart.add(new FormData(form), [drawerSectionId])` is pending; `finally` does not re-enable a button with `data-pending`.
 - Opens `<ironwood-cart-drawer>` only on success (`res.ok`); on `res.status === 'unknown'` displays `data-label-unconfirmed` inline with drawer closed; on other failures displays server error (or `data-label-error`) inline with `role="alert"`.
@@ -798,6 +800,12 @@ Pure Liquid/HTML — works without JS.
 | `data-zoom-src` | `<button>` | High-res image URL loaded into zoom dialog |
 | `data-zoom-alt` | `<button>` | Alt text for zoomed image |
 | `data-zoom-body` | `<div>` | Mount container inside `<ironwood-dialog>` for zoomed `<img>` |
+
+### Behavior
+
+- Scrolls only the gallery viewport via `scrollBy({ left: delta, behavior })` where `delta = slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left` (no `scrollIntoView`); respects `prefers-reduced-motion`.
+- Jumps with `behavior: 'auto'` to the `aria-current="true"` slide on `init()`.
+- Uses `IntersectionObserver` (`root = viewport`, `threshold = 0.6`) with `activeSlideIndex()` from `core--commerce-logic.js` to sync `aria-current` and pause inactive media on swipe without scrolling; disconnected in `disconnectedCallback()`.
 | `data-zoom-image` | `<img>` | Dynamically created zoomed image element |
 
 ### Behavior

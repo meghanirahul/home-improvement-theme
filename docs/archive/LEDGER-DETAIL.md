@@ -216,3 +216,22 @@ Moved during Batch TD.4 to keep `docs/qa-evidence/VERIFICATION-LEDGER.md` compac
 |4B1.2|Cart API client|assets/core--cart.js, tests/node/core-cart.test.mjs|c32ba88|CODE_WRITTEN (8/8 node)|
 |4B1.3|Order-slip cart page|sections/main-cart.liquid, snippets/cart-{line,summary}.liquid, assets/component--cart-items.js, assets/section--main-cart.css, layout/theme.liquid, config/settings_schema.json, locales|c66454f|CODE_WRITTEN|
 |4B1.4|Docs and contracts|docs/BATCH-4-PLAN.md, WEB-COMPONENTS.md, component-contract.md, IMPLEMENTATION-STATUS.md, VERIFICATION-LEDGER.md|pending|CODE_WRITTEN|
+
+## Archived from VERIFICATION-LEDGER.md (Batch L1-F2)
+
+### Batch L1 (base `4506fb4`; A1-A3, B1-B5, C1-C5; CODE_WRITTEN)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|L1-A1|Harness imports + H6 edge|dev--harness.js, module-graph.test.mjs|c6de8c1|CODE_WRITTEN|
+|L1-A2|Request status/data + cart reconcile|core--{request,cart}.js, component--cart-items.js, tests|efe84a2, 146ee9a|CODE_WRITTEN|
+|L1-A3|CSS color tokens test|tests/node/css-tokens.test.mjs|29d6fc8|CODE_WRITTEN (0 missing)|
+|L1-B1|Cart drawer|sections/cart-drawer.liquid, component--cart-drawer.js, section--cart-drawer.css, layout/theme.liquid, locales|a15bd94|CODE_WRITTEN|
+|L1-B2|Product form wrapper|component--product-form.js, main-product.liquid|8281362|CODE_WRITTEN|
+|L1-B3|Header cart + account|header.liquid, mobile-nav-drawer.liquid, section--header.css, cart-{drawer,items}.js|ad6f514|CODE_WRITTEN|
+|L1-B4|Footer Follow on Shop|sections/footer.liquid|161d031|CODE_WRITTEN|
+|L1-B5|Stage B docs|WEB-COMPONENTS.md, component-contract.md|c10cf81|CODE_WRITTEN|
+|L1-C1|Pure PDP logic|core--commerce-logic.js, pdp-logic.test.mjs|ec2eaba|CODE_WRITTEN (14/14 node)|
+|L1-C2|Main product blocks + CSS|main-product.liquid, product.json, price.liquid, section--main-product.css, locales|b40d563|CODE_WRITTEN|
+|L1-C3|Variant picker|snippets/variant-picker.liquid, component--variant-picker.js|867461e|CODE_WRITTEN|
+|L1-C4|Product gallery + zoom|snippets/product-gallery.liquid, component--product-gallery.js|15fbf28|CODE_WRITTEN|
+|L1-C5|Gift card recipient|snippets/gift-card-recipient.liquid|5b22d83|CODE_WRITTEN|

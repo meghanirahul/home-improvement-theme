@@ -2,7 +2,7 @@
 
 **Staleness:** STALE iff `git diff --name-only <verified-at>..HEAD -- <files>` non-empty.
 **Gate-9:** `4faf76e` PASS 22/22, 1 SKIP, owner-verified (`docs/qa-evidence/gate-attempt-9.md`).
-**Detail archive:** `docs/archive/LEDGER-DETAIL.md` (includes 2a/2b/3D-3H/3J/3K/4A/4A-R/4B-1).
+**Detail archive:** `docs/archive/LEDGER-DETAIL.md` (includes 2a/2b/3D-3H/3J/3K/4A/4A-R/4B-1/L1).
 
 ## Harness Rows (PASS at gate-9; 1920 re-run owner-verified at 3I)
 |Row|Proves|Files|At|Status|
@@ -49,23 +49,6 @@
 |3G.3|Utility bar|utility-bar.liquid, section--utility-bar.css, locales|6751096|CODE_WRITTEN / UNVERIFIED|
 |3I-ov-*|Card/util/dup/harn/cons|3I manual checks|37e15ff|Owner-verified (manual)|
 
-## Batch L1 (base `4506fb4`; A1-A3, B1-B5, C1-C5; CODE_WRITTEN)
-|Row|Proves|Files|At|Status|
-|-|-|-|-|-|
-|L1-A1|Harness imports + H6 edge|dev--harness.js, module-graph.test.mjs|c6de8c1|CODE_WRITTEN|
-|L1-A2|Request status/data + cart reconcile|core--{request,cart}.js, component--cart-items.js, tests|efe84a2, 146ee9a|CODE_WRITTEN|
-|L1-A3|CSS color tokens test|tests/node/css-tokens.test.mjs|29d6fc8|CODE_WRITTEN (0 missing)|
-|L1-B1|Cart drawer|sections/cart-drawer.liquid, component--cart-drawer.js, section--cart-drawer.css, layout/theme.liquid, locales|a15bd94|CODE_WRITTEN|
-|L1-B2|Product form wrapper|component--product-form.js, main-product.liquid|8281362|CODE_WRITTEN|
-|L1-B3|Header cart + account|header.liquid, mobile-nav-drawer.liquid, section--header.css, cart-{drawer,items}.js|ad6f514|CODE_WRITTEN|
-|L1-B4|Footer Follow on Shop|sections/footer.liquid|161d031|CODE_WRITTEN|
-|L1-B5|Stage B docs|WEB-COMPONENTS.md, component-contract.md|c10cf81|CODE_WRITTEN|
-|L1-C1|Pure PDP logic|core--commerce-logic.js, pdp-logic.test.mjs|ec2eaba|CODE_WRITTEN (14/14 node)|
-|L1-C2|Main product blocks + CSS|main-product.liquid, product.json, price.liquid, section--main-product.css, locales|b40d563|CODE_WRITTEN|
-|L1-C3|Variant picker|snippets/variant-picker.liquid, component--variant-picker.js|867461e|CODE_WRITTEN|
-|L1-C4|Product gallery + zoom|snippets/product-gallery.liquid, component--product-gallery.js|15fbf28|CODE_WRITTEN|
-|L1-C5|Gift card recipient|snippets/gift-card-recipient.liquid|5b22d83|CODE_WRITTEN|
-
 ## Batch L1-F1 (base `7edfc68`; cart integrity fixes; CODE_WRITTEN)
 |Row|Proves|Files|At|Status|
 |-|-|-|-|-|
@@ -74,7 +57,15 @@
 |L1-F1.3|Qty rules + no form.id|component--variant-picker.js, tests/node/l1f1.test.mjs|8b92499|CODE_WRITTEN|
 |L1-F1.4|Native qty dedupe + quantityEvents|core--ui-logic.js, component--quantity-selector.js, tests/node/l1f1.test.mjs|1494c1d|CODE_WRITTEN|
 
-## OPEN Owner Checks (3K, 4A, 4A-R, 4B-1, L1, L1-F1)
+## Batch L1-F2 (base `3392f12`; gallery, importmap, gift card, flaky test; CODE_WRITTEN)
+|Row|Proves|Files|At|Status|
+|-|-|-|-|-|
+|L1-F2.1|Gallery viewport scrollBy + IO + activeSlideIndex|core--commerce-logic.js, component--product-gallery.js, tests/node/l1f2.test.mjs|8b4ee32|CODE_WRITTEN|
+|L1-F2.2|Ban relative imports + map component--drawer|module-graph.test.mjs, layout/theme.liquid, component--cart-drawer.js|557f1ed|CODE_WRITTEN|
+|L1-F2.3|Gift card recipient no-JS + hide payment_button|gift-card-recipient.liquid, component--product-form.js, section--main-product.css, main-product.liquid, l1f2.test.mjs|2667f44|CODE_WRITTEN|
+|L1-F2.4|Timeout test keep-alive interval|tests/node/core-request.test.mjs|8ebc2a9|CODE_WRITTEN (10/10 runs)|
+
+## OPEN Owner Checks (3K, 4A, 4A-R, 4B-1, L1, L1-F1, L1-F2)
 |Row|Check|Status|
 |-|-|-|
 |3K-ov-*|Panels 320-1024 LTR+RTL, announcement above header, footer upward, kbd/Back|OPEN|
@@ -93,8 +84,11 @@
 |L1-F1-ov-2|Lost add response shows unconfirmed msg and leaves drawer closed|OPEN|
 |L1-F1-ov-3|Variant change clamps quantity input to new min/max/step|OPEN|
 |L1-F1-ov-4|Typed quantity sends 1 POST (not 2) on cart page/drawer|OPEN|
+|L1-F2-ov-1|Gallery thumb/variant switch does not jump page; init jumps to active slide; swipe syncs thumb & pauses media|OPEN|
+|L1-F2-ov-2|Cart drawer opens normally via @ironwood/component--drawer importmap entry|OPEN|
+|L1-F2-ov-3|Gift card recipient works without JS (fields visible, if_present), toggles with JS, hides dynamic checkout|OPEN|
 
-## Automated Guardrails (Batch L1-F1)
+## Automated Guardrails (Batch L1-F2)
 - `encoding`: KNOWN_DEBT=0.
 - `module-graph`: KNOWN_DEBT=0.
 - `schema-lint`: KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).

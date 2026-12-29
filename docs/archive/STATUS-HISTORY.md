@@ -119,3 +119,12 @@ Created `assets/component--dialog.js`, `assets/component--drawer.js`, `assets/co
 - `4B1.2` (`c32ba88`): `assets/core--cart.js` + `core-cart.test.mjs` (8/8 node).
 - `4B1.3` (`c66454f`): `snippets/cart-line.liquid`, `snippets/cart-summary.liquid`, `sections/main-cart.liquid`, `assets/section--main-cart.css`, `assets/component--cart-items.js`, `layout/theme.liquid`, `config/settings_schema.json`, locales.
 - `4B1.4` (docs): `BATCH-4-PLAN.md`, `WEB-COMPONENTS.md`, `component-contract.md`, `IMPLEMENTATION-STATUS.md`, `VERIFICATION-LEDGER.md`.
+
+## Archived from IMPLEMENTATION-STATUS.md (Batch L1-F2)
+
+### Batch L1 (base `4506fb4`; CODE_WRITTEN)
+- `L1-A1` (`c6de8c1`): `dev--harness.js` bare `@ironwood/*` imports + H6 edge; `module-graph` debt 0.
+- `L1-A2` (`efe84a2`,`146ee9a`): `core--request.js` status/data + FormData; `core--cart.js` 1 GET reconcile; `cart-items` redraw.
+- `L1-A3` (`29d6fc8`): `tests/node/css-tokens.test.mjs` (0 missing bare `--color-*`).
+- `L1-B1..B5` (`a15bd94`,`8281362`,`ad6f514`,`161d031`,`c10cf81`): cart drawer, product form, header badge/`<shopify-account>`, footer Follow on Shop, docs.
+- `L1-C1..C5` (`ec2eaba`,`b40d563`,`867461e`,`15fbf28`,`5b22d83`): PDP logic, `main-product` blocks, variant picker, product gallery, gift-card recipient.
