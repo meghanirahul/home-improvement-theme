@@ -171,7 +171,13 @@ describe('request — tiny timeout → typed error', () => {
         // Never resolves naturally
       });
     };
-    const result = await get('http://test/slow', key(), { timeout: 1 });
+    const keepAlive = setInterval(() => {}, 10);
+    let result;
+    try {
+      result = await get('http://test/slow', key(), { timeout: 1 });
+    } finally {
+      clearInterval(keepAlive);
+    }
     // Timeout signals are treated as aborted — result.aborted may be true
     // OR ok:false with error; either is acceptable; must not expose jargon.
     assert.equal(result.ok, false, 'timed-out request not ok');
