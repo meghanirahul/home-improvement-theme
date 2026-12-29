@@ -1,0 +1,112 @@
+/*
+ * section--contact-form.css -- Accessible contact form section (Batch P4-FINAL / D1).
+ *
+ * Logical properties only. Controls >=44px. Safe down to 320px.
+ */
+
+.contact-form__inner {
+  max-inline-size: 40rem;
+}
+
+.contact-form__heading {
+  margin-block: 0 var(--space-5);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink);
+}
+
+.contact-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-form__status,
+.contact-form__errors {
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-mineral-1);
+  color: var(--color-ink);
+}
+
+.contact-form__status:focus-visible,
+.contact-form__errors:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.contact-form__errors {
+  border-inline-start-width: var(--border-width-thick);
+  border-inline-start-color: var(--color-error, var(--color-ink));
+}
+
+.contact-form__error-heading {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading-family);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.contact-form__error-list {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.contact-form__error-link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.contact-form__label {
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  color: var(--color-ink);
+}
+
+.contact-form__input,
+.contact-form__textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  padding-block: var(--space-2);
+  border: var(--border-width-thin) solid var(--color-line-strong);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  border-radius: var(--radius-xs);
+}
+
+.contact-form__textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+.contact-form__input[aria-invalid="true"],
+.contact-form__textarea[aria-invalid="true"] {
+  border-color: var(--color-error, var(--color-ink));
+  border-width: var(--border-width-thick);
+}
+
+.contact-form__input:focus-visible,
+.contact-form__textarea:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+  min-block-size: 48px;
+}

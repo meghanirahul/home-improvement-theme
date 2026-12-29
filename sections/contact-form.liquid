@@ -1,0 +1,173 @@
+{%- comment -%}
+  Section: Contact Form (Batch P4-FINAL / D1)
+  Native form 'contact' with visible labels, autocomplete, status focus on
+  success, and linked error summary with aria-invalid on failing fields.
+{%- endcomment -%}
+
+{{ 'section--contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign form_id = 'ContactForm-' | append: section.id
+  assign name_id = 'contact-name-' | append: section.id
+  assign email_id = 'contact-email-' | append: section.id
+  assign phone_id = 'contact-phone-' | append: section.id
+  assign body_id = 'contact-body-' | append: section.id
+  assign status_id = 'contact-status-' | append: section.id
+  assign errors_id = 'contact-errors-' | append: section.id
+-%}
+
+<section
+  class="contact-form section-padding"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width contact-form__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="contact-form__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- form 'contact', id: form_id, class: 'contact-form__form' -%}
+      {%- if form.posted_successfully? -%}
+        <div
+          id="{{ status_id }}"
+          class="contact-form__status"
+          role="status"
+          tabindex="-1"
+          autofocus
+        >
+          {{ 'contact.form.post_success' | t }}
+        </div>
+      {%- elsif form.errors -%}
+        <div
+          id="{{ errors_id }}"
+          class="contact-form__errors"
+          role="alert"
+          tabindex="-1"
+          autofocus
+        >
+          <p class="contact-form__error-heading">{{ 'contact.form.error_heading' | t }}</p>
+          <ul class="contact-form__error-list" role="list">
+            {%- for field in form.errors -%}
+              {%- liquid
+                case field
+                  when 'name'
+                    assign error_target = name_id
+                  when 'email'
+                    assign error_target = email_id
+                  when 'phone'
+                    assign error_target = phone_id
+                  when 'body'
+                    assign error_target = body_id
+                  else
+                    assign error_target = form_id
+                endcase
+              -%}
+              <li>
+                <a href="#{{ error_target }}" class="contact-form__error-link">
+                  {%- if field == 'form' -%}
+                    {{ form.errors.messages[field] }}
+                  {%- else -%}
+                    {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <div class="contact-form__field">
+        <label class="contact-form__label" for="{{ name_id }}">
+          {{ 'contact.form.name' | t }}
+        </label>
+        <input
+          type="text"
+          id="{{ name_id }}"
+          name="contact[name]"
+          class="contact-form__input"
+          autocomplete="name"
+          value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+          {% if form.errors contains 'name' %}aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif %}
+        >
+      </div>
+
+      <div class="contact-form__field">
+        <label class="contact-form__label" for="{{ email_id }}">
+          {{ 'contact.form.email' | t }}
+          <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="{{ email_id }}"
+          name="contact[email]"
+          class="contact-form__input"
+          autocomplete="email"
+          spellcheck="false"
+          autocapitalize="off"
+          required
+          aria-required="true"
+          value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+          {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif %}
+        >
+      </div>
+
+      <div class="contact-form__field">
+        <label class="contact-form__label" for="{{ phone_id }}">
+          {{ 'contact.form.phone' | t }}
+        </label>
+        <input
+          type="tel"
+          id="{{ phone_id }}"
+          name="contact[phone]"
+          class="contact-form__input"
+          autocomplete="tel"
+          value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
+          {% if form.errors contains 'phone' %}aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif %}
+        >
+      </div>
+
+      <div class="contact-form__field">
+        <label class="contact-form__label" for="{{ body_id }}">
+          {{ 'contact.form.message' | t }}
+          <span aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="{{ body_id }}"
+          name="contact[body]"
+          class="contact-form__textarea"
+          required
+          aria-required="true"
+          {% if form.errors contains 'body' %}aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif %}
+        >{%- if form.body -%}{{ form.body | escape }}{%- endif -%}</textarea>
+      </div>
+
+      <button type="submit" class="btn btn--primary contact-form__submit">
+        {{ 'contact.form.send' | t }}
+      </button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.contact_form.name",
+  "tag": "section",
+  "class": "section-contact-form",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.contact_form.settings.heading.default",
+      "label": "t:sections.contact_form.settings.heading.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact_form.name"
+    }
+  ]
+}
+{% endschema %}

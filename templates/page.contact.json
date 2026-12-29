@@ -5,6 +5,11 @@
       "disabled": false,
       "settings": {}
     },
+    "contact-form": {
+      "type": "contact-form",
+      "disabled": false,
+      "settings": {}
+    },
     "custom-liquid": {
       "type": "custom-liquid",
       "disabled": false,
@@ -13,5 +18,5 @@
       }
     }
   },
-  "order": ["main", "custom-liquid"]
+  "order": ["main", "contact-form", "custom-liquid"]
 }
