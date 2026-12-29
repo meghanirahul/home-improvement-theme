@@ -609,3 +609,27 @@ export function shouldFetchRecommendations(input) {
   if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return false;
   return true;
 }
+
+/**
+ * Batch P4-FINAL / B3 additions:
+ *   quickAddMode.
+ */
+
+/**
+ * Determine the quick-add UI mode for a product card.
+ * - Sold out / unavailable -> 'none'
+ * - Available, single variant, not gift card, not requires_selling_plan -> 'add'
+ * - Otherwise -> 'choose'
+ *
+ * @param {{ available?: unknown, variantsCount?: unknown, giftCard?: unknown, requiresSellingPlan?: unknown } | null | undefined} input
+ * @returns {'add' | 'choose' | 'none'}
+ */
+export function quickAddMode(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  if (!opts.available) return 'none';
+  const count = toFiniteNumber(opts.variantsCount);
+  if (count === 1 && !opts.giftCard && !opts.requiresSellingPlan) {
+    return 'add';
+  }
+  return 'choose';
+}

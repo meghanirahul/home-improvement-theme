@@ -2,6 +2,10 @@
   Section: Main Search Results
 {%- endcomment -%}
 
+{%- if section.settings.show_quick_add -%}
+  <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
 <section
   class="main-search"
   id="{{ section.id }}-root"
@@ -36,7 +40,11 @@
             <div class="product-grid__item">
               {%- case item.object_type -%}
                 {%- when 'product' -%}
-                  {%- render 'product-card', product: item -%}
+                  {%- render 'product-card',
+                    product: item,
+                    show_quick_add: section.settings.show_quick_add,
+                    section_id: section.id
+                  -%}
                 {%- else -%}
                   <div class="search-result">
                     <a href="{{ item.url }}" class="search-result__link">{{ item.title | escape }}</a>
@@ -55,7 +63,14 @@
   "name": "t:sections.main_search.name",
   "tag": "section",
   "class": "section-main-search",
-  "settings": [],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "default": true,
+      "label": "t:sections.main_search.settings.show_quick_add.label"
+    }
+  ],
   "blocks": [
     { "type": "@app" }
   ],

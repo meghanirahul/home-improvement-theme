@@ -4,6 +4,10 @@
   Phase 1 provides the structural stub.
 {%- endcomment -%}
 
+{%- if section.settings.show_quick_add -%}
+  <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
 {%- paginate collection.products by section.settings.products_per_page -%}
 <section
   class="main-collection"
@@ -24,7 +28,11 @@
       <div class="product-grid" data-columns="{{ section.settings.columns_desktop }}">
         {%- for product in collection.products -%}
           <div class="product-grid__item">
-            {%- render 'product-card', product: product -%}
+            {%- render 'product-card',
+              product: product,
+              show_quick_add: section.settings.show_quick_add,
+              section_id: section.id
+            -%}
           </div>
         {%- endfor -%}
       </div>
@@ -58,6 +66,12 @@
       "step": 4,
       "label": "t:sections.main_collection.settings.products_per_page.label",
       "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "default": true,
+      "label": "t:sections.main_collection.settings.show_quick_add.label"
     }
   ],
   "blocks": [

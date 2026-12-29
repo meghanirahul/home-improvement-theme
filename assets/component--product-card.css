@@ -197,3 +197,22 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-ink-muted);
 }
+
+/* ── Quick add ─────────────────────────────────────────────────────────────── */
+
+.product-card__quick-add {
+  position: relative;
+  z-index: calc(var(--z-raised) + 1);
+  margin-block-start: auto;
+}
+
+.product-card__quick-add-btn {
+  inline-size: 100%;
+  min-block-size: 44px;
+}
+
+.product-card__form-error {
+  margin-block: 0 var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--color-error, var(--color-ink));
+}

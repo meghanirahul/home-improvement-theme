@@ -210,6 +210,12 @@
       "pick_up_unavailable": "Pickup currently unavailable",
       "view_store_info": "View store information",
       "check_other_stores": "Check availability at other stores"
+    },
+    "quick_add": {
+      "add": "Add to cart",
+      "add_with_title": "Add {{ title }} to cart",
+      "choose_options": "Choose options",
+      "choose_options_with_title": "Choose options for {{ title }}"
     }
   },
   "search": {

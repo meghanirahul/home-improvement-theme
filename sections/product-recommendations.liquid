@@ -35,7 +35,11 @@
       <ul class="product-recommendations__grid" role="list">
         {%- for recommendation in recommendations.products -%}
           <li data-recommendations-item>
-            {%- render 'product-card', product: recommendation -%}
+            {%- render 'product-card',
+              product: recommendation,
+              show_quick_add: section.settings.show_quick_add,
+              section_id: section.id
+            -%}
           </li>
         {%- endfor -%}
       </ul>
@@ -66,6 +70,12 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.product_recommendations.settings.products_to_show.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "default": true,
+      "label": "t:sections.product_recommendations.settings.show_quick_add.label"
     }
   ],
   "presets": [

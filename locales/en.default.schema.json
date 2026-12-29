@@ -504,6 +504,9 @@
         },
         "products_per_page": {
           "label": "Products per page"
+        },
+        "show_quick_add": {
+          "label": "Show quick add button"
         }
       }
     },
@@ -614,6 +617,9 @@
         },
         "products_to_show": {
           "label": "Maximum products to show"
+        },
+        "show_quick_add": {
+          "label": "Show quick add button"
         }
       }
     },
@@ -621,7 +627,12 @@
       "name": "Complementary products"
     },
     "main_search": {
-      "name": "Search results"
+      "name": "Search results",
+      "settings": {
+        "show_quick_add": {
+          "label": "Show quick add button"
+        }
+      }
     },
     "main-customers-account": {
       "name": "Account"
