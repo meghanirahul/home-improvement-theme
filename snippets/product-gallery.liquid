@@ -6,6 +6,7 @@
   @param {object} product - Required. Shopify product object.
   @param {string} section_id - Required. Owning Shopify section ID.
   @param {object} [selected_variant] - Optional. Currently selected variant to focus its featured media.
+  @param {boolean} [lazy] - Optional. Lazy-load the first image without fetchpriority. Default: false.
 
   @example
   {%- render 'product-gallery', product: product, section_id: section.id, selected_variant: current_variant -%}
@@ -13,6 +14,7 @@
 
 {%- liquid
   assign media_count = product.media.size
+  assign gallery_lazy = lazy | default: false
   assign has_thumbs = false
   if media_count > 1
     assign has_thumbs = true
@@ -67,7 +69,7 @@
           <div class="product-gallery__media-box" style="--media-ratio: {{ ratio }};">
             {%- case media.media_type -%}
               {%- when 'image' -%}
-                {%- if is_first -%}
+                {%- if is_first and gallery_lazy == false -%}
                   {{
                     media
                     | image_url: width: 1600

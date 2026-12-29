@@ -629,6 +629,14 @@
     "complementary_products": {
       "name": "Complementary products"
     },
+    "featured_product": {
+      "name": "Featured product",
+      "settings": {
+        "product": {
+          "label": "Product"
+        }
+      }
+    },
     "main_search": {
       "name": "Search results",
       "settings": {

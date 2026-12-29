@@ -1,0 +1,30 @@
+/*
+ * section--featured-product.css -- Featured product section extensions (Batch P4-FINAL / C2).
+ *
+ * Reuses section--main-product.css layout rules. Logical properties only.
+ */
+
+.main-product__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.main-product__title-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-decoration-thickness: var(--border-width-thin);
+  text-underline-offset: 0.2em;
+}
+
+.main-product__title-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.featured-product__placeholder-title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink-muted);
+}
