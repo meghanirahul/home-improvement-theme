@@ -462,3 +462,16 @@ export function choosePlacement(spaceAbove, spaceBelow, panelHeight, preferred) 
   }
   return !aboveFits && belowFits ? 'bottom' : 'top';
 }
+
+/**
+ * Return synthetic native DOM events to dispatch for a quantity-selector update.
+ * Native change events already bubble, so emitting synthetic input/change causes
+ * duplicate downstream handlers.
+ *
+ * @param {'native'|'button'|string} source
+ * @returns {string[]}
+ */
+export function quantityEvents(source) {
+  if (source === 'button') return ['input', 'change'];
+  return [];
+}

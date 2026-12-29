@@ -29,7 +29,7 @@
 
 import { BaseElement, registerElement } from '@ironwood/core--base-element';
 import { dispatch, EVENTS } from '@ironwood/core--events';
-import { clampQuantity, stepQuantity } from '@ironwood/core--ui-logic';
+import { clampQuantity, quantityEvents, stepQuantity } from '@ironwood/core--ui-logic';
 import { announcePolitely } from '@ironwood/core--utils';
 
 /** Retrieve a string from the theme i18n bridge with simple {{ key }} interpolation. */
@@ -89,7 +89,7 @@ export class IronwoodQuantitySelector extends BaseElement {
     }
   }
 
-  _applyValue(newVal, announce = true) {
+  _applyValue(newVal, announce = true, source = 'button') {
     const previous = this._lastValid;
     const min  = this._readMin();
     const max  = this._readMax();
@@ -108,9 +108,10 @@ export class IronwoodQuantitySelector extends BaseElement {
     this._lastValid = newVal;
     this._syncButtonStates();
 
-    // Dispatch native events so cart code can listen without imports
-    this._input.dispatchEvent(new Event('input',  { bubbles: true }));
-    this._input.dispatchEvent(new Event('change', { bubbles: true }));
+    // Dispatch synthetic native events only for sources that need them (buttons).
+    for (const evtName of quantityEvents(source)) {
+      this._input.dispatchEvent(new Event(evtName, { bubbles: true }));
+    }
 
     // Dispatch theme event (own event)
     dispatch(EVENTS.QUANTITY_CHANGED, {
@@ -167,7 +168,7 @@ export class IronwoodQuantitySelector extends BaseElement {
         step:     this._readStep(),
         fallback: this._lastValid,
       });
-      this._applyValue(clamped);
+      this._applyValue(clamped, true, 'native');
     });
 
     this.on(this._input, 'blur', (e) => {

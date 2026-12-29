@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buyState } from '../../assets/core--commerce-logic.js';
+import { quantityEvents } from '../../assets/core--ui-logic.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -91,4 +92,20 @@ test('F1.3: variant-picker uses form.getAttribute(id), clamps with clampCartQty,
   assert.match(src, /form\.getAttribute\('id'\)/);
   assert.match(src, /clampCartQty\(qtyInput\.value/);
   assert.match(src, /qtyInput\.dispatchEvent\(new Event\('change',\s*\{\s*bubbles:\s*true\s*\}\)\)/);
+});
+
+// ─── F1.4 Typed quantity events ───────────────────────────────────────────────
+
+test('F1.4: quantityEvents returns [] for native and [input, change] for button', () => {
+  assert.deepEqual(quantityEvents('native'), []);
+  assert.deepEqual(quantityEvents('button'), ['input', 'change']);
+  assert.deepEqual(quantityEvents('other'), []);
+  assert.deepEqual(quantityEvents(undefined), []);
+});
+
+test('F1.4: quantity-selector uses quantityEvents and passes native source on native change', () => {
+  const src = read('assets/component--quantity-selector.js');
+  assert.match(src, /quantityEvents\(source\)/);
+  assert.match(src, /this\._applyValue\(clamped,\s*true,\s*'native'\)/);
+  assert.match(src, /dispatch\(EVENTS\.QUANTITY_CHANGED/);
 });
