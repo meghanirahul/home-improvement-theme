@@ -18,7 +18,7 @@ import { registerElement } from '@ironwood/core--base-element';
 import { extractSectionHtml } from '@ironwood/core--commerce-logic';
 import { EVENTS } from '@ironwood/core--events';
 import { get as requestGet } from '@ironwood/core--request';
-import { IronwoodDrawer } from './component--drawer.js';
+import { IronwoodDrawer } from '@ironwood/component--drawer';
 
 export class IronwoodCartDrawer extends IronwoodDrawer {
   init() {

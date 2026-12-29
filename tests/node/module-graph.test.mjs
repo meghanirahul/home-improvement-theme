@@ -93,6 +93,12 @@ function parseImports(src) {
     imports.push({ kind: 'dynamic', spec: m[1], names: [], needsDefault: false, line: lineAt(clean, m.index) });
   }
 
+  // Re-exports: export ... from 'spec';
+  const exportFromRe = /\bexport\s+(?:\*(?:\s+as\s+[A-Za-z_$][\w$]*)?|\{[\s\S]*?\})\s+from\s+['"]([^'"]+)['"]/g;
+  for (const m of clean.matchAll(exportFromRe)) {
+    imports.push({ kind: 'export-from', spec: m[1], names: [], needsDefault: false, line: lineAt(clean, m.index) });
+  }
+
   return imports.sort((a, b) => a.line - b.line);
 }
 
@@ -184,6 +190,9 @@ test('assets/*.js (excluding dev--*) module graph and importmap are valid', () =
     }
   }
 
+  const isBareRequired = (file) =>
+    file === 'theme.js' || file.startsWith('core--') || file.startsWith('component--');
+
   for (const file of prodFiles) {
     const abs = path.join(ASSETS_DIR, file);
     const imports = parseImports(fs.readFileSync(abs, 'utf8'));
@@ -192,6 +201,11 @@ test('assets/*.js (excluding dev--*) module graph and importmap are valid', () =
       let resolved = null;
 
       if (imp.spec.startsWith('./') || imp.spec.startsWith('../')) {
+        if (isBareRequired(file)) {
+          findings.push(
+            `${file}:${imp.line}: relative ${imp.kind} import "${imp.spec}" is forbidden in core--*/component--*/theme.js`,
+          );
+        }
         const noQuery = imp.spec.split('?')[0].split('#')[0];
         resolved = path.resolve(path.dirname(abs), noQuery);
       } else if (imp.spec.startsWith('@ironwood/')) {
