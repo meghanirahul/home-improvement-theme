@@ -15,9 +15,7 @@ const ASSETS_DIR = path.join(ROOT, 'assets');
 
 // Pre-existing violations (file -> count). Counts may only go DOWN.
 // component--mega-menu.css must stay at 0.
-const KNOWN_DEBT = {
-  'section--footer.css': 1,
-};
+const KNOWN_DEBT = {};
 
 const AUTO_FIT_STRETCH_RE = /repeat\(\s*auto-fit\s*,\s*minmax\(\s*(?:0|\d+(?:\.\d+)?[a-z%]+)\s*,\s*1fr\s*\)\s*\)/i;
 const FIT_OK_RE = /\/\*\s*fit-ok:\s*\S+[^*]*\*\//i;

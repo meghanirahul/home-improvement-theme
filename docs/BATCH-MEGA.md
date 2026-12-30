@@ -161,7 +161,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 
 ## Stage 9 - Known debt to zero
 - [x] D01 css-logical debt 9 -> 0.
-- [ ] D02 css-layout 1 -> 0; schema-lint debt 12 -> 0 outside dev files.
+- [x] D02 css-layout 1 -> 0; schema-lint debt 12 -> 0 outside dev files.
 - [ ] D03 assets/dev--harness.js uses bare @ironwood imports; remove the module-graph debt entry.
 
 ## Stage 10 - Edge-case suites (e2e; mock POST failures with route interception; fix what fails)

@@ -497,8 +497,8 @@
       "name": "Custom Liquid",
       "settings": {
         "custom_liquid": {
-          "label": "Liquid code",
-          "info": "Add custom Liquid or HTML. This content will not be sanitized."
+          "label": "Custom code",
+          "info": "Add custom markup or snippets. This content is not sanitized."
         }
       }
     },
