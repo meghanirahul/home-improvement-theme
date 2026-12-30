@@ -366,6 +366,12 @@
       "view_all": "View all posts",
       "article_placeholder": "Blog post"
     },
+    "newsletter": {
+      "email_label": "Email address",
+      "email_placeholder": "you@example.com",
+      "submit": "Subscribe",
+      "success": "Thanks for subscribing."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

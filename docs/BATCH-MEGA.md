@@ -124,7 +124,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] H08 Logo list.
 - [x] H09 Collapsible content (FAQ), with optional FAQ structured data.
 - [x] H10 Blog posts section.
-- [ ] H11 Newsletter section with accessible errors and success.
+- [x] H11 Newsletter section with accessible errors and success.
 
 ## Stage 4 - Home improvement features (no app, no API key)
 - [ ] I01 Project kit section: up to 8 products with checkboxes, quantities and a live total; add the

@@ -27,3 +27,17 @@
 - R20 Skeleton v2 audit vs `e612f21`: all `blocks/*.liquid`, `templates/*.liquid` (except `gift_card.liquid`), `snippets/image.liquid`, `assets/liquid-tips.js`, `assets/*.svg` deleted.
 - R20 retained overlap vs `e612f21`: `meta-tags.liquid` (100%, 95/95), `en.default.schema.json` (100%, 70/70), `settings_data.json` (92%, 11/12), `en.default.json` (86%, 61/71), `password.liquid` (67%, 12/18), `settings_schema.json` (64%, 53/83), `critical.css` (60%, 61/101), `gift_card.liquid` (38%, 21/55), `theme.liquid` (37%, 13/35), `base.css` (35%, 66/191), `css-variables.liquid` (24%, 4/17).
 - Gate: node 452/452 pass (0 fail, 0 cancelled); `r15-structured-data` E2E 2/2 pass; `shopify theme check` 97 files, 0 offenses.
+
+## Stage 3 - Header, navigation, sections (2026-12-30)
+- H01 (`c128330`): transparent header on home page with scrim contrast + solid stuck state.
+- H02 (`eb29161`): accessible breadcrumbs + `BreadcrumbList` JSON-LD on product/collection with hide setting.
+- H03 (`9f4aa98`): `slideshow` (scroll-snap, arrows, dots, pause, autoplay off, 0/1/8 slides).
+- H04 (`cf59ec6`): `multicolumn` (icon/image, heading, text, link, 1-6 columns).
+- H05 (`a616734`): `collage` (image, product, collection, video blocks).
+- H06 (`98906c7`): `video` (deferred `<template>` player, poster, no autoplay with sound).
+- H07 (`906a6b4`): `testimonials` (merchant quotes only, explanatory placeholders, no stars).
+- H08 (`258050e`): `logo-list` (responsive grid, optional links, placeholders).
+- H09 (`cba9fa2`): `collapsible-content` (native details/summary FAQ + optional `FAQPage` JSON-LD).
+- H10 (`e183fb5`): `featured-blog` (blog picker, `excerpt_or_content`, view all, placeholders).
+- H11: `newsletter` (native customer form, accessible `role="status"` / `role="alert"`).
+- Gate: node 463/463 pass (0 fail, 0 cancelled); `shopify theme check` 107 files, 0 offenses.

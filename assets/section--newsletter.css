@@ -1,0 +1,57 @@
+/* section--newsletter.css -- Accessible newsletter signup (H11) */
+.newsletter {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.newsletter__inner {
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.newsletter__heading {
+  margin-block: 0 var(--space-3);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.newsletter__text {
+  margin-block-end: var(--space-5);
+  color: var(--color-ink-muted);
+}
+
+.newsletter__field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.newsletter__input {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.newsletter__input:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.newsletter__status {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-caption, 0.875rem);
+}
+
+.newsletter__status--success {
+  color: var(--color-ink);
+}
+
+.newsletter__status--error {
+  color: var(--color-ink);
+  text-decoration: underline;
+}

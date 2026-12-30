@@ -405,6 +405,13 @@
         "show_view_all": { "label": "Show view all link" }
       }
     },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "text": { "label": "Text" }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {
