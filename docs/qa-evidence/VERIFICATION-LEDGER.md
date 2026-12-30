@@ -63,6 +63,11 @@
 |P6-C3-ov|`0decb90`|Collection list blocks, responsive grid, placeholder|OPEN|
 |P6-C4-ov|`11f5689`|Image with text (start/end) + rich text blocks; index.json order C1-C4|OPEN|
 
+## BATCH MEGA Stages
+|Stage|Items|Node|E2E|Theme Check|Status|
+|-|-|-|-|-|-|
+|Stage 0|T01-T02|425/425|baseline 27 checks (0 overflow/Liquid/dup; BOM->B02)|0 offenses|CODE_WRITTEN|
+
 ## Automated Guardrails (Batch P6-BIG)
 - `encoding`: KNOWN_DEBT=0.
 - `module-graph`: KNOWN_DEBT=2 (`dev--harness.js:36,37` -- guarded).

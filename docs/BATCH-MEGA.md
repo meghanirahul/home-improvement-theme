@@ -50,7 +50,7 @@
       (gitignored). Runner: node tests/e2e/run.mjs [suite]. Exclude node_modules from theme check and
       node tests. Discover product handles from /collections/all plus /products/HANDLE.js: pick a
       multi-option, a single-variant, a sold-out, a sale, a no-image and a gift card product.
-- [ ] T02 Baseline sweep: every template at 360, 768, 1280. Assert no console errors, no horizontal
+- [x] T02 Baseline sweep: every template at 360, 768, 1280. Assert no console errors, no horizontal
       overflow, no "Liquid error", no "translation missing", no U+FEFF in the DOM, no duplicate ids.
       Record every finding in MEGA-REPORT.md and fix each under the matching item below.
       If the server is unreachable, mark e2e steps BLOCKED and continue with node tests.
