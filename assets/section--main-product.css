@@ -584,6 +584,35 @@
   }
 }
 
+/* ── Volume pricing (I04) ─────────────────────────────────────────────────── */
+
+.volume-pricing {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-caption, 0.875rem);
+}
+
+.volume-pricing__rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: 0 var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.volume-pricing__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.volume-pricing__table th,
+.volume-pricing__table td {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-2);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+  text-align: start;
+}
+
 /* ── Pickup availability ──────────────────────────────────────────────────── */
 
 .main-product__pickup[hidden] {

@@ -230,6 +230,14 @@
         "units_other": "{{ count }} units needed",
         "empty_hint": "Connect a coverage metafield to show this calculator."
       },
+      "volume_pricing": {
+        "title": "Volume pricing",
+        "quantity": "Quantity",
+        "price_each": "Price each",
+        "increments": "Increments of {{ count }}",
+        "minimum": "Minimum of {{ count }}",
+        "maximum": "Maximum of {{ count }}"
+      },
       "weight": "Weight",
       "specs": "Specifications"
     },

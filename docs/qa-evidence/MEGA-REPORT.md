@@ -41,3 +41,10 @@
 - H10 (`e183fb5`): `featured-blog` (blog picker, `excerpt_or_content`, view all, placeholders).
 - H11: `newsletter` (native customer form, accessible `role="status"` / `role="alert"`).
 - Gate: node 463/463 pass (0 fail, 0 cancelled); `shopify theme check` 107 files, 0 offenses.
+
+## Stage 4 - Home improvement features (2026-12-30)
+- I01 (`30925ff`): `project-kit` (max 8 products, checkboxes, variants, live total, single `/cart/add.js` POST, 422 message, never re-POSTs).
+- I02 (`60226ee`): `shop-the-room` (logical hotspot pins + equivalent keyboard list, no-JS safe).
+- I03 (`0207dea`): `coverage_calculator` block on `main-product` (dynamic source, m2/ft2, waste %, ceil rounding, fills qty, hidden without data). Note: Shopify Theme Store review may judge calculators app-like.
+- I04: volume pricing table (`quantity_price_breaks` + `quantity_rule`) inside `[data-product-price]` so it hides when absent and updates on variant swap.
+- Gate: node 469/469 pass (0 fail, 0 cancelled); `shopify theme check` 109 files, 0 offenses.

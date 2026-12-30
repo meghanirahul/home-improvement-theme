@@ -95,6 +95,60 @@
       {%- else -%}
         {%- render 'price', product: product, variant: current_variant, no_fallback: true -%}
       {%- endif -%}
+
+      {%- if current_variant != blank -%}
+        {%- liquid
+          assign qr = current_variant.quantity_rule
+          assign has_rule = false
+          if qr.min > 1 or qr.increment > 1 or qr.max != nil
+            assign has_rule = true
+          endif
+          assign has_breaks = false
+          if current_variant.quantity_price_breaks.size > 0
+            assign has_breaks = true
+          endif
+        -%}
+        {%- if has_rule or has_breaks -%}
+          <div class="volume-pricing" data-volume-pricing>
+            {%- if has_rule -%}
+              <p class="volume-pricing__rules">
+                {%- if qr.increment > 1 -%}
+                  <span>{{ 'product.general.volume_pricing.increments' | t: count: qr.increment }}</span>
+                {%- endif -%}
+                {%- if qr.min > 1 -%}
+                  <span>{{ 'product.general.volume_pricing.minimum' | t: count: qr.min }}</span>
+                {%- endif -%}
+                {%- if qr.max != nil -%}
+                  <span>{{ 'product.general.volume_pricing.maximum' | t: count: qr.max }}</span>
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+            {%- if has_breaks -%}
+              <table class="volume-pricing__table">
+                <caption class="visually-hidden">{{ 'product.general.volume_pricing.title' | t }}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'product.general.volume_pricing.quantity' | t }}</th>
+                    <th scope="col">{{ 'product.general.volume_pricing.price_each' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ qr.min | default: 1 }}+</td>
+                    <td>{{ current_variant.price | money }}</td>
+                  </tr>
+                  {%- for price_break in current_variant.quantity_price_breaks -%}
+                    <tr>
+                      <td>{{ price_break.minimum_quantity }}+</td>
+                      <td>{{ price_break.price | money }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
     </div>
 
   {%- when 'tax_note' -%}

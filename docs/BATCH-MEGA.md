@@ -134,7 +134,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] I03 Coverage calculator block: coverage per unit from a dynamic source; area in m2 or ft2; waste
       percent; units rounded up; fills the quantity. Hidden without data. Note in the report that
       Shopify may judge this app-like.
-- [ ] I04 Volume pricing table from quantity_price_breaks and quantity_rule; hidden when none; updates
+- [x] I04 Volume pricing table from quantity_price_breaks and quantity_rule; hidden when none; updates
       on variant change.
 
 ## Stage 5 - Motion (native CSS and WAAPI only)
