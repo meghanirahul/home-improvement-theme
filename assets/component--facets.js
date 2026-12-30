@@ -1,0 +1,224 @@
+/**
+ * component--facets.js -- IronwoodFacets
+ *
+ * Progressive enhancement for native Shopify storefront filtering and sorting.
+ * Intercepts facet GET forms, sort selects, remove/clear chips, and pagination
+ * links; fetches updated Section Rendering HTML; swaps results, active chips,
+ * count, and desktop/mobile facet forms while keeping open <details> groups and
+ * keyboard focus. Uses pushState/popstate, aria-live announcements, aria-busy,
+ * AbortController + createSequence() stale-request protection, and falls back
+ * to normal navigation on failure.
+ *
+ * @module component--facets
+ */
+
+import { BaseElement, registerElement } from '@ironwood/core--base-element';
+import {
+  buildFacetFetchUrl,
+  buildFacetUrls,
+  createSequence,
+} from '@ironwood/core--commerce-logic';
+
+export class IronwoodFacets extends BaseElement {
+  init() {
+    this._sectionId = this.getAttribute('data-section-id') || '';
+    this._liveRegion = this.qs('[data-facets-live]');
+    this._seq = createSequence();
+    this._controller = null;
+
+    if (!this._sectionId) return;
+
+    this.on(this, 'change', (e) => {
+      const form = e.target.closest('form[data-facets-form]');
+      if (!form || !this.contains(form)) return;
+      if (!e.target.matches('[data-facet-input], [data-facet-sort]')) return;
+      this._submitForm(form, { focusId: e.target.id || '' });
+    });
+
+    this.on(this, 'submit', (e) => {
+      const form = e.target.closest('form[data-facets-form]');
+      if (!form || !this.contains(form)) return;
+      e.preventDefault();
+      const focusId = document.activeElement && document.activeElement.id ? document.activeElement.id : '';
+      this._submitForm(form, { focusId, closeDrawer: form.getAttribute('data-facets-context') === 'mobile' });
+    });
+
+    this.on(this, 'click', (e) => {
+      const link = e.target.closest('a[data-facet-remove], a[data-facet-clear], .pagination a[href]');
+      if (!link || !this.contains(link)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+      const href = link.getAttribute('href') || '';
+      const urls = buildFacetFetchUrl(href, this._sectionId);
+      if (!urls) return;
+
+      e.preventDefault();
+      const isPagination = Boolean(link.closest('.pagination'));
+      this._load(urls.browserUrl, urls.fetchUrl, {
+        push: true,
+        focusFallback: isPagination ? 'results' : 'trigger',
+      });
+    });
+
+    this.on(window, 'popstate', () => {
+      const urls = buildFacetFetchUrl(window.location.href, this._sectionId);
+      if (!urls) return;
+      this._load(urls.browserUrl, urls.fetchUrl, { push: false });
+    });
+  }
+
+  _submitForm(form, { focusId = '', closeDrawer = false } = {}) {
+    const action = form.getAttribute('action') || window.location.pathname;
+    const urls = buildFacetUrls(action, new FormData(form), this._sectionId);
+    if (!urls) return;
+    if (closeDrawer) {
+      const drawer = this.qs('ironwood-drawer');
+      if (drawer && typeof drawer.close === 'function') {
+        drawer.close();
+      }
+    }
+    this._load(urls.browserUrl, urls.fetchUrl, { push: true, focusId });
+  }
+
+  _captureOpenGroups() {
+    const state = new Map();
+    for (const form of this.qsa('form[data-facets-form]')) {
+      const ctx = form.getAttribute('data-facets-context') || 'desktop';
+      const openKeys = new Set();
+      for (const details of form.querySelectorAll('details[data-facet-group]')) {
+        if (details.open) {
+          openKeys.add(details.getAttribute('data-facet-group') || '');
+        }
+      }
+      state.set(ctx, openKeys);
+    }
+    return state;
+  }
+
+  _restoreOpenGroups(state) {
+    for (const form of this.qsa('form[data-facets-form]')) {
+      const ctx = form.getAttribute('data-facets-context') || 'desktop';
+      const openKeys = state.get(ctx);
+      if (!openKeys) continue;
+      for (const details of form.querySelectorAll('details[data-facet-group]')) {
+        const key = details.getAttribute('data-facet-group') || '';
+        details.open = openKeys.has(key);
+      }
+    }
+  }
+
+  async _load(browserUrl, fetchUrl, { push = true, focusId = '', focusFallback = '' } = {}) {
+    if (this._controller) {
+      this._controller.abort();
+    }
+    const controller = new AbortController();
+    this._controller = controller;
+    const token = this._seq.next();
+
+    const resultsEl = this.qs('[data-facets-results]');
+    if (resultsEl) {
+      resultsEl.setAttribute('aria-busy', 'true');
+    }
+
+    let html = '';
+    try {
+      const response = await fetch(fetchUrl, {
+        method: 'GET',
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        if (this._seq.isCurrent(token)) {
+          window.location.assign(browserUrl);
+        }
+        return;
+      }
+      html = await response.text();
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (this._seq.isCurrent(token)) {
+        window.location.assign(browserUrl);
+      }
+      return;
+    } finally {
+      if (this._controller === controller) {
+        this._controller = null;
+      }
+      if (this._seq.isCurrent(token) && resultsEl) {
+        resultsEl.removeAttribute('aria-busy');
+      }
+    }
+
+    if (!this.isConnected || !this._seq.isCurrent(token)) return;
+
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const nextResults = doc.querySelector('[data-facets-results]');
+    const currentResults = this.qs('[data-facets-results]');
+    if (!nextResults || !currentResults) {
+      window.location.assign(browserUrl);
+      return;
+    }
+
+    const openState = this._captureOpenGroups();
+
+    currentResults.innerHTML = nextResults.innerHTML;
+    currentResults.removeAttribute('aria-busy');
+
+    const nextActive = doc.querySelector('[data-facets-active]');
+    const currentActive = this.qs('[data-facets-active]');
+    if (nextActive && currentActive) {
+      currentActive.innerHTML = nextActive.innerHTML;
+      currentActive.hidden = nextActive.hasAttribute('hidden');
+    }
+
+    const nextCount = doc.querySelector('[data-facets-count]');
+    const currentCount = this.qs('[data-facets-count]');
+    if (nextCount && currentCount) {
+      currentCount.innerHTML = nextCount.innerHTML;
+      if (this._liveRegion) {
+        this._liveRegion.textContent = nextCount.textContent.trim();
+      }
+    }
+
+    for (const currentForm of this.qsa('form[data-facets-form]')) {
+      const ctx = currentForm.getAttribute('data-facets-context') || 'desktop';
+      const nextForm = doc.querySelector(`form[data-facets-form][data-facets-context="${CSS.escape(ctx)}"]`);
+      if (nextForm) {
+        currentForm.innerHTML = nextForm.innerHTML;
+      }
+    }
+
+    this._restoreOpenGroups(openState);
+
+    if (push) {
+      window.history.pushState({}, '', browserUrl);
+    }
+
+    if (focusId) {
+      const el = document.getElementById(focusId);
+      if (el && typeof el.focus === 'function') {
+        el.focus({ preventScroll: true });
+        return;
+      }
+    }
+    if (focusFallback === 'results') {
+      currentResults.setAttribute('tabindex', '-1');
+      currentResults.focus({ preventScroll: false });
+      currentResults.removeAttribute('tabindex');
+    } else if (focusFallback === 'trigger') {
+      const firstChip = this.qs('a[data-facet-remove]') || this.qs('[data-dialog-open]') || currentResults;
+      if (firstChip && typeof firstChip.focus === 'function') {
+        firstChip.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  disconnectedCallback() {
+    if (this._controller) {
+      this._controller.abort();
+      this._controller = null;
+    }
+    super.disconnectedCallback();
+  }
+}
+
+registerElement('ironwood-facets', IronwoodFacets);

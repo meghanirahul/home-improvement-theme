@@ -704,3 +704,88 @@ export function sellingPlanDisplayPrice(input) {
     isSellingPlan: false,
   };
 }
+
+/**
+ * Batch P5 / C2 additions:
+ *   buildFacetUrls, buildFacetFetchUrl.
+ */
+
+const _FACET_DUMMY_ORIGIN = 'https://ironwood.local';
+
+/**
+ * Build both the clean browser URL (without section_id/page/empty params) and
+ * the Section Rendering fetch URL (with section_id) from a facet GET form.
+ *
+ * @param {string} baseUrl - Relative form action or current pathname.
+ * @param {Iterable<[string, unknown]>} entries - FormData or [name, value] pairs.
+ * @param {string} sectionId - Shopify section ID.
+ * @returns {{ browserUrl: string, fetchUrl: string } | null}
+ */
+export function buildFacetUrls(baseUrl, entries, sectionId) {
+  if (typeof baseUrl !== 'string' || !baseUrl.trim()) return null;
+  if (typeof sectionId !== 'string' || !sectionId.trim()) return null;
+  const trimmed = baseUrl.trim();
+  if (trimmed.startsWith('//')) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(trimmed, _FACET_DUMMY_ORIGIN);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== _FACET_DUMMY_ORIGIN && /^https?:\/\//i.test(trimmed)) {
+    return null;
+  }
+
+  const params = new URLSearchParams();
+  if (entries && typeof entries[Symbol.iterator] === 'function') {
+    for (const pair of entries) {
+      if (!Array.isArray(pair) || pair.length < 2) continue;
+      const key = String(pair[0] ?? '').trim();
+      const val = String(pair[1] ?? '').trim();
+      if (!key || key === 'section_id' || key === 'page') continue;
+      if (val === '') continue;
+      params.append(key, val);
+    }
+  }
+
+  const qs = params.toString();
+  const browserUrl = qs ? `${parsed.pathname}?${qs}` : parsed.pathname;
+  const fetchParams = new URLSearchParams(params);
+  fetchParams.set('section_id', sectionId.trim());
+  const fetchUrl = `${parsed.pathname}?${fetchParams.toString()}`;
+  return { browserUrl, fetchUrl };
+}
+
+/**
+ * Normalize a relative link URL (chip remove, clear all, pagination, popstate)
+ * into clean browserUrl and Section Rendering fetchUrl.
+ *
+ * @param {string} targetUrl
+ * @param {string} sectionId
+ * @returns {{ browserUrl: string, fetchUrl: string } | null}
+ */
+export function buildFacetFetchUrl(targetUrl, sectionId) {
+  if (typeof targetUrl !== 'string' || !targetUrl.trim()) return null;
+  if (typeof sectionId !== 'string' || !sectionId.trim()) return null;
+  const trimmed = targetUrl.trim();
+  if (trimmed.startsWith('//')) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(trimmed, _FACET_DUMMY_ORIGIN);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== _FACET_DUMMY_ORIGIN) return null;
+
+  const params = new URLSearchParams(parsed.search);
+  params.delete('section_id');
+  const qs = params.toString();
+  const browserUrl = (qs ? `${parsed.pathname}?${qs}` : parsed.pathname) + parsed.hash;
+
+  const fetchParams = new URLSearchParams(params);
+  fetchParams.set('section_id', sectionId.trim());
+  const fetchUrl = `${parsed.pathname}?${fetchParams.toString()}`;
+  return { browserUrl, fetchUrl };
+}

@@ -922,6 +922,39 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-facets
+
+**File:** `assets/component--facets.js`  
+**CSS:** `assets/section--facets.css` (`snippets/facets.liquid`, `sections/main-collection.liquid`, `sections/main-search.liquid`)  
+**No-JS fallback:** Real GET `<form>` with `<button type="submit">`, real remove/clear/pagination links.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-facets>` | Owning section ID for Section Rendering requests |
+| `data-facets-live` | `<div>` | `aria-live="polite"` announcement region for updated counts |
+| `data-facets-form` | `<form>` | Intercepted GET filter/sort form |
+| `data-facets-context` | `<form>` | Namespace (`desktop` or `mobile`) so both forms stay synced with unique IDs |
+| `data-facets-results` | `<div>` | Results container swapped on fetch; receives `aria-busy="true"` while loading |
+| `data-facets-active` | `<div>` | Active filter chips container |
+| `data-facets-count` | `<p>` | Product/result count element |
+| `data-facet-group` | `<details>` | Filter group key preserved across swaps |
+| `data-facet-input` | `<input>` | Filter checkbox or price input triggering refresh on `change` |
+| `data-facet-sort` | `<select>` | Sort selector triggering refresh on `change` |
+| `data-facet-remove` | `<a>` | Active chip remove link |
+| `data-facet-clear` | `<a>` | Clear-all filters link |
+
+### Behavior
+
+- Uses `buildFacetUrls()` / `buildFacetFetchUrl()` and `createSequence()` from `core--commerce-logic.js`.
+- Aborts stale GET requests with `AbortController` cleaned up in `disconnectedCallback()`.
+- Updates URL with `history.pushState` and handles `popstate` without pushing.
+- Preserves open `<details>` groups and restores focus; navigates normally on fetch error or missing results markup.
+- Injected product cards upgrade `<ironwood-product-form>` automatically via host-loaded `component--product-form.js`.
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

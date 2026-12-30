@@ -11,6 +11,7 @@
 {{ 'section--facets.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--drawer.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--facets.js' | asset_url }}" type="module"></script>
 {%- if section.settings.show_quick_add -%}
   <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
 {%- endif -%}
@@ -53,7 +54,9 @@
     </header>
 
     {%- if show_facets -%}
-      <div class="facets-layout facets-layout--with-sidebar">
+      <ironwood-facets data-section-id="{{ section.id }}">
+        <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-facets-live></div>
+        <div class="facets-layout facets-layout--with-sidebar">
         <aside class="facets__sidebar" aria-label="{{ 'facets.title' | t }}">
           {%- render 'facets',
             results: collection,
@@ -146,6 +149,7 @@
           </div>
         </dialog>
       </ironwood-drawer>
+      </ironwood-facets>
     {%- else -%}
       <div class="main-collection__empty">
         <p>{{ 'collection.general.empty_collection' | t }}</p>
