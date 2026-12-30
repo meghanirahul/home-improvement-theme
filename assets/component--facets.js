@@ -188,6 +188,7 @@ export class IronwoodFacets extends BaseElement {
     }
 
     this._restoreOpenGroups(openState);
+    this._stripSectionParamsFromLinks();
 
     if (push) {
       window.history.pushState({}, '', browserUrl);
@@ -208,6 +209,17 @@ export class IronwoodFacets extends BaseElement {
       const firstChip = this.qs('a[data-facet-remove]') || this.qs('[data-dialog-open]') || currentResults;
       if (firstChip && typeof firstChip.focus === 'function') {
         firstChip.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  _stripSectionParamsFromLinks() {
+    for (const link of this.qsa('a[data-facet-remove], a[data-facet-clear], .pagination a[href]')) {
+      const href = link.getAttribute('href') || '';
+      if (!href.includes('section_id=')) continue;
+      const urls = buildFacetFetchUrl(href, this._sectionId);
+      if (urls) {
+        link.setAttribute('href', urls.browserUrl);
       }
     }
   }
