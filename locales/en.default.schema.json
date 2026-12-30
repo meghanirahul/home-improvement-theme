@@ -590,7 +590,20 @@
       "name": "Home page"
     },
     "main_list_collections": {
-      "name": "Collections list"
+      "name": "Collections list",
+      "settings": {
+        "sort": {
+          "label": "Sort collections by",
+          "options": {
+            "alphabetical": "Alphabetically, A-Z",
+            "alphabetical_reversed": "Alphabetically, Z-A",
+            "date_reversed": "Date, new to old",
+            "date": "Date, old to new",
+            "products_high": "Product count, high to low",
+            "products_low": "Product count, low to high"
+          }
+        }
+      }
     },
     "main_page": {
       "name": "Page"

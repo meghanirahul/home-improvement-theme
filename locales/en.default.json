@@ -93,7 +93,8 @@
     "current_page": "Current page, page {{ page }}"
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "empty": "No collections found."
   },
   "customers": {
     "login": {
