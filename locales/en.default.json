@@ -74,7 +74,9 @@
     "active_filters_label": "Active filters",
     "results_updated": "{{ count }} results shown.",
     "show_more": "Show {{ count }} more",
-    "show_less": "Show less"
+    "show_less": "Show less",
+    "show_results_one": "Show {{ count }} result",
+    "show_results_other": "Show {{ count }} results"
   },
   "pagination": {
     "label": "Pagination",

@@ -127,6 +127,7 @@
         <input type="hidden" name="q" value="{{ search_terms | escape }}">
       {%- endif -%}
 
+      <div class="facets__scroll">
       {%- if results.sort_options.size > 0 -%}
         <div class="facets__sort">
           <label for="sort-by-{{ facet_context }}-{{ section_id }}" class="facets__sort-label">
@@ -327,15 +328,29 @@
           </div>
         </details>
       {%- endfor -%}
+      </div>
 
       <div class="facets__actions">
-        <button type="submit" class="btn btn--primary btn--full-width facets__submit">
-          {{ 'facets.apply' | t }}
-        </button>
-        {%- if has_active -%}
-          <a href="{{ clear_url }}" class="facets__clear facets__clear--form" data-facet-clear>
+        {%- if facet_context == 'mobile' -%}
+          <a href="{{ clear_url }}" class="btn btn--secondary facets__clear-btn" data-facet-clear>
             {{ 'facets.clear_all' | t }}
           </a>
+          <button type="submit" class="btn btn--primary facets__submit">
+            {%- if count_value == 1 -%}
+              {{ 'facets.show_results_one' | t: count: count_value }}
+            {%- else -%}
+              {{ 'facets.show_results_other' | t: count: count_value }}
+            {%- endif -%}
+          </button>
+        {%- else -%}
+          <button type="submit" class="btn btn--primary btn--full-width facets__submit">
+            {{ 'facets.apply' | t }}
+          </button>
+          {%- if has_active -%}
+            <a href="{{ clear_url }}" class="facets__clear facets__clear--form" data-facet-clear>
+              {{ 'facets.clear_all' | t }}
+            </a>
+          {%- endif -%}
         {%- endif -%}
       </div>
     </form>
