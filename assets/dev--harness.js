@@ -33,8 +33,8 @@
  */
 
 import { get as coreGet, buildUrl as coreBuildUrl } from '@ironwood/core--request';
-import { createStore } from './core--storage.js';
-import { consentSnapshot, privacyApiAvailable } from './core--privacy.js';
+import { createStore } from '@ironwood/core--storage';
+import { consentSnapshot, privacyApiAvailable } from '@ironwood/core--privacy';
 import { setBusy, clearBusy } from '@ironwood/core--utils';
 import { EVENTS } from '@ironwood/core--events';
 import { classifyStack, diffByOrigin } from './dev--listener-logic.js?v=2m';

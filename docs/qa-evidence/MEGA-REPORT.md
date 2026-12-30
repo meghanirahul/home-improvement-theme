@@ -71,3 +71,9 @@
 - L02 (`d5633eb`): added `locales/hi.json` and `locales/ar.json` with 1:1 key & placeholder parity to `en.default.json`. NOTE: machine-written; needs native review. Arabic 6-form pluralization requires converting flat `*_one/*_other` keys in `en.default.json` to Shopify plural objects.
 - L03: `l03-rtl` E2E 8/8 pass (simulated `dir="rtl"`; `/ar` locale not published on dev store).
 - Gate: `l01`+`l02` pass, `l03-rtl` 8/8 pass, `shopify theme check` 111 files, 0 offenses.
+
+## Stage 9 - Known debt to zero (2026-12-30)
+- D01 (`c14f6e9`): `css-logical` debt 9 -> 0 (`base.css` `inset-inline-start`; `component--drawer.css` explicit `rtl-ok` comments).
+- D02 (`093b26a`): `css-layout` debt 1 -> 0 (`section--footer.css` `auto-fill`); `schema-lint` non-dev debt 2 -> 0 (`custom_liquid` copy); only `dev-harness.liquid` (10) remains.
+- D03: `dev--harness.js:36-37` updated to `@ironwood/core--storage` / `@ironwood/core--privacy`; `module-graph` debt 2 -> 0.
+- Gate: `encoding`=0, `module-graph`=0, `css-logical`=0, `css-layout`=0, `schema-lint`=10 (dev only).
