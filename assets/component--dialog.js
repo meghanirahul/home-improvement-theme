@@ -1,4 +1,4 @@
-﻿/**
+/**
  * component--dialog.js — IronwoodDialog
  *
  * Wraps native <dialog> with Ironwood lifecycle conventions.

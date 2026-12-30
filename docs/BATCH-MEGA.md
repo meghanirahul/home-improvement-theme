@@ -60,7 +60,7 @@
       component--dialog.css sets opacity:0 on "ironwood-dialog dialog" and never restores it. Add the
       [open] state. E2E for quick view, predictive search, image zoom and pickup dialog: panel Visible,
       Escape closes, backdrop click closes, focus returns, body does not scroll behind.
-- [ ] B02 Product card image starts 26px below its box, leaving the badge above the image. Cause
+- [x] B02 Product card image starts 26px below its box, leaving the badge above the image. Cause
       (verified): a UTF-8 BOM at the start of snippets/responsive-image.liquid prints into the page.
       Remove BOMs from every theme file (also component--dialog.js, component--toast.js). Encoding test
       must fail on any BOM. E2E: image top equals card media top (+-1px); badge inside the image box on

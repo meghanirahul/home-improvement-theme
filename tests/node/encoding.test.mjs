@@ -51,6 +51,10 @@ function scanBuffer(buf, relPath) {
   const issues = [];
   let text;
 
+  if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) {
+    issues.push(`${relPath}:1:1 contains UTF-8 BOM (EF BB BF)`);
+  }
+
   try {
     text = decoder.decode(buf);
   } catch {
@@ -76,7 +80,9 @@ function scanBuffer(buf, relPath) {
   lines.forEach((line, idx) => {
     for (let i = 0; i < line.length; i += 1) {
       const cp = line.codePointAt(i);
-      if (cp === 0xfffd) {
+      if (cp === 0xfeff) {
+        issues.push(`${relPath}:${idx + 1}:${i + 1} contains U+FEFF BOM character`);
+      } else if (cp === 0xfffd) {
         issues.push(`${relPath}:${idx + 1}:${i + 1} contains U+FFFD replacement character`);
       } else if (cp >= 0x80 && cp <= 0x9f) {
         issues.push(`${relPath}:${idx + 1}:${i + 1} contains C1 control U+${cp.toString(16).toUpperCase().padStart(4, '0')}`);

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * component--toast.js — IronwoodToastRegion
  *
  * Manages a live-region notification area.
