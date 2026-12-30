@@ -143,7 +143,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] M02 Consistent drawer, dialog, hover and add-to-cart feedback; no layout shift.
 
 ## Stage 6 - Accessibility
-- [ ] A01 axe-core in e2e on every template at 390 and 1280; zero serious or critical violations.
+- [x] A01 axe-core in e2e on every template at 390 and 1280; zero serious or critical violations.
 - [ ] A02 Keyboard-only e2e: menu, search, filters, quick view, variant pick, add, cart edit.
 - [ ] A03 Touch targets >= 24px, heading order, unique ids and labels, live region announcements.
 
