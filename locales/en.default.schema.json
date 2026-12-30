@@ -677,6 +677,58 @@
     "quick_view": {
       "name": "Quick view"
     },
+    "product_specifications": {
+      "name": "Specifications",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Specifications"
+        }
+      },
+      "blocks": {
+        "spec_row": {
+          "name": "Specification row",
+          "settings": {
+            "label": { "label": "Label" },
+            "value": { "label": "Value" }
+          }
+        }
+      }
+    },
+    "product_downloads": {
+      "name": "Downloads",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Downloads"
+        }
+      },
+      "blocks": {
+        "download": {
+          "name": "Download link",
+          "settings": {
+            "label": { "label": "Label" },
+            "url": { "label": "Link" },
+            "note": { "label": "Note" }
+          }
+        }
+      }
+    },
+    "recently_viewed": {
+      "name": "Recently viewed",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Recently viewed"
+        },
+        "products_to_show": {
+          "label": "Maximum products"
+        },
+        "show_quick_add": {
+          "label": "Show quick add button"
+        }
+      }
+    },
     "product_recommendations": {
       "name": "Product recommendations",
       "settings": {

@@ -239,6 +239,15 @@
       "view_details": "View full details",
       "loading": "Loading product…"
     },
+    "specifications": {
+      "editor_hint": "Add rows and connect product details to show specifications here."
+    },
+    "downloads": {
+      "editor_hint": "Add links to manuals or data sheets to show downloads here."
+    },
+    "recently_viewed": {
+      "clear": "Clear history"
+    },
     "badges": {
       "sale": "Sale",
       "sale_percent": "Sale -{{ percent }}%"

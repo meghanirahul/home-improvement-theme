@@ -61,10 +61,14 @@
       ],
       "settings": {}
     },
+    "specifications": {
+      "type": "product-specifications",
+      "settings": {}
+    },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {}
     }
   },
-  "order": ["main", "recommendations"]
+  "order": ["main", "specifications", "recommendations"]
 }

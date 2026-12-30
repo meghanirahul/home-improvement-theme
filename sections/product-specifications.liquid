@@ -1,0 +1,91 @@
+{%- comment -%}
+  Section: Product Specifications (Batch P6 / B1)
+  One block per row (label, value; both accept dynamic sources).
+  Renders a semantic table with row headers. Empty rows and empty sections
+  stay hidden on the storefront (Theme Editor shows a hint).
+{%- endcomment -%}
+
+{%- liquid
+  assign valid_rows = 0
+  for block in section.blocks
+    if block.type == 'spec_row' and block.settings.label != blank and block.settings.value != blank
+      assign valid_rows = valid_rows | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if valid_rows > 0 or request.design_mode -%}
+  {{ 'section--product-details.css' | asset_url | stylesheet_tag }}
+  <section
+    class="product-specs"
+    id="{{ section.id }}-root"
+    {{ section.shopify_attributes }}
+  >
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-specs__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if valid_rows > 0 -%}
+        <div class="product-specs__table-wrap">
+          <table class="product-specs__table">
+            <tbody>
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'spec_row' and block.settings.label != blank and block.settings.value != blank -%}
+                  <tr class="product-specs__row" {{ block.shopify_attributes }}>
+                    <th scope="row" class="product-specs__key">{{ block.settings.label | escape }}</th>
+                    <td class="product-specs__val">{{ block.settings.value | escape }}</td>
+                  </tr>
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- elsif request.design_mode -%}
+        <p class="product-specs__hint">{{ 'product.specifications.editor_hint' | t }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_specifications.name",
+  "tag": "section",
+  "class": "section-product-specifications",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.product_specifications.settings.heading.default",
+      "label": "t:sections.product_specifications.settings.heading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec_row",
+      "name": "t:sections.product_specifications.blocks.spec_row.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.product_specifications.blocks.spec_row.settings.label.label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:sections.product_specifications.blocks.spec_row.settings.value.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_specifications.name"
+    }
+  ]
+}
+{% endschema %}
