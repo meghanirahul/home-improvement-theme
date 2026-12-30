@@ -12,6 +12,11 @@
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
     "comment_form_title": "Add a comment",
+    "comment_success": "Your comment has been posted.",
+    "comment_moderated": "Your comment was submitted and will appear once approved.",
+    "comments_disabled": "Comments are disabled for this article.",
+    "all_tags": "All",
+    "filter_by_tag": "Filter by tag",
     "general": {
       "no_articles": "No articles found."
     }

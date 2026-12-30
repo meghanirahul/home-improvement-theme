@@ -1,6 +1,7 @@
 {%- comment -%}
-  Section: Main Article
-  Phase 7 will expand to full article layout with related articles.
+  Section: Main Article (R01)
+  Editorial article layout with published date, paginated comments, native
+  new_comment form with error/success/moderated/unmoderated/disabled states.
 {%- endcomment -%}
 
 <article
@@ -16,18 +17,19 @@
         <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
           {{ article.published_at | date: format: 'date' }}
         </time>
-        {%- if article.author -%}
-          &middot; {{ article.author }}
+        {%- if article.author != blank -%}
+          &middot; {{ article.author | escape }}
         {%- endif -%}
       </p>
     </header>
 
     {%- if article.image -%}
+      {%- assign article_alt = article.image.alt | default: article.title -%}
       <figure class="main-article__hero">
         {{
           article.image
           | image_url: width: 1200
-          | image_tag: loading: 'eager', fetchpriority: 'high', alt: article.image.alt | default: article.title, class: 'main-article__hero-image'
+          | image_tag: loading: 'eager', fetchpriority: 'high', alt: article_alt, class: 'main-article__hero-image'
         }}
       </figure>
     {%- endif -%}
@@ -35,6 +37,105 @@
     <div class="main-article__content rte">
       {{ article.content }}
     </div>
+
+    <section class="main-article__comments" id="comments" aria-labelledby="comments-heading-{{ section.id }}">
+      {%- if blog.comments_enabled? -%}
+        <h2 id="comments-heading-{{ section.id }}" class="main-article__comments-title">
+          {{ 'blog.article_comments' | t }} ({{ article.comments_count }})
+        </h2>
+
+        {%- if comment and comment.status == 'pending' -%}
+          <p class="main-article__notice" role="status">{{ 'blog.comment_moderated' | t }}</p>
+        {%- endif -%}
+
+        {%- if article.comments_count > 0 -%}
+          {%- paginate article.comments by 10 -%}
+            <ol class="main-article__comment-list" role="list">
+              {%- for comment in article.comments -%}
+                <li class="main-article__comment" id="{{ comment.id }}">
+                  <p class="main-article__comment-meta">
+                    <strong>{{ comment.author | escape }}</strong>
+                    &middot;
+                    <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">
+                      {{ comment.created_at | date: format: 'date' }}
+                    </time>
+                  </p>
+                  <div class="main-article__comment-body rte">{{ comment.content }}</div>
+                </li>
+              {%- endfor -%}
+            </ol>
+            {%- render 'pagination', paginate: paginate -%}
+          {%- endpaginate -%}
+        {%- endif -%}
+
+        <div class="main-article__comment-form">
+          <h3>{{ 'blog.comment_form_title' | t }}</h3>
+          {%- form 'new_comment', article -%}
+            {%- if form.posted_successfully? -%}
+              <p class="main-article__notice main-article__notice--success" role="status">
+                {%- if blog.moderated? -%}
+                  {{ 'blog.comment_moderated' | t }}
+                {%- else -%}
+                  {{ 'blog.comment_success' | t }}
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <div class="main-article__notice main-article__notice--error" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="field">
+              <label for="comment-author-{{ section.id }}">{{ 'blog.comment_form_name' | t }}</label>
+              <input
+                type="text"
+                name="comment[author]"
+                id="comment-author-{{ section.id }}"
+                value="{{ form.author | escape }}"
+                autocomplete="name"
+                required
+                {% if form.errors contains 'author' %}aria-invalid="true"{% endif %}
+              >
+            </div>
+
+            <div class="field">
+              <label for="comment-email-{{ section.id }}">{{ 'blog.comment_form_email' | t }}</label>
+              <input
+                type="email"
+                name="comment[email]"
+                id="comment-email-{{ section.id }}"
+                value="{{ form.email | escape }}"
+                autocomplete="email"
+                required
+                {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
+              >
+            </div>
+
+            <div class="field">
+              <label for="comment-body-{{ section.id }}">{{ 'blog.comment_form_body' | t }}</label>
+              <textarea
+                name="comment[body]"
+                id="comment-body-{{ section.id }}"
+                rows="4"
+                required
+                {% if form.errors contains 'body' %}aria-invalid="true"{% endif %}
+              >{{ form.body | escape }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">
+              {{ 'blog.comment_form_submit' | t }}
+            </button>
+          {%- endform -%}
+        </div>
+      {%- else -%}
+        <h2 id="comments-heading-{{ section.id }}" class="main-article__comments-title visually-hidden">
+          {{ 'blog.article_comments' | t }}
+        </h2>
+        <p class="main-article__comments-disabled">{{ 'blog.comments_disabled' | t }}</p>
+      {%- endif -%}
+    </section>
   </div>
 </article>
 

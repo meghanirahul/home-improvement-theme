@@ -82,7 +82,7 @@
 
 ## Stage 2 - Theme Store requirements
 Audit each first; if already met, paste file:line, add an e2e or static test, tick.
-- [ ] R01 Article: published_at, comments paginated, comment form with success and error messages,
+- [x] R01 Article: published_at, comments paginated, comment form with success and error messages,
       moderated and unmoderated states, comments disabled.
 - [ ] R02 Blog: pagination, image, linked title, excerpt_or_content, tag filter, empty blog.
 - [ ] R03 Collection list: pagination, collection.featured_image, title, sort setting, empty state.
