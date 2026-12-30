@@ -242,3 +242,70 @@ describe('request — customer-safe message has no stack/status jargon', () => {
     assert.equal(result.error, 'An error occurred. Please try again.');
   });
 });
+
+// ── Tests: A1 Content-Type-agnostic JSON parsing + FormData headers ───────────
+
+describe('request — A1 JSON body regardless of Content-Type', () => {
+  test('200 text/javascript JSON → ok:true with parsed data', async () => {
+    globalThis.fetch = async () => ({
+      ok: true,
+      status: 200,
+      url: 'http://test/cart/add.js',
+      headers: { get: (h) => h.toLowerCase() === 'content-type' ? 'text/javascript; charset=utf-8' : null },
+      json: async () => ({ id: 123, quantity: 1 }),
+    });
+    const result = await get('http://test/cart/add.js', key());
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data, { id: 123, quantity: 1 });
+    assert.equal(result.error, null);
+  });
+
+  test('422 text/javascript JSON → ok:false with status 422 and server message body', async () => {
+    const body = { status: 422, message: 'Cart Error', description: 'All 2 items are in your cart.' };
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 422,
+      url: 'http://test/cart/add.js',
+      headers: { get: (h) => h.toLowerCase() === 'content-type' ? 'text/javascript; charset=utf-8' : null },
+      json: async () => body,
+    });
+    const result = await post('http://test/cart/add.js', { id: 123, quantity: 3 }, key());
+    assert.equal(result.ok, false);
+    assert.equal(result.status, 422);
+    assert.equal(result.aborted, false);
+    assert.deepEqual(result.data, body);
+    assert.equal(result.data.description, 'All 2 items are in your cart.');
+  });
+
+  test('200 text/html non-JSON body → ok:false with customer-safe error', async () => {
+    globalThis.fetch = async () => makeHtmlResponse('<html><body>Login</body></html>', 200);
+    const result = await get('http://test/cart.js', key());
+    assert.equal(result.ok, false);
+    assert.ok(result.error);
+    assert.ok(!result.error.includes('SyntaxError'));
+  });
+
+  test('POST FormData sends Accept: application/json and never Content-Type', async () => {
+    let seenHeaders = null;
+    globalThis.fetch = async (url, opts) => {
+      seenHeaders = opts.headers;
+      return {
+        ok: true,
+        status: 200,
+        url,
+        headers: { get: (h) => h.toLowerCase() === 'content-type' ? 'text/javascript' : null },
+        json: async () => ({ id: 1 }),
+      };
+    };
+    const fd = new FormData();
+    fd.append('id', '1');
+    const result = await post('http://test/cart/add.js', fd, key(), {
+      fetchOptions: { headers: { 'Content-Type': 'multipart/form-data', 'X-Test': '1' } },
+    });
+    assert.equal(result.ok, true);
+    assert.equal(seenHeaders.Accept, 'application/json');
+    assert.equal(seenHeaders['X-Test'], '1');
+    const headerKeys = Object.keys(seenHeaders).map((k) => k.toLowerCase());
+    assert.equal(headerKeys.includes('content-type'), false);
+  });
+});

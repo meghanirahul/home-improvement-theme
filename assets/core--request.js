@@ -169,12 +169,6 @@ async function _parseResponse(response) {
     throw Object.assign(new Error(_genericError()), { httpStatus: response.status, body });
   }
 
-  const contentType = response.headers.get('content-type') ?? '';
-  if (!contentType.includes('application/json')) {
-    _devError('Non-JSON response', response.url, contentType);
-    throw new Error(_genericError());
-  }
-
   let json;
   try {
     json = await response.json();
@@ -272,7 +266,7 @@ export function post(url, body, queueKey = url, { timeout = DEFAULT_TIMEOUT_MS, 
     const { headers: extraHeaders, ...restFetchOptions } = fetchOptions;
     let headers;
     if (isFormData) {
-      headers = {};
+      headers = { Accept: 'application/json' };
       if (extraHeaders && typeof extraHeaders === 'object') {
         for (const [k, v] of Object.entries(extraHeaders)) {
           if (k.toLowerCase() !== 'content-type') headers[k] = v;
