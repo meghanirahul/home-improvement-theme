@@ -15,6 +15,10 @@
       break
     endif
   endfor
+  assign is_transparent_home = false
+  if section.settings.transparent_on_home and request.page_type == 'index'
+    assign is_transparent_home = true
+  endif
 -%}
 
 {%- if has_mega_menu -%}
@@ -30,7 +34,8 @@
 {%- endif -%}
 
 <header
-  class="header{% if section.settings.sticky_header %} header--sticky{% endif %}"
+  class="header{% if section.settings.sticky_header %} header--sticky{% endif %}{% if is_transparent_home %} header--transparent{% endif %}"
+  {% if is_transparent_home %}data-header-transparent style="--header-transparent-fg: {{ section.settings.transparent_text_color | default: '#ffffff' }};"{% endif %}
   {{ section.shopify_attributes }}
 >
   <div class="page-width header__inner">
@@ -168,6 +173,20 @@
   </div>
 </header>
 
+{%- if is_transparent_home -%}
+  <script>
+    (function () {
+      var h = document.querySelector('[data-header-transparent]');
+      if (!h) return;
+      var sync = function () {
+        h.classList.toggle('header--scrolled', window.scrollY > 12);
+      };
+      sync();
+      window.addEventListener('scroll', sync, { passive: true });
+    })();
+  </script>
+{%- endif -%}
+
 {%- render 'mobile-nav-drawer', menu: header_menu -%}
 
 {%- if section.settings.predictive_search_enabled -%}
@@ -270,6 +289,19 @@
       "id": "sticky_header",
       "default": true,
       "label": "t:sections.header.settings.sticky_header.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "default": false,
+      "label": "t:sections.header.settings.transparent_on_home.label",
+      "info": "t:sections.header.settings.transparent_on_home.info"
+    },
+    {
+      "type": "color",
+      "id": "transparent_text_color",
+      "default": "#FFFFFF",
+      "label": "t:sections.header.settings.transparent_text_color.label"
     },
     {
       "type": "link_list",

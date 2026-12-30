@@ -10,6 +10,33 @@
   z-index: var(--z-sticky, 200);
 }
 
+.section-header:has(.header--transparent) {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-sticky, 200);
+}
+
+.header--transparent:not(.header--scrolled):not(:hover):not(:focus-within) {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent);
+  border-block-end-color: transparent;
+  color: var(--header-transparent-fg, #ffffff);
+  --header-fg: var(--header-transparent-fg, #ffffff);
+}
+
+.header--transparent:not(.header--scrolled):not(:hover):not(:focus-within) .header__icon,
+.header--transparent:not(.header--scrolled):not(:hover):not(:focus-within) .header__shop-name,
+.header--transparent:not(.header--scrolled):not(:hover):not(:focus-within) a {
+  color: var(--header-transparent-fg, #ffffff);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header--transparent {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+}
+
 .header {
   --dir: 1;
   --start: 0%;

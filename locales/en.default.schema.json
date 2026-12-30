@@ -402,6 +402,13 @@
         "sticky_header": {
           "label": "Enable sticky header"
         },
+        "transparent_on_home": {
+          "label": "Transparent header on home page",
+          "info": "Overlays the first home page banner and turns solid on scroll or hover."
+        },
+        "transparent_text_color": {
+          "label": "Transparent header text color"
+        },
         "predictive_search_enabled": {
           "label": "Enable predictive search"
         },
