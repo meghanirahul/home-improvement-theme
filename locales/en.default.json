@@ -299,7 +299,10 @@
       "view_all": "View all results for “{{ terms }}”",
       "no_results": "No suggestions found for “{{ terms }}”",
       "results_count_one": "{{ count }} suggestion found.",
-      "results_count_other": "{{ count }} suggestions found."
+      "results_count_other": "{{ count }} suggestions found.",
+      "popular_heading": "Popular searches",
+      "recent_heading": "Recent searches",
+      "clear_recent": "Clear"
     }
   },
   "sections": {

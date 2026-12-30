@@ -492,3 +492,89 @@ export function shouldShowStickyAtc(input) {
   if (typeof bottom !== 'number' || !Number.isFinite(bottom)) return false;
   return bottom <= 0;
 }
+
+/**
+ * Batch P6 / A3 additions:
+ *   pushRecentTerm, highlightMatchSegments, parsePopularSearches.
+ */
+
+/**
+ * Add a search term to the front of a deduplicated recent-search list, capped
+ * at `max` entries. Case-insensitive deduplication preserves the newest casing.
+ *
+ * @param {Array<unknown>} list
+ * @param {unknown} term
+ * @param {number} [max=5]
+ * @returns {string[]}
+ */
+export function pushRecentTerm(list, term, max = 5) {
+  const cap = Number.isInteger(max) && max > 0 ? max : 5;
+  const clean = typeof term === 'string' ? term.trim() : '';
+  const base = Array.isArray(list)
+    ? list.filter((x) => typeof x === 'string').map((x) => x.trim()).filter(Boolean)
+    : [];
+  if (!clean) return base.slice(0, cap);
+
+  const lower = clean.toLowerCase();
+  const next = [clean, ...base.filter((x) => x.toLowerCase() !== lower)];
+  return next.slice(0, cap);
+}
+
+/**
+ * Split `text` into plain/matched segments for case-insensitive substring
+ * highlighting without HTML injection.
+ *
+ * @param {unknown} text
+ * @param {unknown} query
+ * @returns {Array<{ text: string, match: boolean }>}
+ */
+export function highlightMatchSegments(text, query) {
+  const source = typeof text === 'string' ? text : '';
+  const needle = typeof query === 'string' ? query.trim() : '';
+  if (!source) return [];
+  if (!needle) return [{ text: source, match: false }];
+
+  const lowerSource = source.toLowerCase();
+  const lowerNeedle = needle.toLowerCase();
+  const segments = [];
+  let cursor = 0;
+
+  while (cursor < source.length) {
+    const idx = lowerSource.indexOf(lowerNeedle, cursor);
+    if (idx === -1) {
+      segments.push({ text: source.slice(cursor), match: false });
+      break;
+    }
+    if (idx > cursor) {
+      segments.push({ text: source.slice(cursor, idx), match: false });
+    }
+    segments.push({ text: source.slice(idx, idx + needle.length), match: true });
+    cursor = idx + needle.length;
+  }
+
+  return segments;
+}
+
+/**
+ * Parse a comma-separated merchant list of popular search terms.
+ *
+ * @param {unknown} raw
+ * @param {number} [max=8]
+ * @returns {string[]}
+ */
+export function parsePopularSearches(raw, max = 8) {
+  const cap = Number.isInteger(max) && max > 0 ? max : 8;
+  if (typeof raw !== 'string' || !raw.trim()) return [];
+  const seen = new Set();
+  const out = [];
+  for (const part of raw.split(',')) {
+    const clean = part.trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+    if (out.length >= cap) break;
+  }
+  return out;
+}

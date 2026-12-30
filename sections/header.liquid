@@ -191,6 +191,11 @@
         <ironwood-predictive-search
           class="predictive-search"
           data-predictive-url="{{ routes.predictive_search_url }}"
+          data-search-url="{{ routes.search_url }}"
+          data-popular-searches="{{ section.settings.popular_searches | escape_once }}"
+          data-label-popular="{{ 'search.predictive.popular_heading' | t | escape_once }}"
+          data-label-recent="{{ 'search.predictive.recent_heading' | t | escape_once }}"
+          data-label-clear-recent="{{ 'search.predictive.clear_recent' | t | escape_once }}"
           data-results-label-one="{{ 'search.predictive.results_count_one' | t: count: 1 | escape_once }}"
           data-results-label-other="{{ 'search.predictive.results_count_other' | t: count: '__COUNT__' | escape_once }}"
         >
@@ -322,6 +327,13 @@
       "id": "predictive_search_enabled",
       "label": "t:sections.header.settings.predictive_search_enabled.label",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "popular_searches",
+      "label": "t:sections.header.settings.popular_searches.label",
+      "info": "t:sections.header.settings.popular_searches.info",
+      "visible_if": "{{ section.settings.predictive_search_enabled == true }}"
     }
   ],
   "blocks": [

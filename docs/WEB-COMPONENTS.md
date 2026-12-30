@@ -967,6 +967,13 @@ Pure Liquid/HTML — works without JS.
 |---|---|---|
 | `data-predictive-search-open` | `<a>` | Header search trigger intercepted to open `#predictive-search-dialog` |
 | `data-predictive-url` | `<ironwood-predictive-search>` | Locale-aware `routes.predictive_search_url` |
+| `data-search-url` | `<ironwood-predictive-search>` | Locale-aware `routes.search_url` for popular/recent term links |
+| `data-popular-searches` | `<ironwood-predictive-search>` | Comma-separated merchant popular search terms |
+| `data-label-popular` | `<ironwood-predictive-search>` | Localized popular group heading |
+| `data-label-recent` | `<ironwood-predictive-search>` | Localized recent group heading |
+| `data-label-clear-recent` | `<ironwood-predictive-search>` | Localized clear recent button label |
+| `data-predictive-clear-recent` | `<button>` | Clears privacy-gated recent searches |
+| `data-search-term` | `<a>` | Search term stored on click when preferences consent is granted |
 | `data-results-label-one` | `<ironwood-predictive-search>` | Singular announcement template |
 | `data-results-label-other` | `<ironwood-predictive-search>` | Plural announcement template with `__COUNT__` |
 | `data-predictive-input` | `<input type="search">` | ARIA combobox input |

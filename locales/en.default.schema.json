@@ -405,6 +405,10 @@
         "predictive_search_enabled": {
           "label": "Enable predictive search"
         },
+        "popular_searches": {
+          "label": "Popular searches",
+          "info": "Comma-separated terms shown when the search box is empty."
+        },
         "customer_account_menu": {
           "label": "Account menu"
         },
