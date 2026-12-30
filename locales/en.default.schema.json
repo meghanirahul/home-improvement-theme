@@ -426,6 +426,23 @@
         }
       }
     },
+    "shop_the_room": {
+      "name": "Shop the room",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "image": { "label": "Room image" }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Hotspot",
+          "settings": {
+            "product": { "label": "Product" },
+            "pos_x": { "label": "Horizontal position" },
+            "pos_y": { "label": "Vertical position" }
+          }
+        }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {

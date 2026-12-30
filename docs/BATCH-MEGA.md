@@ -130,7 +130,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] I01 Project kit section: up to 8 products with checkboxes, quantities and a live total; add the
       selection in one cart/add.js items request. Cases: sold out, multi-variant, 422 partial stock,
       nothing selected, lost response (never re-POST).
-- [ ] I02 Shop the room: image with product hotspots plus an equivalent keyboard-friendly list.
+- [x] I02 Shop the room: image with product hotspots plus an equivalent keyboard-friendly list.
 - [ ] I03 Coverage calculator block: coverage per unit from a dynamic source; area in m2 or ft2; waste
       percent; units rounded up; fills the quantity. Hidden without data. Note in the report that
       Shopify may judge this app-like.

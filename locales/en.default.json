@@ -384,6 +384,11 @@
       "uncertain_result": "We could not confirm whether your kit was added. Please check your cart before submitting again.",
       "error_generic": "Could not add selected items to your cart."
     },
+    "shop_the_room": {
+      "pin_label": "Product hotspot",
+      "product_placeholder": "Choose a product",
+      "empty_hint": "Add hotspot blocks to link products on this image."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

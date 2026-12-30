@@ -1,0 +1,106 @@
+/* section--shop-the-room.css -- Room image with product hotspots + list (I02) */
+.shop-the-room {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.shop-the-room__heading {
+  margin-block: 0 var(--space-5);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.shop-the-room__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 62rem) {
+  .shop-the-room__layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.shop-the-room__stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-mineral-1);
+}
+
+.shop-the-room__placeholder {
+  aspect-ratio: 4 / 3;
+}
+
+.shop-the-room__placeholder svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.shop-the-room__pin {
+  position: absolute;
+  margin-inline-start: -1rem;
+  margin-block-start: -1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.shop-the-room__pin:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+.shop-the-room__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.shop-the-room__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.shop-the-room__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  border: var(--border-width-thin) solid var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.shop-the-room__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.shop-the-room__price {
+  font-size: var(--font-size-caption, 0.875rem);
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
