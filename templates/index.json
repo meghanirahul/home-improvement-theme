@@ -2,63 +2,112 @@
   "sections": {
     "banner": {
       "type": "image-banner",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/decor-c46937d7-b77f-44eb-b928-38dd8293e725.png",
+        "heading": "Thoughtful Details for Home",
+        "text": "Explore considered accents, useful everyday pieces, and warm finishing touches for your home.",
+        "button_label": "Shop home accents",
+        "button_link": "shopify://collections/home-applications",
+        "secondary_label": "Explore lighting",
+        "secondary_link": "shopify://collections/lighting"
+      }
     },
     "featured_collection": {
       "type": "featured-collection",
-      "settings": {}
+      "settings": {
+        "heading": "Vases, Planters & Objects",
+        "collection": "vases-planters-objects",
+        "products_to_show": 4,
+        "columns_desktop": "4",
+        "show_view_all": true,
+        "show_quick_add": true
+      }
     },
     "collection_list": {
       "type": "collection-list",
       "blocks": {
         "col_1": {
           "type": "featured_collection",
-          "settings": {}
+          "settings": {
+            "collection": "cushions-poufs"
+          }
         },
         "col_2": {
           "type": "featured_collection",
-          "settings": {}
+          "settings": {
+            "collection": "vases-planters-objects"
+          }
         },
         "col_3": {
           "type": "featured_collection",
-          "settings": {}
+          "settings": {
+            "collection": "lighting"
+          }
         }
       },
-      "block_order": ["col_1", "col_2", "col_3"],
-      "settings": {}
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "heading": "Shop by category",
+        "columns_desktop": "3"
+      }
     },
     "image_with_text": {
       "type": "image-with-text",
       "blocks": {
         "heading": {
           "type": "heading",
-          "settings": {}
+          "settings": {
+            "heading": "A considered accent for every room"
+          }
         },
         "text": {
           "type": "text",
-          "settings": {}
+          "settings": {
+            "text": "<p>Discover the Ivory Ribbed Ceramic Vase, a sculptural accent for shelves, tables, and thoughtful arrangements.</p>"
+          }
         },
         "button": {
           "type": "button",
-          "settings": {}
+          "settings": {
+            "label": "Shop the Ivory Ribbed Ceramic Vase",
+            "link": "shopify://products/ivory-ribbed-ceramic-vase"
+          }
         }
       },
-      "block_order": ["heading", "text", "button"],
-      "settings": {}
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/decor-e2b97fe3-578e-48cf-a80a-0ba890f54c6d.png",
+        "image_side": "start"
+      }
     },
     "rich_text": {
       "type": "rich-text",
       "blocks": {
         "heading": {
           "type": "heading",
-          "settings": {}
+          "settings": {
+            "heading": "Make room for thoughtful details"
+          }
         },
         "text": {
           "type": "text",
-          "settings": {}
+          "settings": {
+            "text": "<p>Browse home accents, textiles, lighting, and useful objects selected for everyday living.</p>"
+          }
         }
       },
-      "block_order": ["heading", "text"],
+      "block_order": [
+        "heading",
+        "text"
+      ],
       "settings": {}
     }
   },
