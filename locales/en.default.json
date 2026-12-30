@@ -359,6 +359,9 @@
     "logo_list": {
       "empty_hint": "Add logo blocks to display partner brands."
     },
+    "collapsible_content": {
+      "empty_hint": "Add row blocks for questions and answers."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

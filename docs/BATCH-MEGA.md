@@ -122,7 +122,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] H06 Video: deferred player, poster, no autoplay with sound.
 - [x] H07 Testimonials: merchant content only; placeholders explain the setting; no star ratings.
 - [x] H08 Logo list.
-- [ ] H09 Collapsible content (FAQ), with optional FAQ structured data.
+- [x] H09 Collapsible content (FAQ), with optional FAQ structured data.
 - [ ] H10 Blog posts section.
 - [ ] H11 Newsletter section with accessible errors and success.
 

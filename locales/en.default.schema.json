@@ -380,6 +380,22 @@
         }
       }
     },
+    "collapsible_content": {
+      "name": "Collapsible content",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "enable_faq_schema": { "label": "Include FAQ structured data" }
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "heading": { "label": "Heading" },
+            "content": { "label": "Answer" }
+          }
+        }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {
