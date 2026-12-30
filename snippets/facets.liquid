@@ -1,0 +1,292 @@
+{% doc %}
+  Renders native Shopify storefront filtering and sorting UI for a collection
+  or search results object. Supports list, boolean, price_range, and swatch
+  filters, active filter chips with remove/clear-all, sort_by, and product
+  count. Uses a real GET form with a submit button so it works without JS.
+
+  @param {object} results - Required. Shopify `collection` or `search` object.
+  @param {string} section_id - Required. Owning Shopify section ID.
+  @param {string} clear_url - Required. URL to clear all active filters.
+  @param {string} [part] - Optional. Which part to render: 'form' (default), 'active', or 'count'.
+  @param {string} [context] - Optional. Form ID namespace ('desktop' or 'mobile'). Default: 'desktop'.
+  @param {string} [form_action] - Optional. GET form action URL. Defaults to `results.url` or `routes.search_url`.
+  @param {string} [search_terms] - Optional. Current search query preserved as hidden `q` input.
+  @param {number} [results_count] - Optional. Count override (defaults to `results.products_count` or `results.results_count`).
+  @param {string} [sort_by] - Optional. Active sort_by value override.
+
+  @example
+  {%- render 'facets', results: collection, section_id: section.id, clear_url: clear_url, context: 'desktop' -%}
+  {%- render 'facets', results: collection, section_id: section.id, clear_url: clear_url, part: 'active' -%}
+  {%- render 'facets', results: collection, section_id: section.id, clear_url: clear_url, part: 'count' -%}
+{% enddoc %}
+
+{%- liquid
+  assign facet_part = part | default: 'form'
+  assign facet_context = context | default: 'desktop'
+  assign active_sort = sort_by | default: results.sort_by | default: results.default_sort_by
+  assign count_value = results_count
+  if count_value == nil
+    if results.products_count != nil
+      assign count_value = results.products_count
+    else
+      assign count_value = results.results_count | default: 0
+    endif
+  endif
+  assign form_url = form_action | default: results.url | default: routes.search_url
+  assign form_id = 'facets-form-' | append: facet_context | append: '-' | append: section_id
+
+  assign has_active = false
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign has_active = true
+      endif
+    elsif filter.active_values.size > 0
+      assign has_active = true
+    endif
+  endfor
+
+  assign uses_comma_decimals = false
+  assign comma_currencies = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+  if comma_currencies contains cart.currency.iso_code
+    assign uses_comma_decimals = true
+  endif
+-%}
+
+{%- case facet_part -%}
+  {%- when 'count' -%}
+    <p class="facets__count" data-facets-count>
+      {%- if count_value == 1 -%}
+        {{ 'collection.general.product_count_one' | t: count: count_value }}
+      {%- else -%}
+        {{ 'collection.general.product_count_other' | t: count: count_value }}
+      {%- endif -%}
+    </p>
+
+  {%- when 'active' -%}
+    <div class="facets__active" data-facets-active{% unless has_active %} hidden{% endunless %}>
+      {%- if has_active -%}
+        <ul class="facets__chips" role="list" aria-label="{{ 'facets.active_filters_label' | t }}">
+          {%- for filter in results.filters -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                {%- liquid
+                  assign chip_min = filter.min_value.value | default: 0 | money
+                  assign chip_max = filter.max_value.value | default: filter.range_max | money
+                  assign chip_label = 'facets.price_range_chip' | t: min: chip_min, max: chip_max
+                -%}
+                <li class="facets__chip-item">
+                  <a
+                    href="{{ filter.url_to_remove }}"
+                    class="facets__chip"
+                    data-facet-remove
+                    aria-label="{{ 'facets.remove_filter' | t: label: chip_label | escape_once }}"
+                  >
+                    <span>{{ chip_label | escape }}</span>
+                    <span class="facets__chip-x" aria-hidden="true">&times;</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- else -%}
+              {%- for value in filter.active_values -%}
+                <li class="facets__chip-item">
+                  <a
+                    href="{{ value.url_to_remove }}"
+                    class="facets__chip"
+                    data-facet-remove
+                    aria-label="{{ 'facets.remove_filter' | t: label: value.label | escape_once }}"
+                  >
+                    <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+                    <span class="facets__chip-x" aria-hidden="true">&times;</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <li class="facets__chip-item">
+            <a href="{{ clear_url }}" class="facets__clear" data-facet-clear>
+              {{ 'facets.clear_all' | t }}
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+    </div>
+
+  {%- else -%}
+    <form
+      id="{{ form_id }}"
+      class="facets__form"
+      action="{{ form_url }}"
+      method="get"
+      data-facets-form
+      data-facets-context="{{ facet_context }}"
+    >
+      {%- if search_terms != blank -%}
+        <input type="hidden" name="q" value="{{ search_terms | escape }}">
+      {%- endif -%}
+
+      {%- if results.sort_options.size > 0 -%}
+        <div class="facets__sort">
+          <label for="sort-by-{{ facet_context }}-{{ section_id }}" class="facets__sort-label">
+            {{ 'facets.sort_by' | t }}
+          </label>
+          <select
+            id="sort-by-{{ facet_context }}-{{ section_id }}"
+            name="sort_by"
+            class="facets__sort-select"
+            data-facet-sort
+          >
+            {%- for option in results.sort_options -%}
+              <option
+                value="{{ option.value | escape }}"
+                {% if option.value == active_sort %}selected="selected"{% endif %}
+              >
+                {{ option.name | escape }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+
+      {%- for filter in results.filters -%}
+        {%- assign group_key = filter.param_name | handleize -%}
+        <details
+          class="facets__group"
+          data-facet-group="{{ filter.param_name | escape_once }}"
+          {% if forloop.index <= 3 or filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %}open{% endif %}
+        >
+          <summary class="facets__summary">
+            <span class="facets__summary-label">{{ filter.label | escape }}</span>
+            {%- if filter.active_values.size > 0 -%}
+              <span class="facets__summary-count">({{ filter.active_values.size }})</span>
+            {%- endif -%}
+          </summary>
+
+          <div class="facets__group-body">
+            {%- case filter.type -%}
+              {%- when 'boolean', 'list' -%}
+                {%- assign is_swatch = false -%}
+                {%- if filter.presentation == 'swatch' -%}
+                  {%- assign is_swatch = true -%}
+                {%- endif -%}
+                <ul class="facets__list{% if is_swatch %} facets__list--swatch{% endif %}" role="list">
+                  {%- for value in filter.values -%}
+                    {%- assign input_id = 'filter-' | append: facet_context | append: '-' | append: section_id | append: '-' | append: group_key | append: '-' | append: forloop.index -%}
+                    {%- assign is_disabled = false -%}
+                    {%- if value.count == 0 and value.active == false -%}
+                      {%- assign is_disabled = true -%}
+                    {%- endif -%}
+                    <li class="facets__item">
+                      <label
+                        for="{{ input_id }}"
+                        class="facets__label{% if is_disabled %} facets__label--disabled{% endif %}"
+                      >
+                        <input
+                          type="checkbox"
+                          id="{{ input_id }}"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value | escape }}"
+                          class="facets__checkbox{% if is_swatch %} facets__checkbox--swatch{% endif %}"
+                          data-facet-input
+                          {% if value.active %}checked{% endif %}
+                          {% if is_disabled %}disabled{% endif %}
+                        >
+                        {%- if is_swatch -%}
+                          <span class="facets__swatch" aria-hidden="true">
+                            {%- if value.swatch.image -%}
+                              {{ value.swatch.image | image_url: width: 48 | image_tag: class: 'facets__swatch-img', alt: '' }}
+                            {%- elsif value.swatch.color -%}
+                              <span class="facets__swatch-color" style="--swatch-bg: {{ value.swatch.color }};"></span>
+                            {%- endif -%}
+                          </span>
+                        {%- endif -%}
+                        <span class="facets__value-label">{{ value.label | escape }}</span>
+                        <span class="facets__value-count" aria-hidden="true">{{ value.count }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+
+              {%- when 'price_range' -%}
+                {%- liquid
+                  assign min_val_str = ''
+                  if filter.min_value.value != nil
+                    if uses_comma_decimals
+                      assign min_val_str = filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    else
+                      assign min_val_str = filter.min_value.value | money_without_currency | replace: ',', ''
+                    endif
+                  endif
+                  assign max_val_str = ''
+                  if filter.max_value.value != nil
+                    if uses_comma_decimals
+                      assign max_val_str = filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    else
+                      assign max_val_str = filter.max_value.value | money_without_currency | replace: ',', ''
+                    endif
+                  endif
+                  if uses_comma_decimals
+                    assign range_max_str = filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.'
+                  else
+                    assign range_max_str = filter.range_max | money_without_currency | replace: ',', ''
+                  endif
+                  assign min_input_id = 'filter-' | append: facet_context | append: '-' | append: section_id | append: '-' | append: group_key | append: '-min'
+                  assign max_input_id = 'filter-' | append: facet_context | append: '-' | append: section_id | append: '-' | append: group_key | append: '-max'
+                -%}
+                <div class="facets__price">
+                  <div class="facets__price-field">
+                    <label for="{{ min_input_id }}" class="facets__price-label">
+                      {{ 'facets.from' | t }} ({{ cart.currency.symbol }})
+                    </label>
+                    <input
+                      type="number"
+                      id="{{ min_input_id }}"
+                      name="{{ filter.min_value.param_name }}"
+                      class="facets__price-input"
+                      data-facet-input
+                      min="0"
+                      max="{{ range_max_str }}"
+                      step="any"
+                      inputmode="decimal"
+                      value="{{ min_val_str }}"
+                      placeholder="0"
+                      aria-label="{{ 'facets.price_from_label' | t | escape_once }}"
+                    >
+                  </div>
+                  <div class="facets__price-field">
+                    <label for="{{ max_input_id }}" class="facets__price-label">
+                      {{ 'facets.to' | t }} ({{ cart.currency.symbol }})
+                    </label>
+                    <input
+                      type="number"
+                      id="{{ max_input_id }}"
+                      name="{{ filter.max_value.param_name }}"
+                      class="facets__price-input"
+                      data-facet-input
+                      min="0"
+                      max="{{ range_max_str }}"
+                      step="any"
+                      inputmode="decimal"
+                      value="{{ max_val_str }}"
+                      placeholder="{{ range_max_str }}"
+                      aria-label="{{ 'facets.price_to_label' | t | escape_once }}"
+                    >
+                  </div>
+                </div>
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+
+      <div class="facets__actions">
+        <button type="submit" class="btn btn--primary btn--full-width facets__submit">
+          {{ 'facets.apply' | t }}
+        </button>
+        {%- if has_active -%}
+          <a href="{{ clear_url }}" class="facets__clear facets__clear--form" data-facet-clear>
+            {{ 'facets.clear_all' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    </form>
+{%- endcase -%}

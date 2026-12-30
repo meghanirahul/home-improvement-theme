@@ -1,12 +1,42 @@
 {%- comment -%}
-  Section: Main Collection
-  Phase 5 will add full filtering, sorting, and product cards.
-  Phase 1 provides the structural stub.
+  Section: Main Collection (Batch P5 / C1)
+  Native storefront filtering (list, boolean, price_range, swatch), sorting,
+  active filter chips, desktop sidebar, mobile ironwood-drawer, pagination, and
+  empty states. Works without JS via GET forms.
 {%- endcomment -%}
 
+{{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+{{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section--facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--drawer.js' | asset_url }}" type="module"></script>
 {%- if section.settings.show_quick_add -%}
   <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
 {%- endif -%}
+
+{%- liquid
+  assign active_sort = collection.sort_by | default: collection.default_sort_by
+  assign clear_url = collection.url
+  if collection.sort_by != blank
+    assign encoded_sort = collection.sort_by | url_encode
+    assign clear_url = collection.url | append: '?sort_by=' | append: encoded_sort
+  endif
+  assign has_active_filters = false
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign has_active_filters = true
+      endif
+    elsif filter.active_values.size > 0
+      assign has_active_filters = true
+    endif
+  endfor
+  assign show_facets = false
+  if collection.all_products_count > 0 or has_active_filters
+    assign show_facets = true
+  endif
+-%}
 
 {%- paginate collection.products by section.settings.products_per_page -%}
 <section
@@ -14,7 +44,7 @@
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="container">
+  <div class="page-width">
     <header class="main-collection__header">
       <h1 class="main-collection__title">{{ collection.title | escape }}</h1>
       {%- if collection.description != blank -%}
@@ -22,22 +52,104 @@
       {%- endif -%}
     </header>
 
-    {%- if collection.products_count == 0 -%}
-      <p class="main-collection__empty">{{ 'collection.general.no_matches' | t }}</p>
-    {%- else -%}
-      <div class="product-grid" data-columns="{{ section.settings.columns_desktop }}">
-        {%- for product in collection.products -%}
-          <div class="product-grid__item">
-            {%- render 'product-card',
-              product: product,
-              show_quick_add: section.settings.show_quick_add,
-              section_id: section.id
+    {%- if show_facets -%}
+      <div class="facets-layout facets-layout--with-sidebar">
+        <aside class="facets__sidebar" aria-label="{{ 'facets.title' | t }}">
+          {%- render 'facets',
+            results: collection,
+            section_id: section.id,
+            clear_url: clear_url,
+            context: 'desktop',
+            form_action: collection.url,
+            sort_by: active_sort,
+            results_count: collection.products_count
+          -%}
+        </aside>
+
+        <div class="facets__main">
+          <div class="facets__toolbar">
+            <button
+              type="button"
+              class="btn btn--secondary facets__mobile-trigger"
+              data-dialog-open="facets-drawer-{{ section.id }}"
+            >
+              {{ 'facets.open_filters' | t }}
+            </button>
+            {%- render 'facets',
+              results: collection,
+              section_id: section.id,
+              clear_url: clear_url,
+              part: 'count',
+              results_count: collection.products_count
             -%}
           </div>
-        {%- endfor -%}
+
+          {%- render 'facets',
+            results: collection,
+            section_id: section.id,
+            clear_url: clear_url,
+            part: 'active'
+          -%}
+
+          <div class="facets__results" data-facets-results>
+            {%- if collection.products_count == 0 -%}
+              <div class="main-collection__empty">
+                <p>{{ 'collection.general.no_matches_filtered' | t }}</p>
+                <a href="{{ clear_url }}" class="btn btn--secondary" data-facet-clear>
+                  {{ 'collection.general.clear_all' | t }}
+                </a>
+              </div>
+            {%- else -%}
+              <div class="product-grid" data-columns="{{ section.settings.columns_desktop }}">
+                {%- for product in collection.products -%}
+                  <div class="product-grid__item">
+                    {%- render 'product-card',
+                      product: product,
+                      show_quick_add: section.settings.show_quick_add,
+                      section_id: section.id
+                    -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+
+              {%- render 'pagination', paginate: paginate -%}
+            {%- endif -%}
+          </div>
+        </div>
       </div>
 
-      {%- render 'pagination', paginate: paginate -%}
+      <ironwood-drawer id="facets-drawer-{{ section.id }}" data-side="end">
+        <dialog aria-labelledby="facets-drawer-title-{{ section.id }}">
+          <div class="drawer__panel">
+            <div class="facets-drawer__header">
+              <h2 id="facets-drawer-title-{{ section.id }}" class="facets-drawer__title">
+                {{ 'facets.title' | t }}
+              </h2>
+              <button
+                type="button"
+                class="facets-drawer__close"
+                data-dialog-close
+                aria-label="{{ 'facets.close_filters' | t | escape_once }}"
+              >
+                {%- render 'icon', name: 'close' -%}
+              </button>
+            </div>
+            {%- render 'facets',
+              results: collection,
+              section_id: section.id,
+              clear_url: clear_url,
+              context: 'mobile',
+              form_action: collection.url,
+              sort_by: active_sort,
+              results_count: collection.products_count
+            -%}
+          </div>
+        </dialog>
+      </ironwood-drawer>
+    {%- else -%}
+      <div class="main-collection__empty">
+        <p>{{ 'collection.general.empty_collection' | t }}</p>
+      </div>
     {%- endif -%}
   </div>
 </section>

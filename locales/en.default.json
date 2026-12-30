@@ -49,8 +49,36 @@
   },
   "collection": {
     "general": {
-      "no_matches": "No products found."
+      "no_matches": "No products found.",
+      "empty_collection": "This collection has no products yet.",
+      "no_matches_filtered": "No products match the selected filters.",
+      "clear_all": "Clear all filters",
+      "product_count_one": "{{ count }} product",
+      "product_count_other": "{{ count }} products"
     }
+  },
+  "facets": {
+    "title": "Filters",
+    "open_filters": "Filter & sort",
+    "close_filters": "Close filters",
+    "apply": "Apply",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove filter: {{ label }}",
+    "sort_by": "Sort by",
+    "from": "From",
+    "to": "To",
+    "price_from_label": "Minimum price",
+    "price_to_label": "Maximum price",
+    "price_range_chip": "{{ min }} – {{ max }}",
+    "active_filters_label": "Active filters",
+    "results_updated": "{{ count }} results shown."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ page }}",
+    "current_page": "Current page, page {{ page }}"
   },
   "collections": {
     "title": "Collections"
