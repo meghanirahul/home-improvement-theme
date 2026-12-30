@@ -1,0 +1,502 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "الصفحة غير موجودة.",
+    "back_to_shopping": "العودة إلى التسوق"
+  },
+  "blog": {
+    "article_comments": "التعليقات",
+    "article_metadata_html": "{{ date }} بواسطة {{ author }}",
+    "comment_form_body": "تعليق",
+    "comment_form_email": "البريد الإلكتروني",
+    "comment_form_name": "الاسم",
+    "comment_form_submit": "نشر",
+    "comment_form_title": "إضافة تعليق",
+    "comment_success": "تم نشر تعليقك.",
+    "comment_moderated": "تم إرسال تعليقك وسيظهر بعد الموافقة عليه.",
+    "comments_disabled": "التعليقات معطلة لهذا المقال.",
+    "all_tags": "الكل",
+    "filter_by_tag": "تصفية حسب الوسم",
+    "general": {
+      "no_articles": "لم يتم العثور على مقالات."
+    }
+  },
+  "cart": {
+    "checkout": "إتمام الشراء",
+    "title": "سلة التسوق",
+    "update": "تحديث",
+    "remove": "إزالة",
+    "remove_item": "إزالة {{ title }}",
+    "quantity": "كمية {{ title }}",
+    "quantity_decrease": "تقليل كمية {{ title }}",
+    "quantity_increase": "زيادة كمية {{ title }}",
+    "subtotal": "المجموع الفرعي",
+    "total": "الإجمالي",
+    "note_label": "ملاحظة الطلب",
+    "note_placeholder": "أضف تعليمات التوصيل أو ملاحظة لطلبك",
+    "note_saved": "تم حفظ ملاحظة الطلب.",
+    "regular_price": "السعر العادي",
+    "sale_price": "سعر التخفيض",
+    "unit_price": "سعر الوحدة",
+    "item_total": "إجمالي البند",
+    "discounts": "الخصومات",
+    "taxes_included_and_shipping_policy_html": "شامل الضرائب. يتم احتساب <a href=\"{{ link }}\">الشحن</a> عند إتمام الشراء.",
+    "taxes_included_but_shipping_at_checkout": "شامل الضرائب. يتم احتساب الشحن عند إتمام الشراء.",
+    "taxes_and_shipping_policy_at_checkout_html": "يتم احتساب الضرائب و<a href=\"{{ link }}\">الشحن</a> عند إتمام الشراء.",
+    "taxes_and_shipping_at_checkout": "يتم احتساب الضرائب والشحن عند إتمام الشراء.",
+    "quantity_updated": "تم تحديث سلة التسوق.",
+    "quantity_adjusted": "تم تعديل الكمية إلى {{ count }} حسب المخزون المتاح.",
+    "item_removed": "تمت إزالة المنتج من سلة التسوق.",
+    "update_error": "تعذر تحديث سلة التسوق. يرجى المحاولة مرة أخرى.",
+    "empty": "سلة التسوق فارغة.",
+    "continue_shopping": "متابعة التسوق",
+    "view_cart": "عرض سلة التسوق"
+  },
+  "collection": {
+    "general": {
+      "no_matches": "لم يتم العثور على منتجات.",
+      "empty_collection": "لا تحتوي هذه المجموعة على منتجات بعد.",
+      "no_matches_filtered": "لا توجد منتجات تطابق عوامل التصفية المحددة.",
+      "clear_all": "مسح جميع عوامل التصفية",
+      "product_count_one": "منتج واحد ({{ count }})",
+      "product_count_other": "{{ count }} منتج",
+      "subcollections": "تصفح الفئات"
+    }
+  },
+  "facets": {
+    "title": "عوامل التصفية",
+    "open_filters": "تصفية وترتيب",
+    "filter_button": "تصفية",
+    "filter_button_count": "تصفية ({{ count }})",
+    "close_filters": "إغلاق عوامل التصفية",
+    "apply": "تطبيق",
+    "clear_all": "مسح الكل",
+    "remove_filter": "إزالة التصفية: {{ label }}",
+    "sort_by": "ترتيب حسب",
+    "from": "من",
+    "to": "إلى",
+    "price_from_label": "الحد الأدنى للسعر",
+    "price_to_label": "الحد الأقصى للسعر",
+    "price_range_chip": "{{ min }} – {{ max }}",
+    "active_filters_label": "عوامل التصفية النشطة",
+    "results_updated": "تم عرض {{ count }} من النتائج.",
+    "show_more": "عرض {{ count }} المزيد",
+    "show_less": "عرض أقل",
+    "show_results_one": "عرض نتيجة واحدة ({{ count }})",
+    "show_results_other": "عرض {{ count }} نتيجة"
+  },
+  "pagination": {
+    "label": "ترقيم الصفحات",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "صفحة {{ page }}",
+    "current_page": "الصفحة الحالية، صفحة {{ page }}"
+  },
+  "collections": {
+    "title": "المجموعات",
+    "empty": "لم يتم العثور على مجموعات."
+  },
+  "customers": {
+    "login": {
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "sign_in": "تسجيل الدخول",
+      "title": "تسجيل الدخول"
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "إنشاء حساب"
+    },
+    "account": {
+      "title": "حسابي",
+      "details": "اعرض طلباتك وأدر حسابك."
+    },
+    "addresses": {
+      "title": "العناوين"
+    },
+    "order": {
+      "title": "الطلب {{ name }}",
+      "date_html": "تم تقديمه في <strong>{{ date }}</strong>"
+    },
+    "reset_password": {
+      "title": "إعادة تعيين كلمة المرور",
+      "password": "كلمة المرور الجديدة",
+      "password_confirm": "تأكيد كلمة المرور الجديدة",
+      "submit": "إعادة تعيين كلمة المرور"
+    },
+    "activate_account": {
+      "title": "تفعيل حسابك",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "تفعيل الحساب"
+    }
+  },
+  "general": {
+    "accessibility": {
+      "nav_primary": "التنقل الرئيسي",
+      "nav_footer": "تنقل التذييل",
+      "account": "الحساب",
+      "cart_count": "السلة ({{ count }} منتجات)",
+      "cart_count_zero": "السلة (0 منتج)",
+      "cart_count_one": "السلة (منتج {{ count }})",
+      "cart_count_other": "السلة ({{ count }} منتج)",
+      "skip_to_content": "الانتقال إلى المحتوى",
+      "close": "إغلاق",
+      "menu": "القائمة",
+      "breadcrumb": "مسار التنقل",
+      "home": "الرئيسية",
+      "search": "بحث"
+    },
+    "meta": {
+      "page": "صفحة {{ page }}"
+    },
+    "search": {
+      "submit": "بحث",
+      "placeholder": "ابحث عن المنتجات…"
+    }
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "أضف إلى Apple Wallet",
+    "balance": "الرصيد المتبقي",
+    "card": "بطاقة هدية",
+    "code_label": "رمز بطاقة الهدية",
+    "copy_code": "نسخ الرمز",
+    "copied": "تم نسخ الرمز",
+    "disabled": "بطاقة الهدية هذه معطلة",
+    "expired": "انتهت صلاحية بطاقة الهدية هذه",
+    "expires_on": "تنتهي في {{ expires_on }}",
+    "initial_value": "القيمة الأولية {{ value }}",
+    "print": "طباعة بطاقة الهدية",
+    "qr_label": "رمز QR لبطاقة الهدية هذه",
+    "shop_link": "زيارة المتجر",
+    "title": "بطاقة هدية {{ shop }} الخاصة بك",
+    "use_at_checkout": "استخدم بطاقة الهدية هذه عند إتمام الشراء"
+  },
+  "hello_world": {
+    "title": "مرحبًا بالعالم!",
+    "intro": "قالب آيرون وود هو قالب Shopify مصمم لقطاع المنزل والتحسينات.",
+    "description": "تجارة تحريرية صناعية حديثة — مبنية أصليًا على Shopify OS 2.0.",
+    "key_concepts_title": "مفاهيم أساسية",
+    "key_concepts_body": "قوالب Shopify هي حزمة من ملفات القوالب والكتل البرمجية والأصول الداعمة.",
+    "key_concepts_link": "تعرف على المزيد حول المفاهيم الأساسية",
+    "liquid_title": "Liquid",
+    "liquid_body": "لغة القوالب Liquid هي العمود الفقري لقوالب Shopify.",
+    "liquid_link": "عرض مرجع Liquid",
+    "best_practices_title": "أفضل الممارسات",
+    "best_practices_body": "أفضل ممارسات Shopify لتطوير القوالب.",
+    "best_practices_link": "اتبع أفضل الممارسات",
+    "liquid_tips_title": "نصائح Liquid",
+    "liquid_tips_refresh": "عرض نصيحة أخرى",
+    "liquid_tips_1": "يفضل التحكم في المسافات البيضاء باستخدام {%- -%} للحفاظ على نظافة الكود",
+    "liquid_tips_2": "استخدم وسم render بدلًا من include لمنح كل مقتطف نطاقه الخاص",
+    "liquid_tips_3": "قم بتعيين عمليات البحث المكلفة إلى متغير مرة واحدة وأعد استخدامه"
+  },
+  "password": {
+    "title": "هذا المتجر خاص",
+    "password": "كلمة المرور",
+    "placeholder": "أدخل كلمة مرور المتجر",
+    "enter": "دخول"
+  },
+  "product": {
+    "quantity": {
+      "label": "الكمية"
+    },
+    "buy_buttons": {
+      "add_to_cart": "أضف إلى السلة",
+      "adding": "جارٍ الإضافة...",
+      "added": "تمت الإضافة إلى السلة",
+      "sold_out": "نفدت الكمية",
+      "unavailable": "غير متوفر",
+      "variant_error": "تعذر تحميل هذا الخيار. يرجى المحاولة مرة أخرى.",
+      "add_unconfirmed": "تعذر التأكيد. تحقق من سلتك قبل الإضافة مجددًا."
+    },
+    "general": {
+      "vendor": "المورد",
+      "sku": "رمز SKU",
+      "coverage": {
+        "heading": "حاسبة التغطية",
+        "area": "المساحة",
+        "unit": "الوحدة",
+        "m2": "متر مربع",
+        "ft2": "قدم مربع",
+        "waste": "نسبة الهدر",
+        "apply": "استخدم هذه الكمية",
+        "units_one": "وحدة واحدة ({{ count }}) مطلوبة",
+        "units_other": "{{ count }} وحدة مطلوبة",
+        "empty_hint": "اربط حقلًا مخصصًا للتغطية لإظهار هذه الحاسبة."
+      },
+      "volume_pricing": {
+        "title": "تسعير الكميات",
+        "quantity": "الكمية",
+        "price_each": "السعر للوحدة",
+        "increments": "بمضاعفات {{ count }}",
+        "minimum": "الحد الأدنى {{ count }}",
+        "maximum": "الحد الأقصى {{ count }}"
+      },
+      "weight": "الوزن",
+      "specs": "المواصفات"
+    },
+    "variant": {
+      "unavailable": "غير متوفر",
+      "options": "الخيارات"
+    },
+    "media": {
+      "gallery_label": "وسائط المنتج",
+      "thumbnails_label": "مصغرات المنتج",
+      "view_media": "عرض الوسائط {{ index }}",
+      "zoom": "تكبير الصورة",
+      "close_zoom": "إغلاق الصورة المكبرة"
+    },
+    "recipient": {
+      "checkbox": "إرسال كهدية",
+      "email_label": "بريد المستلم",
+      "name_label": "اسم المستلم (اختياري)",
+      "message_label": "رسالة (اختياري)",
+      "send_on_label": "تاريخ الإرسال (اختياري)"
+    },
+    "price": {
+      "from_price": "من {{ price }}",
+      "regular_price": "السعر العادي",
+      "sale_price": "سعر التخفيض",
+      "unit_price": "سعر الوحدة"
+    },
+    "selling_plans": {
+      "legend": "خيارات الشراء",
+      "one_time": "شراء لمرة واحدة"
+    },
+    "quick_view": {
+      "title": "نظرة سريعة",
+      "close": "إغلاق النظرة السريعة",
+      "view_details": "عرض التفاصيل الكاملة",
+      "loading": "جارٍ تحميل المنتج…"
+    },
+    "specifications": {
+      "editor_hint": "أضف صفوفًا واربط تفاصيل المنتج لعرض المواصفات هنا."
+    },
+    "downloads": {
+      "editor_hint": "أضف روابط للأدلة أو أوراق البيانات لعرض التنزيلات هنا."
+    },
+    "recently_viewed": {
+      "clear": "مسح السجل"
+    },
+    "badges": {
+      "sale": "تخفيض",
+      "sale_percent": "تخفيض -{{ percent }}%"
+    },
+    "card": {
+      "swatch_overflow": "+{{ count }}",
+      "swatches_label": "الألوان المتاحة"
+    },
+    "pickup_availability": {
+      "pick_up_available_at_html": "الاستلام متاح في <strong>{{ location_name }}</strong>",
+      "pick_up_unavailable_at_html": "الاستلام غير متاح حاليًا في <strong>{{ location_name }}</strong>",
+      "pick_up_available": "الاستلام متاح",
+      "pick_up_unavailable": "الاستلام غير متاح حاليًا",
+      "view_store_info": "عرض معلومات المتجر",
+      "check_other_stores": "تحقق من التوفر في متاجر أخرى"
+    },
+    "quick_add": {
+      "add": "أضف إلى السلة",
+      "add_with_title": "أضف {{ title }} إلى السلة",
+      "choose_options": "اختر الخيارات",
+      "choose_options_with_title": "اختر خيارات {{ title }}"
+    },
+    "featured_product": {
+      "placeholder_title": "عنوان منتج تجريبي"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "message": "الرسالة",
+      "send": "إرسال الرسالة",
+      "post_success": "شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.",
+      "error_heading": "يرجى تصحيح ما يلي:"
+    }
+  },
+  "search": {
+    "title": "بحث",
+    "placeholder": "ابحث في المقالات أو الصفحات أو المنتجات",
+    "submit": "بحث",
+    "empty_query": "أدخل عبارة بحث للعثور على المنتجات أو الصفحات أو المقالات.",
+    "no_results_html": "لم يتم العثور على نتائج لـ “{{ terms }}”",
+    "no_results_filtered": "لا توجد نتائج تطابق عوامل التصفية المحددة.",
+    "results_for_html": "تم العثور على {{ count }} من النتائج لـ “{{ terms }}”",
+    "type_page": "صفحة",
+    "type_article": "مقال",
+    "predictive": {
+      "title": "بحث",
+      "placeholder": "ابحث عن المنتجات أو المجموعات أو الصفحات…",
+      "close": "إغلاق البحث",
+      "listbox_label": "اقتراحات البحث",
+      "group_queries": "اقتراحات",
+      "group_products": "المنتجات",
+      "group_collections": "المجموعات",
+      "group_pages": "الصفحات",
+      "group_articles": "المقالات",
+      "view_all": "عرض كل النتائج لـ “{{ terms }}”",
+      "no_results": "لا توجد اقتراحات لـ “{{ terms }}”",
+      "results_count_one": "اقتراح واحد ({{ count }}).",
+      "results_count_other": "{{ count }} اقتراح.",
+      "popular_heading": "عمليات بحث شائعة",
+      "recent_heading": "عمليات البحث الأخيرة",
+      "clear_recent": "مسح"
+    }
+  },
+  "sections": {
+    "slideshow": {
+      "label": "عرض شرائح",
+      "slides": "تنقل الشرائح",
+      "slide_of": "شريحة {{ index }} من {{ total }}",
+      "previous": "الشريحة السابقة",
+      "next": "الشريحة التالية",
+      "go_to_slide": "انتقل إلى الشريحة {{ index }}",
+      "pause": "إيقاف مؤقت",
+      "play": "تشغيل"
+    },
+    "multicolumn": {
+      "empty_hint": "أضف كتل أعمدة لعرض المحتوى."
+    },
+    "collage": {
+      "collection_placeholder": "مجموعة",
+      "empty_hint": "أضف كتل تجميع لعرض الوسائط."
+    },
+    "video": {
+      "play": "تشغيل الفيديو: {{ title }}"
+    },
+    "testimonials": {
+      "quote_placeholder": "أضف اقتباس عميل في إعدادات هذه الكتلة.",
+      "author_placeholder": "أضف اسم الكاتب في إعدادات هذه الكتلة.",
+      "empty_hint": "أضف كتل اقتباسات لعرض آراء العملاء المدخلة من التاجر."
+    },
+    "logo_list": {
+      "empty_hint": "أضف كتل شعارات لعرض العلامات التجارية الشريكة."
+    },
+    "collapsible_content": {
+      "empty_hint": "أضف كتل صفوف للأسئلة والأجوبة."
+    },
+    "featured_blog": {
+      "view_all": "عرض كل المقالات",
+      "article_placeholder": "مقال مدونة"
+    },
+    "newsletter": {
+      "email_label": "البريد الإلكتروني",
+      "email_placeholder": "you@example.com",
+      "submit": "اشتراك",
+      "success": "شكرًا لاشتراكك."
+    },
+    "project_kit": {
+      "total": "الإجمالي",
+      "add_selected": "أضف المحدد إلى السلة",
+      "select_variant": "اختر خيارًا لـ {{ title }}",
+      "quantity_for": "كمية {{ title }}",
+      "product_placeholder": "اختر منتجًا",
+      "empty_hint": "أضف حتى 8 كتل منتجات لهذه المجموعة.",
+      "empty_selection": "اختر عنصرًا واحدًا متاحًا على الأقل.",
+      "added": "تمت إضافة العناصر المحددة إلى سلتك.",
+      "uncertain_result": "تعذر تأكيد إضافة المجموعة. يرجى التحقق من سلتك قبل المحاولة مرة أخرى.",
+      "error_generic": "تعذر إضافة العناصر المحددة إلى سلتك."
+    },
+    "shop_the_room": {
+      "pin_label": "نقطة منتج",
+      "product_placeholder": "اختر منتجًا",
+      "empty_hint": "أضف كتل نقاط لربط المنتجات بهذه الصورة."
+    },
+    "announcement_bar": {
+      "name": "شريط الإعلان"
+    },
+    "utility_bar": {
+      "name": "شريط الأدوات",
+      "nav_label": "روابط سريعة"
+    },
+    "header": {
+      "mega_menu": {
+        "toggle_label": "تبديل قائمة {{ title }}",
+        "view_all": "عرض الكل"
+      }
+    },
+    "footer": {
+      "newsletter": {
+        "email_label": "البريد الإلكتروني",
+        "email_placeholder": "البريد الإلكتروني",
+        "submit": "اشتراك",
+        "success": "شكرًا لاشتراكك."
+      },
+      "social": {
+        "label": "روابط التواصل",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "tiktok": "TikTok"
+      },
+      "localization": {
+        "country_label": "الدولة/المنطقة",
+        "update_country": "تحديث الدولة",
+        "language_label": "اللغة",
+        "update_language": "تحديث اللغة"
+      }
+    },
+    "main_index": {
+      "placeholder_text": "المنزل والتحسينات. مصمم للحرفيين."
+    },
+    "featured_collection": {
+      "view_all": "عرض الكل",
+      "placeholder_title": "منتج تجريبي"
+    },
+    "collection_list": {
+      "placeholder_title": "مجموعة"
+    }
+  },
+  "js": {
+    "accessibility": {
+      "loading": "جارٍ التحميل…",
+      "close": "إغلاق",
+      "open": "فتح",
+      "quantity_increase": "زيادة الكمية",
+      "quantity_decrease": "تقليل الكمية",
+      "error_generic": "حدث خطأ. يرجى المحاولة مرة أخرى."
+    },
+    "errors": {
+      "network": "حدث خطأ في الشبكة. يرجى التحقق من الاتصال والمحاولة مرة أخرى.",
+      "timeout": "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.",
+      "server": "حدث خطأ في الخادم. يرجى المحاولة لاحقًا.",
+      "not_found": "لم يتم العثور على المورد المطلوب.",
+      "unavailable": "هذا العنصر غير متوفر حاليًا."
+    },
+    "dialog": {
+      "close": "إغلاق الحوار"
+    },
+    "drawer": {
+      "close": "إغلاق"
+    },
+    "accordion": {
+      "expand": "توسيع",
+      "collapse": "طي"
+    },
+    "tabs": {
+      "label": "علامات التبويب"
+    },
+    "quantity": {
+      "decrease": "تقليل الكمية",
+      "increase": "زيادة الكمية",
+      "value_updated": "تم تحديث الكمية إلى {{ value }}",
+      "max_reached": "تم الوصول إلى الحد الأقصى {{ max }}",
+      "min_reached": "تم الوصول إلى الحد الأدنى {{ min }}"
+    },
+    "toast": {
+      "region_label": "الإشعارات",
+      "dismiss": "إغلاق الإشعار"
+    },
+    "loading": {
+      "label": "جارٍ التحميل…"
+    }
+  }
+}

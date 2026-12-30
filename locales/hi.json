@@ -1,0 +1,502 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "पृष्ठ नहीं मिला।",
+    "back_to_shopping": "खरीदारी पर वापस जाएं"
+  },
+  "blog": {
+    "article_comments": "टिप्पणियां",
+    "article_metadata_html": "{{ date }} — {{ author }} द्वारा",
+    "comment_form_body": "टिप्पणी",
+    "comment_form_email": "ईमेल",
+    "comment_form_name": "नाम",
+    "comment_form_submit": "पोस्ट करें",
+    "comment_form_title": "टिप्पणी जोड़ें",
+    "comment_success": "आपकी टिप्पणी पोस्ट कर दी गई है।",
+    "comment_moderated": "आपकी टिप्पणी भेज दी गई है और स्वीकृति के बाद दिखाई देगी।",
+    "comments_disabled": "इस लेख के लिए टिप्पणियां बंद हैं।",
+    "all_tags": "सभी",
+    "filter_by_tag": "टैग के अनुसार फ़िल्टर करें",
+    "general": {
+      "no_articles": "कोई लेख नहीं मिला।"
+    }
+  },
+  "cart": {
+    "checkout": "चेकआउट",
+    "title": "कार्ट",
+    "update": "अपडेट करें",
+    "remove": "हटाएं",
+    "remove_item": "{{ title }} हटाएं",
+    "quantity": "{{ title }} की मात्रा",
+    "quantity_decrease": "{{ title }} की मात्रा घटाएं",
+    "quantity_increase": "{{ title }} की मात्रा बढ़ाएं",
+    "subtotal": "उप-योग",
+    "total": "कुल",
+    "note_label": "ऑर्डर नोट",
+    "note_placeholder": "डिलीवरी निर्देश या अपने ऑर्डर के लिए नोट जोड़ें",
+    "note_saved": "ऑर्डर नोट सहेजा गया।",
+    "regular_price": "नियमित मूल्य",
+    "sale_price": "सेल मूल्य",
+    "unit_price": "इकाई मूल्य",
+    "item_total": "पंक्ति कुल",
+    "discounts": "छूट",
+    "taxes_included_and_shipping_policy_html": "कर शामिल हैं। <a href=\"{{ link }}\">शिपिंग</a> की गणना चेकआउट पर की जाएगी।",
+    "taxes_included_but_shipping_at_checkout": "कर शामिल हैं। शिपिंग की गणना चेकआउट पर की जाएगी।",
+    "taxes_and_shipping_policy_at_checkout_html": "कर और <a href=\"{{ link }}\">शिपिंग</a> की गणना चेकआउट पर की जाएगी।",
+    "taxes_and_shipping_at_checkout": "कर और शिपिंग की गणना चेकआउट पर की जाएगी।",
+    "quantity_updated": "कार्ट अपडेट हो गया।",
+    "quantity_adjusted": "उपलब्ध स्टॉक के आधार पर मात्रा {{ count }} कर दी गई है।",
+    "item_removed": "आइटम कार्ट से हटा दिया गया।",
+    "update_error": "कार्ट अपडेट नहीं हो सका। कृपया पुनः प्रयास करें।",
+    "empty": "आपका कार्ट खाली है।",
+    "continue_shopping": "खरीदारी जारी रखें",
+    "view_cart": "कार्ट देखें"
+  },
+  "collection": {
+    "general": {
+      "no_matches": "कोई उत्पाद नहीं मिला।",
+      "empty_collection": "इस संग्रह में अभी कोई उत्पाद नहीं है।",
+      "no_matches_filtered": "चुने गए फ़िल्टर से कोई उत्पाद मेल नहीं खाता।",
+      "clear_all": "सभी फ़िल्टर हटाएं",
+      "product_count_one": "{{ count }} उत्पाद",
+      "product_count_other": "{{ count }} उत्पाद",
+      "subcollections": "श्रेणियां देखें"
+    }
+  },
+  "facets": {
+    "title": "फ़िल्टर",
+    "open_filters": "फ़िल्टर और क्रम",
+    "filter_button": "फ़िल्टर",
+    "filter_button_count": "फ़िल्टर ({{ count }})",
+    "close_filters": "फ़िल्टर बंद करें",
+    "apply": "लागू करें",
+    "clear_all": "सभी हटाएं",
+    "remove_filter": "फ़िल्टर हटाएं: {{ label }}",
+    "sort_by": "इसके अनुसार क्रमबद्ध करें",
+    "from": "से",
+    "to": "तक",
+    "price_from_label": "न्यूनतम मूल्य",
+    "price_to_label": "अधिकतम मूल्य",
+    "price_range_chip": "{{ min }} – {{ max }}",
+    "active_filters_label": "सक्रिय फ़िल्टर",
+    "results_updated": "{{ count }} परिणाम दिखाए जा रहे हैं।",
+    "show_more": "{{ count }} और दिखाएं",
+    "show_less": "कम दिखाएं",
+    "show_results_one": "{{ count }} परिणाम दिखाएं",
+    "show_results_other": "{{ count }} परिणाम दिखाएं"
+  },
+  "pagination": {
+    "label": "पृष्ठांकन",
+    "previous": "पिछला",
+    "next": "अगला",
+    "page": "पृष्ठ {{ page }}",
+    "current_page": "वर्तमान पृष्ठ, पृष्ठ {{ page }}"
+  },
+  "collections": {
+    "title": "संग्रह",
+    "empty": "कोई संग्रह नहीं मिला।"
+  },
+  "customers": {
+    "login": {
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "submit": "साइन इन करें",
+      "sign_in": "साइन इन करें",
+      "title": "लॉगिन"
+    },
+    "register": {
+      "title": "खाता बनाएं",
+      "first_name": "पहला नाम",
+      "last_name": "अंतिम नाम",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "submit": "खाता बनाएं"
+    },
+    "account": {
+      "title": "मेरा खाता",
+      "details": "अपने ऑर्डर देखें और अपना खाता प्रबंधित करें।"
+    },
+    "addresses": {
+      "title": "पते"
+    },
+    "order": {
+      "title": "ऑर्डर {{ name }}",
+      "date_html": "<strong>{{ date }}</strong> को दिया गया"
+    },
+    "reset_password": {
+      "title": "अपना पासवर्ड रीसेट करें",
+      "password": "नया पासवर्ड",
+      "password_confirm": "नए पासवर्ड की पुष्टि करें",
+      "submit": "पासवर्ड रीसेट करें"
+    },
+    "activate_account": {
+      "title": "अपना खाता सक्रिय करें",
+      "password": "पासवर्ड",
+      "password_confirm": "पासवर्ड की पुष्टि करें",
+      "submit": "खाता सक्रिय करें"
+    }
+  },
+  "general": {
+    "accessibility": {
+      "nav_primary": "मुख्य नेविगेशन",
+      "nav_footer": "फ़ुटर नेविगेशन",
+      "account": "खाता",
+      "cart_count": "कार्ट ({{ count }} आइटम)",
+      "cart_count_zero": "कार्ट (0 आइटम)",
+      "cart_count_one": "कार्ट ({{ count }} आइटम)",
+      "cart_count_other": "कार्ट ({{ count }} आइटम)",
+      "skip_to_content": "सामग्री पर जाएं",
+      "close": "बंद करें",
+      "menu": "मेनू",
+      "breadcrumb": "ब्रेडक्रंब",
+      "home": "होम",
+      "search": "खोजें"
+    },
+    "meta": {
+      "page": "पृष्ठ {{ page }}"
+    },
+    "search": {
+      "submit": "खोजें",
+      "placeholder": "उत्पाद खोजें…"
+    }
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Apple Wallet में जोड़ें",
+    "balance": "शेष राशि",
+    "card": "गिफ्ट कार्ड",
+    "code_label": "गिफ्ट कार्ड कोड",
+    "copy_code": "कोड कॉपी करें",
+    "copied": "कोड कॉपी हो गया",
+    "disabled": "यह गिफ्ट कार्ड निष्क्रिय है",
+    "expired": "यह गिफ्ट कार्ड समाप्त हो चुका है",
+    "expires_on": "{{ expires_on }} को समाप्त होगा",
+    "initial_value": "प्रारंभिक मूल्य {{ value }}",
+    "print": "गिफ्ट कार्ड प्रिंट करें",
+    "qr_label": "इस गिफ्ट कार्ड के लिए QR कोड",
+    "shop_link": "स्टोर पर जाएं",
+    "title": "आपका {{ shop }} गिफ्ट कार्ड",
+    "use_at_checkout": "चेकआउट पर इस गिफ्ट कार्ड का उपयोग करें"
+  },
+  "hello_world": {
+    "title": "नमस्ते, दुनिया!",
+    "intro": "आयरनवुड थीम होम एंड इम्प्रूवमेंट उद्योग के लिए बनाई गई Shopify थीम है।",
+    "description": "मॉडर्न इंडस्ट्रियल एडिटोरियल कॉमर्स — Shopify OS 2.0 पर मूल रूप से निर्मित।",
+    "key_concepts_title": "मुख्य अवधारणाएं",
+    "key_concepts_body": "Shopify थीम टेम्प्लेट फ़ाइलों, बिल्डिंग ब्लॉक्स और सहायक संपत्तियों का पैकेज हैं।",
+    "key_concepts_link": "मुख्य अवधारणाओं के बारे में अधिक जानें",
+    "liquid_title": "Liquid",
+    "liquid_body": "Liquid टेम्प्लेटिंग भाषा Shopify थीम की रीढ़ है।",
+    "liquid_link": "Liquid संदर्भ देखें",
+    "best_practices_title": "सर्वोत्तम अभ्यास",
+    "best_practices_body": "थीम विकास के लिए Shopify के सर्वोत्तम अभ्यास।",
+    "best_practices_link": "सर्वोत्तम अभ्यासों का पालन करें",
+    "liquid_tips_title": "Liquid सुझाव",
+    "liquid_tips_refresh": "एक और सुझाव दिखाएं",
+    "liquid_tips_1": "साफ़ मार्कअप के लिए {%- -%} के साथ व्हाइटस्पेस नियंत्रण पसंद करें",
+    "liquid_tips_2": "include के बजाय render टैग का उपयोग करें ताकि प्रत्येक स्निपेट का अलग स्कोप हो",
+    "liquid_tips_3": "महंगे लुकअप को एक बार वेरिएबल में सहेजें और पूरे टेम्प्लेट में पुनः उपयोग करें"
+  },
+  "password": {
+    "title": "यह दुकान निजी है",
+    "password": "पासवर्ड",
+    "placeholder": "स्टोर पासवर्ड दर्ज करें",
+    "enter": "प्रवेश करें"
+  },
+  "product": {
+    "quantity": {
+      "label": "मात्रा"
+    },
+    "buy_buttons": {
+      "add_to_cart": "कार्ट में जोड़ें",
+      "adding": "जोड़ा जा रहा है...",
+      "added": "कार्ट में जोड़ा गया",
+      "sold_out": "बिक चुका है",
+      "unavailable": "अनुपलब्ध",
+      "variant_error": "वह विकल्प लोड नहीं हो सका। कृपया पुनः प्रयास करें।",
+      "add_unconfirmed": "हम इसकी पुष्टि नहीं कर सके। दोबारा जोड़ने से पहले अपना कार्ट जांचें।"
+    },
+    "general": {
+      "vendor": "विक्रेता",
+      "sku": "SKU",
+      "coverage": {
+        "heading": "कवरेज कैलकुलेटर",
+        "area": "क्षेत्रफल",
+        "unit": "इकाई",
+        "m2": "वर्ग मीटर",
+        "ft2": "वर्ग फुट",
+        "waste": "अतिरिक्त अपशिष्ट प्रतिशत",
+        "apply": "यह मात्रा उपयोग करें",
+        "units_one": "{{ count }} इकाई आवश्यक",
+        "units_other": "{{ count }} इकाइयां आवश्यक",
+        "empty_hint": "कैलकुलेटर दिखाने के लिए कवरेज मेटाफ़ील्ड जोड़ें।"
+      },
+      "volume_pricing": {
+        "title": "थोक मूल्य",
+        "quantity": "मात्रा",
+        "price_each": "प्रति इकाई मूल्य",
+        "increments": "{{ count }} के गुणज में",
+        "minimum": "न्यूनतम {{ count }}",
+        "maximum": "अधिकतम {{ count }}"
+      },
+      "weight": "वजन",
+      "specs": "विनिर्देश"
+    },
+    "variant": {
+      "unavailable": "अनुपलब्ध",
+      "options": "विकल्प"
+    },
+    "media": {
+      "gallery_label": "उत्पाद मीडिया",
+      "thumbnails_label": "उत्पाद थंबनेल",
+      "view_media": "मीडिया {{ index }} देखें",
+      "zoom": "छवि ज़ूम करें",
+      "close_zoom": "ज़ूम छवि बंद करें"
+    },
+    "recipient": {
+      "checkbox": "उपहार के रूप में भेजें",
+      "email_label": "प्राप्तकर्ता का ईमेल",
+      "name_label": "प्राप्तकर्ता का नाम (वैकल्पिक)",
+      "message_label": "संदेश (वैकल्पिक)",
+      "send_on_label": "भेजने की तिथि (वैकल्पिक)"
+    },
+    "price": {
+      "from_price": "{{ price }} से",
+      "regular_price": "नियमित मूल्य",
+      "sale_price": "सेल मूल्य",
+      "unit_price": "इकाई मूल्य"
+    },
+    "selling_plans": {
+      "legend": "खरीद विकल्प",
+      "one_time": "एक बार की खरीद"
+    },
+    "quick_view": {
+      "title": "त्वरित दृश्य",
+      "close": "त्वरित दृश्य बंद करें",
+      "view_details": "पूरा विवरण देखें",
+      "loading": "उत्पाद लोड हो रहा है…"
+    },
+    "specifications": {
+      "editor_hint": "विनिर्देश दिखाने के लिए पंक्तियां जोड़ें और उत्पाद विवरण कनेक्ट करें।"
+    },
+    "downloads": {
+      "editor_hint": "डाउनलोड दिखाने के लिए मैनुअल या डेटा शीट के लिंक जोड़ें।"
+    },
+    "recently_viewed": {
+      "clear": "इतिहास साफ़ करें"
+    },
+    "badges": {
+      "sale": "सेल",
+      "sale_percent": "सेल -{{ percent }}%"
+    },
+    "card": {
+      "swatch_overflow": "+{{ count }}",
+      "swatches_label": "उपलब्ध रंग"
+    },
+    "pickup_availability": {
+      "pick_up_available_at_html": "<strong>{{ location_name }}</strong> पर पिकअप उपलब्ध है",
+      "pick_up_unavailable_at_html": "<strong>{{ location_name }}</strong> पर पिकअप फिलहाल अनुपलब्ध है",
+      "pick_up_available": "पिकअप उपलब्ध",
+      "pick_up_unavailable": "पिकअप अनुपलब्ध",
+      "view_store_info": "स्टोर जानकारी देखें",
+      "check_other_stores": "अन्य स्टोर पर उपलब्धता जांचें"
+    },
+    "quick_add": {
+      "add": "कार्ट में जोड़ें",
+      "add_with_title": "{{ title }} कार्ट में जोड़ें",
+      "choose_options": "विकल्प चुनें",
+      "choose_options_with_title": "{{ title }} के विकल्प चुनें"
+    },
+    "featured_product": {
+      "placeholder_title": "उदाहरण उत्पाद शीर्षक"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "नाम",
+      "email": "ईमेल",
+      "phone": "फ़ोन नंबर",
+      "message": "संदेश",
+      "send": "संदेश भेजें",
+      "post_success": "संपर्क करने के लिए धन्यवाद। हम जल्द ही आपसे संपर्क करेंगे।",
+      "error_heading": "कृपया निम्नलिखित सुधारें:"
+    }
+  },
+  "search": {
+    "title": "खोजें",
+    "placeholder": "लेख, पृष्ठ या उत्पाद खोजें",
+    "submit": "खोजें",
+    "empty_query": "उत्पाद, पृष्ठ या लेख खोजने के लिए कोई शब्द दर्ज करें।",
+    "no_results_html": "“{{ terms }}” के लिए कोई परिणाम नहीं मिला",
+    "no_results_filtered": "चुने गए फ़िल्टर से कोई परिणाम मेल नहीं खाता।",
+    "results_for_html": "“{{ terms }}” के लिए {{ count }} परिणाम मिले",
+    "type_page": "पृष्ठ",
+    "type_article": "लेख",
+    "predictive": {
+      "title": "खोजें",
+      "placeholder": "उत्पाद, संग्रह, पृष्ठ खोजें…",
+      "close": "खोज बंद करें",
+      "listbox_label": "खोज सुझाव",
+      "group_queries": "सुझाव",
+      "group_products": "उत्पाद",
+      "group_collections": "संग्रह",
+      "group_pages": "पृष्ठ",
+      "group_articles": "लेख",
+      "view_all": "“{{ terms }}” के सभी परिणाम देखें",
+      "no_results": "“{{ terms }}” के लिए कोई सुझाव नहीं मिला",
+      "results_count_one": "{{ count }} सुझाव मिला।",
+      "results_count_other": "{{ count }} सुझाव मिले।",
+      "popular_heading": "लोकप्रिय खोजें",
+      "recent_heading": "हाल की खोजें",
+      "clear_recent": "साफ़ करें"
+    }
+  },
+  "sections": {
+    "slideshow": {
+      "label": "स्लाइडशो",
+      "slides": "स्लाइड नेविगेशन",
+      "slide_of": "स्लाइड {{ index }} / {{ total }}",
+      "previous": "पिछली स्लाइड",
+      "next": "अगली स्लाइड",
+      "go_to_slide": "स्लाइड {{ index }} पर जाएं",
+      "pause": "रोकें",
+      "play": "चलाएं"
+    },
+    "multicolumn": {
+      "empty_hint": "सामग्री दिखाने के लिए कॉलम ब्लॉक जोड़ें।"
+    },
+    "collage": {
+      "collection_placeholder": "संग्रह",
+      "empty_hint": "मीडिया दिखाने के लिए कोलाज ब्लॉक जोड़ें।"
+    },
+    "video": {
+      "play": "वीडियो चलाएं: {{ title }}"
+    },
+    "testimonials": {
+      "quote_placeholder": "इस ब्लॉक की सेटिंग में ग्राहक उद्धरण जोड़ें।",
+      "author_placeholder": "इस ब्लॉक की सेटिंग में लेखक का नाम जोड़ें।",
+      "empty_hint": "व्यापारी द्वारा दर्ज प्रशंसापत्र दिखाने के लिए ब्लॉक जोड़ें।"
+    },
+    "logo_list": {
+      "empty_hint": "भागीदार ब्रांड दिखाने के लिए लोगो ब्लॉक जोड़ें।"
+    },
+    "collapsible_content": {
+      "empty_hint": "प्रश्नों और उत्तरों के लिए पंक्ति ब्लॉक जोड़ें।"
+    },
+    "featured_blog": {
+      "view_all": "सभी पोस्ट देखें",
+      "article_placeholder": "ब्लॉग पोस्ट"
+    },
+    "newsletter": {
+      "email_label": "ईमेल पता",
+      "email_placeholder": "you@example.com",
+      "submit": "सदस्यता लें",
+      "success": "सदस्यता लेने के लिए धन्यवाद।"
+    },
+    "project_kit": {
+      "total": "कुल",
+      "add_selected": "चयनित आइटम कार्ट में जोड़ें",
+      "select_variant": "{{ title }} के लिए विकल्प चुनें",
+      "quantity_for": "{{ title }} की मात्रा",
+      "product_placeholder": "उत्पाद चुनें",
+      "empty_hint": "इस किट के लिए अधिकतम 8 उत्पाद ब्लॉक जोड़ें।",
+      "empty_selection": "कम से कम एक उपलब्ध आइटम चुनें।",
+      "added": "चयनित आइटम आपके कार्ट में जोड़ दिए गए।",
+      "uncertain_result": "हम पुष्टि नहीं कर सके कि किट जोड़ा गया या नहीं। पुनः भेजने से पहले कार्ट जांचें।",
+      "error_generic": "चयनित आइटम कार्ट में नहीं जोड़े जा सके।"
+    },
+    "shop_the_room": {
+      "pin_label": "उत्पाद हॉटस्पॉट",
+      "product_placeholder": "उत्पाद चुनें",
+      "empty_hint": "इस छवि पर उत्पाद जोड़ने के लिए हॉटस्पॉट ब्लॉक जोड़ें।"
+    },
+    "announcement_bar": {
+      "name": "घोषणा पट्टी"
+    },
+    "utility_bar": {
+      "name": "उपयोगिता पट्टी",
+      "nav_label": "उपयोगिता लिंक"
+    },
+    "header": {
+      "mega_menu": {
+        "toggle_label": "{{ title }} मेनू बदलें",
+        "view_all": "सभी देखें"
+      }
+    },
+    "footer": {
+      "newsletter": {
+        "email_label": "ईमेल पता",
+        "email_placeholder": "ईमेल पता",
+        "submit": "सदस्यता लें",
+        "success": "सदस्यता लेने के लिए धन्यवाद।"
+      },
+      "social": {
+        "label": "सोशल लिंक",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "tiktok": "TikTok"
+      },
+      "localization": {
+        "country_label": "देश/क्षेत्र",
+        "update_country": "देश अपडेट करें",
+        "language_label": "भाषा",
+        "update_language": "भाषा अपडेट करें"
+      }
+    },
+    "main_index": {
+      "placeholder_text": "होम और इम्प्रूवमेंट। व्यापार के लिए निर्मित।"
+    },
+    "featured_collection": {
+      "view_all": "सभी देखें",
+      "placeholder_title": "उदाहरण उत्पाद"
+    },
+    "collection_list": {
+      "placeholder_title": "संग्रह"
+    }
+  },
+  "js": {
+    "accessibility": {
+      "loading": "लोड हो रहा है…",
+      "close": "बंद करें",
+      "open": "खोलें",
+      "quantity_increase": "मात्रा बढ़ाएं",
+      "quantity_decrease": "मात्रा घटाएं",
+      "error_generic": "एक त्रुटि हुई। कृपया पुनः प्रयास करें।"
+    },
+    "errors": {
+      "network": "नेटवर्क त्रुटि हुई। कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।",
+      "timeout": "अनुरोध का समय समाप्त हो गया। कृपया पुनः प्रयास करें।",
+      "server": "सर्वर त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
+      "not_found": "अनुरोधित संसाधन नहीं मिला।",
+      "unavailable": "यह आइटम वर्तमान में अनुपलब्ध है।"
+    },
+    "dialog": {
+      "close": "डायलॉग बंद करें"
+    },
+    "drawer": {
+      "close": "बंद करें"
+    },
+    "accordion": {
+      "expand": "फैलाएं",
+      "collapse": "समेटें"
+    },
+    "tabs": {
+      "label": "टैब"
+    },
+    "quantity": {
+      "decrease": "मात्रा घटाएं",
+      "increase": "मात्रा बढ़ाएं",
+      "value_updated": "मात्रा {{ value }} पर अपडेट की गई",
+      "max_reached": "अधिकतम मात्रा {{ max }} तक पहुंच गई",
+      "min_reached": "न्यूनतम मात्रा {{ min }} तक पहुंच गई"
+    },
+    "toast": {
+      "region_label": "सूचनाएं",
+      "dismiss": "सूचना हटाएं"
+    },
+    "loading": {
+      "label": "लोड हो रहा है…"
+    }
+  }
+}
