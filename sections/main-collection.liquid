@@ -116,6 +116,7 @@
                   <div class="product-grid__item">
                     {%- render 'product-card',
                       product: product,
+                      sizes: '(min-width: 1024px) 25vw, (min-width: 750px) 33vw, 50vw',
                       show_quick_add: section.settings.show_quick_add,
                       section_id: section.id
                     -%}

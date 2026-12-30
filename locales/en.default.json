@@ -239,7 +239,12 @@
       "loading": "Loading product…"
     },
     "badges": {
-      "sale": "Sale"
+      "sale": "Sale",
+      "sale_percent": "Sale -{{ percent }}%"
+    },
+    "card": {
+      "swatch_overflow": "+{{ count }}",
+      "swatches_label": "Available colors"
     },
     "pickup_availability": {
       "pick_up_available_at_html": "Pickup available at <strong>{{ location_name }}</strong>",

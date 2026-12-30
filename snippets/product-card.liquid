@@ -1,26 +1,37 @@
 {% doc %}
-  Renders a product card for collection and search grids.
-
-  Structure: square media plate (`--color-mineral-1`, `object-fit: contain`),
-  optional single badge (Sold out wins over Sale), optional vendor label,
-  full-wrapping title (single stretched link for the whole card), and price.
+  Renders a product card for collection, search, recommendation, and homepage
+  grids. Reads global appearance defaults from the "Product cards" theme
+  settings group so the same card renders consistently everywhere.
 
   @param {object} product - Required. Shopify product object.
-  @param {boolean} [show_vendor] - Optional. Show the product vendor above the title. Default: false.
   @param {string} [sizes] - Optional. HTML sizes attribute for the card image.
   @param {boolean} [show_quick_add] - Optional. Show quick add or Choose options button. Default: false.
   @param {string} [section_id] - Optional. Owning section ID for unique form IDs.
 
   @example
-  {%- render 'product-card', product: product -%}
-  {%- render 'product-card', product: product, show_vendor: true -%}
+  {%- render 'product-card', product: product, sizes: '(min-width: 1024px) 25vw, 50vw' -%}
 {% enddoc %}
 
 {%- liquid
   assign card_variant = product.selected_or_first_available_variant
-  assign card_show_vendor = show_vendor | default: false
+  assign card_show_vendor = settings.product_card_show_vendor | default: false
+  assign card_show_secondary = settings.product_card_show_secondary_image | default: false
+  assign card_show_sale_pct = settings.product_card_show_sale_percentage
+  if card_show_sale_pct == nil
+    assign card_show_sale_pct = true
+  endif
+  assign card_show_swatches = settings.product_card_show_swatches
+  if card_show_swatches == nil
+    assign card_show_swatches = true
+  endif
+
+  assign card_ratio = settings.product_card_image_ratio | default: '1/1'
   assign card_sizes = sizes | default: '(min-width: 1024px) 25vw, (min-width: 750px) 33vw, 50vw'
   assign card_alt = product.featured_image.alt | default: product.title
+  assign secondary_image = nil
+  if card_show_secondary and product.images.size > 1
+    assign secondary_image = product.images[1]
+  endif
 
   assign is_sold_out = false
   if product.available == false
@@ -28,8 +39,33 @@
   endif
 
   assign is_sale = false
-  if is_sold_out == false and card_variant.compare_at_price != blank and card_variant.compare_at_price > card_variant.price
+  assign discount_pct = 0
+  if is_sold_out == false and card_variant.compare_at_price != blank and card_variant.compare_at_price > card_variant.price and card_variant.compare_at_price > 0
     assign is_sale = true
+    if card_show_sale_pct
+      assign diff = card_variant.compare_at_price | minus: card_variant.price
+      assign discount_pct = diff | times: 100.0 | divided_by: card_variant.compare_at_price | round
+      if discount_pct > 99
+        assign discount_pct = 99
+      endif
+    endif
+  endif
+
+  assign swatch_option = nil
+  if card_show_swatches
+    for option in product.options_with_values
+      assign found_swatch = false
+      for value in option.values
+        if value.swatch.color or value.swatch.image
+          assign found_swatch = true
+          break
+        endif
+      endfor
+      if found_swatch
+        assign swatch_option = option
+        break
+      endif
+    endfor
   endif
 
   assign card_show_quick_add = show_quick_add | default: false
@@ -43,31 +79,58 @@
     endif
   endif
   assign qa_form_id = 'quick-add-' | append: card_section_id | append: '-' | append: product.id
+
+  assign ratio_style = ''
+  if card_ratio == 'natural' and product.featured_image != blank
+    assign ratio_style = '--card-ratio: ' | append: product.featured_image.aspect_ratio | append: ';'
+  elsif card_ratio != 'natural'
+    assign ratio_style = '--card-ratio: ' | append: card_ratio | append: ';'
+  endif
 -%}
 
 {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
 
-<article class="product-card">
-  <div class="product-card__media">
+<article class="product-card{% if secondary_image != blank %} product-card--has-secondary{% endif %}">
+  <div class="product-card__media" data-ratio="{{ card_ratio }}"{% if ratio_style != blank %} style="{{ ratio_style }}"{% endif %}>
     {%- if is_sold_out -%}
       <span class="product-card__badge product-card__badge--sold-out">
         {{- 'product.buy_buttons.sold_out' | t -}}
       </span>
     {%- elsif is_sale -%}
       <span class="product-card__badge product-card__badge--sale">
-        {{- 'product.badges.sale' | t -}}
+        {%- if discount_pct > 0 -%}
+          {{- 'product.badges.sale_percent' | t: percent: discount_pct -}}
+        {%- else -%}
+          {{- 'product.badges.sale' | t -}}
+        {%- endif -%}
       </span>
     {%- endif -%}
 
     {%- render 'responsive-image',
       image: product.featured_image,
-      ratio: '1/1',
+      ratio: card_ratio,
       fit: 'contain',
       sizes: card_sizes,
       widths: '240,360,540,720,900',
       alt: card_alt,
-      class: 'product-card__media-inner'
+      class: 'product-card__media-inner product-card__media-primary'
     -%}
+
+    {%- if secondary_image != blank -%}
+      {%- assign secondary_alt = secondary_image.alt | default: '' -%}
+      <span class="product-card__media-secondary" aria-hidden="true">
+        {{
+          secondary_image
+          | image_url: width: 900
+          | image_tag:
+            class: 'product-card__secondary-img',
+            sizes: card_sizes,
+            widths: '240,360,540,720,900',
+            loading: 'lazy',
+            alt: secondary_alt
+        }}
+      </span>
+    {%- endif -%}
   </div>
 
   <div class="product-card__info">
@@ -82,6 +145,31 @@
     <div class="product-card__price">
       {%- render 'price', product: product, is_card: true -%}
     </div>
+
+    {%- if swatch_option != nil and swatch_option.values.size > 0 -%}
+      {%- assign swatch_overflow = swatch_option.values.size | minus: 4 -%}
+      <ul class="product-card__swatches" role="list" aria-label="{{ 'product.card.swatches_label' | t | escape_once }}">
+        {%- for value in swatch_option.values limit: 4 -%}
+          <li class="product-card__swatch" title="{{ value.name | escape_once }}">
+            {%- if value.swatch.image -%}
+              {{
+                value.swatch.image
+                | image_url: width: 48
+                | image_tag: class: 'product-card__swatch-img', loading: 'lazy', alt: ''
+              }}
+            {%- elsif value.swatch.color -%}
+              <span class="product-card__swatch-color" style="--swatch-bg: {{ value.swatch.color }};"></span>
+            {%- endif -%}
+            <span class="visually-hidden">{{ value.name | escape }}</span>
+          </li>
+        {%- endfor -%}
+        {%- if swatch_overflow > 0 -%}
+          <li class="product-card__swatch-more">
+            {{ 'product.card.swatch_overflow' | t: count: swatch_overflow }}
+          </li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
   </div>
 
   {%- if quick_add_mode == 'add' -%}

@@ -229,6 +229,24 @@
         "product_show_vendor": { "label": "Show vendor name" }
       }
     },
+    "product_cards": {
+      "name": "Product cards",
+      "settings": {
+        "product_card_image_ratio": { "label": "Image shape" },
+        "product_card_show_secondary_image": { "label": "Show second image on hover" },
+        "product_card_show_vendor": { "label": "Show vendor" },
+        "product_card_show_sale_percentage": { "label": "Show sale percentage" },
+        "product_card_show_swatches": { "label": "Show color swatches" }
+      },
+      "options": {
+        "product_card_image_ratio": {
+          "square": "Square",
+          "landscape": "Landscape",
+          "portrait": "Portrait",
+          "natural": "Adapt to image"
+        }
+      }
+    },
     "social": {
       "name": "Social media",
       "settings": {

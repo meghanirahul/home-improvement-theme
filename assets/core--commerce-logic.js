@@ -870,3 +870,40 @@ export function buildQuickViewUrl(productUrl) {
   params.set('section_id', 'quick-view');
   return `${parsed.pathname}?${params.toString()}`;
 }
+
+/**
+ * Batch P6 / A1 additions:
+ *   calcDiscountPercent, sliceSwatches.
+ */
+
+/**
+ * Calculate integer discount percentage when compareAt > price > 0.
+ * Returns 0 when not on sale or inputs are invalid.
+ *
+ * @param {unknown} price
+ * @param {unknown} compareAt
+ * @returns {number}
+ */
+export function calcDiscountPercent(price, compareAt) {
+  const p = toFiniteNumber(price);
+  const c = toFiniteNumber(compareAt);
+  if (p === null || c === null || c <= 0 || p < 0 || c <= p) return 0;
+  const pct = Math.round(((c - p) * 100) / c);
+  return pct > 0 ? Math.min(99, pct) : 0;
+}
+
+/**
+ * Slice swatch entries to at most `max` visible items and return overflow count.
+ *
+ * @param {Array<unknown>} swatches
+ * @param {number} [max=4]
+ * @returns {{ visible: Array<unknown>, overflow: number }}
+ */
+export function sliceSwatches(swatches, max = 4) {
+  const list = Array.isArray(swatches) ? swatches : [];
+  const cap = Number.isInteger(max) && max > 0 ? max : 4;
+  if (list.length <= cap) {
+    return { visible: list.slice(), overflow: 0 };
+  }
+  return { visible: list.slice(0, cap), overflow: list.length - cap };
+}

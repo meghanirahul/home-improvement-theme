@@ -612,5 +612,58 @@
         "info": "t:settings_schema.favicon.settings.favicon.info"
       }
     ]
+  },
+  {
+    "name": "t:settings_schema.product_cards.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "product_card_image_ratio",
+        "label": "t:settings_schema.product_cards.settings.product_card_image_ratio.label",
+        "default": "1/1",
+        "options": [
+          {
+            "value": "1/1",
+            "label": "t:settings_schema.product_cards.options.product_card_image_ratio.square"
+          },
+          {
+            "value": "4/3",
+            "label": "t:settings_schema.product_cards.options.product_card_image_ratio.landscape"
+          },
+          {
+            "value": "3/4",
+            "label": "t:settings_schema.product_cards.options.product_card_image_ratio.portrait"
+          },
+          {
+            "value": "natural",
+            "label": "t:settings_schema.product_cards.options.product_card_image_ratio.natural"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_secondary_image",
+        "label": "t:settings_schema.product_cards.settings.product_card_show_secondary_image.label",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_vendor",
+        "label": "t:settings_schema.product_cards.settings.product_card_show_vendor.label",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_sale_percentage",
+        "label": "t:settings_schema.product_cards.settings.product_card_show_sale_percentage.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_swatches",
+        "label": "t:settings_schema.product_cards.settings.product_card_show_swatches.label",
+        "default": true
+      }
+    ]
   }
 ]

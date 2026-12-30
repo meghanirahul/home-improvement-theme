@@ -6,7 +6,6 @@
   @param {boolean} [enable_country_selector]  - Show the country/currency selector.
   @param {boolean} [enable_language_selector] - Show the language selector.
   @param {string}  [id_prefix]                - Prefix for all IDs (blank defaults to 'Footer').
-  @param {string}  [class]                    - Optional extra CSS class on the wrapper.
   @param {string}  [placement]                - Panel direction: 'bottom' (default) or 'top'.
   @param {string}  [context]                  - Surface context: 'light' (default) or 'dark'.
 {% enddoc %}
@@ -45,7 +44,7 @@
   {{ 'component--localization-form.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'component--localization-form.js' | asset_url }}" type="module"></script>
 
-  <div class="localization{% if class != blank %} {{ class }}{% endif %}" data-context="{{ resolved_context }}">
+  <div class="localization" data-context="{{ resolved_context }}">
     {%- if show_country -%}
       {%- form 'localization', id: country_form_id, class: 'localization__form' -%}
         <ironwood-localization

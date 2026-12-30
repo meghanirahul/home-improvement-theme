@@ -22,13 +22,46 @@
   background-color: var(--color-mineral-1);
 }
 
-/* Self-contained square contain rules so cards render cleanly without component--media.css */
+/* Dynamic aspect ratio from global Product cards setting */
 .product-card__media .media {
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: var(--card-ratio, 1 / 1);
   background-color: var(--color-mineral-1);
+}
+
+.product-card__media-secondary {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-mineral-1);
+  pointer-events: none;
+}
+
+.product-card__secondary-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card__media-secondary {
+    display: block;
+    opacity: 0;
+  }
+
+  .product-card--has-secondary:hover .product-card__media-secondary,
+  .product-card--has-secondary:focus-within .product-card__media-secondary {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product-card__media-secondary {
+    transition: opacity 0.2s ease;
+  }
 }
 
 .product-card__media .media > .media__img,
@@ -196,6 +229,47 @@
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
   color: var(--color-ink-muted);
+}
+
+/* ── Swatches ──────────────────────────────────────────────────────────────── */
+
+.product-card__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card__swatch {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: var(--border-width-thin) solid var(--color-line-strong, var(--color-border));
+  overflow: hidden;
+  background-color: var(--color-mineral-1);
+}
+
+.product-card__swatch-color {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--swatch-bg, transparent);
+}
+
+.product-card__swatch-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.product-card__swatch-more {
+  font-size: var(--font-size-label, 0.75rem);
+  line-height: 1;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Quick add ─────────────────────────────────────────────────────────────── */
