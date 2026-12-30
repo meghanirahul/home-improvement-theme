@@ -77,3 +77,12 @@
 - D02 (`093b26a`): `css-layout` debt 1 -> 0 (`section--footer.css` `auto-fill`); `schema-lint` non-dev debt 2 -> 0 (`custom_liquid` copy); only `dev-harness.liquid` (10) remains.
 - D03: `dev--harness.js:36-37` updated to `@ironwood/core--storage` / `@ironwood/core--privacy`; `module-graph` debt 2 -> 0.
 - Gate: `encoding`=0, `module-graph`=0, `css-logical`=0, `css-layout`=0, `schema-lint`=10 (dev only).
+
+## Stage 10 - Edge-case suites (2026-12-30)
+- E01 (`e01-cart-edges`): 5/5 pass (double-click add dedup, 422, 500 HTML leak guard, network abort, cart page).
+- E02 (`e02-variants-edges`): 3/3 pass (valid/invalid `?variant=`, sold-out product).
+- E03 (`e03-search-filters-edges`): 7/7 pass (special chars, 200-char, spaces, bad sort_by, page 999, min>max, negative price).
+- E04 (`e04-no-js`): 4/4 pass (no-JS facets GET/submit/unhidden, search, PDP cart/add form, cart page).
+- E05 (`e05-content-extremes`): 3/3 pass (no-image product, missing collection 404, extreme long title).
+- E06 (`e06-viewports`): 24/24 pass (320, 390, 768, 1024, 1440, 1920, landscape, 200% zoom).
+- Final gate: node 475/475 pass (0 fail, 0 cancelled); `shopify theme check` 111 files, 0 offenses; E2E 150/150 pass across all post-fix suites (pre-fix T02 baseline recorded separately).

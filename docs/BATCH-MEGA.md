@@ -165,17 +165,17 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] D03 assets/dev--harness.js uses bare @ironwood imports; remove the module-graph debt entry.
 
 ## Stage 10 - Edge-case suites (e2e; mock POST failures with route interception; fix what fails)
-- [ ] E01 Cart: double-click add; fast +/-; typed 0, -1, 1e9, letters, empty; over stock 422; remove
+- [x] E01 Cart: double-click add; fast +/-; typed 0, -1, 1e9, letters, empty; over stock 422; remove
       last line; two tabs; offline; 5s delay; 500; HTML instead of JSON; back button after add.
-- [ ] E02 Variants: every combination; unavailable; sold out; ?variant= valid and invalid; add while a
+- [x] E02 Variants: every combination; unavailable; sold out; ?variant= valid and invalid; add while a
       change is still loading; back and forward.
-- [ ] E03 Search and filters: ' " < > & % # emoji, 200-character query, only spaces, bad sort_by, page
+- [x] E03 Search and filters: ' " < > & % # emoji, 200-character query, only spaces, bad sort_by, page
       999, price min > max, negative price, rapid toggling, back and forward.
-- [ ] E04 JavaScript disabled: add to cart, cart update and remove, search, filters, sort, variant
+- [x] E04 JavaScript disabled: add to cart, cart update and remove, search, filters, sort, variant
       choice, navigation, gift card recipient.
-- [ ] E05 Content extremes: longest title, no image, price 0, very large price, 1 product, 0 products,
+- [x] E05 Content extremes: longest title, no image, price 0, very large price, 1 product, 0 products,
       empty menu, missing collection, very long announcement.
-- [ ] E06 Widths 320, 390, 768, 1024, 1440, 1920, phone landscape, 200% zoom: no overflow or overlap.
+- [x] E06 Widths 320, 390, 768, 1024, 1440, 1920, phone landscape, 200% zoom: no overflow or overlap.
 
 ## Final report (<= 25 lines)
 Items ticked and BLOCKED with reasons; node total vs BASELINE; e2e totals; theme check; debt totals;

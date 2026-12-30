@@ -1,10 +1,10 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** Phase 6 + first homepage sections CODE_WRITTEN, owner verification open (phase3 tagged)
+**Current Phase:** BATCH MEGA complete (CODE_WRITTEN; owner manual verification open)
 **Last Updated:** 2026-12-30
-**Last Commit:** Batch P6-BIG (base `41ac1e6`; A1-C4 + docs)
+**Last Commit:** Batch MEGA Stages 0-10 (base `575403f`)
 
-> Batch history (Phases 0-2, 3J-5, L1, P4-FINAL, P5-BIG): `docs/archive/STATUS-HISTORY.md`.
+> Batch history (Phases 0-6, P6-BIG): `docs/archive/STATUS-HISTORY.md` and `docs/qa-evidence/MEGA-REPORT.md`.
 
 ## Status Ladder
 `NOT_STARTED -> IN_PROGRESS -> CODE_WRITTEN -> INTEGRATED -> VISUALLY_VERIFIED -> FUNCTIONALLY_VERIFIED -> REGRESSION_VERIFIED (= DONE)` | `BLOCKED` | `UNVERIFIED(reason)`
@@ -12,36 +12,28 @@
 ## Phase Table
 | Phase | Name | Status | Notes |
 |---|---|---|---|
-| 0 | Project Audit & Research | CODE_WRITTEN | ADR-011 |
+| 0 | Project Audit & Research | CODE_WRITTEN | R20 vs `e612f21` logged |
 | 1 | Core Architecture & Config | DONE | Tagged `phase1`; 0 offenses |
 | 2 | JS Engine & Components | FUNCTIONALLY_VERIFIED | Harness 1920: 22 pass, 1 skip |
-| 3 | Global Shell & Navigation | IN_PROGRESS | `phase3` tagged; 3K checks OPEN |
-| 4 | Commerce Foundations | CODE_WRITTEN | Selling plans added in P5-BIG |
-| 5 | Product Discovery | CODE_WRITTEN | P5-BIG + P6-BIG A1-A3 |
-| 6 | Industry-Specific | CODE_WRITTEN | P6-BIG B1-B3; owner checks OPEN |
-| 7 | Page Templates | IN_PROGRESS | P6-BIG C1-C4 homepage pulled forward |
-| 8-12 | Motion through Submit | NOT_STARTED | |
+| 3 | Global Shell & Navigation | IN_PROGRESS | `phase3` tagged; H01-H02 added |
+| 4 | Commerce Foundations | CODE_WRITTEN | R08-R10, R18 verified |
+| 5 | Product Discovery | CODE_WRITTEN | B03-B09 facets/QV/search fixes |
+| 6 | Industry-Specific | CODE_WRITTEN | I01-I04 kit/room/calc/volume |
+| 7 | Page Templates | CODE_WRITTEN | R01-R07, H03-H11 added |
+| 8-10 | Motion, A11y, Perf, i18n | CODE_WRITTEN | M01-M02, A01-A03, P01-P03, L01-L03 |
 
-## STATUS (Batch P6-BIG, base `41ac1e6`; CODE_WRITTEN; no browser)
-- `A1` (`93bbf25`): new `Product cards` settings group (`product_card_*` IDs); ratio, lazy fine-pointer hover image, vendor (off), sale %, swatches max 4 + `+N`; 0 Theme Check warnings.
-- `A2` (`e0c8bca`): collection banner image/description toggles, subcollection `link_list`, max 2 `promo_tile` blocks on page 1 unfiltered.
-- `A3` (`f8ca377`): predictive search safe `<mark>` highlight, popular searches, privacy-gated recent searches (max 5 + Clear), short-TTL `core--cache`; importmap adds cache/privacy/storage.
-- `B1` (`7aa43d4`): `product-specifications` table with dynamic-source rows; hidden when empty (editor hint); added to `product.json`.
-- `B2` (`44a39ef`): `product-downloads` links (`label`, `url`, `note`); hidden when empty (editor hint); added to `product.json`.
-- `B3` (`32d52fe`): `recently-viewed` + `recently-viewed-card` (`core--storage` + `core--privacy`, max 8, excludes current, drops failures, Clear button); added to `product.json`.
-- `C1` (`79cc013`): `image-banner` (2 buttons, SVG placeholder, eager + `fetchpriority="high"` only when `section.index == 1`).
-- `C2` (`4c06f0d`): `featured-collection` reusing `product-card` + quick add/view + view all + placeholder.
-- `C3` (`0decb90`): `collection-list` with collection blocks, responsive grid, placeholder.
-- `C4` (`11f5689`): `image-with-text` (`image_side` start/end) + `rich-text`; C1-C4 wired into `index.json`.
+## BATCH MEGA Summary (`docs/qa-evidence/MEGA-REPORT.md`)
+- Stage 0 (`T01-T02`): `playwright-core` + `axe-core` E2E harness; baseline sweep recorded.
+- Stage 1 (`B01-B09`): dialog opacity fix, UTF-8 BOM stripped + guarded, closed-by-default facets + chevron + count, >8 Show more/less, sticky scrollable sidebar, fixed mobile drawer footer, `filter_layout` (sidebar/horizontal/drawer), sticky mobile toolbar, search 2nd-Escape close + QA.
+- Stage 2 (`R01-R20`): article comments, blog tags/pagination/`excerpt_or_content`, list-collections sort/pagination/empty, 404 search, gift card copy, quick-view all media + pause, focal points, `twitter:image`, Article JSON-LD, `featured-product` `custom_liquid`, R19 schema copy rules, R20 Skeleton report.
+- Stage 3 (`H01-H11`): transparent home header, breadcrumbs + JSON-LD, slideshow, multicolumn, collage, deferred video, testimonials (no stars), logo-list, collapsible FAQ + JSON-LD, featured-blog, newsletter.
+- Stage 4 (`I01-I04`): project-kit, shop-the-room, coverage calculator block (note: app-like risk), volume pricing table.
+- Stage 5-8: scroll reveal (`M01`), motion tokens (`M02`), axe-core 14/14 (`A01`), keyboard (`A02`), heading fix `h1->h2` (`A03`), loop CSS removed (`P01`), CLS <= 0.003 (`P03`), `hi.json`/`ar.json` (machine-written, needs native review), RTL sweep (`L03`, simulated).
+- Stage 9-10: `KNOWN_DEBT` cleared (`encoding`=0, `module-graph`=0, `css-logical`=0, `css-layout`=0, `schema-lint`=10 dev-only); edge suites `E01-E06` 46/46 pass.
+- Verification: node `475/475` pass; `shopify theme check` `111` files, `0` offenses; E2E `150/150` pass.
 
-## Owner-Verified (Manual)
-- Gift card email + claim at checkout: verified by owner.
-- Availability display correct for India: verified by owner.
-
-## Open TODOs
-- Owner checks OPEN: 3K, 4A, 4A-R, 4B-1, L1, L1-F1/F2, P4-FINAL, P5-BIG, P6-BIG (`docs/qa-evidence/VERIFICATION-LEDGER.md`).
-- Pre-existing `config/settings_schema.json:448-464` `cards` group duplicates concept of new `product_cards` group (kept per guard).
-- Guarded manual edit: `sections/header-group.json:17`; `assets/component--dialog.js` pre-existing stripped BOM (uncommitted).
-- STALE harness rows: `H1-H5, H15, H17` (P5-E1), `H9` (L1-F1.4), `H12` (P5-A1). `dev--harness.js:36-37` in `module-graph` `KNOWN_DEBT`.
-- `KNOWN_DEBT`: `encoding`=0, `module-graph`=2, `schema-lint`=12, `css-logical`=9, `css-layout`=1.
-- **NEXT:** Owner verifies P6-BIG (A1-C4) + P5-BIG + prior open checks + STALE harness rows.
+## Open Owner Checks
+- Visual & functional verification on live dev store (`theme-dev-frptbhox`): pickup dialog (none configured), real `/ar` & `/hi` locales (native review), gift card copy/QR, checkout/payment flows, Theme Editor presets, `coverage_calculator` Theme Store review judgement.
+- Full `ar` 6-form pluralization requires converting flat `*_one/*_other` keys in `en.default.json` to Shopify plural objects.
+- `docs/qa-evidence/VERIFICATION-LEDGER.md` holds stage rows and prior open items.
+- **NEXT:** Owner reviews `docs/qa-evidence/MEGA-REPORT.md` and verifies live store flows (never push without owner instruction).
