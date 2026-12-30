@@ -1017,6 +1017,31 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-recently-viewed
+
+**File:** `assets/component--recently-viewed.js`  
+**CSS:** `assets/section--recently-viewed.css` (`sections/recently-viewed.liquid`, `sections/recently-viewed-card.liquid`)  
+**No-JS fallback:** Host starts `hidden` and stays hidden without JS or without preferences consent.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-root-url` | `<ironwood-recently-viewed>` | Locale-aware `routes.root_url` |
+| `data-current-handle` | `<ironwood-recently-viewed>` | Current product handle to record and exclude from display |
+| `data-limit` | `<ironwood-recently-viewed>` | Maximum cards rendered (capped at 8) |
+| `data-recent-list` | `<ul>` | Target list populated with fetched card HTML |
+| `data-recent-clear` | `<button>` | Clears stored handles and hides section |
+| `data-recent-card` | `<div>` | Marker inside `sections/recently-viewed-card.liquid` |
+
+### Behavior
+
+- Stores up to 8 handles via `core--storage` ONLY when `canPersistNonEssential()` from `core--privacy` returns true.
+- Fetches `{root}products/{handle}?section_id=recently-viewed-card` with `AbortController`; drops failed/404/empty cards.
+- Injected HTML contains no `<script>` tags.
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

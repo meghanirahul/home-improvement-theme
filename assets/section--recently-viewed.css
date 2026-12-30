@@ -1,0 +1,68 @@
+/*
+ * section--recently-viewed.css -- Recently viewed product grid (Batch P6 / B3).
+ *
+ * Logical properties only. Fixed column tracks safe down to 320px.
+ */
+
+.recently-viewed {
+  display: block;
+  padding-block: var(--spacing-section, 60px);
+}
+
+.recently-viewed[hidden] {
+  display: none;
+}
+
+.recently-viewed__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+}
+
+.recently-viewed__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink);
+}
+
+.recently-viewed__clear {
+  min-block-size: 40px;
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.recently-viewed__clear:hover,
+.recently-viewed__clear:focus-visible {
+  color: var(--color-ink);
+}
+
+.recently-viewed__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 62rem) {
+  .recently-viewed__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}

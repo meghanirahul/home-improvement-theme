@@ -907,3 +907,71 @@ export function sliceSwatches(swatches, max = 4) {
   }
   return { visible: list.slice(0, cap), overflow: list.length - cap };
 }
+
+/**
+ * Batch P6 / B3 additions:
+ *   pushRecentHandle, selectRecentHandles, buildRecentCardUrl.
+ */
+
+const _HANDLE_RE = /^[a-z0-9][a-z0-9-]*$/i;
+
+/**
+ * Push a product handle to the front of a deduplicated list capped at `max`.
+ *
+ * @param {Array<unknown>} list
+ * @param {unknown} handle
+ * @param {number} [max=8]
+ * @returns {string[]}
+ */
+export function pushRecentHandle(list, handle, max = 8) {
+  const cap = Number.isInteger(max) && max > 0 ? max : 8;
+  const clean = typeof handle === 'string' ? handle.trim() : '';
+  const base = Array.isArray(list)
+    ? list.filter((h) => typeof h === 'string' && _HANDLE_RE.test(h.trim())).map((h) => h.trim())
+    : [];
+  if (!clean || !_HANDLE_RE.test(clean)) return base.slice(0, cap);
+
+  return [clean, ...base.filter((h) => h !== clean)].slice(0, cap);
+}
+
+/**
+ * Return up to `max` valid recent handles excluding `exclude`.
+ *
+ * @param {Array<unknown>} list
+ * @param {{ exclude?: string, max?: number }} [options]
+ * @returns {string[]}
+ */
+export function selectRecentHandles(list, options = {}) {
+  const opts = options && typeof options === 'object' ? options : {};
+  const exclude = typeof opts.exclude === 'string' ? opts.exclude.trim() : '';
+  const cap = Number.isInteger(opts.max) && opts.max > 0 ? opts.max : 8;
+  const base = Array.isArray(list) ? list : [];
+  const seen = new Set();
+  const out = [];
+  for (const h of base) {
+    if (typeof h !== 'string') continue;
+    const clean = h.trim();
+    if (!clean || !_HANDLE_RE.test(clean) || clean === exclude || seen.has(clean)) continue;
+    seen.add(clean);
+    out.push(clean);
+    if (out.length >= cap) break;
+  }
+  return out;
+}
+
+/**
+ * Build `{root}products/{handle}?section_id=recently-viewed-card`.
+ *
+ * @param {string} rootUrl
+ * @param {string} handle
+ * @returns {string | null}
+ */
+export function buildRecentCardUrl(rootUrl, handle) {
+  if (typeof handle !== 'string') return null;
+  const cleanHandle = handle.trim();
+  if (!cleanHandle || !_HANDLE_RE.test(cleanHandle)) return null;
+  const rawRoot = typeof rootUrl === 'string' && rootUrl.trim() ? rootUrl.trim() : '/';
+  if (!rawRoot.startsWith('/') || rawRoot.startsWith('//')) return null;
+  const prefix = rawRoot.endsWith('/') ? rawRoot : `${rawRoot}/`;
+  return `${prefix}products/${encodeURIComponent(cleanHandle)}?section_id=recently-viewed-card`;
+}

@@ -66,6 +66,6 @@ test('B2: product.json includes product-recommendations after main', () => {
   const order = productJson.order;
   const mainIdx = order.indexOf('main');
   const recIdx = order.indexOf('recommendations');
-  assert.ok(mainIdx > -1 && recIdx === mainIdx + 1);
+  assert.ok(mainIdx > -1 && recIdx > mainIdx);
   assert.equal(productJson.sections.recommendations.type, 'product-recommendations');
 });

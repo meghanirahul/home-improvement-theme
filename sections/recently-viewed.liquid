@@ -1,0 +1,62 @@
+{%- comment -%}
+  Section: Recently Viewed (Batch P6 / B3)
+  Stores up to 8 product handles via core--storage gated by core--privacy.
+  Excludes the current product, fetches each card via Section Rendering,
+  drops failures, stays hidden when empty, and provides a Clear button.
+{%- endcomment -%}
+
+{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section--recently-viewed.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--recently-viewed.js' | asset_url }}" type="module"></script>
+
+<ironwood-recently-viewed
+  class="recently-viewed"
+  id="{{ section.id }}-root"
+  data-root-url="{{ routes.root_url }}"
+  data-current-handle="{{ product.handle | escape_once }}"
+  data-limit="{{ section.settings.products_to_show }}"
+  hidden
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <div class="recently-viewed__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="recently-viewed__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <button type="button" class="recently-viewed__clear" data-recent-clear>
+        {{ 'product.recently_viewed.clear' | t }}
+      </button>
+    </div>
+    <ul class="recently-viewed__grid" role="list" data-recent-list></ul>
+  </div>
+</ironwood-recently-viewed>
+
+{% schema %}
+{
+  "name": "t:sections.recently_viewed.name",
+  "tag": "section",
+  "class": "section-recently-viewed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.recently_viewed.settings.heading.default",
+      "label": "t:sections.recently_viewed.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.recently_viewed.settings.products_to_show.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.recently_viewed.name"
+    }
+  ]
+}
+{% endschema %}

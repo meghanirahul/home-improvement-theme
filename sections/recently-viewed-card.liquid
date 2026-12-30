@@ -1,0 +1,23 @@
+{%- comment -%}
+  Section: Recently Viewed Card (Batch P6 / B3)
+  Fetched via {root}products/{handle}?section_id=recently-viewed-card.
+  Emits NO script tags: the host section loads all component JS.
+{%- endcomment -%}
+
+<div data-recent-card>
+  {%- if product != blank -%}
+    {%- render 'product-card',
+      product: product,
+      sizes: '(min-width: 1024px) 25vw, (min-width: 750px) 33vw, 50vw',
+      show_quick_add: false,
+      section_id: section.id
+    -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.recently_viewed.name",
+  "settings": []
+}
+{% endschema %}

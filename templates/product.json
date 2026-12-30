@@ -72,7 +72,11 @@
     "recommendations": {
       "type": "product-recommendations",
       "settings": {}
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {}
     }
   },
-  "order": ["main", "specifications", "downloads", "recommendations"]
+  "order": ["main", "specifications", "downloads", "recommendations", "recently_viewed"]
 }
