@@ -68,7 +68,7 @@
 - [x] B03 Filter groups: closed by default, active groups open. Section setting "Open filter groups":
       none (default), first, all. Visible chevron that rotates; selected count in the group heading.
       State survives AJAX updates.
-- [ ] B04 Long value lists: show 8, then "Show N more" / "Show less". Selected values always visible.
+- [x] B04 Long value lists: show 8, then "Show N more" / "Show less". Selected values always visible.
       Without JS all values show. Cases: 0, 1, 8, 9, 60 values; very long value names.
 - [ ] B05 Desktop sidebar scrolls on its own below the sticky header; last filter reachable without
       scrolling the whole page.

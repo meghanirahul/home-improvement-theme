@@ -594,3 +594,32 @@ export function shouldFacetGroupOpen(mode, index, isActive) {
   if (mode === 'first') return index === 0;
   return false;
 }
+
+/**
+ * Determine which facet list items should be collapsed behind "Show N more".
+ * Active items are never hidden. When expanded is true, hiddenIndices is empty
+ * while hiddenCount still reports how many collapsible items exist so "Show less"
+ * can remain visible.
+ *
+ * @param {Array<{ active?: boolean }>} items
+ * @param {{ limit?: number, expanded?: boolean }} [opts]
+ * @returns {{ hiddenIndices: number[], hiddenCount: number, showToggle: boolean }}
+ */
+export function partitionFacetValues(items, { limit = 8, expanded = false } = {}) {
+  const list = Array.isArray(items) ? items : [];
+  const cap = Number.isInteger(limit) && limit > 0 ? limit : 8;
+  const collapsible = [];
+
+  for (let i = 0; i < list.length; i += 1) {
+    const active = Boolean(list[i] && list[i].active);
+    if (i >= cap && !active) {
+      collapsible.push(i);
+    }
+  }
+
+  return {
+    hiddenIndices: expanded ? [] : collapsible,
+    hiddenCount: collapsible.length,
+    showToggle: collapsible.length > 0,
+  };
+}

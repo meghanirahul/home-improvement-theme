@@ -403,6 +403,34 @@
 .facets__value-label {
   flex: 1 1 auto;
   min-inline-size: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.facets__item[hidden],
+.facets__show-more[hidden] {
+  display: none;
+}
+
+.facets__show-more {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  margin-block-start: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--font-size-caption, 0.875rem);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.facets__show-more:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 .facets__value-count {

@@ -197,14 +197,23 @@
                 {%- if filter.presentation == 'swatch' -%}
                   {%- assign is_swatch = true -%}
                 {%- endif -%}
-                <ul class="facets__list{% if is_swatch %} facets__list--swatch{% endif %}" role="list">
+                <ul
+                  class="facets__list{% if is_swatch %} facets__list--swatch{% endif %}"
+                  role="list"
+                  data-facets-list
+                  data-facets-limit="8"
+                >
                   {%- for value in filter.values -%}
                     {%- assign input_id = 'filter-' | append: facet_context | append: '-' | append: section_id | append: '-' | append: group_key | append: '-' | append: forloop.index -%}
                     {%- assign is_disabled = false -%}
                     {%- if value.count == 0 and value.active == false -%}
                       {%- assign is_disabled = true -%}
                     {%- endif -%}
-                    <li class="facets__item">
+                    <li
+                      class="facets__item"
+                      data-facet-item
+                      {% if value.active %}data-facet-active="true"{% endif %}
+                    >
                       <label
                         for="{{ input_id }}"
                         class="facets__label{% if is_disabled %} facets__label--disabled{% endif %}"
@@ -234,6 +243,19 @@
                     </li>
                   {%- endfor -%}
                 </ul>
+                {%- if filter.values.size > 8 -%}
+                  <button
+                    type="button"
+                    class="facets__show-more"
+                    data-facets-toggle
+                    data-label-more="{{ 'facets.show_more' | t: count: '__COUNT__' | escape_once }}"
+                    data-label-less="{{ 'facets.show_less' | t | escape_once }}"
+                    aria-expanded="false"
+                    hidden
+                  >
+                    {{ 'facets.show_more' | t: count: filter.values.size }}
+                  </button>
+                {%- endif -%}
 
               {%- when 'price_range' -%}
                 {%- liquid

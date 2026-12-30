@@ -72,7 +72,9 @@
     "price_to_label": "Maximum price",
     "price_range_chip": "{{ min }} – {{ max }}",
     "active_filters_label": "Active filters",
-    "results_updated": "{{ count }} results shown."
+    "results_updated": "{{ count }} results shown.",
+    "show_more": "Show {{ count }} more",
+    "show_less": "Show less"
   },
   "pagination": {
     "label": "Pagination",

@@ -18,6 +18,7 @@ import {
   buildFacetUrls,
   createSequence,
 } from '@ironwood/core--commerce-logic';
+import { partitionFacetValues } from '@ironwood/core--ui-logic';
 
 export class IronwoodFacets extends BaseElement {
   init() {
@@ -25,8 +26,11 @@ export class IronwoodFacets extends BaseElement {
     this._liveRegion = this.qs('[data-facets-live]');
     this._seq = createSequence();
     this._controller = null;
+    this._expandedLists = new Set();
 
     if (!this._sectionId) return;
+
+    this._applyListLimits();
 
     this.on(this, 'change', (e) => {
       const form = e.target.closest('form[data-facets-form]');
@@ -44,6 +48,20 @@ export class IronwoodFacets extends BaseElement {
     });
 
     this.on(this, 'click', (e) => {
+      const toggleBtn = e.target.closest('button[data-facets-toggle]');
+      if (toggleBtn && this.contains(toggleBtn)) {
+        e.preventDefault();
+        const key = this._listKey(toggleBtn);
+        if (!key) return;
+        if (this._expandedLists.has(key)) {
+          this._expandedLists.delete(key);
+        } else {
+          this._expandedLists.add(key);
+        }
+        this._applyListLimits();
+        return;
+      }
+
       const link = e.target.closest('a[data-facet-remove], a[data-facet-clear], .pagination a[href]');
       if (!link || !this.contains(link)) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -188,6 +206,7 @@ export class IronwoodFacets extends BaseElement {
     }
 
     this._restoreOpenGroups(openState);
+    this._applyListLimits();
     this._stripSectionParamsFromLinks();
 
     if (push) {
@@ -209,6 +228,48 @@ export class IronwoodFacets extends BaseElement {
       const firstChip = this.qs('a[data-facet-remove]') || this.qs('[data-dialog-open]') || currentResults;
       if (firstChip && typeof firstChip.focus === 'function') {
         firstChip.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  _listKey(el) {
+    const form = el.closest('form[data-facets-form]');
+    const group = el.closest('details[data-facet-group]');
+    if (!form || !group) return '';
+    return `${form.getAttribute('data-facets-context') || 'desktop'}:${group.getAttribute('data-facet-group') || ''}`;
+  }
+
+  _applyListLimits() {
+    for (const list of this.qsa('ul[data-facets-list]')) {
+      const group = list.closest('details[data-facet-group]');
+      const toggleBtn = group ? group.querySelector('button[data-facets-toggle]') : null;
+      const items = [...list.querySelectorAll('li[data-facet-item]')];
+      const limit = parseInt(list.getAttribute('data-facets-limit') || '8', 10) || 8;
+      const key = this._listKey(list);
+      const expanded = key ? this._expandedLists.has(key) : false;
+
+      const state = partitionFacetValues(
+        items.map((li) => ({ active: li.getAttribute('data-facet-active') === 'true' || Boolean(li.querySelector('input:checked')) })),
+        { limit, expanded }
+      );
+      const hiddenSet = new Set(state.hiddenIndices);
+      items.forEach((li, idx) => {
+        li.hidden = hiddenSet.has(idx);
+      });
+
+      if (toggleBtn) {
+        if (!state.showToggle) {
+          toggleBtn.hidden = true;
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          toggleBtn.hidden = false;
+          toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          const moreTpl = toggleBtn.getAttribute('data-label-more') || 'Show __COUNT__ more';
+          const lessLabel = toggleBtn.getAttribute('data-label-less') || 'Show less';
+          toggleBtn.textContent = expanded
+            ? lessLabel
+            : moreTpl.replace('__COUNT__', String(state.hiddenCount));
+        }
       }
     }
   }
