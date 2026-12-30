@@ -96,7 +96,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] R10 Price range when price_varies; compare-at price; sale and sold-out badges consistent.
 - [x] R11 Rich media (video, external video, 3D model) in product, featured product and quick view (all
       media, not only the first). Pause on slide change and dialog close.
-- [ ] R12 Swatches from swatch.color and swatch.image in picker, filters and cards, with text fallback;
+- [x] R12 Swatches from swatch.color and swatch.image in picker, filters and cards, with text fallback;
       variant image follows the selection.
 - [ ] R13 Image focal points respected on every cropped image.
 - [ ] R14 Open Graph and Twitter tags with page_image; social media icon settings with empty defaults.
