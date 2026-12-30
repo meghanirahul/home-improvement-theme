@@ -185,7 +185,11 @@ export class IronwoodProductForm extends BaseElement {
       if (!this.isConnected) return;
 
       if (res.ok) {
-        drawer.open(btn || submitter || null);
+        const quickView = this.closest('ironwood-quick-view');
+        const returnTarget = quickView && typeof quickView.closeForCart === 'function'
+          ? quickView.closeForCart()
+          : (btn || submitter || null);
+        drawer.open(returnTarget);
       } else if (res.status === 'unknown') {
         this._setError(this._unconfirmedError || this._fallbackError);
       } else {

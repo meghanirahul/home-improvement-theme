@@ -8,6 +8,10 @@
 {{ 'section--product-recommendations.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+{%- if section.settings.show_quick_add -%}
+  {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--quick-view.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
 {%- liquid
   assign rec_url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=' | append: section.settings.products_to_show | append: '&intent=related'

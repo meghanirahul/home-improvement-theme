@@ -840,3 +840,33 @@ export function buildPredictiveSearchUrl(baseUrl, query, options = {}) {
   }
   return `${parsed.pathname}?${params.toString()}`;
 }
+
+/**
+ * Batch P5 / E1 additions:
+ *   buildQuickViewUrl.
+ */
+
+/**
+ * Build a same-origin relative URL to fetch `sections/quick-view.liquid`.
+ * Strips any existing `section_id` and sets `section_id=quick-view`.
+ *
+ * @param {string} productUrl
+ * @returns {string | null}
+ */
+export function buildQuickViewUrl(productUrl) {
+  if (typeof productUrl !== 'string' || !productUrl.trim()) return null;
+  const trimmed = productUrl.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(trimmed, _FACET_DUMMY_ORIGIN);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== _FACET_DUMMY_ORIGIN) return null;
+
+  const params = new URLSearchParams(parsed.search);
+  params.set('section_id', 'quick-view');
+  return `${parsed.pathname}?${params.toString()}`;
+}

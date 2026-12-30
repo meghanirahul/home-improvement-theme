@@ -984,6 +984,32 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-quick-view
+
+**File:** `assets/component--quick-view.js`  
+**CSS:** `assets/component--quick-view.css` (`sections/quick-view.liquid`, `snippets/product-card.liquid`)  
+**No-JS fallback:** `"Choose options"` remains a real `<a href="{{ product.url }}">` link to the PDP.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-quick-view-trigger` | `<a>` | Card trigger intercepted on unmodified left click |
+| `data-quick-view-url` | `<a>` | Relative product URL passed to `buildQuickViewUrl()` |
+| `data-quick-view-root` | `<section>` | Root inside `sections/quick-view.liquid` (`id="{section.id}-root"`) |
+| `data-quick-view-title` | `<section>` | Localized dialog heading text |
+| `data-quick-view-heading` | `<h2>` | Dialog heading updated from fetched section |
+| `data-quick-view-body` | `<div>` | Dialog content slot populated with fetched quick-view markup |
+
+### Behavior
+
+- Lazily mounts one singleton `<ironwood-quick-view>` containing `<ironwood-dialog id="quick-view-dialog">`.
+- Fetches `{product.url}?section_id=quick-view` with `AbortController` + `createSequence()`; navigates to the PDP on error or missing markup.
+- Reuses `snippets/product-block.liquid` with `data-update-url="false"` and IDs scoped to `section.id`; emits no `<script>` tags.
+- `closeForCart()` closes the dialog with `{ restoreFocus: false }` and returns the card trigger to `ironwood-product-form` so closing the cart drawer restores focus to the card trigger.
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

@@ -97,8 +97,10 @@ test('F2.3: product-form init shows/enables checkbox, disables if_present contro
 
 test('F2.3: main-product omits payment_button when gift card recipient form is active', () => {
   const liquid = read('snippets/product-block.liquid');
+  assert.match(liquid, /show_recipient = block\.settings\.show_gift_card_recipient/);
+  assert.match(liquid, /show_dyn_checkout = block\.settings\.show_dynamic_checkout/);
   assert.match(
     liquid,
-    /block\.settings\.show_dynamic_checkout[\s\S]*?unless product\.gift_card\? and block\.settings\.show_gift_card_recipient[\s\S]*?form \| payment_button[\s\S]*?endunless/
+    /if show_dyn_checkout[\s\S]*?unless product\.gift_card\? and show_recipient[\s\S]*?form \| payment_button[\s\S]*?endunless/
   );
 });

@@ -232,6 +232,12 @@
       "legend": "Purchase options",
       "one_time": "One-time purchase"
     },
+    "quick_view": {
+      "title": "Quick view",
+      "close": "Close quick view",
+      "view_details": "View full details",
+      "loading": "Loading product…"
+    },
     "badges": {
       "sale": "Sale"
     },

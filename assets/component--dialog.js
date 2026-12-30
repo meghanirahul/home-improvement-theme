@@ -140,9 +140,10 @@ export class IronwoodDialog extends BaseElement {
     });
   }
 
-  close() {
+  close({ restoreFocus = true } = {}) {
     if (!this.isOpen || this._closing) return;
     this._closing = true;
+    this._restoreFocus = restoreFocus !== false;
     this.dataset.state = 'closing';
 
     this._afterTransition(() => this._finishClose());
@@ -161,10 +162,13 @@ export class IronwoodDialog extends BaseElement {
 
     unlockScroll(this._scrollLockKey());
 
-    // Return focus
-    const focusTarget = (this._trigger?.isConnected ? this._trigger : null) || document.body;
-    focusTarget.focus({ preventScroll: true });
+    // Return focus unless caller hands focus off to another overlay
+    if (this._restoreFocus !== false) {
+      const focusTarget = (this._trigger?.isConnected ? this._trigger : null) || document.body;
+      focusTarget.focus({ preventScroll: true });
+    }
     this._trigger = null;
+    this._restoreFocus = true;
 
     dispatch(EVENTS.DIALOG_CLOSED, { id: this.id, kind: 'dialog', trigger: null });
   }

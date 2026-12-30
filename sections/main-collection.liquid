@@ -13,7 +13,15 @@
 <script src="{{ 'component--drawer.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--facets.js' | asset_url }}" type="module"></script>
 {%- if section.settings.show_quick_add -%}
+  {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+  {{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
+  {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--selling-plans.js' | asset_url }}" type="module"></script>
   <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--variant-picker.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--quick-view.js' | asset_url }}" type="module"></script>
 {%- endif -%}
 
 {%- liquid

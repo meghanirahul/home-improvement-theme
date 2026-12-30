@@ -114,6 +114,8 @@
       <a
         href="{{ product.url }}"
         class="btn btn--secondary btn--full-width product-card__quick-add-btn"
+        data-quick-view-trigger
+        data-quick-view-url="{{ product.url | escape_once }}"
         aria-label="{{ 'product.quick_add.choose_options_with_title' | t: title: product.title | escape_once }}"
       >
         {{ 'product.quick_add.choose_options' | t }}

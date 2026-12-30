@@ -1,0 +1,112 @@
+{%- comment -%}
+  Section: Quick View (Batch P5 / E1)
+  Fetched via {product.url}?section_id=quick-view.
+  Reuses snippets/product-block.liquid with data-update-url="false" and unique
+  IDs derived from section.id. Emits NO script tags: the host loads all assets.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign selected_variant = product.selected_variant
+  assign product_form_id = 'product-form-' | append: section.id
+  assign qty_min = current_variant.quantity_rule.min | default: 1
+  assign qty_step = current_variant.quantity_rule.increment | default: 1
+  assign qty_max = current_variant.quantity_rule.max
+  assign qv_media = current_variant.featured_media | default: product.featured_image
+  assign qv_alt = qv_media.alt | default: product.title
+-%}
+
+<section
+  class="quick-view"
+  id="{{ section.id }}-root"
+  data-quick-view-root
+  data-update-url="false"
+  data-quick-view-title="{{ 'product.quick_view.title' | t | escape_once }}"
+>
+  <div class="quick-view__media">
+    {%- render 'responsive-image',
+      image: qv_media,
+      ratio: '1/1',
+      fit: 'contain',
+      sizes: '(min-width: 62rem) 24rem, 90vw',
+      widths: '320,480,720,900',
+      alt: qv_alt
+    -%}
+  </div>
+
+  <div class="quick-view__info">
+    <div
+      hidden
+      data-variant-state
+      data-selected-variant-id="{{ selected_variant.id }}"
+      data-variant-available="{% if current_variant.available %}true{% else %}false{% endif %}"
+      data-qty-min="{{ qty_min }}"
+      data-qty-step="{{ qty_step }}"
+      data-qty-max="{{ qty_max }}"
+      data-featured-media-id="{{ current_variant.featured_media.id }}"
+    ></div>
+
+    {%- render 'product-block',
+      block_type: 'title',
+      product: product,
+      section_id: section.id,
+      current_variant: current_variant,
+      product_form_id: product_form_id,
+      title_tag: 'h2',
+      link_title: true,
+      update_url: false
+    -%}
+
+    {%- render 'product-block',
+      block_type: 'price',
+      product: product,
+      section_id: section.id,
+      current_variant: current_variant,
+      product_form_id: product_form_id,
+      update_url: false
+    -%}
+
+    {%- render 'product-block',
+      block_type: 'variant_picker',
+      product: product,
+      section_id: section.id,
+      current_variant: current_variant,
+      product_form_id: product_form_id,
+      update_url: false
+    -%}
+
+    {%- render 'product-block',
+      block_type: 'quantity_selector',
+      product: product,
+      section_id: section.id,
+      current_variant: current_variant,
+      product_form_id: product_form_id,
+      qty_min: qty_min,
+      qty_step: qty_step,
+      qty_max: qty_max,
+      update_url: false
+    -%}
+
+    {%- render 'product-block',
+      block_type: 'buy_buttons',
+      product: product,
+      section_id: section.id,
+      current_variant: current_variant,
+      product_form_id: product_form_id,
+      show_gift_card_recipient: true,
+      show_dynamic_checkout: false,
+      update_url: false
+    -%}
+
+    <a href="{{ product.url }}" class="quick-view__details-link">
+      {{ 'product.quick_view.view_details' | t }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.quick_view.name",
+  "settings": []
+}
+{% endschema %}

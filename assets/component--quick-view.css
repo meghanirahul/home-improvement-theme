@@ -1,0 +1,84 @@
+/*
+ * component--quick-view.css -- Quick view dialog (Batch P5 / E1).
+ *
+ * Logical properties only. Safe down to 320px. Uses global theme tokens.
+ */
+
+.quick-view-dialog__panel {
+  inline-size: min(94vw, 56rem);
+  max-block-size: 90dvh;
+  padding: var(--space-4);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+.quick-view-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.quick-view-dialog__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4, 1.125rem);
+  color: var(--color-ink);
+}
+
+.quick-view-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.quick-view-dialog__close:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.quick-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .quick-view {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.quick-view__media {
+  background-color: var(--color-mineral-1, var(--color-surface, transparent));
+}
+
+.quick-view__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.quick-view__details-link {
+  align-self: flex-start;
+  font-size: var(--font-size-body-sm, 0.9375rem);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -617,6 +617,9 @@
     "predictive_search": {
       "name": "Predictive search"
     },
+    "quick_view": {
+      "name": "Quick view"
+    },
     "product_recommendations": {
       "name": "Product recommendations",
       "settings": {

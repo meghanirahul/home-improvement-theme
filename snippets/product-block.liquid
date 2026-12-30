@@ -2,7 +2,10 @@
   Renders a single product information block shared by `main-product` and
   `featured-product`. `@app` blocks stay in the calling section.
 
-  @param {object} block - Required. Shopify section block object.
+  @param {object} [block] - Optional when `block_type` is supplied. Shopify section block object.
+  @param {string} [block_type] - Optional. Explicit block type override when rendering outside `section.blocks` (e.g. quick view).
+  @param {boolean} [show_gift_card_recipient] - Optional. Default when `block` is omitted.
+  @param {boolean} [show_dynamic_checkout] - Optional. Default when `block` is omitted.
   @param {object} product - Required. Shopify product object.
   @param {string} section_id - Required. Owning Shopify section ID.
   @param {object} current_variant - Required. Active variant object (may be nil).
@@ -28,6 +31,13 @@
 {% enddoc %}
 
 {%- liquid
+  assign resolved_block_type = block_type | default: block.type
+  assign show_recipient = show_gift_card_recipient | default: false
+  assign show_dyn_checkout = show_dynamic_checkout | default: false
+  if block != nil
+    assign show_recipient = block.settings.show_gift_card_recipient | default: false
+    assign show_dyn_checkout = block.settings.show_dynamic_checkout | default: false
+  endif
   assign block_qty_min = qty_min | default: 1
   assign block_qty_step = qty_step | default: 1
   assign block_title_tag = title_tag | default: 'h1'
@@ -38,7 +48,7 @@
   endif
 -%}
 
-{%- case block.type -%}
+{%- case resolved_block_type -%}
   {%- when 'vendor' -%}
     {%- if product.vendor != blank -%}
       <p class="main-product__vendor" {{ block.shopify_attributes }}>
@@ -161,7 +171,7 @@
         {%- form 'product', product, id: product_form_id, novalidate: 'novalidate' -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}">
 
-          {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+          {%- if product.gift_card? and show_recipient -%}
             {%- render 'gift-card-recipient', form: form, section_id: section_id -%}
           {%- endif -%}
 
@@ -194,8 +204,8 @@
             {%- endif -%}
           </button>
 
-          {%- if block.settings.show_dynamic_checkout -%}
-            {%- unless product.gift_card? and block.settings.show_gift_card_recipient -%}
+          {%- if show_dyn_checkout -%}
+            {%- unless product.gift_card? and show_recipient -%}
               {{ form | payment_button }}
             {%- endunless -%}
           {%- endif -%}
