@@ -984,6 +984,23 @@ Pure Liquid/HTML — works without JS.
 | `data-slideshow-next` | `<button>` | Next slide button |
 | `data-slideshow-dot` | `<button>` | Slide dot button (0-based index) |
 | `data-slideshow-pause` | `<button>` | Pause/play toggle button |
+
+---
+
+## ironwood-deferred-media
+
+**File:** `assets/component--deferred-media.js`  
+**CSS:** `assets/section--video.css` (`sections/video.liquid`)  
+**No-JS fallback:** Poster image remains visible cleanly with no autoplay.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-media-deferred` | `<ironwood-deferred-media>` | Host wrapper marking deferred playback |
+| `data-deferred-trigger` | `<button>` | Click button that mounts the template media |
+| `data-deferred-template` | `<template>` | Holds `<video>` or `<iframe>` until click |
+| `data-loaded` | `<ironwood-deferred-media>` | Set after media is mounted |
 - Injected product cards upgrade `<ironwood-product-form>` automatically via host-loaded `component--product-form.js`.
 
 ---

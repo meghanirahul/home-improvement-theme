@@ -268,6 +268,16 @@
     }
   },
   "sections": {
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "cover_image": { "label": "Cover image" },
+        "video": { "label": "Video" },
+        "video_url": { "label": "Video URL" },
+        "description": { "label": "Video alt text" }
+      }
+    },
     "collage": {
       "name": "Collage",
       "settings": {

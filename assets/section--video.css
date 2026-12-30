@@ -1,0 +1,59 @@
+/* section--video.css -- Deferred video section (H06) */
+.video-section {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.video-section__heading {
+  margin-block: 0 var(--space-5);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.video-section__frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-mineral-1);
+  overflow: hidden;
+}
+
+.video-section__poster {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video-section__poster:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.video-section__placeholder,
+.video-section__media {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.video-section__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.25rem;
+}

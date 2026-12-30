@@ -348,6 +348,9 @@
       "collection_placeholder": "Collection",
       "empty_hint": "Add collage blocks to display media."
     },
+    "video": {
+      "play": "Play video: {{ title }}"
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },
