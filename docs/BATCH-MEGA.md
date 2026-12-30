@@ -102,7 +102,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] R14 Open Graph and Twitter tags with page_image; social media icon settings with empty defaults.
 - [x] R15 SEO title, description, canonical; product and article structured data that JSON.parse
       accepts, including sold-out and multi-variant.
-- [ ] R16 Follow on Shop via login_button; shopify-account visible in desktop and mobile header. Remove
+- [x] R16 Follow on Shop via login_button; shopify-account visible in desktop and mobile header. Remove
       any CSS that changes branded Shop or accelerated checkout button colors.
 - [ ] R17 Custom Liquid section usable on every JSON template; custom_liquid and @app blocks on main
       product and featured product.
