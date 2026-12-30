@@ -356,6 +356,9 @@
       "author_placeholder": "Add an attribution in this block's settings.",
       "empty_hint": "Add quote blocks to show merchant-entered testimonials."
     },
+    "logo_list": {
+      "empty_hint": "Add logo blocks to display partner brands."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

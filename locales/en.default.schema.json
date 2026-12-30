@@ -365,6 +365,21 @@
         }
       }
     },
+    "logo_list": {
+      "name": "Logo list",
+      "settings": {
+        "heading": { "label": "Heading" }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "image": { "label": "Image" },
+            "link": { "label": "Link" }
+          }
+        }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {

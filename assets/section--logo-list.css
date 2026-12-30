@@ -1,0 +1,54 @@
+/* section--logo-list.css -- Brand/partner logo grid (H08) */
+.logo-list {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.logo-list__heading {
+  margin-block: 0 var(--space-6);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.logo-list__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .logo-list__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.logo-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.logo-list__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.logo-list__link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.logo-list__img,
+.logo-list__placeholder {
+  max-inline-size: 100%;
+  max-block-size: 4rem;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+}
