@@ -1,0 +1,140 @@
+{%- comment -%}
+  Section: Multicolumn (H04)
+  Supports icon or image, heading, text, and link with 1 to 6 columns per row.
+{%- endcomment -%}
+
+{{ 'section--multicolumn.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="multicolumn"
+  id="{{ section.id }}-root"
+  style="--mc-cols: {{ section.settings.columns_desktop | default: 3 }};"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="multicolumn__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="multicolumn__grid">
+        {%- for block in section.blocks -%}
+          <div class="multicolumn__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- assign col_alt = block.settings.image.alt | default: block.settings.heading | default: '' -%}
+              <div class="multicolumn__media">
+                {%- render 'responsive-image',
+                  image: block.settings.image,
+                  ratio: '4/3',
+                  fit: 'cover',
+                  sizes: '(min-width: 62rem) 33vw, (min-width: 48rem) 50vw, 100vw',
+                  widths: '360,540,720',
+                  alt: col_alt
+                -%}
+              </div>
+            {%- elsif block.settings.icon != 'none' -%}
+              <div class="multicolumn__icon" aria-hidden="true">
+                {%- render 'icon', name: block.settings.icon -%}
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.heading != blank -%}
+              <h3 class="multicolumn__item-heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+
+            {%- if block.settings.text != blank -%}
+              <div class="multicolumn__text rte">{{ block.settings.text }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="multicolumn__link">
+                {{ block.settings.link_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="multicolumn__empty">{{ 'sections.multicolumn.empty_hint' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn.name",
+  "tag": "section",
+  "class": "section-multicolumn",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.multicolumn.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.multicolumn.settings.columns_desktop.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.multicolumn.blocks.column.settings.image.label"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "default": "none",
+          "label": "t:sections.multicolumn.blocks.column.settings.icon.label",
+          "options": [
+            { "value": "none", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.none" },
+            { "value": "check", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.check" },
+            { "value": "search", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.search" },
+            { "value": "cart", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.cart" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.multicolumn.blocks.column.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.multicolumn.blocks.column.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.multicolumn.blocks.column.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.name",
+      "blocks": [
+        { "type": "column" },
+        { "type": "column" },
+        { "type": "column" }
+      ]
+    }
+  ]
+}
+{% endschema %}

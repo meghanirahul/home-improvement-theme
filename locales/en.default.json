@@ -341,6 +341,9 @@
       "pause": "Pause",
       "play": "Play"
     },
+    "multicolumn": {
+      "empty_hint": "Add column blocks to display content."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

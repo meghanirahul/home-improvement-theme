@@ -117,7 +117,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] H01 Transparent header option over the first home page banner; contrast safe; solid when stuck.
 - [x] H02 Breadcrumbs on product and collection with structured data; setting to hide.
 - [x] H03 Slideshow: arrows, dots, swipe, pause button, autoplay off by default, 0/1/8 slides.
-- [ ] H04 Columns (icon or image, heading, text, link), 1 to 6 per row.
+- [x] H04 Columns (icon or image, heading, text, link), 1 to 6 per row.
 - [ ] H05 Collage (image, product, collection, video blocks).
 - [ ] H06 Video: deferred player, poster, no autoplay with sound.
 - [ ] H07 Testimonials: merchant content only; placeholders explain the setting; no star ratings.

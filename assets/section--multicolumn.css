@@ -1,0 +1,54 @@
+/* section--multicolumn.css -- Multi-column layout (H04) */
+.multicolumn {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.multicolumn__heading {
+  margin-block: 0 var(--space-6);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.multicolumn__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .multicolumn__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .multicolumn__grid {
+    grid-template-columns: repeat(var(--mc-cols, 3), minmax(0, 1fr));
+  }
+}
+
+.multicolumn__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.multicolumn__icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--color-ink);
+}
+
+.multicolumn__item-heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+}
+
+.multicolumn__link {
+  align-self: flex-start;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
