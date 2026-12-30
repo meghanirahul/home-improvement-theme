@@ -157,7 +157,8 @@
                           {%- render 'product-card',
                             product: item,
                             show_quick_add: section.settings.show_quick_add,
-                            section_id: section.id
+                            section_id: section.id,
+                            heading_tag: 'h2'
                           -%}
                         {%- when 'page' -%}
                           <article class="search-result search-result--page">

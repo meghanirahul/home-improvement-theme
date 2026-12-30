@@ -7,6 +7,7 @@
   @param {string} [sizes] - Optional. HTML sizes attribute for the card image.
   @param {boolean} [show_quick_add] - Optional. Show quick add or Choose options button. Default: false.
   @param {string} [section_id] - Optional. Owning section ID for unique form IDs.
+  @param {string} [heading_tag] - Optional. Heading element for product title ('h2' or 'h3'). Default: 'h3'.
 
   @example
   {%- render 'product-card', product: product, sizes: '(min-width: 1024px) 25vw, 50vw' -%}
@@ -14,6 +15,7 @@
 
 {%- liquid
   assign card_variant = product.selected_or_first_available_variant
+  assign card_heading_tag = heading_tag | default: 'h3'
   assign card_show_vendor = settings.product_card_show_vendor | default: false
   assign card_show_secondary = settings.product_card_show_secondary_image | default: false
   assign card_show_sale_pct = settings.product_card_show_sale_percentage
@@ -138,9 +140,9 @@
       <p class="product-card__vendor">{{ product.vendor | escape }}</p>
     {%- endif -%}
 
-    <h3 class="product-card__title">
+    <{{ card_heading_tag }} class="product-card__title">
       <a href="{{ product.url }}" class="product-card__link">{{ product.title | escape }}</a>
-    </h3>
+    </{{ card_heading_tag }}>
 
     <div class="product-card__price">
       {%- render 'price', product: product, is_card: true -%}

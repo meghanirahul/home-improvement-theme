@@ -53,3 +53,9 @@
 - M01 (`a1d33f4`): `enable_scroll_reveal` setting in existing `motion` group; progressive below-fold reveal via native CSS + IO + 2.5s safety fallback; never hides without JS or with reduced motion.
 - M02: aligned `component--toast.css` & `component--product-card.css` to `--motion-duration-short` / `--motion-easing-default`; dialog/drawer/toast/card all transform+opacity only with reduced-motion guards.
 - Gate: node 471/471 (expected +2), `shopify theme check` 109 files, 0 offenses.
+
+## Stage 6 - Accessibility (2026-12-30)
+- A01 (`191bd1a`): `axe-core` WCAG 2.1 AA across 7 templates x 2 viewports (390, 1280): 14/14 pass (0 serious/critical, 0 minor/moderate).
+- A02 (`f820ec1`): keyboard-only E2E (skip link, search dialog, filter group, quick view, variant pick, cart): 6/6 pass.
+- A03: fixed `h1->h3` jump on collection/search by passing `heading_tag: 'h2'` to `product-card`; E2E `a03-targets-semantics` 20/20 pass.
+- Gate: e2e a01(14)+a02(6)+a03(20) = 40/40 pass; `shopify theme check` 109 files, 0 offenses.
