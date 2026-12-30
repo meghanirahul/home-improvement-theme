@@ -384,6 +384,9 @@
         "sticky_header": {
           "label": "Enable sticky header"
         },
+        "predictive_search_enabled": {
+          "label": "Enable predictive search"
+        },
         "customer_account_menu": {
           "label": "Account menu"
         },
@@ -610,6 +613,9 @@
     },
     "pickup_availability": {
       "name": "Pickup availability"
+    },
+    "predictive_search": {
+      "name": "Predictive search"
     },
     "product_recommendations": {
       "name": "Product recommendations",

@@ -22,6 +22,13 @@
   <script src="{{ 'component--mega-menu.js' | asset_url }}" type="module"></script>
 {%- endif -%}
 
+{%- if section.settings.predictive_search_enabled -%}
+  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+  {{ 'component--predictive-search.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--predictive-search.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
 <header
   class="header{% if section.settings.sticky_header %} header--sticky{% endif %}"
   {{ section.shopify_attributes }}
@@ -115,7 +122,12 @@
 
     {%- comment -%} Utility actions (progressive enhancement: native links) {%- endcomment -%}
     <div class="header__icons">
-      <a href="{{ routes.search_url }}" class="header__icon" aria-label="{{ 'general.accessibility.search' | t }}">
+      <a
+        href="{{ routes.search_url }}"
+        class="header__icon"
+        {% if section.settings.predictive_search_enabled %}data-predictive-search-open aria-controls="predictive-search-dialog" aria-haspopup="dialog"{% endif %}
+        aria-label="{{ 'general.accessibility.search' | t }}"
+      >
         {%- render 'icon', name: 'search' -%}
       </a>
 
@@ -157,6 +169,59 @@
 </header>
 
 {%- render 'mobile-nav-drawer', menu: header_menu -%}
+
+{%- if section.settings.predictive_search_enabled -%}
+  <ironwood-dialog id="predictive-search-dialog">
+    <dialog aria-labelledby="predictive-search-dialog-title">
+      <div class="predictive-search__panel-wrap">
+        <div class="predictive-search__header">
+          <h2 id="predictive-search-dialog-title" class="predictive-search__heading">
+            {{ 'search.predictive.title' | t }}
+          </h2>
+          <button
+            type="button"
+            class="predictive-search__close"
+            data-dialog-close
+            aria-label="{{ 'search.predictive.close' | t | escape_once }}"
+          >
+            {%- render 'icon', name: 'close' -%}
+          </button>
+        </div>
+
+        <ironwood-predictive-search
+          class="predictive-search"
+          data-predictive-url="{{ routes.predictive_search_url }}"
+          data-results-label-one="{{ 'search.predictive.results_count_one' | t: count: 1 | escape_once }}"
+          data-results-label-other="{{ 'search.predictive.results_count_other' | t: count: '__COUNT__' | escape_once }}"
+        >
+          <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
+            <label for="predictive-search-input-{{ section.id }}" class="visually-hidden">
+              {{ 'search.predictive.placeholder' | t }}
+            </label>
+            <input
+              type="search"
+              id="predictive-search-input-{{ section.id }}"
+              name="q"
+              class="predictive-search__input"
+              placeholder="{{ 'search.predictive.placeholder' | t }}"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="predictive-search-listbox"
+              autocomplete="off"
+              data-predictive-input
+            >
+            <button type="submit" class="btn btn--primary">
+              {{ 'search.submit' | t }}
+            </button>
+          </form>
+          <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-predictive-live></div>
+          <div class="predictive-search__results" data-predictive-results hidden></div>
+        </ironwood-predictive-search>
+      </div>
+    </dialog>
+  </ironwood-dialog>
+{%- endif -%}
 
 {% schema %}
 {
@@ -251,6 +316,12 @@
           "label": "t:sections.header.settings.mega_image_ratio.options.portrait.label"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "predictive_search_enabled",
+      "label": "t:sections.header.settings.predictive_search_enabled.label",
+      "default": true
     }
   ],
   "blocks": [

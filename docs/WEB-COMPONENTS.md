@@ -955,6 +955,35 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-predictive-search
+
+**File:** `assets/component--predictive-search.js`  
+**CSS:** `assets/component--predictive-search.css` (`sections/header.liquid`, `sections/predictive-search.liquid`)  
+**No-JS fallback:** Header search icon stays a real `<a href="{{ routes.search_url }}">` link; dialog form is a real GET form to `routes.search_url`.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-predictive-search-open` | `<a>` | Header search trigger intercepted to open `#predictive-search-dialog` |
+| `data-predictive-url` | `<ironwood-predictive-search>` | Locale-aware `routes.predictive_search_url` |
+| `data-results-label-one` | `<ironwood-predictive-search>` | Singular announcement template |
+| `data-results-label-other` | `<ironwood-predictive-search>` | Plural announcement template with `__COUNT__` |
+| `data-predictive-input` | `<input type="search">` | ARIA combobox input |
+| `data-predictive-results` | `<div>` | Container for fetched `predictive-search` section HTML |
+| `data-predictive-search-results` | `<div>` | Root marker inside `sections/predictive-search.liquid` |
+| `data-results-count` | `<div>` | Total suggestion count across all resource groups |
+| `data-predictive-live` | `<div>` | `aria-live="polite"` result count announcer |
+
+### Behavior
+
+- Debounces input (`250ms`), aborts stale GET requests with `AbortController` + `createSequence()`.
+- Fetches `routes.predictive_search_url?q=...&section_id=predictive-search&resources[type]=product,collection,page,article,query`.
+- Keyboard navigation: `ArrowDown`, `ArrowUp`, `Enter` (follows active option or submits form), `Escape` (clears open suggestions before dialog closes).
+- On error, non-OK HTTP, or unsupported locale, clears suggestions silently so normal GET search remains usable.
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

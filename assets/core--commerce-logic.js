@@ -789,3 +789,54 @@ export function buildFacetFetchUrl(targetUrl, sectionId) {
   const fetchUrl = `${parsed.pathname}?${fetchParams.toString()}`;
   return { browserUrl, fetchUrl };
 }
+
+/**
+ * Batch P5 / D2 additions:
+ *   buildPredictiveSearchUrl.
+ */
+
+const PREDICTIVE_DEFAULT_TYPES = 'product,collection,page,article,query';
+
+/**
+ * Build a locale-aware relative predictive search Section Rendering URL.
+ * Returns null for empty queries or invalid/cross-origin base URLs.
+ *
+ * @param {string} baseUrl - `routes.predictive_search_url`.
+ * @param {string} query - Raw search query.
+ * @param {{ sectionId?: string, types?: string, limit?: number }} [options]
+ * @returns {string | null}
+ */
+export function buildPredictiveSearchUrl(baseUrl, query, options = {}) {
+  if (typeof baseUrl !== 'string' || !baseUrl.trim()) return null;
+  if (typeof query !== 'string') return null;
+  const q = query.trim();
+  if (!q) return null;
+  const trimmed = baseUrl.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(trimmed, _FACET_DUMMY_ORIGIN);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== _FACET_DUMMY_ORIGIN) return null;
+
+  const opts = options && typeof options === 'object' ? options : {};
+  const sectionId = typeof opts.sectionId === 'string' && opts.sectionId.trim()
+    ? opts.sectionId.trim()
+    : 'predictive-search';
+  const types = typeof opts.types === 'string' && opts.types.trim()
+    ? opts.types.trim()
+    : PREDICTIVE_DEFAULT_TYPES;
+
+  const params = new URLSearchParams(parsed.search);
+  params.set('q', q);
+  params.set('section_id', sectionId);
+  params.set('resources[type]', types);
+  const limit = toFiniteNumber(opts.limit);
+  if (limit !== null && limit > 0) {
+    params.set('resources[limit]', String(Math.floor(limit)));
+  }
+  return `${parsed.pathname}?${params.toString()}`;
+}
