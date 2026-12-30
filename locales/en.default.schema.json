@@ -677,6 +677,31 @@
     "quick_view": {
       "name": "Quick view"
     },
+    "collection_list": {
+      "name": "Collection list",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Shop by category"
+        },
+        "columns_desktop": {
+          "label": "Columns on desktop",
+          "options": {
+            "two": "2",
+            "three": "3",
+            "four": "4"
+          }
+        }
+      },
+      "blocks": {
+        "featured_collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": { "label": "Collection" }
+          }
+        }
+      }
+    },
     "featured_collection": {
       "name": "Featured collection",
       "settings": {
