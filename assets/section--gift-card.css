@@ -148,6 +148,30 @@
   overflow-wrap: anywhere;
 }
 
+.gift-card__copy-btn {
+  margin-block-start: var(--space-3);
+  min-block-size: 2.75rem;
+  padding-block: var(--btn-padding-y, var(--space-2));
+  padding-inline: var(--btn-padding-x, var(--space-4));
+  background-color: transparent;
+  color: var(--color-ink);
+  border: var(--border-width-thin) solid var(--color-line-strong);
+  border-radius: var(--btn-radius, var(--radius-xs));
+  font-family: var(--font-body-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gift-card__copy-btn:hover {
+  border-color: var(--color-ink);
+}
+
+.gift-card__copy-btn:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-copper);
+  outline-offset: 2px;
+}
+
 .gift-card__hint {
   margin-block-start: var(--space-2);
   font-family: var(--font-body-family);

@@ -97,6 +97,16 @@
         <div class="gift-card__code-block">
           <p class="gift-card__label">{{ 'gift_card.code_label' | t }}</p>
           <p class="gift-card__code" data-gift-card-code>{{ gift_card.code | format_code }}</p>
+          <button
+            type="button"
+            class="gift-card__copy-btn no-print"
+            data-gift-card-copy
+            data-copy-value="{{ gift_card.code | escape }}"
+            data-copied-label="{{ 'gift_card.copied' | t | escape_once }}"
+          >
+            {{ 'gift_card.copy_code' | t }}
+          </button>
+          <span class="gift-card__copy-status visually-hidden" role="status" aria-live="polite" data-gift-card-copy-status></span>
           <p class="gift-card__hint">{{ 'gift_card.use_at_checkout' | t }}</p>
         </div>
 
@@ -153,6 +163,31 @@
           width: 160,
           height: 160
         });
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-gift-card-copy]');
+        if (!btn) return;
+        var code = btn.getAttribute('data-copy-value') || '';
+        var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
+        var status = document.querySelector('[data-gift-card-copy-status]');
+        var done = function () {
+          if (status) status.textContent = copiedLabel;
+          btn.textContent = copiedLabel;
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () {});
+        } else {
+          var codeEl = document.querySelector('[data-gift-card-code]');
+          if (codeEl && window.getSelection) {
+            var range = document.createRange();
+            range.selectNodeContents(codeEl);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+          done();
+        }
       });
     </script>
   </body>

@@ -89,7 +89,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] R04 Search: products, articles and pages by object_type, no-results message, pagination.
 - [x] R05 404: clear message, search form, home link.
 - [x] R06 Password page: logo or shop name, password_message, storefront password form with errors.
-- [ ] R07 Gift card page: code with copy button, QR at least 120px, Apple Wallet pass, logo or shop
+- [x] R07 Gift card page: code with copy button, QR at least 120px, Apple Wallet pass, logo or shop
       name, print styles, expired and disabled states.
 - [ ] R08 Line and order discounts (manual and automatic) on cart page and drawer.
 - [ ] R09 Unit price on cards, product, cart page, drawer, quick view, search results.

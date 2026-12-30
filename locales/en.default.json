@@ -163,6 +163,8 @@
     "balance": "Remaining balance",
     "card": "Gift card",
     "code_label": "Gift card code",
+    "copy_code": "Copy code",
+    "copied": "Code copied",
     "disabled": "This gift card is disabled",
     "expired": "This gift card has expired",
     "expires_on": "Expires on {{ expires_on }}",
