@@ -17,6 +17,8 @@ const SECTIONS_DIR = path.join(ROOT, 'sections');
 const LOCALE_PATH = path.join(ROOT, 'locales/en.default.schema.json');
 
 const TECH_RE = /\b(px|rem|css|flex|grid|json|liquid|id)\b/i;
+const UK_RE = /\b(colour|colours|centre|centres|favour|favourite|behaviour|optimise|customise|organisation|grey)\b/i;
+const HOMEPAGE_RE = /\bhomepage\b/i;
 
 // Pre-existing violations outside sections/header.liquid (file -> count).
 // Counts may only go DOWN (burn-down); header.liquid must stay at 0.
@@ -75,6 +77,17 @@ function lintSection(file, localeDict) {
     }
     if ((kind === 'label' || kind === 'info') && TECH_RE.test(resolved)) {
       violations.push(`${where}: technical word in ${kind}: "${resolved}"`);
+    }
+    if (['label', 'info', 'name', 'content', 'option'].includes(kind)) {
+      if (resolved.includes('&')) {
+        violations.push(`${where}: contains "&" in ${kind}: "${resolved}"`);
+      }
+      if (UK_RE.test(resolved)) {
+        violations.push(`${where}: British spelling in ${kind}: "${resolved}"`);
+      }
+      if (HOMEPAGE_RE.test(resolved)) {
+        violations.push(`${where}: use "home page" instead of "homepage" in ${kind}: "${resolved}"`);
+      }
     }
   }
 
@@ -165,4 +178,35 @@ test('sections/*.liquid schemas pass lint without exceeding KNOWN_DEBT (header.l
   console.log(`schema-lint: ${files.length} sections scanned, ${totalViolations} total violation(s), KNOWN_DEBT total = ${totalKnownDebt}`);
   assert.ok(files.length > 0, 'Expected section files (vacuous-pass guard)');
   assert.deepEqual(regressions, []);
+});
+
+test('R19: global settings_schema has theme_info, favicon, clean copy, and header/footer link_list defaults', () => {
+  const globalSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/settings_schema.json'), 'utf8'));
+  const localeDict = JSON.parse(fs.readFileSync(LOCALE_PATH, 'utf8'));
+  assert.ok(globalSchema.some((g) => g.name === 'theme_info'), 'missing theme_info');
+  const hasFavicon = globalSchema.some(
+    (g) => Array.isArray(g.settings) && g.settings.some((s) => s.id === 'favicon')
+  );
+  assert.ok(hasFavicon, 'missing favicon setting');
+
+  const copyIssues = [];
+  function walkDict(obj, prefix = '') {
+    for (const [k, v] of Object.entries(obj || {})) {
+      const key = prefix ? `${prefix}.${k}` : k;
+      if (typeof v === 'string') {
+        if (v.includes('&')) copyIssues.push(`${key}: contains "&" ("${v}")`);
+        if (UK_RE.test(v)) copyIssues.push(`${key}: British spelling ("${v}")`);
+        if (HOMEPAGE_RE.test(v)) copyIssues.push(`${key}: use "home page" ("${v}")`);
+      } else if (v && typeof v === 'object') {
+        walkDict(v, key);
+      }
+    }
+  }
+  walkDict(localeDict);
+  assert.deepEqual(copyIssues, []);
+
+  const headerSrc = fs.readFileSync(path.join(SECTIONS_DIR, 'header.liquid'), 'utf8');
+  const footerSrc = fs.readFileSync(path.join(SECTIONS_DIR, 'footer.liquid'), 'utf8');
+  assert.match(headerSrc, /"id":\s*"menu",\s*"default":\s*"main-menu"/);
+  assert.match(footerSrc, /"id":\s*"menu",\s*"default":\s*"footer"/);
 });

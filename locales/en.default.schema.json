@@ -201,7 +201,7 @@
         "header_height_desktop": { "label": "Height (desktop)" },
         "header_height_mobile": { "label": "Height (mobile)" },
         "header_background": { "label": "Background" },
-        "header_foreground": { "label": "Text & icon color" }
+        "header_foreground": { "label": "Text and icon color" }
       }
     },
     "cart": {
