@@ -1,0 +1,141 @@
+{%- comment -%}
+  Section: Image Banner (Batch P6 / C1)
+  Editorial hero banner with heading, text, up to 2 buttons, and SVG
+  placeholder. Loads eagerly with fetchpriority="high" only when section.index
+  == 1, otherwise lazily.
+{%- endcomment -%}
+
+{{ 'section--image-banner.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign banner_loading = 'lazy'
+  assign banner_fetchpriority = 'auto'
+  if section.index == 1
+    assign banner_loading = 'eager'
+    assign banner_fetchpriority = 'high'
+  endif
+  assign img_alt = section.settings.image.alt | default: section.settings.heading | default: ''
+-%}
+
+<section
+  class="image-banner"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="image-banner__media">
+    {%- if section.settings.image != blank -%}
+      {%- if section.index == 1 -%}
+        {{
+          section.settings.image
+          | image_url: width: 2000
+          | image_tag:
+            class: 'image-banner__img',
+            sizes: '100vw',
+            widths: '640,960,1280,1600,2000',
+            loading: banner_loading,
+            fetchpriority: banner_fetchpriority,
+            alt: img_alt
+        }}
+      {%- else -%}
+        {{
+          section.settings.image
+          | image_url: width: 2000
+          | image_tag:
+            class: 'image-banner__img',
+            sizes: '100vw',
+            widths: '640,960,1280,1600,2000',
+            loading: banner_loading,
+            alt: img_alt
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'image-banner__placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <div class="image-banner__scrim" aria-hidden="true"></div>
+
+  <div class="page-width image-banner__content">
+    <div class="image-banner__inner">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="image-banner__heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <p class="image-banner__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank or section.settings.secondary_label != blank -%}
+        <div class="image-banner__actions">
+          {%- if section.settings.button_label != blank -%}
+            <a
+              {% if section.settings.button_link != blank %}href="{{ section.settings.button_link }}"{% else %}aria-disabled="true"{% endif %}
+              class="btn btn--primary"
+            >
+              {{ section.settings.button_label | escape }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank -%}
+            <a
+              {% if section.settings.secondary_link != blank %}href="{{ section.settings.secondary_link }}"{% else %}aria-disabled="true"{% endif %}
+              class="btn btn--secondary image-banner__btn--secondary"
+            >
+              {{ section.settings.secondary_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.image_banner.name",
+  "tag": "section",
+  "class": "section-image-banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image_banner.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.image_banner.settings.heading.default",
+      "label": "t:sections.image_banner.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.image_banner.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.image_banner.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.image_banner.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "t:sections.image_banner.settings.secondary_label.label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "t:sections.image_banner.settings.secondary_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_banner.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,94 @@
+/*
+ * section--image-banner.css -- Editorial hero image banner (Batch P6 / C1).
+ *
+ * Logical properties only. Sharp corners, tokens only, safe down to 320px.
+ */
+
+.image-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: clamp(22rem, 58vh, 38rem);
+  background-color: var(--color-structure, var(--color-ink));
+  color: var(--color-paper);
+  overflow: hidden;
+}
+
+.image-banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.image-banner__img,
+.image-banner__placeholder {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.image-banner__placeholder {
+  background-color: var(--color-mineral-1);
+  color: var(--color-ink-muted);
+}
+
+.image-banner__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--color-structure, var(--color-ink)) 62%, transparent);
+}
+
+.image-banner__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+  inline-size: 100%;
+}
+
+.image-banner__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-inline-size: 40rem;
+}
+
+.image-banner__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-paper);
+}
+
+.image-banner__text {
+  margin: 0;
+  font-size: var(--font-size-body-lg, 1.0625rem);
+  line-height: 1.5;
+  color: var(--color-paper);
+}
+
+.image-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.image-banner__btn--secondary {
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+  background-color: transparent;
+}
+
+.image-banner__btn--secondary:hover,
+.image-banner__btn--secondary:focus-visible {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}

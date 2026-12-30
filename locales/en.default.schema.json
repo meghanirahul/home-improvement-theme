@@ -677,6 +677,21 @@
     "quick_view": {
       "name": "Quick view"
     },
+    "image_banner": {
+      "name": "Image banner",
+      "settings": {
+        "image": { "label": "Background image" },
+        "heading": {
+          "label": "Heading",
+          "default": "Built for the work ahead"
+        },
+        "text": { "label": "Text" },
+        "button_label": { "label": "First button label" },
+        "button_link": { "label": "First button link" },
+        "secondary_label": { "label": "Second button label" },
+        "secondary_link": { "label": "Second button link" }
+      }
+    },
     "product_specifications": {
       "name": "Specifications",
       "settings": {
