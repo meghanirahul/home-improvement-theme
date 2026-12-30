@@ -70,7 +70,7 @@
       State survives AJAX updates.
 - [x] B04 Long value lists: show 8, then "Show N more" / "Show less". Selected values always visible.
       Without JS all values show. Cases: 0, 1, 8, 9, 60 values; very long value names.
-- [ ] B05 Desktop sidebar scrolls on its own below the sticky header; last filter reachable without
+- [x] B05 Desktop sidebar scrolls on its own below the sticky header; last filter reachable without
       scrolling the whole page.
 - [ ] B06 Mobile filter drawer: fixed header, fixed footer with "Clear all" and "Show N results", safe
       area, body scroll lock. E2E at 360x640: both footer buttons Visible with every group open.
