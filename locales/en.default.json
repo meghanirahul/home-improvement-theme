@@ -218,6 +218,18 @@
     "general": {
       "vendor": "Vendor",
       "sku": "SKU",
+      "coverage": {
+        "heading": "Coverage calculator",
+        "area": "Area",
+        "unit": "Unit",
+        "m2": "Square meters",
+        "ft2": "Square feet",
+        "waste": "Waste percent",
+        "apply": "Use this quantity",
+        "units_one": "{{ count }} unit needed",
+        "units_other": "{{ count }} units needed",
+        "empty_hint": "Connect a coverage metafield to show this calculator."
+      },
       "weight": "Weight",
       "specs": "Specifications"
     },

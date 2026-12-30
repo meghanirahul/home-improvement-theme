@@ -131,7 +131,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
       selection in one cart/add.js items request. Cases: sold out, multi-variant, 422 partial stock,
       nothing selected, lost response (never re-POST).
 - [x] I02 Shop the room: image with product hotspots plus an equivalent keyboard-friendly list.
-- [ ] I03 Coverage calculator block: coverage per unit from a dynamic source; area in m2 or ft2; waste
+- [x] I03 Coverage calculator block: coverage per unit from a dynamic source; area in m2 or ft2; waste
       percent; units rounded up; fills the quantity. Hidden without data. Note in the report that
       Shopify may judge this app-like.
 - [ ] I04 Volume pricing table from quantity_price_breaks and quantity_rule; hidden when none; updates

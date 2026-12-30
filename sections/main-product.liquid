@@ -10,6 +10,7 @@
 {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
 {{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
 {{ 'component--breadcrumbs.css' | asset_url | stylesheet_tag }}
+{{ 'section--coverage-calculator.css' | asset_url | stylesheet_tag }}
 {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
 {{ 'section--product-recommendations.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
@@ -64,6 +65,43 @@
         {%- for block in section.blocks -%}
           {%- if block.type == '@app' -%}
             {%- render block -%}
+          {%- elsif block.type == 'coverage_calculator' -%}
+            {%- assign cov_num = block.settings.coverage_per_unit | strip | plus: 0.0 -%}
+            {%- if cov_num > 0 -%}
+              <script src="{{ 'component--coverage-calculator.js' | asset_url }}" type="module"></script>
+              <ironwood-coverage-calculator
+                class="coverage-calc"
+                data-coverage-per-unit="{{ cov_num }}"
+                data-coverage-unit="{{ block.settings.coverage_unit | default: 'm2' }}"
+                data-form-id="{{ product_form_id }}"
+                data-label-one="{{ 'product.general.coverage.units_one' | t: count: '__COUNT__' | escape_once }}"
+                data-label-other="{{ 'product.general.coverage.units_other' | t: count: '__COUNT__' | escape_once }}"
+                {{ block.shopify_attributes }}
+              >
+                <h3 class="coverage-calc__heading">{{ 'product.general.coverage.heading' | t }}</h3>
+                <div class="coverage-calc__row">
+                  <div class="coverage-calc__field">
+                    <label for="cov-area-{{ section.id }}-{{ block.id }}" class="coverage-calc__label">{{ 'product.general.coverage.area' | t }}</label>
+                    <input type="number" id="cov-area-{{ section.id }}-{{ block.id }}" class="coverage-calc__input" data-coverage-area min="0" step="any" inputmode="decimal" value="">
+                  </div>
+                  <div class="coverage-calc__field">
+                    <label for="cov-unit-{{ section.id }}-{{ block.id }}" class="coverage-calc__label">{{ 'product.general.coverage.unit' | t }}</label>
+                    <select id="cov-unit-{{ section.id }}-{{ block.id }}" class="coverage-calc__select" data-coverage-unit-select>
+                      <option value="m2" {% if block.settings.coverage_unit == 'm2' %}selected{% endif %}>{{ 'product.general.coverage.m2' | t }}</option>
+                      <option value="ft2" {% if block.settings.coverage_unit == 'ft2' %}selected{% endif %}>{{ 'product.general.coverage.ft2' | t }}</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="coverage-calc__field">
+                  <label for="cov-waste-{{ section.id }}-{{ block.id }}" class="coverage-calc__label">{{ 'product.general.coverage.waste' | t }}</label>
+                  <input type="number" id="cov-waste-{{ section.id }}-{{ block.id }}" class="coverage-calc__input" data-coverage-waste min="0" max="100" step="1" value="{{ block.settings.default_waste | default: 10 }}">
+                </div>
+                <output class="coverage-calc__result" data-coverage-result aria-live="polite"></output>
+                <button type="button" class="btn btn--secondary" data-coverage-apply disabled>{{ 'product.general.coverage.apply' | t }}</button>
+              </ironwood-coverage-calculator>
+            {%- elsif request.design_mode -%}
+              <p class="coverage-calc" {{ block.shopify_attributes }}>{{ 'product.general.coverage.empty_hint' | t }}</p>
+            {%- endif -%}
           {%- else -%}
             {%- render 'product-block',
               block: block,
@@ -222,6 +260,39 @@
           "id": "show_gift_card_recipient",
           "default": true,
           "label": "t:sections.main_product.blocks.buy_buttons.settings.show_gift_card_recipient.label"
+        }
+      ]
+    },
+    {
+      "type": "coverage_calculator",
+      "name": "t:sections.main_product.blocks.coverage_calculator.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "coverage_per_unit",
+          "label": "t:sections.main_product.blocks.coverage_calculator.settings.coverage_per_unit.label",
+          "info": "t:sections.main_product.blocks.coverage_calculator.settings.coverage_per_unit.info"
+        },
+        {
+          "type": "select",
+          "id": "coverage_unit",
+          "default": "m2",
+          "label": "t:sections.main_product.blocks.coverage_calculator.settings.coverage_unit.label",
+          "options": [
+            { "value": "m2", "label": "t:sections.main_product.blocks.coverage_calculator.settings.coverage_unit.options.m2" },
+            { "value": "ft2", "label": "t:sections.main_product.blocks.coverage_calculator.settings.coverage_unit.options.ft2" }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "default_waste",
+          "min": 0,
+          "max": 30,
+          "step": 5,
+          "unit": "%",
+          "default": 10,
+          "label": "t:sections.main_product.blocks.coverage_calculator.settings.default_waste.label"
         }
       ]
     },

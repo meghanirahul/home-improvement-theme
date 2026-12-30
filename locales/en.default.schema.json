@@ -856,6 +856,25 @@
             }
           }
         },
+        "coverage_calculator": {
+          "name": "Coverage calculator",
+          "settings": {
+            "coverage_per_unit": {
+              "label": "Coverage per unit",
+              "info": "Connect a dynamic source with the area covered by one unit."
+            },
+            "coverage_unit": {
+              "label": "Coverage unit",
+              "options": {
+                "m2": "Square meters",
+                "ft2": "Square feet"
+              }
+            },
+            "default_waste": {
+              "label": "Default waste percent"
+            }
+          }
+        },
         "buy_buttons": {
           "name": "Buy buttons",
           "settings": {

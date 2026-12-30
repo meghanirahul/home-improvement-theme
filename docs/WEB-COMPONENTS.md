@@ -1029,6 +1029,29 @@ Pure Liquid/HTML — works without JS.
 | `data-kit-total` | `<output>` | Live total display |
 | `data-kit-submit` | `<button>` | Single batched add-to-cart button |
 | `data-kit-status` | `<p>` | Accessible status/alert feedback |
+
+---
+
+## ironwood-coverage-calculator
+
+**File:** `assets/component--coverage-calculator.js`  
+**CSS:** `assets/section--coverage-calculator.css` (`sections/main-product.liquid`)  
+**No-JS fallback:** Hidden when no coverage data is set; quantity input stays directly usable.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-coverage-per-unit` | `<ironwood-coverage-calculator>` | Coverage per unit from dynamic source |
+| `data-coverage-unit` | `<ironwood-coverage-calculator>` | Source unit (`m2` or `ft2`) |
+| `data-form-id` | `<ironwood-coverage-calculator>` | Owning product form ID to fill quantity |
+| `data-label-one` | `<ironwood-coverage-calculator>` | Singular result template (`__COUNT__`) |
+| `data-label-other` | `<ironwood-coverage-calculator>` | Plural result template (`__COUNT__`) |
+| `data-coverage-area` | `<input>` | Target area input |
+| `data-coverage-unit-select` | `<select>` | Target area unit (`m2` / `ft2`) |
+| `data-coverage-waste` | `<input>` | Extra waste percentage |
+| `data-coverage-result` | `<output>` | Rounded-up unit count display |
+| `data-coverage-apply` | `<button>` | Writes rounded-up units into quantity input |
 - Injected product cards upgrade `<ironwood-product-form>` automatically via host-loaded `component--product-form.js`.
 
 ---
