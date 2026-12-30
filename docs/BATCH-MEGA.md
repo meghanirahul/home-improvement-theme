@@ -144,7 +144,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 
 ## Stage 6 - Accessibility
 - [x] A01 axe-core in e2e on every template at 390 and 1280; zero serious or critical violations.
-- [ ] A02 Keyboard-only e2e: menu, search, filters, quick view, variant pick, add, cart edit.
+- [x] A02 Keyboard-only e2e: menu, search, filters, quick view, variant pick, add, cart edit.
 - [ ] A03 Touch targets >= 24px, heading order, unique ids and labels, live region announcements.
 
 ## Stage 7 - Performance
