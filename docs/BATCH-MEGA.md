@@ -92,7 +92,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] R07 Gift card page: code with copy button, QR at least 120px, Apple Wallet pass, logo or shop
       name, print styles, expired and disabled states.
 - [x] R08 Line and order discounts (manual and automatic) on cart page and drawer.
-- [ ] R09 Unit price on cards, product, cart page, drawer, quick view, search results.
+- [x] R09 Unit price on cards, product, cart page, drawer, quick view, search results.
 - [ ] R10 Price range when price_varies; compare-at price; sale and sold-out badges consistent.
 - [ ] R11 Rich media (video, external video, 3D model) in product, featured product and quick view (all
       media, not only the first). Pause on slide change and dialog close.
