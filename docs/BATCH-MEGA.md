@@ -110,7 +110,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] R19 Settings copy audit: sentence case, American English, no "&", "home page", "heading" not
       "title", action labels start with a verb, header/footer link_list defaults main-menu/footer,
       favicon and theme_info present. Add a schema-lint rule for each.
-- [ ] R20 REPORT ONLY: list files and blocks still derived from Skeleton v2 (compare first commit).
+- [x] R20 REPORT ONLY: list files and blocks still derived from Skeleton v2 (compare first commit).
       Shopify approves only Skeleton v1.0.0 or fully original code. No rewrite.
 
 ## Stage 3 - Header, navigation, sections (each section: preset, placeholders, block shopify_attributes)

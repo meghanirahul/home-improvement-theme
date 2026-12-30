@@ -20,3 +20,10 @@
 - B08 (`092ff9a`): sticky mobile toolbar "Filter (N)" + "Sort" side by side, count below; E2E `b08-mobile-toolbar` 4/4 pass.
 - B09: predictive search 2nd Escape now closes dialog cleanly; E2E `b09-qv-search-qa` 24/24 pass across 360/768/1280 + failed/stale fetch.
 - Gate: node 434/434 pass (0 fail, 0 cancelled); `shopify theme check` 97 files, 0 offenses.
+
+## Stage 2 - Theme Store requirements (2026-12-30)
+- Fixed: R01 (`927bda3` article comments/states), R02 (`49e77f6` blog pagination/excerpt_or_content/tags), R03 (`8f5d03c` list-collections pagination/sort/empty), R05 (`76a290f` 404 search), R07 (`a27bfa3` gift_card copy btn), R11 (`e4127a1` quick-view all media + pause), R13 (`0022fed` focal_point), R14 (`dd7f4de` twitter:image), R15 (`b13d3e4` Article JSON-LD + E2E 2/2), R17 (`147e381` custom_liquid block on featured-product), R19 (`3c9bf88` fixed '&' + schema-lint rules).
+- Audited & verified: R04 (`a7ffc7c`), R06 (`c23e91d`), R08 (`1075d49`), R09 (`800b9b3`), R10 (`7732ac0`), R12 (`3bb9063`), R16 (`19abf7c`), R18 (`051c1e5`).
+- R20 Skeleton v2 audit vs `e612f21`: all `blocks/*.liquid`, `templates/*.liquid` (except `gift_card.liquid`), `snippets/image.liquid`, `assets/liquid-tips.js`, `assets/*.svg` deleted.
+- R20 retained overlap vs `e612f21`: `meta-tags.liquid` (100%, 95/95), `en.default.schema.json` (100%, 70/70), `settings_data.json` (92%, 11/12), `en.default.json` (86%, 61/71), `password.liquid` (67%, 12/18), `settings_schema.json` (64%, 53/83), `critical.css` (60%, 61/101), `gift_card.liquid` (38%, 21/55), `theme.liquid` (37%, 13/35), `base.css` (35%, 66/191), `css-variables.liquid` (24%, 4/17).
+- Gate: node 452/452 pass (0 fail, 0 cancelled); `r15-structured-data` E2E 2/2 pass; `shopify theme check` 97 files, 0 offenses.

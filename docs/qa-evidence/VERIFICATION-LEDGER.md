@@ -68,6 +68,7 @@
 |-|-|-|-|-|-|
 |Stage 0|T01-T02|425/425|baseline 27 checks (0 overflow/Liquid/dup; BOM->B02)|0 offenses|CODE_WRITTEN|
 |Stage 1|B01-B09|434/434|b01(6),b02(2),b03(5),b05(3),b06(5),b08(4),b09(24) pass|0 offenses|CODE_WRITTEN|
+|Stage 2|R01-R20|452/452|r15(2) pass|0 offenses|CODE_WRITTEN|
 
 ## Automated Guardrails (Batch P6-BIG)
 - `encoding`: KNOWN_DEBT=0.
