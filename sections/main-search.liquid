@@ -1,17 +1,54 @@
 {%- comment -%}
-  Section: Main Search Results
+  Section: Main Search Results (Batch P5 / D1)
+  Reuses snippets/facets.liquid and ironwood-facets for search.filters and
+  search.sort_options. Displays product, page, and article results with
+  empty-query and no-result states. Works without JS via GET forms.
 {%- endcomment -%}
 
+{{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+{{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section--facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--drawer.js' | asset_url }}" type="module"></script>
+<script src="{{ 'component--facets.js' | asset_url }}" type="module"></script>
 {%- if section.settings.show_quick_add -%}
   <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
 {%- endif -%}
 
+{%- liquid
+  assign encoded_terms = search.terms | url_encode
+  assign clear_url = routes.search_url | append: '?q=' | append: encoded_terms
+  if search.sort_by != blank
+    assign encoded_sort = search.sort_by | url_encode
+    assign clear_url = clear_url | append: '&sort_by=' | append: encoded_sort
+  endif
+  assign active_sort = search.sort_by | default: search.default_sort_by
+  assign has_active_filters = false
+  for filter in search.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign has_active_filters = true
+      endif
+    elsif filter.active_values.size > 0
+      assign has_active_filters = true
+    endif
+  endfor
+  assign show_facets = false
+  if search.performed and search.terms != blank
+    if search.results_count > 0 or has_active_filters
+      assign show_facets = true
+    endif
+  endif
+-%}
+
+{%- paginate search.results by 24 -%}
 <section
   class="main-search"
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="container">
+  <div class="page-width">
     <h1 class="main-search__title">{{ 'search.title' | t }}</h1>
 
     <form action="{{ routes.search_url }}" method="get" role="search" class="main-search__form">
@@ -23,40 +60,147 @@
         value="{{ search.terms | escape }}"
         placeholder="{{ 'search.placeholder' | t }}"
         class="main-search__input"
-        aria-label="{{ 'search.placeholder' | t }}"
+        aria-label="{{ 'search.placeholder' | t | escape_once }}"
       >
-      <button type="submit" class="btn btn--primary" aria-label="{{ 'search.submit' | t }}">
+      <button type="submit" class="btn btn--primary">
         {{ 'search.submit' | t }}
       </button>
     </form>
 
-    {%- if search.performed -%}
-      {%- if search.results_count == 0 -%}
-        <p class="main-search__no-results">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-      {%- else -%}
-        <p class="main-search__count">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-        <div class="product-grid">
-          {%- for item in search.results -%}
-            <div class="product-grid__item">
-              {%- case item.object_type -%}
-                {%- when 'product' -%}
-                  {%- render 'product-card',
-                    product: item,
-                    show_quick_add: section.settings.show_quick_add,
-                    section_id: section.id
-                  -%}
-                {%- else -%}
-                  <div class="search-result">
-                    <a href="{{ item.url }}" class="search-result__link">{{ item.title | escape }}</a>
-                  </div>
-              {%- endcase -%}
+    {%- if search.performed == false or search.terms == blank -%}
+      <p class="main-search__empty">{{ 'search.empty_query' | t }}</p>
+    {%- elsif show_facets -%}
+      <p class="main-search__count">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+
+      <ironwood-facets data-section-id="{{ section.id }}">
+        <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-facets-live></div>
+        <div class="facets-layout facets-layout--with-sidebar">
+          <aside class="facets__sidebar" aria-label="{{ 'facets.title' | t }}">
+            {%- render 'facets',
+              results: search,
+              section_id: section.id,
+              clear_url: clear_url,
+              context: 'desktop',
+              form_action: routes.search_url,
+              search_terms: search.terms,
+              sort_by: active_sort,
+              results_count: search.results_count
+            -%}
+          </aside>
+
+          <div class="facets__main">
+            <div class="facets__toolbar">
+              <button
+                type="button"
+                class="btn btn--secondary facets__mobile-trigger"
+                data-dialog-open="facets-drawer-{{ section.id }}"
+              >
+                {{ 'facets.open_filters' | t }}
+              </button>
+              {%- render 'facets',
+                results: search,
+                section_id: section.id,
+                clear_url: clear_url,
+                part: 'count',
+                results_count: search.results_count
+              -%}
             </div>
-          {%- endfor -%}
+
+            {%- render 'facets',
+              results: search,
+              section_id: section.id,
+              clear_url: clear_url,
+              part: 'active'
+            -%}
+
+            <div class="facets__results" data-facets-results>
+              {%- if search.results_count == 0 -%}
+                <div class="main-search__no-results">
+                  <p>{{ 'search.no_results_filtered' | t }}</p>
+                  <a href="{{ clear_url }}" class="btn btn--secondary" data-facet-clear>
+                    {{ 'collection.general.clear_all' | t }}
+                  </a>
+                </div>
+              {%- else -%}
+                <div class="product-grid" data-columns="3">
+                  {%- for item in search.results -%}
+                    <div class="product-grid__item">
+                      {%- case item.object_type -%}
+                        {%- when 'product' -%}
+                          {%- render 'product-card',
+                            product: item,
+                            show_quick_add: section.settings.show_quick_add,
+                            section_id: section.id
+                          -%}
+                        {%- when 'page' -%}
+                          <article class="search-result search-result--page">
+                            <span class="search-result__type">{{ 'search.type_page' | t }}</span>
+                            <a href="{{ item.url }}" class="search-result__link">{{ item.title | escape }}</a>
+                            {%- if item.content != blank -%}
+                              <p class="search-result__excerpt">{{ item.content | strip_html | truncate: 120 }}</p>
+                            {%- endif -%}
+                          </article>
+                        {%- when 'article' -%}
+                          <article class="search-result search-result--article">
+                            <span class="search-result__type">{{ 'search.type_article' | t }}</span>
+                            <a href="{{ item.url }}" class="search-result__link">{{ item.title | escape }}</a>
+                            {%- if item.excerpt_or_content != blank -%}
+                              <p class="search-result__excerpt">{{ item.excerpt_or_content | strip_html | truncate: 120 }}</p>
+                            {%- endif -%}
+                          </article>
+                        {%- else -%}
+                          <article class="search-result">
+                            <a href="{{ item.url }}" class="search-result__link">{{ item.title | escape }}</a>
+                          </article>
+                      {%- endcase -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
+
+                {%- render 'pagination', paginate: paginate -%}
+              {%- endif -%}
+            </div>
+          </div>
         </div>
-      {%- endif -%}
+
+        <ironwood-drawer id="facets-drawer-{{ section.id }}" data-side="end">
+          <dialog aria-labelledby="facets-drawer-title-{{ section.id }}">
+            <div class="drawer__panel">
+              <div class="facets-drawer__header">
+                <h2 id="facets-drawer-title-{{ section.id }}" class="facets-drawer__title">
+                  {{ 'facets.title' | t }}
+                </h2>
+                <button
+                  type="button"
+                  class="facets-drawer__close"
+                  data-dialog-close
+                  aria-label="{{ 'facets.close_filters' | t | escape_once }}"
+                >
+                  {%- render 'icon', name: 'close' -%}
+                </button>
+              </div>
+              {%- render 'facets',
+                results: search,
+                section_id: section.id,
+                clear_url: clear_url,
+                context: 'mobile',
+                form_action: routes.search_url,
+                search_terms: search.terms,
+                sort_by: active_sort,
+                results_count: search.results_count
+              -%}
+            </div>
+          </dialog>
+        </ironwood-drawer>
+      </ironwood-facets>
+    {%- else -%}
+      <div class="main-search__no-results">
+        <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+      </div>
     {%- endif -%}
   </div>
 </section>
+{%- endpaginate -%}
 
 {% schema %}
 {

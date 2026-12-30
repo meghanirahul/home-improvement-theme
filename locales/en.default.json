@@ -268,8 +268,27 @@
     "title": "Search",
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
+    "empty_query": "Enter a search term to find products, pages, or articles.",
     "no_results_html": "No results found for “{{ terms }}”",
-    "results_for_html": "{{ count }} results found for “{{ terms }}”"
+    "no_results_filtered": "No results match the selected filters.",
+    "results_for_html": "{{ count }} results found for “{{ terms }}”",
+    "type_page": "Page",
+    "type_article": "Article",
+    "predictive": {
+      "title": "Search",
+      "placeholder": "Search products, collections, pages…",
+      "close": "Close search",
+      "listbox_label": "Search suggestions",
+      "group_queries": "Suggestions",
+      "group_products": "Products",
+      "group_collections": "Collections",
+      "group_pages": "Pages",
+      "group_articles": "Articles",
+      "view_all": "View all results for “{{ terms }}”",
+      "no_results": "No suggestions found for “{{ terms }}”",
+      "results_count_one": "{{ count }} suggestion found.",
+      "results_count_other": "{{ count }} suggestions found."
+    }
   },
   "sections": {
     "announcement_bar": {
