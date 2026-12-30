@@ -349,6 +349,22 @@
         }
       }
     },
+    "testimonials": {
+      "name": "Testimonials",
+      "settings": {
+        "heading": { "label": "Heading" }
+      },
+      "blocks": {
+        "testimonial": {
+          "name": "Testimonial",
+          "settings": {
+            "quote": { "label": "Quote" },
+            "author": { "label": "Author" },
+            "role": { "label": "Role or location" }
+          }
+        }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {

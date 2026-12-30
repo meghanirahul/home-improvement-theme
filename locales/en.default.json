@@ -351,6 +351,11 @@
     "video": {
       "play": "Play video: {{ title }}"
     },
+    "testimonials": {
+      "quote_placeholder": "Add a customer quote in this block's settings.",
+      "author_placeholder": "Add an attribution in this block's settings.",
+      "empty_hint": "Add quote blocks to show merchant-entered testimonials."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

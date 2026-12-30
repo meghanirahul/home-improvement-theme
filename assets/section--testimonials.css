@@ -1,0 +1,62 @@
+/* section--testimonials.css -- Merchant quotes without star ratings (H07) */
+.testimonials {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.testimonials__heading {
+  margin-block: 0 var(--space-6);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .testimonials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .testimonials__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.testimonials__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-5);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-paper);
+}
+
+.testimonials__quote {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.testimonials__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.testimonials__author {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.testimonials__role,
+.testimonials__placeholder {
+  font-size: var(--font-size-caption, 0.875rem);
+  color: var(--color-ink-muted);
+}
