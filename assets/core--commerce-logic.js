@@ -975,3 +975,55 @@ export function buildRecentCardUrl(rootUrl, handle) {
   const prefix = rawRoot.endsWith('/') ? rawRoot : `${rawRoot}/`;
   return `${prefix}products/${encodeURIComponent(cleanHandle)}?section_id=recently-viewed-card`;
 }
+
+/**
+ * Build a batched /cart/add.js payload and live total (in cents) for Project Kit.
+ * Excludes unchecked, sold-out, missing-id, or non-positive quantity rows.
+ *
+ * @param {Array<{ checked?: boolean, available?: boolean, id?: string|number, quantity?: string|number, priceCents?: number }>} rows
+ * @returns {{ items: Array<{ id: number, quantity: number }>, totalCents: number }}
+ */
+export function buildProjectKitPayload(rows) {
+  if (!Array.isArray(rows)) return { items: [], totalCents: 0 };
+  const items = [];
+  let totalCents = 0;
+  for (const row of rows) {
+    if (!row || !row.checked || !row.available) continue;
+    const id = Number(row.id);
+    const qty = Math.floor(Number(row.quantity));
+    if (!Number.isFinite(id) || id <= 0) continue;
+    if (!Number.isFinite(qty) || qty <= 0) continue;
+    const price = Number(row.priceCents);
+    items.push({ id, quantity: qty });
+    if (Number.isFinite(price) && price > 0) {
+      totalCents += Math.round(price) * qty;
+    }
+  }
+  return { items, totalCents };
+}
+
+/**
+ * Calculate units required for a target area given per-unit coverage and waste.
+ * Always rounds up to a whole unit. Returns 0 when inputs are invalid or non-positive.
+ *
+ * @param {{ area: number, areaUnit?: 'm2'|'ft2', coveragePerUnit: number, coverageUnit?: 'm2'|'ft2', wastePercent?: number }} input
+ * @returns {number}
+ */
+export function calculateCoverageUnits(input) {
+  if (!input || typeof input !== 'object') return 0;
+  const area = Number(input.area);
+  const perUnit = Number(input.coveragePerUnit);
+  const waste = Math.max(0, Number(input.wastePercent) || 0);
+  if (!Number.isFinite(area) || area <= 0 || !Number.isFinite(perUnit) || perUnit <= 0) {
+    return 0;
+  }
+  const M2_TO_FT2 = 10.7639104;
+  const fromUnit = input.areaUnit === 'ft2' ? 'ft2' : 'm2';
+  const toUnit = input.coverageUnit === 'ft2' ? 'ft2' : 'm2';
+  let normalizedArea = area;
+  if (fromUnit !== toUnit) {
+    normalizedArea = fromUnit === 'm2' ? area * M2_TO_FT2 : area / M2_TO_FT2;
+  }
+  const needed = normalizedArea * (1 + waste / 100);
+  return Math.max(1, Math.ceil(needed / perUnit - 1e-9));
+}

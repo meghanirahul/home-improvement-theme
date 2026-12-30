@@ -1,0 +1,180 @@
+{%- comment -%}
+  Section: Project Kit (I01)
+  Select up to 8 products with checkboxes, variant selectors, quantities, and
+  live total. Adds selected items in a single /cart/add.js request (no re-POST).
+{%- endcomment -%}
+
+{{ 'section--project-kit.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--project-kit.js' | asset_url }}" type="module"></script>
+
+<section
+  class="project-kit"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="project-kit__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ironwood-project-kit
+        class="project-kit__root"
+        data-add-url="{{ routes.cart_add_url }}.js"
+        data-currency-code="{{ cart.currency.iso_code }}"
+        data-msg-empty="{{ 'sections.project_kit.empty_selection' | t | escape_once }}"
+        data-msg-added="{{ 'sections.project_kit.added' | t | escape_once }}"
+        data-msg-network="{{ 'sections.project_kit.uncertain_result' | t | escape_once }}"
+        data-msg-error="{{ 'sections.project_kit.error_generic' | t | escape_once }}"
+      >
+        <ul class="project-kit__list" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign prod = block.settings.product -%}
+            <li
+              class="project-kit__item"
+              data-kit-row
+              {{ block.shopify_attributes }}
+            >
+              {%- if prod != blank -%}
+                {%- assign v = prod.selected_or_first_available_variant -%}
+                <div class="project-kit__select">
+                  <input
+                    type="checkbox"
+                    id="kit-check-{{ section.id }}-{{ block.id }}"
+                    class="project-kit__checkbox"
+                    data-kit-check
+                    {% if v.available %}checked{% else %}disabled{% endif %}
+                    aria-label="{{ prod.title | escape_once }}"
+                  >
+                </div>
+
+                <div class="project-kit__media">
+                  {%- render 'responsive-image',
+                    image: prod.featured_image,
+                    ratio: '1/1',
+                    fit: 'contain',
+                    sizes: '72px',
+                    widths: '72,144',
+                    alt: prod.title
+                  -%}
+                </div>
+
+                <div class="project-kit__info">
+                  <a href="{{ prod.url }}" class="project-kit__title">{{ prod.title | escape }}</a>
+                  {%- if prod.has_only_default_variant -%}
+                    <input
+                      type="hidden"
+                      data-kit-variant
+                      value="{{ v.id }}"
+                      data-price-cents="{{ v.price }}"
+                      data-available="{% if v.available %}true{% else %}false{% endif %}"
+                    >
+                    <span class="project-kit__price">{{ v.price | money }}</span>
+                  {%- else -%}
+                    <label for="kit-var-{{ section.id }}-{{ block.id }}" class="visually-hidden">
+                      {{ 'sections.project_kit.select_variant' | t: title: prod.title }}
+                    </label>
+                    <select
+                      id="kit-var-{{ section.id }}-{{ block.id }}"
+                      class="project-kit__variant"
+                      data-kit-variant
+                    >
+                      {%- for variant in prod.variants -%}
+                        <option
+                          value="{{ variant.id }}"
+                          data-price-cents="{{ variant.price }}"
+                          data-available="{% if variant.available %}true{% else %}false{% endif %}"
+                          {% if variant.id == v.id %}selected{% endif %}
+                          {% unless variant.available %}disabled{% endunless %}
+                        >
+                          {{ variant.title | escape }} &ndash; {{ variant.price | money }}{% unless variant.available %} ({{ 'product.buy_buttons.sold_out' | t }}){% endunless %}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                  {%- endif -%}
+                  {%- unless v.available -%}
+                    <span class="project-kit__sold-out">{{ 'product.buy_buttons.sold_out' | t }}</span>
+                  {%- endunless -%}
+                </div>
+
+                <div class="project-kit__qty-wrap">
+                  <label for="kit-qty-{{ section.id }}-{{ block.id }}" class="visually-hidden">
+                    {{ 'sections.project_kit.quantity_for' | t: title: prod.title }}
+                  </label>
+                  <input
+                    type="number"
+                    id="kit-qty-{{ section.id }}-{{ block.id }}"
+                    class="project-kit__qty"
+                    data-kit-qty
+                    min="1"
+                    step="1"
+                    value="1"
+                    inputmode="numeric"
+                    {% unless v.available %}disabled{% endunless %}
+                  >
+                </div>
+              {%- else -%}
+                <div class="project-kit__placeholder">
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                </div>
+                <span class="project-kit__title">{{ 'sections.project_kit.product_placeholder' | t }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="project-kit__footer">
+          <div class="project-kit__total-wrap">
+            <span class="project-kit__total-label">{{ 'sections.project_kit.total' | t }}</span>
+            <output class="project-kit__total" data-kit-total aria-live="polite"></output>
+          </div>
+          <button type="button" class="btn btn--primary project-kit__submit" data-kit-submit>
+            {{ 'sections.project_kit.add_selected' | t }}
+          </button>
+        </div>
+
+        <p class="project-kit__status" data-kit-status role="status" aria-live="polite" hidden></p>
+      </ironwood-project-kit>
+    {%- elsif request.design_mode -%}
+      <p>{{ 'sections.project_kit.empty_hint' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.project_kit.name",
+  "tag": "section",
+  "class": "section-project-kit",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.project_kit.settings.heading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "t:sections.project_kit.blocks.product.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.project_kit.blocks.product.settings.product.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.project_kit.name",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

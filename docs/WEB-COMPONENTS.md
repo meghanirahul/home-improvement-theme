@@ -1001,6 +1001,34 @@ Pure Liquid/HTML — works without JS.
 | `data-deferred-trigger` | `<button>` | Click button that mounts the template media |
 | `data-deferred-template` | `<template>` | Holds `<video>` or `<iframe>` until click |
 | `data-loaded` | `<ironwood-deferred-media>` | Set after media is mounted |
+
+---
+
+## ironwood-project-kit
+
+**File:** `assets/component--project-kit.js`  
+**CSS:** `assets/section--project-kit.css` (`sections/project-kit.liquid`)  
+**No-JS fallback:** Direct product links remain navigable.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-add-url` | `<ironwood-project-kit>` | `/cart/add.js` endpoint |
+| `data-currency-code` | `<ironwood-project-kit>` | Cart ISO currency code for live total |
+| `data-msg-empty` | `<ironwood-project-kit>` | Error when no available items are checked |
+| `data-msg-added` | `<ironwood-project-kit>` | Success message after batch add |
+| `data-msg-network` | `<ironwood-project-kit>` | Ambiguous response message (never re-POSTs) |
+| `data-msg-error` | `<ironwood-project-kit>` | Fallback HTTP/422 error message |
+| `data-kit-row` | `<li>` | Product row wrapper |
+| `data-kit-check` | `<input>` | Selection checkbox |
+| `data-kit-variant` | `<select>` / `<input>` | Selected variant ID source |
+| `data-price-cents` | `<option>` / `<input>` | Variant price in minor units |
+| `data-available` | `<option>` / `<input>` | Variant availability boolean string |
+| `data-kit-qty` | `<input>` | Quantity input |
+| `data-kit-total` | `<output>` | Live total display |
+| `data-kit-submit` | `<button>` | Single batched add-to-cart button |
+| `data-kit-status` | `<p>` | Accessible status/alert feedback |
 - Injected product cards upgrade `<ironwood-product-form>` automatically via host-loaded `component--product-form.js`.
 
 ---

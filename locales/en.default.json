@@ -372,6 +372,18 @@
       "submit": "Subscribe",
       "success": "Thanks for subscribing."
     },
+    "project_kit": {
+      "total": "Total",
+      "add_selected": "Add selected to cart",
+      "select_variant": "Select variant for {{ title }}",
+      "quantity_for": "Quantity for {{ title }}",
+      "product_placeholder": "Choose a product",
+      "empty_hint": "Add up to 8 product blocks for this kit.",
+      "empty_selection": "Select at least one available item.",
+      "added": "Selected items were added to your cart.",
+      "uncertain_result": "We could not confirm whether your kit was added. Please check your cart before submitting again.",
+      "error_generic": "Could not add selected items to your cart."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

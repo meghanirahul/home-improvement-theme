@@ -127,7 +127,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] H11 Newsletter section with accessible errors and success.
 
 ## Stage 4 - Home improvement features (no app, no API key)
-- [ ] I01 Project kit section: up to 8 products with checkboxes, quantities and a live total; add the
+- [x] I01 Project kit section: up to 8 products with checkboxes, quantities and a live total; add the
       selection in one cart/add.js items request. Cases: sold out, multi-variant, 422 partial stock,
       nothing selected, lost response (never re-POST).
 - [ ] I02 Shop the room: image with product hotspots plus an equivalent keyboard-friendly list.

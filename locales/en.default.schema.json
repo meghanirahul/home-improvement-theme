@@ -412,6 +412,20 @@
         "text": { "label": "Text" }
       }
     },
+    "project_kit": {
+      "name": "Project kit",
+      "settings": {
+        "heading": { "label": "Heading" }
+      },
+      "blocks": {
+        "product": {
+          "name": "Product",
+          "settings": {
+            "product": { "label": "Product" }
+          }
+        }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {
