@@ -26,6 +26,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  object-position: var(--media-focal-point, center center);
 }
 
 .image-banner__placeholder {

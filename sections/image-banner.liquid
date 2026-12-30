@@ -22,7 +22,7 @@
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="image-banner__media">
+  <div class="image-banner__media"{% if section.settings.image != blank and section.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
     {%- if section.settings.image != blank -%}
       {%- if section.index == 1 -%}
         {{

@@ -73,6 +73,12 @@
     assign _ratio_val = _w | times: 1.0 | divided_by: _h
     assign _style_attr = '--media-ratio: ' | append: _ratio_val | round: 4
   endif
+  if image != blank and image.presentation.focal_point != blank
+    if _style_attr != ''
+      assign _style_attr = _style_attr | append: '; '
+    endif
+    assign _style_attr = _style_attr | append: '--media-focal-point: ' | append: image.presentation.focal_point
+  endif
 -%}
 
 <div class="{{ _wrapper_class }}"{% if _style_attr != '' %} style="{{ _style_attr }}"{% endif %}>
