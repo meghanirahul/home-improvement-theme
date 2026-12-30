@@ -11,7 +11,104 @@
 }
 
 .main-collection__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
   margin-block-end: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 62rem) {
+  .main-collection__header--with-image {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.main-collection__media {
+  background-color: var(--color-mineral-1);
+  overflow: hidden;
+}
+
+.main-collection__subnav {
+  margin-block-end: var(--space-6);
+}
+
+.main-collection__subnav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-collection__subnav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding-inline: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.main-collection__subnav-link:hover,
+.main-collection__subnav-link:focus-visible {
+  border-color: var(--color-ink);
+}
+
+.collection-promo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 100%;
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-mineral-1);
+  color: var(--color-ink);
+}
+
+.collection-promo__media {
+  overflow: hidden;
+}
+
+.collection-promo__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.collection-promo__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink);
+}
+
+.collection-promo__text {
+  margin: 0;
+  font-size: var(--font-size-body-sm, 0.9375rem);
+  color: var(--color-ink-muted);
+}
+
+.collection-promo__link {
+  align-self: flex-start;
+  margin-block-start: var(--space-1);
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-underline-offset: 0.25em;
 }
 
 .main-collection__title,

@@ -520,6 +520,15 @@
     "main_collection": {
       "name": "Collection",
       "settings": {
+        "show_collection_image": {
+          "label": "Show collection image"
+        },
+        "show_collection_description": {
+          "label": "Show collection description"
+        },
+        "subcollections_menu": {
+          "label": "Subcollection links menu"
+        },
         "columns_desktop": {
           "label": "Number of columns on desktop"
         },
@@ -528,6 +537,32 @@
         },
         "show_quick_add": {
           "label": "Show quick add button"
+        }
+      },
+      "blocks": {
+        "promo_tile": {
+          "name": "Promo tile",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "position": {
+              "label": "Position in list",
+              "info": "Shown on page 1 when no filters are active."
+            }
+          }
         }
       }
     },

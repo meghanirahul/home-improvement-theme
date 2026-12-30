@@ -54,7 +54,8 @@
       "no_matches_filtered": "No products match the selected filters.",
       "clear_all": "Clear all filters",
       "product_count_one": "{{ count }} product",
-      "product_count_other": "{{ count }} products"
+      "product_count_other": "{{ count }} products",
+      "subcollections": "Browse categories"
     }
   },
   "facets": {
