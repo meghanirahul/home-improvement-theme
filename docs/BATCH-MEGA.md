@@ -157,7 +157,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] L01 Static test: no hard-coded customer-facing text in Liquid or JS.
 - [x] L02 locales/hi.json and locales/ar.json with every key and correct plurals. Report them as
       machine-written and needing native review.
-- [ ] L03 RTL e2e sweep on the Arabic locale: menus, drawers, sliders, swatches, breadcrumbs.
+- [x] L03 RTL e2e sweep on the Arabic locale: menus, drawers, sliders, swatches, breadcrumbs.
 
 ## Stage 9 - Known debt to zero
 - [ ] D01 css-logical debt 9 -> 0.

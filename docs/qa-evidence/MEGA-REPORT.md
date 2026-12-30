@@ -65,3 +65,9 @@
 - P02: `responsive-image.liquid` defaults `loading="lazy"`, supports `eager`+`fetchpriority="high"` for LCP (`section.index == 1`), filtered `widths` and `sizes`.
 - P03 (dev-server unminified): index req=134 js=429KB css=130KB CLS=0.0004; collection req=172 js=442KB css=143KB CLS=0.0008; search req=175 js=442KB css=142KB CLS=0.0012; cart req=185 js=394KB css=89KB CLS=0; product req=224 js=453KB css=129KB CLS=0.003.
 - Gate: `p01-p02-perf` 2/2 pass; `p03-budget` E2E 5/5 pass (all CLS < 0.1); `shopify theme check` 109 files, 0 offenses.
+
+## Stage 8 - Languages and RTL (2026-12-30)
+- L01 (`ca14d14`): static hard-coded UI text scan across sections/snippets: 0 findings.
+- L02 (`d5633eb`): added `locales/hi.json` and `locales/ar.json` with 1:1 key & placeholder parity to `en.default.json`. NOTE: machine-written; needs native review. Arabic 6-form pluralization requires converting flat `*_one/*_other` keys in `en.default.json` to Shopify plural objects.
+- L03: `l03-rtl` E2E 8/8 pass (simulated `dir="rtl"`; `/ar` locale not published on dev store).
+- Gate: `l01`+`l02` pass, `l03-rtl` 8/8 pass, `shopify theme check` 111 files, 0 offenses.
