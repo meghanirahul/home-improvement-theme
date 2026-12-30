@@ -106,7 +106,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
       any CSS that changes branded Shop or accelerated checkout button colors.
 - [x] R17 Custom Liquid section usable on every JSON template; custom_liquid and @app blocks on main
       product and featured product.
-- [ ] R18 Accelerated checkout on product and cart, enabled by default.
+- [x] R18 Accelerated checkout on product and cart, enabled by default.
 - [ ] R19 Settings copy audit: sentence case, American English, no "&", "home page", "heading" not
       "title", action labels start with a verb, header/footer link_list defaults main-menu/footer,
       favicon and theme_info present. Add a schema-lint rule for each.
