@@ -140,7 +140,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 ## Stage 5 - Motion (native CSS and WAAPI only)
 - [x] M01 Scroll reveal: theme setting, off for reduced motion, content never hidden without JS or if
       the observer fails.
-- [ ] M02 Consistent drawer, dialog, hover and add-to-cart feedback; no layout shift.
+- [x] M02 Consistent drawer, dialog, hover and add-to-cart feedback; no layout shift.
 
 ## Stage 6 - Accessibility
 - [ ] A01 axe-core in e2e on every template at 390 and 1280; zero serious or critical violations.

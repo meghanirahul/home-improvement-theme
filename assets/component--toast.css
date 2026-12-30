@@ -105,7 +105,7 @@ toast-region [aria-live] {
   color: inherit;
   opacity: 0.75;
   border-radius: var(--radius-sm, 4px);
-  transition: opacity 150ms ease;
+  transition: opacity var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
 }
 
 .toast__dismiss:hover {

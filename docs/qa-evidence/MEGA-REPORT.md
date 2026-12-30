@@ -48,3 +48,8 @@
 - I03 (`0207dea`): `coverage_calculator` block on `main-product` (dynamic source, m2/ft2, waste %, ceil rounding, fills qty, hidden without data). Note: Shopify Theme Store review may judge calculators app-like.
 - I04: volume pricing table (`quantity_price_breaks` + `quantity_rule`) inside `[data-product-price]` so it hides when absent and updates on variant swap.
 - Gate: node 469/469 pass (0 fail, 0 cancelled); `shopify theme check` 109 files, 0 offenses.
+
+## Stage 5 - Motion (2026-12-30)
+- M01 (`a1d33f4`): `enable_scroll_reveal` setting in existing `motion` group; progressive below-fold reveal via native CSS + IO + 2.5s safety fallback; never hides without JS or with reduced motion.
+- M02: aligned `component--toast.css` & `component--product-card.css` to `--motion-duration-short` / `--motion-easing-default`; dialog/drawer/toast/card all transform+opacity only with reduced-motion guards.
+- Gate: node 471/471 (expected +2), `shopify theme check` 109 files, 0 offenses.

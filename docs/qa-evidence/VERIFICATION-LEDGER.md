@@ -71,6 +71,7 @@
 |Stage 2|R01-R20|452/452|r15(2) pass|0 offenses|CODE_WRITTEN|
 |Stage 3|H01-H11|463/463|static+schema+logical+module-graph pass|0 offenses|CODE_WRITTEN|
 |Stage 4|I01-I04|469/469|static+logic+schema+logical+module-graph pass|0 offenses|CODE_WRITTEN|
+|Stage 5|M01-M02|471/471|static+logical pass|0 offenses|CODE_WRITTEN|
 
 ## Automated Guardrails (Batch P6-BIG)
 - `encoding`: KNOWN_DEBT=0.
