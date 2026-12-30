@@ -549,6 +549,14 @@
             "first": "First group",
             "all": "All groups"
           }
+        },
+        "filter_layout": {
+          "label": "Filter layout",
+          "options": {
+            "sidebar": "Sidebar",
+            "horizontal": "Top bar",
+            "drawer": "Drawer only"
+          }
         }
       },
       "blocks": {
@@ -915,6 +923,14 @@
             "none": "None",
             "first": "First group",
             "all": "All groups"
+          }
+        },
+        "filter_layout": {
+          "label": "Filter layout",
+          "options": {
+            "sidebar": "Sidebar",
+            "horizontal": "Top bar",
+            "drawer": "Drawer only"
           }
         }
       }

@@ -74,7 +74,7 @@
       scrolling the whole page.
 - [x] B06 Mobile filter drawer: fixed header, fixed footer with "Clear all" and "Show N results", safe
       area, body scroll lock. E2E at 360x640: both footer buttons Visible with every group open.
-- [ ] B07 Section setting "Filter layout": sidebar (default), top bar with dropdowns, drawer only. Same
+- [x] B07 Section setting "Filter layout": sidebar (default), top bar with dropdowns, drawer only. Same
       for search. Dropdowns close on outside click and Escape.
 - [ ] B08 Mobile toolbar: "Filter (N)" and "Sort" side by side, sticky under the header, count below.
 - [ ] B09 Quick view and predictive search QA at 360, 768, 1280: close button reachable, panel scrolls,

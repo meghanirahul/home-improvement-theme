@@ -110,7 +110,8 @@
     {%- if show_facets -%}
       <ironwood-facets data-section-id="{{ section.id }}">
         <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-facets-live></div>
-        <div class="facets-layout facets-layout--with-sidebar">
+        {%- assign filter_layout = section.settings.filter_layout | default: 'sidebar' -%}
+        <div class="facets-layout facets-layout--{{ filter_layout }}{% if filter_layout == 'sidebar' %} facets-layout--with-sidebar{% endif %}" data-filter-layout="{{ filter_layout }}">
         <aside class="facets__sidebar" aria-label="{{ 'facets.title' | t }}">
           {%- render 'facets',
             results: collection,
@@ -302,6 +303,17 @@
       "id": "show_quick_add",
       "default": true,
       "label": "t:sections.main_collection.settings.show_quick_add.label"
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "default": "sidebar",
+      "label": "t:sections.main_collection.settings.filter_layout.label",
+      "options": [
+        { "value": "sidebar", "label": "t:sections.main_collection.settings.filter_layout.options.sidebar" },
+        { "value": "horizontal", "label": "t:sections.main_collection.settings.filter_layout.options.horizontal" },
+        { "value": "drawer", "label": "t:sections.main_collection.settings.filter_layout.options.drawer" }
+      ]
     },
     {
       "type": "select",

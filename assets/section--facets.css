@@ -153,6 +153,94 @@
     overscroll-behavior: contain;
     padding-inline-end: var(--space-2);
   }
+
+  .facets-layout--drawer .facets__sidebar {
+    display: none;
+  }
+
+  .facets-layout--drawer .facets__mobile-trigger {
+    display: inline-flex;
+  }
+
+  .facets-layout--horizontal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .facets-layout--horizontal .facets__sidebar {
+    position: static;
+    max-block-size: none;
+    overflow: visible;
+    padding-inline-end: 0;
+    border-block-end: var(--border-width-thin) solid var(--color-border);
+    padding-block-end: var(--space-3);
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__scroll {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: var(--space-3);
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__sort {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-end: 0;
+    border-block-end: 0;
+    margin-inline-start: auto;
+    order: 2;
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__sort-select {
+    inline-size: auto;
+    min-inline-size: 11rem;
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__group {
+    position: relative;
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__summary {
+    gap: var(--space-2);
+    min-block-size: 40px;
+    padding-inline: var(--space-3);
+    border: var(--border-width-thin) solid var(--color-border);
+    background-color: var(--color-paper);
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__group[open] .facets__group-body {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-1));
+    inset-inline-start: 0;
+    z-index: var(--z-dropdown, 100);
+    min-inline-size: 16rem;
+    max-inline-size: 22rem;
+    max-block-size: 22rem;
+    overflow-y: auto;
+    padding: var(--space-3);
+    border: var(--border-width-thin) solid var(--color-border);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-md, 0 4px 16px rgb(0 0 0 / 0.12));
+  }
+
+  .facets-layout--horizontal .facets__sidebar .facets__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-start: 0;
+  }
 }
 
 .facets__toolbar {

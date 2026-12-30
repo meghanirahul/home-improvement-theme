@@ -23,6 +23,8 @@ import { partitionFacetValues } from '@ironwood/core--ui-logic';
 export class IronwoodFacets extends BaseElement {
   init() {
     this._sectionId = this.getAttribute('data-section-id') || '';
+    const layoutEl = this.qs('[data-filter-layout]');
+    this._layout = (layoutEl && layoutEl.getAttribute('data-filter-layout')) || this.getAttribute('data-filter-layout') || 'sidebar';
     this._liveRegion = this.qs('[data-facets-live]');
     this._seq = createSequence();
     this._controller = null;
@@ -83,6 +85,42 @@ export class IronwoodFacets extends BaseElement {
       if (!urls) return;
       this._load(urls.browserUrl, urls.fetchUrl, { push: false });
     });
+
+    if (this._layout === 'horizontal') {
+      this.on(document, 'click', (e) => {
+        const insideGroup = e.target.closest('.facets-layout--horizontal .facets__sidebar details[data-facet-group]');
+        if (insideGroup && this.contains(insideGroup)) {
+          if (e.target.closest('summary')) {
+            this._closeHorizontalDropdowns(insideGroup);
+          }
+          return;
+        }
+        this._closeHorizontalDropdowns(null);
+      });
+
+      this.on(document, 'keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const openGroups = [...this.qsa('.facets-layout--horizontal .facets__sidebar details[data-facet-group][open]')];
+        if (openGroups.length === 0) return;
+        const activeGroup = document.activeElement
+          ? document.activeElement.closest('details[data-facet-group]')
+          : null;
+        this._closeHorizontalDropdowns(null);
+        if (activeGroup && this.contains(activeGroup)) {
+          const summary = activeGroup.querySelector('summary');
+          if (summary && typeof summary.focus === 'function') {
+            summary.focus({ preventScroll: true });
+          }
+        }
+      });
+    }
+  }
+
+  _closeHorizontalDropdowns(exceptGroup) {
+    for (const details of this.qsa('.facets-layout--horizontal .facets__sidebar details[data-facet-group][open]')) {
+      if (exceptGroup && details === exceptGroup) continue;
+      details.open = false;
+    }
   }
 
   _submitForm(form, { focusId = '', closeDrawer = false } = {}) {
