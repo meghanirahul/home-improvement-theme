@@ -46,11 +46,11 @@
         data-cart-add-url="{{ routes.cart_add_url }}"
         data-cart-change-url="{{ routes.cart_change_url }}"
         data-cart-update-url="{{ routes.cart_update_url }}"
-        data-label-updated="{{ 'cart.quantity_updated' | t | escape }}"
-        data-label-adjusted="{{ 'cart.quantity_adjusted' | t | escape }}"
-        data-label-removed="{{ 'cart.item_removed' | t | escape }}"
-        data-label-note-saved="{{ 'cart.note_saved' | t | escape }}"
-        data-label-error="{{ 'cart.update_error' | t | escape }}"
+        data-label-updated="{{ 'cart.quantity_updated' | t | escape_once }}"
+        data-label-adjusted="{{ 'cart.quantity_adjusted' | t | escape_once }}"
+        data-label-removed="{{ 'cart.item_removed' | t | escape_once }}"
+        data-label-note-saved="{{ 'cart.note_saved' | t | escape_once }}"
+        data-label-error="{{ 'cart.update_error' | t | escape_once }}"
       >
         <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-cart-live></div>
 

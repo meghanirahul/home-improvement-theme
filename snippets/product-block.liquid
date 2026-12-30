@@ -80,10 +80,10 @@
         data-product-url="{{ product.url | escape }}"
         data-product-id="{{ product.id }}"
         {% unless block_update_url %}data-update-url="false"{% endunless %}
-        data-label-add="{{ 'product.buy_buttons.add_to_cart' | t | escape }}"
-        data-label-sold-out="{{ 'product.buy_buttons.sold_out' | t | escape }}"
-        data-label-unavailable="{{ 'product.buy_buttons.unavailable' | t | escape }}"
-        data-label-error="{{ 'product.buy_buttons.variant_error' | t | escape }}"
+        data-label-add="{{ 'product.buy_buttons.add_to_cart' | t | escape_once }}"
+        data-label-sold-out="{{ 'product.buy_buttons.sold_out' | t | escape_once }}"
+        data-label-unavailable="{{ 'product.buy_buttons.unavailable' | t | escape_once }}"
+        data-label-error="{{ 'product.buy_buttons.variant_error' | t | escape_once }}"
       >
         {%- render 'variant-picker', product: product, section_id: section_id -%}
       </ironwood-variant-picker>
@@ -128,8 +128,8 @@
         data-cart-add-url="{{ routes.cart_add_url }}"
         data-cart-change-url="{{ routes.cart_change_url }}"
         data-cart-update-url="{{ routes.cart_update_url }}"
-        data-label-error="{{ 'cart.update_error' | t | escape }}"
-        data-label-unconfirmed="{{ 'product.buy_buttons.add_unconfirmed' | t | escape }}"
+        data-label-error="{{ 'cart.update_error' | t | escape_once }}"
+        data-label-unconfirmed="{{ 'product.buy_buttons.add_unconfirmed' | t | escape_once }}"
       >
         {%- form 'product', product, id: product_form_id, novalidate: 'novalidate' -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}">

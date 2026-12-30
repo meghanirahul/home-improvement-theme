@@ -115,7 +115,7 @@
           type="button"
           hidden
           data-quantity-action="decrease"
-          aria-label="{{ 'cart.quantity_decrease' | t: title: item.product.title | escape }}"
+          aria-label="{{ 'cart.quantity_decrease' | t: title: item.product.title | escape_once }}"
         >&minus;</button>
         <input
           type="number"
@@ -126,7 +126,7 @@
           step="{{ qty_step }}"
           {% if qty_max != nil %}max="{{ qty_max }}"{% endif %}
           inputmode="numeric"
-          aria-label="{{ 'cart.quantity' | t: title: item.product.title | escape }}"
+          aria-label="{{ 'cart.quantity' | t: title: item.product.title | escape_once }}"
           data-cart-line-input
           data-line-key="{{ item.key | escape }}"
         >
@@ -134,7 +134,7 @@
           type="button"
           hidden
           data-quantity-action="increase"
-          aria-label="{{ 'cart.quantity_increase' | t: title: item.product.title | escape }}"
+          aria-label="{{ 'cart.quantity_increase' | t: title: item.product.title | escape_once }}"
         >+</button>
       </quantity-selector>
 
@@ -143,7 +143,7 @@
         class="cart-line__remove"
         data-cart-remove
         data-line-key="{{ item.key | escape }}"
-        aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape }}"
+        aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape_once }}"
       >
         {{ 'cart.remove' | t }}
       </a>

@@ -91,8 +91,8 @@
         data-cart-add-url="{{ routes.cart_add_url }}"
         data-cart-change-url="{{ routes.cart_change_url }}"
         data-cart-update-url="{{ routes.cart_update_url }}"
-        data-label-error="{{ 'cart.update_error' | t | escape }}"
-        data-label-unconfirmed="{{ 'product.buy_buttons.add_unconfirmed' | t | escape }}"
+        data-label-error="{{ 'cart.update_error' | t | escape_once }}"
+        data-label-unconfirmed="{{ 'product.buy_buttons.add_unconfirmed' | t | escape_once }}"
       >
         {%- form 'product', product, id: qa_form_id, novalidate: 'novalidate' -%}
           <input type="hidden" name="id" value="{{ card_variant.id }}">
@@ -102,7 +102,7 @@
             type="submit"
             name="add"
             class="btn btn--secondary btn--full-width product-card__quick-add-btn"
-            aria-label="{{ 'product.quick_add.add_with_title' | t: title: product.title | escape }}"
+            aria-label="{{ 'product.quick_add.add_with_title' | t: title: product.title | escape_once }}"
           >
             {{ 'product.quick_add.add' | t }}
           </button>
@@ -114,7 +114,7 @@
       <a
         href="{{ product.url }}"
         class="btn btn--secondary btn--full-width product-card__quick-add-btn"
-        aria-label="{{ 'product.quick_add.choose_options_with_title' | t: title: product.title | escape }}"
+        aria-label="{{ 'product.quick_add.choose_options_with_title' | t: title: product.title | escape_once }}"
       >
         {{ 'product.quick_add.choose_options' | t }}
       </a>
