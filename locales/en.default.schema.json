@@ -677,6 +677,76 @@
     "quick_view": {
       "name": "Quick view"
     },
+    "image_with_text": {
+      "name": "Image with text",
+      "settings": {
+        "image": { "label": "Image" },
+        "image_side": {
+          "label": "Image placement",
+          "options": {
+            "start": "Image first",
+            "end": "Image second"
+          }
+        }
+      },
+      "blocks": {
+        "heading": {
+          "name": "Heading",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "default": "Pair details with imagery"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "default": "<p>Share product stories, specifications, or project notes.</p>"
+            }
+          }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": { "label": "Button label" },
+            "link": { "label": "Button link" }
+          }
+        }
+      }
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "blocks": {
+        "heading": {
+          "name": "Heading",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "default": "Tell your story"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "default": "<p>Use this space to introduce your catalog or highlight trade services.</p>"
+            }
+          }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": { "label": "Button label" },
+            "link": { "label": "Button link" }
+          }
+        }
+      }
+    },
     "collection_list": {
       "name": "Collection list",
       "settings": {

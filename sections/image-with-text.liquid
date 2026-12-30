@@ -1,0 +1,144 @@
+{%- comment -%}
+  Section: Image with Text (Batch P6 / C4)
+  Editorial split with logical image side (start/end), SVG placeholder, and
+  blocks for heading, text, and button.
+{%- endcomment -%}
+
+{{ 'section--editorial.css' | asset_url | stylesheet_tag }}
+
+{%- assign side = section.settings.image_side | default: 'start' -%}
+{%- assign img_alt = section.settings.image.alt | default: '' -%}
+
+<section
+  class="image-with-text"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <div class="image-with-text__grid{% if side == 'end' %} image-with-text__grid--media-end{% endif %}">
+      <div class="image-with-text__media">
+        {%- if section.settings.image != blank -%}
+          {%- render 'responsive-image',
+            image: section.settings.image,
+            ratio: '4/3',
+            fit: 'cover',
+            sizes: '(min-width: 62rem) 48vw, 100vw',
+            widths: '480,720,960,1280',
+            alt: img_alt
+          -%}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'image-with-text__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="image-with-text__content">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="editorial__heading" {{ block.shopify_attributes }}>
+                  {{ block.settings.heading | escape }}
+                </h2>
+              {%- endif -%}
+            {%- when 'text' -%}
+              {%- if block.settings.text != blank -%}
+                <div class="editorial__text rte" {{ block.shopify_attributes }}>
+                  {{ block.settings.text }}
+                </div>
+              {%- endif -%}
+            {%- when 'button' -%}
+              {%- if block.settings.label != blank -%}
+                <a
+                  {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}aria-disabled="true"{% endif %}
+                  class="btn btn--primary"
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.label | escape }}
+                </a>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.image_with_text.name",
+  "tag": "section",
+  "class": "section-image-with-text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image_with_text.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "default": "start",
+      "label": "t:sections.image_with_text.settings.image_side.label",
+      "options": [
+        { "value": "start", "label": "t:sections.image_with_text.settings.image_side.options.start" },
+        { "value": "end", "label": "t:sections.image_with_text.settings.image_side.options.end" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "limit": 2,
+      "name": "t:sections.image_with_text.blocks.heading.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "t:sections.image_with_text.blocks.heading.settings.heading.default",
+          "label": "t:sections.image_with_text.blocks.heading.settings.heading.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "limit": 2,
+      "name": "t:sections.image_with_text.blocks.text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "t:sections.image_with_text.blocks.text.settings.text.default",
+          "label": "t:sections.image_with_text.blocks.text.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "limit": 2,
+      "name": "t:sections.image_with_text.blocks.button.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.image_with_text.blocks.button.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.image_with_text.blocks.button.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_with_text.name",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}
