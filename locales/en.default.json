@@ -61,6 +61,8 @@
   "facets": {
     "title": "Filters",
     "open_filters": "Filter & sort",
+    "filter_button": "Filter",
+    "filter_button_count": "Filter ({{ count }})",
     "close_filters": "Close filters",
     "apply": "Apply",
     "clear_all": "Clear all",

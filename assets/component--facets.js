@@ -35,6 +35,11 @@ export class IronwoodFacets extends BaseElement {
     this._applyListLimits();
 
     this.on(this, 'change', (e) => {
+      const sortForm = e.target.closest('form[data-facets-sort-form]');
+      if (sortForm && this.contains(sortForm) && e.target.matches('[data-facet-sort]')) {
+        this._submitForm(sortForm, { focusId: e.target.id || '' });
+        return;
+      }
       const form = e.target.closest('form[data-facets-form]');
       if (!form || !this.contains(form)) return;
       if (!e.target.matches('[data-facet-input], [data-facet-sort]')) return;
@@ -233,6 +238,18 @@ export class IronwoodFacets extends BaseElement {
       if (this._liveRegion) {
         this._liveRegion.textContent = nextCount.textContent.trim();
       }
+    }
+
+    const nextTriggerLabel = doc.querySelector('[data-facets-trigger-label]');
+    const currentTriggerLabel = this.qs('[data-facets-trigger-label]');
+    if (nextTriggerLabel && currentTriggerLabel) {
+      currentTriggerLabel.innerHTML = nextTriggerLabel.innerHTML;
+    }
+
+    const nextSortForm = doc.querySelector('form[data-facets-sort-form]');
+    const currentSortForm = this.qs('form[data-facets-sort-form]');
+    if (nextSortForm && currentSortForm) {
+      currentSortForm.innerHTML = nextSortForm.innerHTML;
     }
 
     for (const currentForm of this.qsa('form[data-facets-form]')) {

@@ -76,7 +76,7 @@
       area, body scroll lock. E2E at 360x640: both footer buttons Visible with every group open.
 - [x] B07 Section setting "Filter layout": sidebar (default), top bar with dropdowns, drawer only. Same
       for search. Dropdowns close on outside click and Escape.
-- [ ] B08 Mobile toolbar: "Filter (N)" and "Sort" side by side, sticky under the header, count below.
+- [x] B08 Mobile toolbar: "Filter (N)" and "Sort" side by side, sticky under the header, count below.
 - [ ] B09 Quick view and predictive search QA at 360, 768, 1280: close button reachable, panel scrolls,
       long title, no image, sold-out variant, gift card fields, no results, slow and failed fetch.
 

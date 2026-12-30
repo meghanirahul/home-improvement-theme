@@ -127,13 +127,29 @@
 
         <div class="facets__main">
           <div class="facets__toolbar">
-            <button
-              type="button"
-              class="btn btn--secondary facets__mobile-trigger"
-              data-dialog-open="facets-drawer-{{ section.id }}"
-            >
-              {{ 'facets.open_filters' | t }}
-            </button>
+            <div class="facets__toolbar-controls">
+              <button
+                type="button"
+                class="btn btn--secondary facets__mobile-trigger"
+                data-dialog-open="facets-drawer-{{ section.id }}"
+                data-facets-trigger
+              >
+                {%- render 'facets',
+                  results: collection,
+                  section_id: section.id,
+                  clear_url: clear_url,
+                  part: 'trigger_label'
+                -%}
+              </button>
+              {%- render 'facets',
+                results: collection,
+                section_id: section.id,
+                clear_url: clear_url,
+                part: 'toolbar_sort',
+                form_action: collection.url,
+                sort_by: active_sort
+              -%}
+            </div>
             {%- render 'facets',
               results: collection,
               section_id: section.id,

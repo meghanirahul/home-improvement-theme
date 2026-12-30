@@ -7,7 +7,7 @@
   @param {object} results - Required. Shopify `collection` or `search` object.
   @param {string} section_id - Required. Owning Shopify section ID.
   @param {string} clear_url - Required. URL to clear all active filters.
-  @param {string} [part] - Optional. Which part to render: 'form' (default), 'active', or 'count'.
+  @param {string} [part] - Optional. Which part to render: 'form' (default), 'active', 'count', 'trigger_label', or 'toolbar_sort'.
   @param {string} [context] - Optional. Form ID namespace ('desktop' or 'mobile'). Default: 'desktop'.
   @param {string} [form_action] - Optional. GET form action URL. Defaults to `results.url` or `routes.search_url`.
   @param {string} [search_terms] - Optional. Current search query preserved as hidden `q` input.
@@ -38,13 +38,16 @@
   assign form_id = 'facets-form-' | append: facet_context | append: '-' | append: section_id
 
   assign has_active = false
+  assign active_filter_count = 0
   for filter in results.filters
     if filter.type == 'price_range'
       if filter.min_value.value != nil or filter.max_value.value != nil
         assign has_active = true
+        assign active_filter_count = active_filter_count | plus: 1
       endif
     elsif filter.active_values.size > 0
       assign has_active = true
+      assign active_filter_count = active_filter_count | plus: filter.active_values.size
     endif
   endfor
 
@@ -56,6 +59,67 @@
 -%}
 
 {%- case facet_part -%}
+  {%- when 'trigger_label' -%}
+    <span data-facets-trigger-label>
+      {%- if active_filter_count > 0 -%}
+        {{ 'facets.filter_button_count' | t: count: active_filter_count }}
+      {%- else -%}
+        {{ 'facets.filter_button' | t }}
+      {%- endif -%}
+    </span>
+
+  {%- when 'toolbar_sort' -%}
+    {%- if results.sort_options.size > 0 -%}
+      <form
+        action="{{ form_url }}"
+        method="get"
+        class="facets__toolbar-sort-form"
+        data-facets-sort-form
+      >
+        {%- if search_terms != blank -%}
+          <input type="hidden" name="q" value="{{ search_terms | escape }}">
+        {%- endif -%}
+        {%- for filter in results.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil -%}
+              <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}">
+            {%- endif -%}
+            {%- if filter.max_value.value != nil -%}
+              <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}">
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              <input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <label for="sort-by-toolbar-{{ section_id }}" class="visually-hidden">
+          {{ 'facets.sort_by' | t }}
+        </label>
+        <select
+          id="sort-by-toolbar-{{ section_id }}"
+          name="sort_by"
+          class="facets__sort-select facets__toolbar-sort-select"
+          data-facet-sort
+          data-facets-toolbar-sort
+        >
+          {%- for option in results.sort_options -%}
+            <option
+              value="{{ option.value | escape }}"
+              {% if option.value == active_sort %}selected="selected"{% endif %}
+            >
+              {{ option.name | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+        <noscript>
+          <button type="submit" class="btn btn--secondary facets__toolbar-sort-submit">
+            {{ 'facets.apply' | t }}
+          </button>
+        </noscript>
+      </form>
+    {%- endif -%}
+
   {%- when 'count' -%}
     <p class="facets__count" data-facets-count>
       {%- if count_value == 1 -%}
