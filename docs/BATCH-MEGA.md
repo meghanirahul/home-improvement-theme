@@ -138,7 +138,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
       on variant change.
 
 ## Stage 5 - Motion (native CSS and WAAPI only)
-- [ ] M01 Scroll reveal: theme setting, off for reduced motion, content never hidden without JS or if
+- [x] M01 Scroll reveal: theme setting, off for reduced motion, content never hidden without JS or if
       the observer fails.
 - [ ] M02 Consistent drawer, dialog, hover and add-to-cart feedback; no layout shift.
 

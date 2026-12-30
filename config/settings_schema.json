@@ -483,6 +483,13 @@
           { "value": "slow", "label": "t:settings_schema.motion.options.duration.slow" }
         ],
         "default": "medium"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_scroll_reveal",
+        "label": "t:settings_schema.motion.settings.enable_scroll_reveal.label",
+        "info": "t:settings_schema.motion.settings.enable_scroll_reveal.info",
+        "default": true
       }
     ]
   },

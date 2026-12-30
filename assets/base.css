@@ -329,3 +329,26 @@ html[data-scroll-locked] {
   overflow: hidden;
   padding-inline-end: var(--scroll-lock-gap, 0px);
 }
+
+/* ─── Progressive scroll reveal (M01) ─────────────────────────────────────── */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out),
+    transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="pending"],
+  [data-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

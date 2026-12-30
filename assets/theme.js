@@ -51,3 +51,50 @@ function safeInit(fn, label) {
 
 // ─── Module bootstrap ─────────────────────────────────────────────────────────
 safeInit(initEditorBridge, 'EditorBridge');
+
+// ─── Scroll reveal (M01) ──────────────────────────────────────────────────────
+function initScrollReveal() {
+  if (document.documentElement.getAttribute('data-scroll-reveal') !== 'enabled') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof IntersectionObserver !== 'function') return;
+
+  const sections = [...document.querySelectorAll('main .shopify-section')];
+  const belowFold = sections.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.95);
+  if (belowFold.length === 0) return;
+
+  const reveal = (el) => {
+    el.setAttribute('data-reveal', 'visible');
+  };
+
+  let observer;
+  try {
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+  } catch {
+    return;
+  }
+
+  for (const el of belowFold) {
+    el.setAttribute('data-reveal', 'pending');
+    observer.observe(el);
+  }
+
+  // Safety fallback: never leave content hidden if observer stalls.
+  setTimeout(() => {
+    for (const el of belowFold) {
+      if (el.getAttribute('data-reveal') === 'pending') reveal(el);
+    }
+    observer.disconnect();
+  }, 2500);
+}
+
+safeInit(initScrollReveal, 'ScrollReveal');

@@ -185,7 +185,11 @@
       "name": "Animations",
       "settings": {
         "animations_enabled": { "label": "Enable animations" },
-        "animation_duration": { "label": "Animation speed" }
+        "animation_duration": { "label": "Animation speed" },
+        "enable_scroll_reveal": {
+          "label": "Enable scroll reveal",
+          "info": "Subtly reveals sections below the fold. Always disabled for reduced motion."
+        }
       },
       "options": {
         "duration": {
