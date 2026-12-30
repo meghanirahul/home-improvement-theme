@@ -23,10 +23,7 @@ const SHELL_FILES = new Set([
 
 // Pre-existing violations (file -> count). Counts may only go DOWN.
 // Five shell files must be 0 after 3H.2a.
-const KNOWN_DEBT = {
-  'base.css': 1,
-  'component--drawer.css': 8,
-};
+const KNOWN_DEBT = {};
 
 const PATTERNS = [
   ['inset-prop', /(?:^|[{;\s])(?<!-)(left|right)\s*:/i],

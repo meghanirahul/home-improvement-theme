@@ -90,8 +90,7 @@ ironwood-drawer:not([data-side]) .drawer__panel,
 ironwood-drawer[data-side="end"] .drawer__panel {
   margin-inline-start: auto;
   margin-inline-end: 0;
-  transform: translateX(100%);
-  /* Logical: use translate() with 100% when RTL is handled by dir attribute */
+  transform: translateX(100%); /* rtl-ok: mirrored in [dir="rtl"] below */
   transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
 }
 
@@ -101,7 +100,7 @@ ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="open"]    .
 }
 
 ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="closing"] .drawer__panel {
-  transform: translateX(100%);
+  transform: translateX(100%); /* rtl-ok: mirrored in [dir="rtl"] below */
 }
 
 /* ── Slide-from-start ──────────────────────────────────────────────────────── */
@@ -115,7 +114,7 @@ ironwood-drawer[data-side="start"] dialog[open] {
 ironwood-drawer[data-side="start"] .drawer__panel {
   margin-inline-end: auto;
   margin-inline-start: 0;
-  transform: translateX(-100%);
+  transform: translateX(-100%); /* rtl-ok: mirrored in [dir="rtl"] below */
   transition: transform var(--motion-duration-medium, 350ms) var(--motion-easing-entrance, ease-out);
 }
 
@@ -125,7 +124,7 @@ ironwood-drawer[data-side="start"][data-state="open"]    .drawer__panel {
 }
 
 ironwood-drawer[data-side="start"][data-state="closing"] .drawer__panel {
-  transform: translateX(-100%);
+  transform: translateX(-100%); /* rtl-ok: mirrored in [dir="rtl"] below */
 }
 
 /* ── Slide-from-bottom ─────────────────────────────────────────────────────── */
@@ -163,24 +162,24 @@ ironwood-drawer[data-side="bottom"][data-state="closing"] .drawer__panel {
 /* ── RTL override for start/end ─────────────────────────────────────────────── */
 /* When dir=rtl, end is visually on the left — translateX(-100%) for "end" */
 [dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"]) .drawer__panel {
-  transform: translateX(-100%);
+  transform: translateX(-100%); /* rtl-ok: explicit RTL override */
 }
 [dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="opening"] .drawer__panel,
 [dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="open"]    .drawer__panel {
   transform: translateX(0);
 }
 [dir="rtl"] ironwood-drawer:is(:not([data-side]), [data-side="end"])[data-state="closing"] .drawer__panel {
-  transform: translateX(-100%);
+  transform: translateX(-100%); /* rtl-ok: explicit RTL override */
 }
 [dir="rtl"] ironwood-drawer[data-side="start"] .drawer__panel {
-  transform: translateX(100%);
+  transform: translateX(100%); /* rtl-ok: explicit RTL override */
 }
 [dir="rtl"] ironwood-drawer[data-side="start"][data-state="opening"] .drawer__panel,
 [dir="rtl"] ironwood-drawer[data-side="start"][data-state="open"]    .drawer__panel {
   transform: translateX(0);
 }
 [dir="rtl"] ironwood-drawer[data-side="start"][data-state="closing"] .drawer__panel {
-  transform: translateX(100%);
+  transform: translateX(100%); /* rtl-ok: explicit RTL override */
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────────────── */

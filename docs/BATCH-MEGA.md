@@ -160,7 +160,7 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] L03 RTL e2e sweep on the Arabic locale: menus, drawers, sliders, swatches, breadcrumbs.
 
 ## Stage 9 - Known debt to zero
-- [ ] D01 css-logical debt 9 -> 0.
+- [x] D01 css-logical debt 9 -> 0.
 - [ ] D02 css-layout 1 -> 0; schema-lint debt 12 -> 0 outside dev files.
 - [ ] D03 assets/dev--harness.js uses bare @ironwood imports; remove the module-graph debt entry.
 
