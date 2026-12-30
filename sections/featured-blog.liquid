@@ -1,0 +1,110 @@
+{%- comment -%}
+  Section: Blog Posts (H10)
+  Displays recent articles from a selected blog with placeholders when empty.
+{%- endcomment -%}
+
+{{ 'section--featured-blog.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="featured-blog"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <div class="featured-blog__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="featured-blog__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.blog != blank and section.settings.show_view_all -%}
+        <a href="{{ section.settings.blog.url }}" class="featured-blog__view-all">
+          {{ 'sections.featured_blog.view_all' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- assign blog_obj = section.settings.blog -%}
+    {%- assign post_limit = section.settings.post_limit | default: 3 -%}
+
+    {%- if blog_obj != blank and blog_obj.articles_count > 0 -%}
+      <div class="featured-blog__grid">
+        {%- for article in blog_obj.articles limit: post_limit -%}
+          <article class="featured-blog__card">
+            <a href="{{ article.url }}" class="featured-blog__link">
+              {%- if article.image -%}
+                {%- assign art_alt = article.image.alt | default: article.title -%}
+                <div class="featured-blog__media">
+                  {%- render 'responsive-image',
+                    image: article.image,
+                    ratio: '4/3',
+                    fit: 'cover',
+                    sizes: '(min-width: 62rem) 33vw, (min-width: 48rem) 50vw, 100vw',
+                    widths: '360,540,720',
+                    alt: art_alt
+                  -%}
+                </div>
+              {%- endif -%}
+              <h3 class="featured-blog__title">{{ article.title | escape }}</h3>
+            </a>
+            <time class="featured-blog__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{ article.published_at | date: format: 'date' }}
+            </time>
+            {%- if article.excerpt_or_content != blank -%}
+              <p class="featured-blog__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="featured-blog__grid">
+        {%- for i in (1..post_limit) -%}
+          <article class="featured-blog__card">
+            <div class="featured-blog__media featured-blog__placeholder">
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <h3 class="featured-blog__title">{{ 'sections.featured_blog.article_placeholder' | t }}</h3>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_blog.name",
+  "tag": "section",
+  "class": "section-featured-blog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured_blog.settings.heading.label"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.featured_blog.settings.blog.label"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.featured_blog.settings.post_limit.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "t:sections.featured_blog.settings.show_view_all.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_blog.name"
+    }
+  ]
+}
+{% endschema %}

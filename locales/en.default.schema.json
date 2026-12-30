@@ -396,6 +396,15 @@
         }
       }
     },
+    "featured_blog": {
+      "name": "Blog posts",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "blog": { "label": "Blog" },
+        "post_limit": { "label": "Number of posts" },
+        "show_view_all": { "label": "Show view all link" }
+      }
+    },
     "announcement_bar": {
       "name": "Announcement bar",
       "settings": {

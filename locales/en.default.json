@@ -362,6 +362,10 @@
     "collapsible_content": {
       "empty_hint": "Add row blocks for questions and answers."
     },
+    "featured_blog": {
+      "view_all": "View all posts",
+      "article_placeholder": "Blog post"
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },
