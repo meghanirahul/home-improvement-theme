@@ -578,3 +578,19 @@ export function parsePopularSearches(raw, max = 8) {
   }
   return out;
 }
+
+/**
+ * Decide whether a facet `<details>` group should start open.
+ * Active groups always start open regardless of mode.
+ *
+ * @param {'none'|'first'|'all'|string|undefined} mode
+ * @param {number} index - Zero-based group index.
+ * @param {boolean} isActive - Whether the group has active selections/bounds.
+ * @returns {boolean}
+ */
+export function shouldFacetGroupOpen(mode, index, isActive) {
+  if (isActive) return true;
+  if (mode === 'all') return true;
+  if (mode === 'first') return index === 0;
+  return false;
+}

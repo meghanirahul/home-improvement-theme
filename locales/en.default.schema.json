@@ -541,6 +541,14 @@
         },
         "show_quick_add": {
           "label": "Show quick add button"
+        },
+        "open_filter_groups": {
+          "label": "Open filter groups",
+          "options": {
+            "none": "None",
+            "first": "First group",
+            "all": "All groups"
+          }
         }
       },
       "blocks": {
@@ -900,6 +908,14 @@
       "settings": {
         "show_quick_add": {
           "label": "Show quick add button"
+        },
+        "open_filter_groups": {
+          "label": "Open filter groups",
+          "options": {
+            "none": "None",
+            "first": "First group",
+            "all": "All groups"
+          }
         }
       }
     },

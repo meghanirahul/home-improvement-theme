@@ -65,7 +65,7 @@
       Remove BOMs from every theme file (also component--dialog.js, component--toast.js). Encoding test
       must fail on any BOM. E2E: image top equals card media top (+-1px); badge inside the image box on
       collection, search, recommendations, recently viewed, featured collection.
-- [ ] B03 Filter groups: closed by default, active groups open. Section setting "Open filter groups":
+- [x] B03 Filter groups: closed by default, active groups open. Section setting "Open filter groups":
       none (default), first, all. Visible chevron that rotates; selected count in the group heading.
       State survives AJAX updates.
 - [ ] B04 Long value lists: show 8, then "Show N more" / "Show less". Selected values always visible.

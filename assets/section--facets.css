@@ -296,9 +296,41 @@
   display: none;
 }
 
+.facets__summary-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
 .facets__summary-count {
   color: var(--color-ink-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.facets__summary-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--color-ink-muted);
+}
+
+.facets__summary-chevron svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.facets__group[open] .facets__summary-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .facets__summary-chevron {
+    transition: transform 0.2s ease;
+  }
 }
 
 .facets__group-body {

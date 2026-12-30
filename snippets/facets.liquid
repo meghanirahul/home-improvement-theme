@@ -13,6 +13,7 @@
   @param {string} [search_terms] - Optional. Current search query preserved as hidden `q` input.
   @param {number} [results_count] - Optional. Count override (defaults to `results.products_count` or `results.results_count`).
   @param {string} [sort_by] - Optional. Active sort_by value override.
+  @param {string} [open_groups] - Optional. Which groups start open: 'none' (default), 'first', or 'all'. Active groups always open.
 
   @example
   {%- render 'facets', results: collection, section_id: section.id, clear_url: clear_url, context: 'desktop' -%}
@@ -23,6 +24,7 @@
 {%- liquid
   assign facet_part = part | default: 'form'
   assign facet_context = context | default: 'desktop'
+  assign open_mode = open_groups | default: 'none'
   assign active_sort = sort_by | default: results.sort_by | default: results.default_sort_by
   assign count_value = results_count
   if count_value == nil
@@ -149,17 +151,43 @@
       {%- endif -%}
 
       {%- for filter in results.filters -%}
-        {%- assign group_key = filter.param_name | handleize -%}
+        {%- liquid
+          assign group_key = filter.param_name | handleize
+          assign group_active_count = 0
+          assign group_active = false
+          if filter.type == 'price_range'
+            if filter.min_value.value != nil or filter.max_value.value != nil
+              assign group_active = true
+              assign group_active_count = 1
+            endif
+          elsif filter.active_values.size > 0
+            assign group_active = true
+            assign group_active_count = filter.active_values.size
+          endif
+          assign group_open = false
+          if group_active
+            assign group_open = true
+          elsif open_mode == 'all'
+            assign group_open = true
+          elsif open_mode == 'first' and forloop.first
+            assign group_open = true
+          endif
+        -%}
         <details
           class="facets__group"
           data-facet-group="{{ filter.param_name | escape_once }}"
-          {% if forloop.index <= 3 or filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %}open{% endif %}
+          {% if group_open %}open{% endif %}
         >
           <summary class="facets__summary">
-            <span class="facets__summary-label">{{ filter.label | escape }}</span>
-            {%- if filter.active_values.size > 0 -%}
-              <span class="facets__summary-count">({{ filter.active_values.size }})</span>
-            {%- endif -%}
+            <span class="facets__summary-heading">
+              <span class="facets__summary-label">{{ filter.label | escape }}</span>
+              {%- if group_active_count > 0 -%}
+                <span class="facets__summary-count">({{ group_active_count }})</span>
+              {%- endif -%}
+            </span>
+            <span class="facets__summary-chevron" aria-hidden="true">
+              {%- render 'icon', name: 'chevron-down' -%}
+            </span>
           </summary>
 
           <div class="facets__group-body">

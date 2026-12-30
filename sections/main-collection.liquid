@@ -119,7 +119,8 @@
             context: 'desktop',
             form_action: collection.url,
             sort_by: active_sort,
-            results_count: collection.products_count
+            results_count: collection.products_count,
+            open_groups: section.settings.open_filter_groups
           -%}
         </aside>
 
@@ -239,7 +240,8 @@
               context: 'mobile',
               form_action: collection.url,
               sort_by: active_sort,
-              results_count: collection.products_count
+              results_count: collection.products_count,
+              open_groups: section.settings.open_filter_groups
             -%}
           </div>
         </dialog>
@@ -300,6 +302,17 @@
       "id": "show_quick_add",
       "default": true,
       "label": "t:sections.main_collection.settings.show_quick_add.label"
+    },
+    {
+      "type": "select",
+      "id": "open_filter_groups",
+      "default": "none",
+      "label": "t:sections.main_collection.settings.open_filter_groups.label",
+      "options": [
+        { "value": "none", "label": "t:sections.main_collection.settings.open_filter_groups.options.none" },
+        { "value": "first", "label": "t:sections.main_collection.settings.open_filter_groups.options.first" },
+        { "value": "all", "label": "t:sections.main_collection.settings.open_filter_groups.options.all" }
+      ]
     }
   ],
   "blocks": [
