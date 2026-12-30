@@ -961,6 +961,29 @@ Pure Liquid/HTML — works without JS.
 - Aborts stale GET requests with `AbortController` cleaned up in `disconnectedCallback()`.
 - Updates URL with `history.pushState` and handles `popstate` without pushing.
 - Preserves open `<details>` groups and restores focus; navigates normally on fetch error or missing results markup.
+
+---
+
+## ironwood-slideshow
+
+**File:** `assets/component--slideshow.js`  
+**CSS:** `assets/section--slideshow.css` (`sections/slideshow.liquid`)  
+**No-JS fallback:** CSS scroll-snap swipeable track with all slides accessible.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-autoplay` | `<ironwood-slideshow>` | `"true"` or `"false"` (default `"false"`) |
+| `data-interval` | `<ironwood-slideshow>` | Autoplay interval in milliseconds |
+| `data-label-pause` | `<ironwood-slideshow>` | Localized Pause button label |
+| `data-label-play` | `<ironwood-slideshow>` | Localized Play button label |
+| `data-slideshow-track` | `<div>` | Scroll-snap container |
+| `data-slideshow-slide` | `<div>` | Individual slide item |
+| `data-slideshow-prev` | `<button>` | Previous slide button |
+| `data-slideshow-next` | `<button>` | Next slide button |
+| `data-slideshow-dot` | `<button>` | Slide dot button (0-based index) |
+| `data-slideshow-pause` | `<button>` | Pause/play toggle button |
 - Injected product cards upgrade `<ironwood-product-form>` automatically via host-loaded `component--product-form.js`.
 
 ---

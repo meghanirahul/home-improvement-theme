@@ -331,6 +331,16 @@
     }
   },
   "sections": {
+    "slideshow": {
+      "label": "Slideshow",
+      "slides": "Slide navigation",
+      "slide_of": "Slide {{ index }} of {{ total }}",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "go_to_slide": "Go to slide {{ index }}",
+      "pause": "Pause",
+      "play": "Play"
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },
