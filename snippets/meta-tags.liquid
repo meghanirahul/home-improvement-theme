@@ -70,6 +70,34 @@
     property="og:price:currency"
     content="{{ cart.currency.iso_code }}"
   >
+{%- elsif request.page_type == 'article' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {{ article.title | json }},
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ request.origin | append: article.url | json }}
+      },
+      {%- if article.excerpt_or_content != blank -%}
+      "articleBody": {{ article.content | strip_html | json }},
+      {%- endif -%}
+      {%- if article.image -%}
+      "image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],
+      {%- endif -%}
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "author": {
+        "@type": "Person",
+        "name": {{ article.author | json }}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }}
+      }
+    }
+  </script>
 {%- endif -%}
 
 <meta
