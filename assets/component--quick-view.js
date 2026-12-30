@@ -34,9 +34,34 @@ export class IronwoodQuickView extends BaseElement {
 
     this.on(document, EVENTS.DIALOG_CLOSED, (e) => {
       if (e && e.detail && e.detail.id === DIALOG_ID && this._body) {
+        this._pauseMedia();
         this._body.replaceChildren();
       }
     });
+  }
+
+  _pauseMedia() {
+    if (!this._body) return;
+    for (const video of this._body.querySelectorAll('video')) {
+      if (!video.paused) video.pause();
+    }
+    for (const model of this._body.querySelectorAll('model-viewer')) {
+      if (typeof model.pause === 'function') model.pause();
+    }
+    for (const iframe of this._body.querySelectorAll('iframe')) {
+      try {
+        iframe.contentWindow?.postMessage(
+          JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }),
+          '*'
+        );
+        iframe.contentWindow?.postMessage(
+          JSON.stringify({ method: 'pause' }),
+          '*'
+        );
+      } catch (_) {
+        // Cross-origin iframe guard.
+      }
+    }
   }
 
   /**
