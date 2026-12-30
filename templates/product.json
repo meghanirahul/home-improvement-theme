@@ -65,10 +65,14 @@
       "type": "product-specifications",
       "settings": {}
     },
+    "downloads": {
+      "type": "product-downloads",
+      "settings": {}
+    },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {}
     }
   },
-  "order": ["main", "specifications", "recommendations"]
+  "order": ["main", "specifications", "downloads", "recommendations"]
 }

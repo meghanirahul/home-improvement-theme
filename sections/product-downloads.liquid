@@ -1,0 +1,95 @@
+{%- comment -%}
+  Section: Product Downloads (Batch P6 / B2)
+  Blocks for manual/datasheet links (label, url accepting dynamic sources,
+  optional note). Hidden on the storefront when empty (Theme Editor shows hint).
+{%- endcomment -%}
+
+{%- liquid
+  assign valid_links = 0
+  for block in section.blocks
+    if block.type == 'download' and block.settings.label != blank and block.settings.url != blank
+      assign valid_links = valid_links | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if valid_links > 0 or request.design_mode -%}
+  {{ 'section--product-details.css' | asset_url | stylesheet_tag }}
+  <section
+    class="product-downloads"
+    id="{{ section.id }}-root"
+    {{ section.shopify_attributes }}
+  >
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-downloads__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if valid_links > 0 -%}
+        <ul class="product-downloads__list" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'download' and block.settings.label != blank and block.settings.url != blank -%}
+              <li class="product-downloads__item" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.url }}" class="product-downloads__link">
+                  {{ block.settings.label | escape }}
+                </a>
+                {%- if block.settings.note != blank -%}
+                  <p class="product-downloads__note">{{ block.settings.note | escape }}</p>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- elsif request.design_mode -%}
+        <p class="product-downloads__hint">{{ 'product.downloads.editor_hint' | t }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_downloads.name",
+  "tag": "section",
+  "class": "section-product-downloads",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.product_downloads.settings.heading.default",
+      "label": "t:sections.product_downloads.settings.heading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "download",
+      "name": "t:sections.product_downloads.blocks.download.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.product_downloads.blocks.download.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:sections.product_downloads.blocks.download.settings.url.label"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.product_downloads.blocks.download.settings.note.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_downloads.name"
+    }
+  ]
+}
+{% endschema %}
