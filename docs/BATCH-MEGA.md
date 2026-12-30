@@ -56,7 +56,7 @@
       If the server is unreachable, mark e2e steps BLOCKED and continue with node tests.
 
 ## Stage 1 - Owner-observed bugs
-- [ ] B01 "Choose options" and the search icon show only a dark overlay. Cause (verified):
+- [x] B01 "Choose options" and the search icon show only a dark overlay. Cause (verified):
       component--dialog.css sets opacity:0 on "ironwood-dialog dialog" and never restores it. Add the
       [open] state. E2E for quick view, predictive search, image zoom and pickup dialog: panel Visible,
       Escape closes, backdrop click closes, focus returns, body does not scroll behind.
