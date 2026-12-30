@@ -944,6 +944,16 @@ Pure Liquid/HTML — works without JS.
 | `data-facet-sort` | `<select>` | Sort selector triggering refresh on `change` |
 | `data-facet-remove` | `<a>` | Active chip remove link |
 | `data-facet-clear` | `<a>` | Clear-all filters link |
+| `data-filter-layout` | `<div>` | Facet layout mode (`sidebar`, `horizontal`, or `drawer`) |
+| `data-facets-list` | `<ul>` | Collapsible facet value list |
+| `data-facets-limit` | `<ul>` | Maximum visible values before "Show N more" (default `8`) |
+| `data-facet-item` | `<li>` | Individual facet value item |
+| `data-facet-active` | `<li>` | Marks an active value so it stays visible when collapsed |
+| `data-facets-toggle` | `<button>` | Expands or collapses overflow facet values |
+| `data-label-more` | `<button>` | Template for collapsed count (`Show __COUNT__ more`) |
+| `data-label-less` | `<button>` | Label shown when list is expanded |
+| `data-facets-trigger-label` | `<span>` | Mobile filter button text (`Filter` / `Filter (N)`) swapped on AJAX |
+| `data-facets-sort-form` | `<form>` | Mobile toolbar sort form swapped on AJAX |
 
 ### Behavior
 

@@ -8,3 +8,15 @@
 - Finding (theme -> B02): U+FEFF BOM in DOM on all 27/27 checks (`snippets/responsive-image.liquid`).
 - Finding (dev proxy, non-theme): `origin_trials` CORS on `/`; `shop.app` frame-ancestors CSP + 403; `[shopify-account]` menu `customer-account-main-menu` 400; 1x 404 on `/collections/all@360` (re-check in Stage 1).
 - Gate: node tests 425/425 pass (0 fail, 0 cancelled); `shopify theme check` 97 files, 0 offenses.
+
+## Stage 1 - Owner-observed bugs (2026-12-30)
+- B01 (`1471395`): `dialog[open] { opacity: 1 }` in `component--dialog.css`; E2E `b01-dialogs` 6/6 pass (pickup skipped: none on dev store).
+- B02 (`123e757`): stripped UTF-8 BOM from `responsive-image.liquid`, `component--toast.js`, `component--dialog.js`; encoding test fails on BOM; E2E `b02-bom-cards` 2/2 pass (collection 24/24 imgs, 23 badges; search 6/6 imgs, 6 badges).
+- B03 (`e5f8f46`): filter groups closed by default, `open_filter_groups` (`none`), rotating chevron, count; E2E `b03-facets` 5/5 pass.
+- B04 (`e15141c`): collapse lists >8 with "Show N more"/"Show less", active always visible, no-JS shows all; node `facets-b04` 3/3 pass.
+- B05 (`18e4084`): sticky desktop sidebar scrolls independently below header; E2E `b05-sidebar` 3/3 pass.
+- B06 (`40e685b`): fixed mobile drawer header/footer with "Clear all" + "Show N results", safe area; E2E `b06-mobile-drawer` 5/5 pass at 360x640.
+- B07 (`5c7a891`): `filter_layout` (`sidebar`/`horizontal`/`drawer`), outside click & Escape close; node `facets-b07` 3/3 pass.
+- B08 (`092ff9a`): sticky mobile toolbar "Filter (N)" + "Sort" side by side, count below; E2E `b08-mobile-toolbar` 4/4 pass.
+- B09: predictive search 2nd Escape now closes dialog cleanly; E2E `b09-qv-search-qa` 24/24 pass across 360/768/1280 + failed/stale fetch.
+- Gate: node 434/434 pass (0 fail, 0 cancelled); `shopify theme check` 97 files, 0 offenses.

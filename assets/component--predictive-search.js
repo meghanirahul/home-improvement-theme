@@ -326,6 +326,10 @@ export class IronwoodPredictiveSearch extends BaseElement {
         e.stopPropagation();
         this._cancelInFlight();
         this._clearResults();
+      } else if (this._dialog && typeof this._dialog.close === 'function') {
+        e.preventDefault();
+        e.stopPropagation();
+        this._dialog.close();
       }
     }
   }
