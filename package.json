@@ -1,0 +1,13 @@
+{
+  "name": "ironwood-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:node": "node --test tests/node/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1"
+  }
+}

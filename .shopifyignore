@@ -18,3 +18,6 @@ docs/
 .agents/
 _skeleton_tmp/
 tests/
+node_modules/
+package.json
+package-lock.json

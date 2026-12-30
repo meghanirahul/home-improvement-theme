@@ -16,6 +16,9 @@ yarn-error.log*
 dist/
 build/
 
+# E2E screenshots
+tests/e2e/shots/
+
 # macOS
 .DS_Store
 **/.DS_Store
