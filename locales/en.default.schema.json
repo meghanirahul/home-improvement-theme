@@ -531,6 +531,9 @@
     "main_collection": {
       "name": "Collection",
       "settings": {
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
+        },
         "show_collection_image": {
           "label": "Show collection image"
         },
@@ -628,6 +631,11 @@
     },
     "main_product": {
       "name": "Product information",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
+        }
+      },
       "blocks": {
         "vendor": {
           "name": "Vendor"

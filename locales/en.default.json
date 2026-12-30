@@ -148,6 +148,8 @@
       "skip_to_content": "Skip to content",
       "close": "Close",
       "menu": "Menu",
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
       "search": "Search"
     },
     "meta": {

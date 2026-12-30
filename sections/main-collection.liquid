@@ -6,6 +6,7 @@
   ironwood-drawer, pagination, and empty states.
 {%- endcomment -%}
 
+{{ 'component--breadcrumbs.css' | asset_url | stylesheet_tag }}
 {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
 {{ 'component--drawer.css' | asset_url | stylesheet_tag }}
 {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
@@ -67,6 +68,9 @@
   {{ section.shopify_attributes }}
 >
   <div class="page-width">
+    {%- if section.settings.show_breadcrumbs -%}
+      {%- render 'breadcrumbs' -%}
+    {%- endif -%}
     <header class="main-collection__header{% if show_banner_image %} main-collection__header--with-image{% endif %}">
       <div class="main-collection__header-copy">
         <h1 class="main-collection__title">{{ collection.title | escape }}</h1>
@@ -279,6 +283,12 @@
   "tag": "section",
   "class": "section-main-collection",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "default": true,
+      "label": "t:sections.main_collection.settings.show_breadcrumbs.label"
+    },
     {
       "type": "checkbox",
       "id": "show_collection_image",
