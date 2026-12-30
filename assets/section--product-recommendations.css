@@ -4,9 +4,18 @@
  * Logical properties only. Fixed column tracks (safe down to 320px).
  */
 
+.product-recommendations,
+.complementary-products {
+  display: block;
+}
+
 .product-recommendations[hidden],
 .complementary-products[hidden] {
   display: none;
+}
+
+.product-recommendations[data-loaded="true"] {
+  padding-block: var(--spacing-section, 60px);
 }
 
 .product-recommendations__heading,
@@ -18,9 +27,13 @@
   color: var(--color-ink);
 }
 
-.complementary-products {
+.complementary-products[data-loaded="true"] {
   border-block-start: var(--border-width-thin) solid var(--color-border);
   padding-block-start: var(--space-4);
+}
+
+.complementary-products:not([data-loaded="true"]) .complementary-products__heading {
+  display: none;
 }
 
 .complementary-products__heading {

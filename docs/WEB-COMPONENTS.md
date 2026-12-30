@@ -841,7 +841,7 @@ Pure Liquid/HTML — works without JS.
 
 **File:** `assets/component--product-recommendations.js`  
 **CSS:** `assets/section--product-recommendations.css` (`sections/product-recommendations.liquid`, `sections/complementary-products.liquid`)  
-**No-JS fallback:** Host starts `hidden` unless server-rendered with `recommendations.performed?`.
+**No-JS fallback:** Host renders unhidden (no padding, border, or heading box until `data-loaded="true"`) so `IntersectionObserver` can observe it; stays empty without JS unless server-rendered with `recommendations.performed?`.
 
 ### Attributes
 
@@ -849,6 +849,7 @@ Pure Liquid/HTML — works without JS.
 |---|---|---|
 | `data-section-id` | `<ironwood-product-recommendations>` | Owning section ID |
 | `data-url` | `<ironwood-product-recommendations>` | Relative `routes.product_recommendations_url` with `section_id`, `product_id`, `limit`, `intent` |
+| `data-loaded` | `<ironwood-product-recommendations>` | Set to `"true"` when items are present (server-rendered or injected); gates padding, border, and heading |
 | `data-recommendations-content` | `<div>` | Inner container replaced by fetched recommendation HTML |
 | `data-recommendations-item` | `<li>` | Presence marker confirming at least one recommendation product |
 
@@ -856,7 +857,7 @@ Pure Liquid/HTML — works without JS.
 
 - Uses `shouldFetchRecommendations()` and `IntersectionObserver` (`rootMargin: '0px 0px 400px 0px'`) to fetch once when near the viewport.
 - Uses `AbortController` cleaned up in `disconnectedCallback()`.
-- Stays hidden on non-OK response, network error, or empty results.
+- Never renders `hidden` on server render (so `IntersectionObserver` fires); hides only after an empty or error response, removing `data-loaded`.
 - Injected HTML emits no `<script>` tags; the host loads all component JS.
 
 ---

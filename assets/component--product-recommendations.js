@@ -23,17 +23,20 @@ export class IronwoodProductRecommendations extends BaseElement {
     this._observer = null;
 
     if (!this._content) {
+      this.removeAttribute('data-loaded');
       this.hidden = true;
       return;
     }
 
     if (this._content.querySelector('[data-recommendations-item]')) {
       this._loaded = true;
+      this.setAttribute('data-loaded', 'true');
       this.hidden = false;
       return;
     }
 
     if (!shouldFetchRecommendations({ loaded: this._loaded, inFlight: this._inFlight, url: this._url })) {
+      this.removeAttribute('data-loaded');
       this.hidden = true;
       return;
     }
@@ -71,13 +74,19 @@ export class IronwoodProductRecommendations extends BaseElement {
         signal: controller.signal,
       });
       if (!response.ok) {
-        if (this.isConnected) this.hidden = true;
+        if (this.isConnected) {
+          this.removeAttribute('data-loaded');
+          this.hidden = true;
+        }
         return;
       }
       html = await response.text();
     } catch (err) {
       if (err && err.name === 'AbortError') return;
-      if (this.isConnected) this.hidden = true;
+      if (this.isConnected) {
+        this.removeAttribute('data-loaded');
+        this.hidden = true;
+      }
       return;
     } finally {
       this._inFlight = false;
@@ -93,11 +102,13 @@ export class IronwoodProductRecommendations extends BaseElement {
     const fetched = doc.querySelector('[data-recommendations-content]');
     if (!fetched || !fetched.querySelector('[data-recommendations-item]')) {
       this._content.innerHTML = '';
+      this.removeAttribute('data-loaded');
       this.hidden = true;
       return;
     }
 
     this._content.innerHTML = fetched.innerHTML;
+    this.setAttribute('data-loaded', 'true');
     this.hidden = false;
   }
 

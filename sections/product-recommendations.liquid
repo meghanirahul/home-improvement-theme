@@ -18,10 +18,10 @@
 -%}
 
 <ironwood-product-recommendations
-  class="product-recommendations section-padding"
+  class="product-recommendations"
   data-section-id="{{ section.id }}"
   data-url="{{ rec_url }}"
-  {% unless has_recs %}hidden{% endunless %}
+  {% if has_recs %}data-loaded="true"{% endif %}
   {{ section.shopify_attributes }}
 >
   <div class="page-width" data-recommendations-content>
