@@ -893,6 +893,35 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-selling-plans
+
+**File:** `assets/component--selling-plans.js`  
+**CSS:** `assets/component--selling-plans.css` (`snippets/selling-plans.liquid`)  
+**No-JS fallback:** Real `input[type="radio"][name="selling_plan"]` inputs inside the product `<form>` submit the selected plan ID (or empty value for one-time purchase).
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-section-id` | `<ironwood-selling-plans>` | Owning product section ID |
+| `data-form-id` | `<ironwood-selling-plans>` | Owning `<form>` ID for `formdata` cleanup |
+| `data-selling-plans-slot` | `<div>` | Inner container replaced by `ironwood-variant-picker` on variant change |
+| `data-requires-selling-plan` | `<fieldset>` | `"true"` when `product.requires_selling_plan` is set |
+| `data-selling-plan-input` | `<input type="radio">` | Radio input carrying formatted allocation/one-time price attributes |
+| `data-price-formatted` | `<input type="radio">` | Money-formatted price for the chosen option |
+| `data-compare-formatted` | `<input type="radio">` | Money-formatted compare-at price when greater than price |
+| `data-label-regular` | `<input type="radio">` | Screen-reader regular price label |
+| `data-label-sale` | `<input type="radio">` | Screen-reader sale price label |
+
+### Behavior
+
+- Rendered only when `product.selling_plan_groups.size > 0` and the active variant has `selling_plan_allocations`.
+- Omits `"One-time purchase"` when `product.requires_selling_plan` is true.
+- Deletes `selling_plan` from `FormData` via `formdata` event when `"One-time purchase"` is selected.
+- Updates `[data-product-price]` via `textContent` on change and after `theme:variant:changed` scoped to `data-section-id`.
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

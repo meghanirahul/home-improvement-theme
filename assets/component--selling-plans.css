@@ -1,0 +1,88 @@
+/*
+ * component--selling-plans.css -- Native selling plan selector (Batch P5 / B1).
+ *
+ * Logical properties only. Safe down to 320px. Uses global theme tokens.
+ */
+
+.selling-plans {
+  display: block;
+  margin-block-end: var(--space-4);
+}
+
+.selling-plans__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.selling-plans__legend {
+  margin-block-end: var(--space-2);
+  padding: 0;
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  color: var(--color-ink-muted);
+}
+
+.selling-plans__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.selling-plans__option:has(.selling-plans__radio:checked) {
+  border-color: var(--color-ink);
+}
+
+.selling-plans__option:has(.selling-plans__radio:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.selling-plans__radio {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--color-ink);
+}
+
+.selling-plans__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.selling-plans__label {
+  font-size: var(--font-size-body-sm, 0.9375rem);
+  color: var(--color-ink);
+}
+
+.selling-plans__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--font-size-body-sm, 0.9375rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.selling-plans__compare {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}

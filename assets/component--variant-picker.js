@@ -349,6 +349,12 @@ export class IronwoodVariantPicker extends BaseElement {
       currentSpecs.innerHTML = nextSpecs.innerHTML;
     }
 
+    const nextPlans = doc.querySelector('[data-selling-plans-slot]');
+    const currentPlans = root.querySelector('[data-selling-plans-slot]');
+    if (nextPlans && currentPlans) {
+      currentPlans.innerHTML = nextPlans.innerHTML;
+    }
+
     const currentState = root.querySelector('[data-variant-state]');
     if (currentState) {
       currentState.replaceWith(nextState.cloneNode(true));

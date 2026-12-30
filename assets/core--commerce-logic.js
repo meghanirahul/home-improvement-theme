@@ -633,3 +633,74 @@ export function quickAddMode(input) {
   }
   return 'choose';
 }
+
+/**
+ * Batch P5 / B1 additions:
+ *   resolveSellingPlanState, sellingPlanDisplayPrice.
+ */
+
+/**
+ * Resolve which selling plan (or one-time purchase) should be active for a
+ * variant's selling_plan_allocations.
+ *
+ * @param {{ requiresSellingPlan?: unknown, allocations?: Array<Record<string, unknown>>, selectedPlanId?: unknown } | null | undefined} input
+ * @returns {{ show: boolean, selectedId: string, activeAllocation: Record<string, unknown> | null }}
+ */
+export function resolveSellingPlanState(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  const list = Array.isArray(opts.allocations)
+    ? opts.allocations.filter((a) => a && typeof a === 'object' && a.id !== null && a.id !== undefined && String(a.id).trim() !== '')
+    : [];
+
+  if (list.length === 0) {
+    return { show: false, selectedId: '', activeAllocation: null };
+  }
+
+  const wanted = opts.selectedPlanId !== null && opts.selectedPlanId !== undefined
+    ? String(opts.selectedPlanId).trim()
+    : '';
+  if (wanted) {
+    const match = list.find((a) => String(a.id).trim() === wanted);
+    if (match) {
+      return { show: true, selectedId: String(match.id).trim(), activeAllocation: match };
+    }
+  }
+
+  if (opts.requiresSellingPlan) {
+    const first = list[0];
+    return { show: true, selectedId: String(first.id).trim(), activeAllocation: first };
+  }
+
+  return { show: true, selectedId: '', activeAllocation: null };
+}
+
+/**
+ * Return the price and optional compare-at price for either the chosen
+ * selling plan allocation or the variant's base one-time price.
+ *
+ * @param {{ basePrice?: unknown, baseCompareAt?: unknown, allocation?: Record<string, unknown> | null } | null | undefined} input
+ * @returns {{ price: number | null, compareAtPrice: number | null, isSellingPlan: boolean }}
+ */
+export function sellingPlanDisplayPrice(input) {
+  const opts = input && typeof input === 'object' ? input : {};
+  const alloc = opts.allocation && typeof opts.allocation === 'object' ? opts.allocation : null;
+  if (alloc) {
+    const allocPrice = toFiniteNumber(alloc.price);
+    if (allocPrice !== null) {
+      const allocCompare = toFiniteNumber(alloc.compareAtPrice);
+      return {
+        price: allocPrice,
+        compareAtPrice: allocCompare !== null && allocCompare > allocPrice ? allocCompare : null,
+        isSellingPlan: true,
+      };
+    }
+  }
+
+  const basePrice = toFiniteNumber(opts.basePrice);
+  const baseCompare = toFiniteNumber(opts.baseCompareAt);
+  return {
+    price: basePrice,
+    compareAtPrice: basePrice !== null && baseCompare !== null && baseCompare > basePrice ? baseCompare : null,
+    isSellingPlan: false,
+  };
+}

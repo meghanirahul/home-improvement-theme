@@ -200,6 +200,10 @@
       "sale_price": "Sale price",
       "unit_price": "Unit price"
     },
+    "selling_plans": {
+      "legend": "Purchase options",
+      "one_time": "One-time purchase"
+    },
     "badges": {
       "sale": "Sale"
     },

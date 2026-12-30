@@ -1,0 +1,90 @@
+{% doc %}
+  Renders native Shopify selling plan options for the active variant.
+  Shown only when `product.selling_plan_groups.size > 0` and the variant has
+  at least one allocation. Includes "One-time purchase" unless
+  `product.requires_selling_plan` is true.
+
+  @param {object} product - Required. Shopify product object.
+  @param {object} variant - Required. Active variant object (may be nil).
+  @param {string} section_id - Required. Owning Shopify section ID for unique input IDs.
+
+  @example
+  {%- render 'selling-plans', product: product, variant: current_variant, section_id: section.id -%}
+{% enddoc %}
+
+{%- if product.selling_plan_groups.size > 0 and variant != blank and variant.selling_plan_allocations.size > 0 -%}
+  {%- liquid
+    assign selected_alloc = variant.selected_selling_plan_allocation
+    if selected_alloc == blank and product.requires_selling_plan
+      assign selected_alloc = variant.selling_plan_allocations.first
+    endif
+    assign one_time_id = 'selling-plan-' | append: section_id | append: '-one-time'
+  -%}
+  <fieldset
+    class="selling-plans__fieldset"
+    data-requires-selling-plan="{% if product.requires_selling_plan %}true{% else %}false{% endif %}"
+  >
+    <legend class="selling-plans__legend">{{ 'product.selling_plans.legend' | t }}</legend>
+
+    {%- unless product.requires_selling_plan -%}
+      <label class="selling-plans__option" for="{{ one_time_id }}">
+        <input
+          type="radio"
+          id="{{ one_time_id }}"
+          class="selling-plans__radio"
+          name="selling_plan"
+          value=""
+          data-selling-plan-input
+          data-price-formatted="{{ variant.price | money | escape_once }}"
+          data-compare-formatted="{% if variant.compare_at_price != blank and variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape_once }}{% endif %}"
+          data-label-regular="{{ 'product.price.regular_price' | t | escape_once }}"
+          data-label-sale="{{ 'product.price.sale_price' | t | escape_once }}"
+          {% if selected_alloc == blank %}checked{% endif %}
+        >
+        <span class="selling-plans__body">
+          <span class="selling-plans__label">{{ 'product.selling_plans.one_time' | t }}</span>
+          <span class="selling-plans__price">{{ variant.price | money }}</span>
+        </span>
+      </label>
+    {%- endunless -%}
+
+    {%- for allocation in variant.selling_plan_allocations -%}
+      {%- liquid
+        assign plan = allocation.selling_plan
+        assign option_id = 'selling-plan-' | append: section_id | append: '-' | append: plan.id
+        assign is_checked = false
+        if selected_alloc != blank and selected_alloc.selling_plan.id == plan.id
+          assign is_checked = true
+        endif
+        assign has_compare = false
+        if allocation.compare_at_price != blank and allocation.compare_at_price > allocation.price
+          assign has_compare = true
+        endif
+      -%}
+      <label class="selling-plans__option" for="{{ option_id }}">
+        <input
+          type="radio"
+          id="{{ option_id }}"
+          class="selling-plans__radio"
+          name="selling_plan"
+          value="{{ plan.id }}"
+          data-selling-plan-input
+          data-price-formatted="{{ allocation.price | money | escape_once }}"
+          data-compare-formatted="{% if has_compare %}{{ allocation.compare_at_price | money | escape_once }}{% endif %}"
+          data-label-regular="{{ 'product.price.regular_price' | t | escape_once }}"
+          data-label-sale="{{ 'product.price.sale_price' | t | escape_once }}"
+          {% if is_checked %}checked{% endif %}
+        >
+        <span class="selling-plans__body">
+          <span class="selling-plans__label">{{ plan.name | escape }}</span>
+          <span class="selling-plans__price">
+            {{ allocation.price | money }}
+            {%- if has_compare -%}
+              <s class="selling-plans__compare">{{ allocation.compare_at_price | money }}</s>
+            {%- endif -%}
+          </span>
+        </span>
+      </label>
+    {%- endfor -%}
+  </fieldset>
+{%- endif -%}
