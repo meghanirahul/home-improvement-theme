@@ -394,3 +394,8 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 - When the fetched option combination resolves to a null variant, render an unavailable state rather than falling back to another variant.
 - Do not ship a separate no-JS variant picker fallback in Phase 4C; update the canonical URL with `?variant=` via `replaceState` (dropping `section_id` and `option_values`).
 **Status:** ACCEPTED
+
+## ADR-020 -- Quick View Satisfies ECM-010/011 (No Inline Quick Shop) (2026-12-30)
+**Decision:** Multi-variant, gift-card, and selling-plan product cards use Quick View (`sections/quick-view.liquid` + `ironwood-quick-view`) rather than an inline quick-shop variant selector directly inside the card grid. Single-variant available standard products retain direct one-click quick add (`ironwood-product-form`).
+**Reasoning:** Keeps product cards scannable and uniform without duplicating option-picker state inside dense grids; reuses `snippets/product-block.liquid` server-side with `data-update-url="false"` and falls back cleanly to the PDP link without JS or on fetch error.
+**Status:** ACCEPTED (owner decision, Batch P6-BIG).

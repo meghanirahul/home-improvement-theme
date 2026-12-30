@@ -38,6 +38,8 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 
 **`ironwood-facets` attributes read or written by JS:** `data-section-id`, `data-facets-live`, `data-facets-form`, `data-facets-context`, `data-facets-results`, `data-facets-active`, `data-facets-count`, `data-facet-group`, `data-facet-input`, `data-facet-sort`, `data-facet-remove`, `data-facet-clear`.
 
-**`ironwood-predictive-search` attributes read or written by JS:** `data-predictive-search-open`, `data-predictive-url`, `data-results-label-one`, `data-results-label-other`, `data-predictive-input`, `data-predictive-results`, `data-predictive-search-results`, `data-results-count`, `data-predictive-live`.
+**`ironwood-predictive-search` attributes read or written by JS:** `data-predictive-search-open`, `data-predictive-url`, `data-search-url`, `data-popular-searches`, `data-label-popular`, `data-label-recent`, `data-label-clear-recent`, `data-predictive-clear-recent`, `data-search-term`, `data-results-label-one`, `data-results-label-other`, `data-predictive-input`, `data-predictive-results`, `data-predictive-search-results`, `data-results-count`, `data-predictive-live`.
 
 **`ironwood-quick-view` attributes read or written by JS:** `data-quick-view-trigger`, `data-quick-view-url`, `data-quick-view-root`, `data-quick-view-title`, `data-quick-view-heading`, `data-quick-view-body`.
+
+**`ironwood-recently-viewed` attributes read or written by JS:** `data-root-url`, `data-current-handle`, `data-limit`, `data-recent-list`, `data-recent-clear`, `data-recent-card`.
