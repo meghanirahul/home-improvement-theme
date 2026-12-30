@@ -24,12 +24,20 @@ Any attribute a component reads MUST be listed in that doc; add it before implem
 
 **`ironwood-product-form` attributes read or written by JS:** `data-cart-url`, `data-cart-add-url`, `data-cart-change-url`, `data-cart-update-url`, `data-label-error`, `data-label-unconfirmed`, `data-product-form-error`, `data-pending`, `data-unavailable`, `data-sold-out`, `data-recipient-toggle`, `data-recipient-control`, `data-recipient-fields`, `data-recipient-input`, `data-recipient-offset`, `data-recipient-error`.
 
-**`ironwood-variant-picker` attributes read or written by JS:** `data-section-id`, `data-update-url`, `data-product-url`, `data-product-id`, `data-label-add`, `data-label-sold-out`, `data-label-unavailable`, `data-label-error`, `data-pending`, `data-unavailable`, `data-sold-out`, `data-product-form-error`, `data-option-value-id`, `data-option-position`, `data-option-selected-value`, `data-variant-picker`, `data-variant-state`, `data-selected-variant-id`, `data-variant-available`, `data-qty-min`, `data-qty-max`, `data-qty-step`, `data-featured-media-id`, `data-product-price`, `data-product-sku-weight`.
+**`ironwood-variant-picker` attributes read or written by JS:** `data-section-id`, `data-update-url`, `data-product-url`, `data-product-id`, `data-label-add`, `data-label-sold-out`, `data-label-unavailable`, `data-label-error`, `data-pending`, `data-unavailable`, `data-sold-out`, `data-product-form-error`, `data-option-value-id`, `data-option-position`, `data-option-selected-value`, `data-variant-picker`, `data-variant-state`, `data-selected-variant-id`, `data-variant-available`, `data-qty-min`, `data-qty-max`, `data-qty-step`, `data-featured-media-id`, `data-product-price`, `data-product-sku-weight`, `data-selling-plans-slot`.
 
 **`ironwood-product-gallery` attributes read or written by JS:** `data-section-id`, `data-product-id`, `data-zoom-dialog-id`, `data-media-ids`, `data-gallery-upgraded`, `data-gallery-viewport`, `data-gallery-slide`, `data-media-id`, `data-media-index`, `data-media-type`, `data-gallery-thumb`, `data-gallery-zoom`, `data-zoom-src`, `data-zoom-alt`, `data-zoom-body`, `data-zoom-image`.
 
 **`ironwood-pickup-availability` attributes read or written by JS:** `data-section-id`, `data-root-url`, `data-variant-id`, `data-pickup-content`, `data-pickup-location`.
 
-**`ironwood-product-recommendations` attributes read or written by JS:** `data-section-id`, `data-url`, `data-recommendations-content`, `data-recommendations-item`.
+**`ironwood-product-recommendations` attributes read or written by JS:** `data-section-id`, `data-url`, `data-loaded`, `data-recommendations-content`, `data-recommendations-item`.
 
 **`ironwood-sticky-atc` attributes read or written by JS:** `data-section-id`, `data-sticky-visible`, `data-sticky-price`, `data-sticky-submit`.
+
+**`ironwood-selling-plans` attributes read or written by JS:** `data-section-id`, `data-form-id`, `data-selling-plans-slot`, `data-requires-selling-plan`, `data-selling-plan-input`, `data-price-formatted`, `data-compare-formatted`, `data-label-regular`, `data-label-sale`.
+
+**`ironwood-facets` attributes read or written by JS:** `data-section-id`, `data-facets-live`, `data-facets-form`, `data-facets-context`, `data-facets-results`, `data-facets-active`, `data-facets-count`, `data-facet-group`, `data-facet-input`, `data-facet-sort`, `data-facet-remove`, `data-facet-clear`.
+
+**`ironwood-predictive-search` attributes read or written by JS:** `data-predictive-search-open`, `data-predictive-url`, `data-results-label-one`, `data-results-label-other`, `data-predictive-input`, `data-predictive-results`, `data-predictive-search-results`, `data-results-count`, `data-predictive-live`.
+
+**`ironwood-quick-view` attributes read or written by JS:** `data-quick-view-trigger`, `data-quick-view-url`, `data-quick-view-root`, `data-quick-view-title`, `data-quick-view-heading`, `data-quick-view-body`.
