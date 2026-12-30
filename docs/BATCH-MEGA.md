@@ -148,10 +148,10 @@ Audit each first; if already met, paste file:line, add an e2e or static test, ti
 - [x] A03 Touch targets >= 24px, heading order, unique ids and labels, live region announcements.
 
 ## Stage 7 - Performance
-- [ ] P01 Stylesheets and scripts load once per page: snippets rendered in loops (product-card) must not
+- [x] P01 Stylesheets and scripts load once per page: snippets rendered in loops (product-card) must not
       emit asset tags. Static test.
-- [ ] P02 Images lazy except the LCP image; correct sizes attribute; no oversized downloads.
-- [ ] P03 E2E budget per template: request count, JS and CSS bytes, CLS < 0.1. Report numbers only.
+- [x] P02 Images lazy except the LCP image; correct sizes attribute; no oversized downloads.
+- [x] P03 E2E budget per template: request count, JS and CSS bytes, CLS < 0.1. Report numbers only.
 
 ## Stage 8 - Languages and RTL
 - [ ] L01 Static test: no hard-coded customer-facing text in Liquid or JS.

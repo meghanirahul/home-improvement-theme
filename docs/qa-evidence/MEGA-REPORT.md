@@ -59,3 +59,9 @@
 - A02 (`f820ec1`): keyboard-only E2E (skip link, search dialog, filter group, quick view, variant pick, cart): 6/6 pass.
 - A03: fixed `h1->h3` jump on collection/search by passing `heading_tag: 'h2'` to `product-card`; E2E `a03-targets-semantics` 20/20 pass.
 - Gate: e2e a01(14)+a02(6)+a03(20) = 40/40 pass; `shopify theme check` 109 files, 0 offenses.
+
+## Stage 7 - Performance (2026-12-30)
+- P01: removed duplicate `component--product-card.css` emission from `snippets/product-card.liquid`; ensured host sections (`collage.liquid`, `main-product.liquid`) load it once.
+- P02: `responsive-image.liquid` defaults `loading="lazy"`, supports `eager`+`fetchpriority="high"` for LCP (`section.index == 1`), filtered `widths` and `sizes`.
+- P03 (dev-server unminified): index req=134 js=429KB css=130KB CLS=0.0004; collection req=172 js=442KB css=143KB CLS=0.0008; search req=175 js=442KB css=142KB CLS=0.0012; cart req=185 js=394KB css=89KB CLS=0; product req=224 js=453KB css=129KB CLS=0.003.
+- Gate: `p01-p02-perf` 2/2 pass; `p03-budget` E2E 5/5 pass (all CLS < 0.1); `shopify theme check` 109 files, 0 offenses.

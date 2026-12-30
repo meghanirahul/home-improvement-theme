@@ -90,8 +90,6 @@
   endif
 -%}
 
-{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
-
 <article class="product-card{% if secondary_image != blank %} product-card--has-secondary{% endif %}">
   <div class="product-card__media" data-ratio="{{ card_ratio }}"{% if ratio_style != blank %} style="{{ ratio_style }}"{% endif %}>
     {%- if is_sold_out -%}
