@@ -1,0 +1,66 @@
+/* section--collage.css -- Editorial collage grid (H05) */
+.collage {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.collage__heading {
+  margin-block: 0 var(--space-6);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.collage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .collage__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .collage__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .collage__item--featured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.collage__item,
+.collage__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.collage__card-label {
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h5);
+}
+
+.collage__video {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+}
+
+.collage__placeholder {
+  background-color: var(--color-mineral-1);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.collage__placeholder svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}

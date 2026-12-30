@@ -344,6 +344,10 @@
     "multicolumn": {
       "empty_hint": "Add column blocks to display content."
     },
+    "collage": {
+      "collection_placeholder": "Collection",
+      "empty_hint": "Add collage blocks to display media."
+    },
     "announcement_bar": {
       "name": "Announcement bar"
     },

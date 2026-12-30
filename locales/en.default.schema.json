@@ -268,6 +268,30 @@
     }
   },
   "sections": {
+    "collage": {
+      "name": "Collage",
+      "settings": {
+        "heading": { "label": "Heading" }
+      },
+      "blocks": {
+        "image": {
+          "name": "Image",
+          "settings": { "image": { "label": "Image" } }
+        },
+        "product": {
+          "name": "Product",
+          "settings": { "product": { "label": "Product" } }
+        },
+        "collection": {
+          "name": "Collection",
+          "settings": { "collection": { "label": "Collection" } }
+        },
+        "video": {
+          "name": "Video",
+          "settings": { "video": { "label": "Video" } }
+        }
+      }
+    },
     "multicolumn": {
       "name": "Columns",
       "settings": {

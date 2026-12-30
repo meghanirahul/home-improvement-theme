@@ -1,0 +1,171 @@
+{%- comment -%}
+  Section: Collage (H05)
+  Editorial grid supporting image, product, collection, and video blocks.
+{%- endcomment -%}
+
+{{ 'section--collage.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="collage"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="collage__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="collage__grid">
+        {%- for block in section.blocks -%}
+          <div class="collage__item{% if forloop.first and section.blocks.size > 1 %} collage__item--featured{% endif %}" {{ block.shopify_attributes }}>
+            {%- case block.type -%}
+              {%- when 'image' -%}
+                {%- assign img_alt = block.settings.image.alt | default: '' -%}
+                {%- render 'responsive-image',
+                  image: block.settings.image,
+                  ratio: '4/3',
+                  fit: 'cover',
+                  sizes: '(min-width: 62rem) 50vw, 100vw',
+                  widths: '480,720,960,1280',
+                  alt: img_alt
+                -%}
+
+              {%- when 'product' -%}
+                {%- if block.settings.product != blank -%}
+                  {%- render 'product-card',
+                    product: block.settings.product,
+                    sizes: '(min-width: 62rem) 33vw, 50vw',
+                    show_quick_add: false,
+                    section_id: section.id
+                  -%}
+                {%- else -%}
+                  <div class="collage__placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+
+              {%- when 'collection' -%}
+                {%- assign col = block.settings.collection -%}
+                <a href="{{ col.url | default: '#' }}" class="collage__card">
+                  {%- if col != blank and col.featured_image != blank -%}
+                    {%- assign col_alt = col.featured_image.alt | default: col.title -%}
+                    {%- render 'responsive-image',
+                      image: col.featured_image,
+                      ratio: '4/3',
+                      fit: 'cover',
+                      sizes: '(min-width: 62rem) 33vw, 100vw',
+                      widths: '480,720,960',
+                      alt: col_alt
+                    -%}
+                  {%- else -%}
+                    <div class="collage__placeholder">
+                      {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                  <span class="collage__card-label">
+                    {%- if col != blank -%}
+                      {{ col.title | escape }}
+                    {%- else -%}
+                      {{ 'sections.collage.collection_placeholder' | t }}
+                    {%- endif -%}
+                  </span>
+                </a>
+
+              {%- when 'video' -%}
+                {%- if block.settings.video != blank -%}
+                  {{
+                    block.settings.video
+                    | video_tag:
+                      controls: true,
+                      playsinline: true,
+                      preload: 'metadata',
+                      image_size: '960x',
+                      class: 'collage__video'
+                  }}
+                {%- else -%}
+                  <div class="collage__placeholder">
+                    {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p>{{ 'sections.collage.empty_hint' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collage.name",
+  "tag": "section",
+  "class": "section-collage",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collage.settings.heading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:sections.collage.blocks.image.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collage.blocks.image.settings.image.label"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "t:sections.collage.blocks.product.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.collage.blocks.product.settings.product.label"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "t:sections.collage.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collage.blocks.collection.settings.collection.label"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "t:sections.collage.blocks.video.name",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.collage.blocks.video.settings.video.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collage.name",
+      "blocks": [
+        { "type": "image" },
+        { "type": "product" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}
