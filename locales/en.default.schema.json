@@ -677,6 +677,27 @@
     "quick_view": {
       "name": "Quick view"
     },
+    "featured_collection": {
+      "name": "Featured collection",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Featured collection"
+        },
+        "collection": { "label": "Collection" },
+        "products_to_show": { "label": "Products to show" },
+        "columns_desktop": {
+          "label": "Columns on desktop",
+          "options": {
+            "two": "2",
+            "three": "3",
+            "four": "4"
+          }
+        },
+        "show_view_all": { "label": "Show view all link" },
+        "show_quick_add": { "label": "Show quick add button" }
+      }
+    },
     "image_banner": {
       "name": "Image banner",
       "settings": {

@@ -1,0 +1,139 @@
+{%- comment -%}
+  Section: Featured Collection (Batch P6 / C2)
+  Displays a chosen collection using the shared product-card snippet with
+  optional quick add/view, view-all link, and placeholder state when empty.
+{%- endcomment -%}
+
+{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section--homepage-grids.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.show_quick_add -%}
+  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+  {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+  {{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
+  {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--selling-plans.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--variant-picker.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'component--quick-view.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{%- liquid
+  assign feat_col = section.settings.collection
+  assign limit = section.settings.products_to_show | default: 4
+  assign cols = section.settings.columns_desktop | default: 4
+  assign show_heading = section.settings.heading
+  if show_heading == blank and feat_col != blank
+    assign show_heading = feat_col.title
+  endif
+-%}
+
+<section
+  class="featured-collection"
+  id="{{ section.id }}-root"
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if show_heading != blank or section.settings.show_view_all and feat_col != blank -%}
+      <div class="section-header-row">
+        {%- if show_heading != blank -%}
+          <h2 class="section-header-row__title">{{ show_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.show_view_all and feat_col != blank -%}
+          <a href="{{ feat_col.url }}" class="section-header-row__link">
+            {{ 'sections.featured_collection.view_all' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if feat_col != blank and feat_col.products_count > 0 -%}
+      <ul class="featured-collection__grid" data-columns="{{ cols }}" role="list">
+        {%- for product in feat_col.products limit: limit -%}
+          <li>
+            {%- render 'product-card',
+              product: product,
+              sizes: '(min-width: 1024px) 25vw, 50vw',
+              show_quick_add: section.settings.show_quick_add,
+              section_id: section.id
+            -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <ul class="featured-collection__grid" data-columns="{{ cols }}" role="list">
+        {%- for i in (1..limit) -%}
+          <li>
+            <div class="placeholder-card">
+              <div class="placeholder-card__media">
+                {%- assign idx = forloop.index | modulo: 4 | plus: 1 -%}
+                {{ 'product-' | append: idx | placeholder_svg_tag: 'placeholder-card__svg' }}
+              </div>
+              <p class="placeholder-card__label">{{ 'sections.featured_collection.placeholder_title' | t }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.featured_collection.settings.heading.default",
+      "label": "t:sections.featured_collection.settings.heading.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured_collection.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.featured_collection.settings.products_to_show.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "default": "4",
+      "label": "t:sections.featured_collection.settings.columns_desktop.label",
+      "options": [
+        { "value": "2", "label": "t:sections.featured_collection.settings.columns_desktop.options.two" },
+        { "value": "3", "label": "t:sections.featured_collection.settings.columns_desktop.options.three" },
+        { "value": "4", "label": "t:sections.featured_collection.settings.columns_desktop.options.four" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "t:sections.featured_collection.settings.show_view_all.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "default": true,
+      "label": "t:sections.featured_collection.settings.show_quick_add.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_collection.name"
+    }
+  ]
+}
+{% endschema %}

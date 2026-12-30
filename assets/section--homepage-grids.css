@@ -1,0 +1,123 @@
+/*
+ * section--homepage-grids.css -- Featured collection & collection list grids
+ * (Batch P6 / C2 & C3).
+ *
+ * Logical properties only. Fixed column tracks safe down to 320px.
+ */
+
+.featured-collection,
+.collection-list {
+  padding-block: var(--spacing-section, 60px);
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.section-header-row__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink);
+}
+
+.section-header-row__link {
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-underline-offset: 0.25em;
+}
+
+.featured-collection__grid,
+.collection-list__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 62rem) {
+  .featured-collection__grid[data-columns="2"],
+  .collection-list__grid[data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .featured-collection__grid[data-columns="3"],
+  .collection-list__grid[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .featured-collection__grid[data-columns="4"],
+  .collection-list__grid[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.placeholder-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.placeholder-card__media {
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-mineral-1);
+  overflow: hidden;
+}
+
+.placeholder-card__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--color-ink-muted);
+}
+
+.placeholder-card__label {
+  margin: 0;
+  font-size: var(--font-size-body-sm, 0.9375rem);
+  color: var(--color-ink-muted);
+}
+
+.collection-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.collection-card__media {
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-mineral-1);
+  overflow: hidden;
+}
+
+.collection-card__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-heading-tight);
+  color: var(--color-ink);
+}
+
+.collection-card:hover .collection-card__title,
+.collection-card:focus-visible .collection-card__title {
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-underline-offset: 0.2em;
+}

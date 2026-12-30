@@ -352,6 +352,13 @@
     },
     "main_index": {
       "placeholder_text": "Home & Improvement. Built for the trade."
+    },
+    "featured_collection": {
+      "view_all": "View all",
+      "placeholder_title": "Example product"
+    },
+    "collection_list": {
+      "placeholder_title": "Collection"
     }
   },
   "js": {
