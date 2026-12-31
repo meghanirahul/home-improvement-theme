@@ -1,9 +1,7 @@
-{% comment %}
-  Snippet: css-variables
-  Generates CSS custom properties from global theme settings.
-  Rendered inline in <head> via layout/theme.liquid.
-  Phase 1: colour, typography, layout, spacing, button, input, card, motion tokens.
-{% endcomment %}
+{% doc %}
+  Emits @font-face rules and root CSS custom properties driven by theme
+  settings. Rendered in document <head> before stylesheets load.
+{% enddoc %}
 
 {% style %}
   {% comment %} Font face declarations {% endcomment %}
