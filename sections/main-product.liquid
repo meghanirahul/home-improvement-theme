@@ -70,7 +70,48 @@
           data-featured-media-id="{{ current_variant.featured_media.id }}"
         ></div>
 
+        {%- liquid
+          assign has_vendor_block = false
+          for b in section.blocks
+            if b.type == 'vendor'
+              assign has_vendor_block = true
+              break
+            endif
+          endfor
+          assign skip_next_buy_block = false
+        -%}
         {%- for block in section.blocks -%}
+          {%- if skip_next_buy_block -%}
+            {%- assign skip_next_buy_block = false -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- assign next_block = section.blocks[forloop.index] -%}
+          {%- if block.type == 'quantity_selector' and next_block.type == 'buy_buttons' -%}
+            <div class="main-product__qty-buy-row">
+              {%- render 'product-block',
+                block: block,
+                product: product,
+                section_id: section.id,
+                current_variant: current_variant,
+                product_form_id: product_form_id,
+                qty_min: qty_min,
+                qty_step: qty_step,
+                qty_max: qty_max
+              -%}
+              {%- render 'product-block',
+                block: next_block,
+                product: product,
+                section_id: section.id,
+                current_variant: current_variant,
+                product_form_id: product_form_id,
+                qty_min: qty_min,
+                qty_step: qty_step,
+                qty_max: qty_max
+              -%}
+            </div>
+            {%- assign skip_next_buy_block = true -%}
+            {%- continue -%}
+          {%- endif -%}
           {%- if block.type == '@app' -%}
             {%- render block -%}
           {%- elsif block.type == 'coverage_calculator' -%}
@@ -119,7 +160,8 @@
               product_form_id: product_form_id,
               qty_min: qty_min,
               qty_step: qty_step,
-              qty_max: qty_max
+              qty_max: qty_max,
+              hide_vendor_in_specs: has_vendor_block
             -%}
           {%- endif -%}
         {%- endfor -%}

@@ -68,7 +68,7 @@
       the product.
 
 ## Stage 3 - Design fixes seen in screenshots
-- [ ] D01 Product buy area: gap between Add to cart and Buy it now; compact quantity beside Add to cart
+- [x] D01 Product buy area: gap between Add to cart and Buy it now; compact quantity beside Add to cart
       on wide screens; do not repeat vendor in the details table when the vendor block shows.
 - [ ] D02 Collection toolbar: sort sits top right above the grid on desktop; "Apply" shows only without
       JS; sidebar starts at the first filter after updates.

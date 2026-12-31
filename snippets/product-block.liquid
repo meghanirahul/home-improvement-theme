@@ -19,6 +19,7 @@
   @param {string} [picker_style] - Optional. Override variant picker style when block is omitted.
   @param {string} [swatch_shape] - Optional. Override swatch shape when block is omitted.
   @param {string} [swatch_size] - Optional. Override swatch size when block is omitted.
+  @param {boolean} [hide_vendor_in_specs] - Optional. Hide vendor row in sku_weight table when vendor block is shown. Default: false.
 
   @example
   {%- render 'product-block',
@@ -345,8 +346,15 @@
     </ironwood-sticky-atc>
 
   {%- when 'sku_weight' -%}
+    {%- liquid
+      assign omit_vendor_row = hide_vendor_in_specs | default: false
+      assign show_vendor_row = false
+      if product.vendor != blank and omit_vendor_row == false
+        assign show_vendor_row = true
+      endif
+    -%}
     <div data-product-sku-weight {{ block.shopify_attributes }}>
-      {%- if current_variant.sku != blank or current_variant.weight > 0 or product.vendor != blank -%}
+      {%- if current_variant.sku != blank or current_variant.weight > 0 or show_vendor_row -%}
         <table class="product-datasheet" aria-label="{{ 'product.general.specs' | t }}">
           <tbody>
             {%- if current_variant.sku != blank -%}
@@ -361,7 +369,7 @@
                 <td>{{ current_variant.weight | weight_with_unit: current_variant.weight_unit }}</td>
               </tr>
             {%- endif -%}
-            {%- if product.vendor != blank -%}
+            {%- if show_vendor_row -%}
               <tr>
                 <th scope="row">{{ 'product.general.vendor' | t }}</th>
                 <td>{{ product.vendor | escape }}</td>

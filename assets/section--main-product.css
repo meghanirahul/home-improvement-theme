@@ -648,10 +648,39 @@
   color: var(--color-ink-muted);
 }
 
+.main-product__qty-buy-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .main-product__qty-buy-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .main-product__qty-buy-row .main-product__buy-buttons {
+    min-inline-size: 0;
+  }
+}
+
 .main-product__buy-buttons {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+.main-product__buy-buttons form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.main-product__buy-buttons .shopify-payment-button {
+  margin-block-start: var(--space-1);
 }
 
 .main-product__submit {
