@@ -46,7 +46,7 @@
       Twitter, product and article data). Tests keep behaviour.
 - [x] O02 Rewrite retained parts of layout/password.liquid, theme.liquid, gift_card.liquid.
 - [x] O03 Rewrite retained rules in critical.css, base.css, css-variables.liquid on your own tokens.
-- [ ] O04 Rewrite retained structure in settings_schema.json and the English locale files. Setting ids
+- [x] O04 Rewrite retained structure in settings_schema.json and the English locale files. Setting ids
       do not change.
 - [ ] O05 Repeat the overlap report against e612f21 and explain every line that remains.
 

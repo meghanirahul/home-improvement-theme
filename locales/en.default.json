@@ -1,8 +1,8 @@
 {
   "404": {
     "title": "404",
-    "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "not_found": "We couldn't find that page.",
+    "back_to_shopping": "Continue shopping"
   },
   "blog": {
     "article_comments": "Comments",
@@ -157,17 +157,17 @@
     "copy_code": "Copy code",
     "copied": "Code copied",
     "disabled": "This gift card is disabled",
-    "expired": "This gift card has expired",
+    "expired": "This gift card is expired.",
     "expires_on": "Expires on {{ expires_on }}",
     "initial_value": "Initial value {{ value }}",
     "print": "Print gift card",
     "qr_label": "QR code for this gift card",
     "shop_link": "Visit store",
     "title": "Your {{ shop }} gift card",
-    "use_at_checkout": "Use this gift card at checkout"
+    "use_at_checkout": "Enter this code during checkout to redeem."
   },
   "password": {
-    "title": "This shop is private",
+    "title": "Storefront protected",
     "password": "Password",
     "placeholder": "Enter store password",
     "enter": "Enter"
@@ -288,7 +288,7 @@
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search articles, pages, or products",
+    "placeholder": "Search products, pages, or articles",
     "submit": "Search",
     "empty_query": "Enter a search term to find products, pages, or articles.",
     "no_results_html": "No results found for “{{ terms }}”",
