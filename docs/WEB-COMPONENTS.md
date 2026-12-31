@@ -146,10 +146,7 @@ Custom element names must contain a hyphen (Custom Elements v1 requirement).
 | Dialog | `component--dialog.js` | 2c | CODE_WRITTEN |
 | Drawer | `component--drawer.js` | 2c | CODE_WRITTEN |
 | Accordion | `component--accordion.js` | 2c | CODE_WRITTEN |
-| Tabs | `component--tabs.js` | 2c | CODE_WRITTEN |
 | Quantity Selector | `component--quantity-selector.js` | 2d | NOT_STARTED |
-| Toast | `component--toast.js` | 2d | NOT_STARTED |
-| Loading Indicator | `component--loading-indicator.js` | 2d | NOT_STARTED |
 | Responsive Media | `component--responsive-media.js` | 2d | NOT_STARTED |
 | Mega Menu | `component--mega-menu.js` | 3a | CODE_WRITTEN |
 | Localization | `component--localization-form.js` | 3j | CODE_WRITTEN |
@@ -292,73 +289,6 @@ Returns indices of items to close when item at `openedIndex` opens. No DOM acces
 
 ---
 
-## ironwood-tabs
-
-**File:** `assets/component--tabs.js`  
-**CSS:** `assets/component--tabs.css`  
-**No-JS fallback:** All panels + their headings are visible; tablist is hidden.
-
-### Markup contract
-
-```html
-<ironwood-tabs id="product-tabs">
-  <div class="tabs__list" aria-label="{{ 'js.tabs.label' | t }}">
-    <button data-tab-target="panel-a">Tab A</button>
-    <button data-tab-target="panel-b">Tab B</button>
-  </div>
-  <div id="panel-a" class="tabs__panel">
-    <h3 class="tabs__panel-heading">Tab A</h3><!-- visually hidden by JS -->
-    <!-- content -->
-  </div>
-  <div id="panel-b" class="tabs__panel">
-    <h3 class="tabs__panel-heading">Tab B</h3>
-    <!-- content -->
-  </div>
-</ironwood-tabs>
-```
-
-### Attributes
-
-| Attribute | Values | Default | Notes |
-|---|---|---|---|
-| `data-activation` | `"manual"` | automatic | Enter/Space activates; arrow keys focus only |
-| `data-orientation` | `"vertical"` | horizontal | Up/Down keys; Left/Right ignored |
-| `aria-selected="true"` on tab | — | first tab | Sets initial active tab |
-
-### Keyboard
-
-| Key | Action |
-|---|---|
-| `ArrowLeft` / `ArrowRight` | Move focus (flipped under `dir=rtl`) |
-| `ArrowUp` / `ArrowDown` | Move focus (vertical orientation only) |
-| `Home` / `End` | First / last enabled tab |
-| `Enter` / `Space` | Activate focused tab (manual mode only) |
-
-Disabled tabs (`[disabled]`) are skipped.
-
-### Events
-
-| Event | Bubbles | Detail |
-|---|---|---|
-| `theme:tabs:change` | yes | `{ id, index, tab, panel }` |
-
-### Pure helper
-
-```js
-nextRovingIndex(current, key, { length, orientation, rtl, disabled, loop }) → number
-```
-
-Returns next index or -1 for empty list. No DOM access — Node-safe.
-
-### Known limits
-
-- Panel headings (`.tabs__panel-heading`) are `visually-hidden` after JS upgrade.
-- Editor block select activates the tab containing the selected block.
-
-
-
----
-
 ## quantity-selector
 
 Custom element: `quantity-selector`. Extends `BaseElement`.
@@ -401,98 +331,6 @@ Native `<input type="number">` works. Buttons are `hidden` and play no role. No 
 
 - Clamp and restore are deferred to `change`/`blur` — mid-typing is not interrupted.
 - `max=Infinity` (omitted `max` attribute) means increase button is never `aria-disabled`.
-
----
-
-## toast-region
-
-Custom element: `toast-region`. Extends `BaseElement`.
-
-### Markup contract (server-rendered, starts empty)
-
-```html
-<toast-region aria-label="Notifications">
-  <ul aria-live="polite" aria-atomic="false" aria-relevant="additions removals"></ul>
-</toast-region>
-```
-
-If the `<ul aria-live>` is absent, the component creates one on first `init()`.
-
-### API
-
-```js
-const region = document.querySelector('toast-region');
-region.show({ message: 'Hello', type: 'info', timeout: 5000, key: 'unique' });
-region.dismiss(id);
-```
-
-| Method | Args | Returns |
-|--------|------|---------|
-| `show(opts)` | `{ message, type: 'info'\|'success'\|'error', timeout?, key? }` | `string` toast id |
-| `dismiss(id)` | `string` | — |
-
-### Document event
-
-```js
-document.dispatchEvent(new CustomEvent('theme:toast', { detail: { message, type, timeout, key } }));
-```
-
-Only the first region in the DOM handles document events; subsequent regions log a one-time warning.
-
-### Events
-
-| Event | Constant | Trigger | Detail |
-|-------|----------|---------|--------|
-| `theme:toast:shown` | `EVENTS.TOAST_SHOWN` | Toast made visible | `{ id, type, key }` |
-| `theme:toast:dismissed` | `EVENTS.TOAST_DISMISSED` | Toast removed | `{ id, type, key }` |
-
-### No-JS fallback
-
-No auto-injected UI. Without JS, the region renders empty. Server-side Liquid messages must be rendered separately.
-
-### Known limits
-
-- Max 3 visible toasts at once; excess queued and promoted on dismiss.
-- Error toasts persist unless `timeout` is explicitly provided.
-- Timer pauses on `pointerenter` / `focusin` and resumes on `pointerleave` / `focusout` (WCAG 2.2.1).
-
----
-
-## loading-indicator
-
-Custom element: `loading-indicator`. Extends `BaseElement`.
-
-Visual-only. Never blocks input, focus, or purchase actions.
-
-### Markup contract
-
-```html
-<loading-indicator delay="200"></loading-indicator>
-```
-
-Internals (status label + spinner span) are built lazily on first `show()` call.
-
-### Attributes
-
-| Attribute | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `delay` | number (ms) | 200 | Delay before spinner appears (avoids flash for fast operations) |
-
-### API
-
-```js
-const spinner = document.querySelector('loading-indicator');
-spinner.show(); // Shows after delay
-spinner.hide(); // Hides immediately, cancels pending show
-```
-
-### No-JS fallback
-
-Hidden by default; no visible content. No JS = invisible (graceful degradation).
-
-### Known limits
-
-- `delay` read once at `init()`. Attribute changes after connect have no effect.
 
 ---
 
@@ -1158,6 +996,4 @@ Pure Liquid/HTML — works without JS.
 | `SEARCH_CLOSED` | `theme:search:closed` | 3 | `{}` |
 | `SECTION_REINIT` | `theme:section:reinit` | 2a | `{ sectionId }` |
 | `QUANTITY_CHANGED` | `theme:quantity:changed` | 2d | `{ id, value, previous, min, max }` |
-| `TOAST_SHOWN` | `theme:toast:shown` | 2d | `{ id, type, key }` |
-| `TOAST_DISMISSED` | `theme:toast:dismissed` | 2d | `{ id, type, key }` |
 | `BUSY_CHANGED` | `theme:busy:changed` | 2d | `{ element, busy: boolean }` |

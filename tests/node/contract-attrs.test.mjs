@@ -11,8 +11,7 @@
  *
  * Allowlist (native / ARIA / infra, not component contract attributes):
  *   aria-*, role, open, hidden, disabled, type, id, class, data-state,
- *   data-*-upgraded, data-block-selected, data-shopify-editor-block,
- *   data-toast-id, data-toast-dismiss, data-toast-type (internal render attrs).
+ *   data-*-upgraded, data-block-selected, data-shopify-editor-block.
  */
 
 import { test } from 'node:test';
@@ -88,19 +87,12 @@ function extractCssAttrs(src) {
 const ALLOWLIST = new Set([
   // Upgrade markers (internal, one per component, not public API)
   'data-accordion-upgraded',
-  'data-tabs-upgraded',
   'data-dialog-upgraded',
   'data-drawer-upgraded',
   'data-quantity-selector-upgraded',
-  'data-toast-upgraded',
-  'data-loading-indicator-upgraded',
   // Editor bridge internal
   'data-block-selected',
   'data-shopify-editor-block',
-  // Toast internal render attrs (set programmatically, not documented as user-facing)
-  'data-toast-id',
-  'data-toast-dismiss',
-  'data-toast-type',
   // State (documented inline in WEB-COMPONENTS.md but also internal)
   'data-state',
   // Reduced-motion marker set by component (CSS tokens, not public API)
@@ -128,15 +120,7 @@ function appearsInDocs(attr) {
 // reads.  Every other component file must read at least one public attribute
 // to prevent a vacuous pass where extractJsAttrs silently returns an empty set.
 //
-// component--loading-indicator.js: controlled entirely via CSS class / upgraded
-//   marker; no public data-* API by design.
-// component--toast.js: entries driven by JS-only queue; no public data-* input;
-//   toast internal attrs (data-toast-id/dismiss/type) are in ALLOWLIST.
-//
-const ZERO_READ_ALLOWLIST = new Set([
-  'assets/component--loading-indicator.js',
-  'assets/component--toast.js',
-]);
+const ZERO_READ_ALLOWLIST = new Set();
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
 
