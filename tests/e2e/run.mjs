@@ -15,7 +15,15 @@ async function listSuites(requested) {
     return [];
   }
   if (!requested) {
-    return files.map((f) => ({ name: f.replace(/\.mjs$/, ''), file: path.join(SUITES_DIR, f) }));
+    const skip = new Set(
+      (process.env.SKIP_SUITES || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    );
+    return files
+      .map((f) => ({ name: f.replace(/\.mjs$/, ''), file: path.join(SUITES_DIR, f) }))
+      .filter((s) => !skip.has(s.name));
   }
   const target = requested.endsWith('.mjs') ? requested : `${requested}.mjs`;
   if (!files.includes(target)) {

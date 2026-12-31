@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 
 export const BASE = (process.env.BASE || 'http://127.0.0.1:9292').replace(/\/+$/, '');
 export const SHOTS_DIR = path.resolve(import.meta.dirname, '..', 'shots');
@@ -36,6 +36,16 @@ export async function ensureServer(base = BASE) {
 }
 
 export async function launchBrowser() {
+  const requested = (process.env.BROWSER || 'chromium').toLowerCase();
+  if (requested === 'firefox') {
+    const browser = await firefox.launch({ headless: true });
+    return { browser, channel: 'firefox' };
+  }
+  if (requested === 'webkit') {
+    const browser = await webkit.launch({ headless: true });
+    return { browser, channel: 'webkit' };
+  }
+
   const attempts = [
     { channel: 'msedge', headless: true },
     { channel: 'chrome', headless: true }

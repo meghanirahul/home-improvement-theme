@@ -67,7 +67,7 @@
 - [x] P03 Merchant documentation in docs/merchant/: setup, every section and setting, metafields for
       specifications and calculator, FAQ, support policy. Match the editor labels exactly.
 - [x] P04 Plural forms: count strings become plural objects in every locale, including all Arabic forms.
-- [ ] P05 Cross-browser: run e2e in Firefox and WebKit (npx playwright install firefox webkit); fix
+- [x] P05 Cross-browser: run e2e in Firefox and WebKit (npx playwright install firefox webkit); fix
       failures. If the download fails, mark BLOCKED.
 - [x] P06 docs/DEMO-CONTENT.md: the products, collections, pages and photographs a demo store needs,
       with image sizes. No invented claims or reviews.

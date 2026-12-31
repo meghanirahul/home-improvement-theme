@@ -25,6 +25,9 @@
 |3I-ov-*|Card/util/dup/harn/cons|37e15ff|Owner-verified (manual)|
 |P4-gc-ov|Gift card email + claim at checkout|ff0d3b7|Owner-verified (manual)|
 |P4-in-ov|Availability correct for India|ff0d3b7|Owner-verified (manual)|
+|BN-home-ov|Home page content|c76ce5d|Owner-verified (manual, BATCH-NEXT Section 0)|
+|BN-i18n-ov|Hindi and Arabic wording|c76ce5d|Owner-verified (manual, BATCH-NEXT Section 0)|
+|BN-sub-ov|Subscriptions with Shopify Subscriptions app|c76ce5d|Owner-verified (manual, BATCH-NEXT Section 0)|
 
 ## OPEN Owner Checks (Prior: 3K, 4A, 4A-R, 4B-1, L1, L1-F1/F2, P4-FINAL)
 |Row|Check|Status|

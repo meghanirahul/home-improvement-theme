@@ -1,10 +1,10 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** BATCH MEGA complete (CODE_WRITTEN; owner manual verification open)
-**Last Updated:** 2026-12-30
-**Last Commit:** Batch MEGA Stages 0-10 (base `575403f`)
+**Current Phase:** BATCH-NEXT complete (C01-C07, O01-O05, V01-V02, P01-P06)
+**Last Updated:** 2026-12-31
+**Last Commit:** `release/P05` (base `c76ce5d`)
 
-> Batch history (Phases 0-6, P6-BIG): `docs/archive/STATUS-HISTORY.md` and `docs/qa-evidence/MEGA-REPORT.md`.
+> Batch history: `docs/qa-evidence/MEGA-REPORT.md`, `docs/qa-evidence/O05-OVERLAP-REPORT.md`, `docs/qa-evidence/V02-VISUAL-REVIEW.md`.
 
 ## Status Ladder
 `NOT_STARTED -> IN_PROGRESS -> CODE_WRITTEN -> INTEGRATED -> VISUALLY_VERIFIED -> FUNCTIONALLY_VERIFIED -> REGRESSION_VERIFIED (= DONE)` | `BLOCKED` | `UNVERIFIED(reason)`
@@ -33,7 +33,6 @@
 - Verification: node `475/475` pass; `shopify theme check` `111` files, `0` offenses; E2E `150/150` pass.
 
 ## Open Owner Checks
-- Visual & functional verification on live dev store (`theme-dev-frptbhox`): pickup dialog (none configured), real `/ar` & `/hi` locales (native review), gift card copy/QR, checkout/payment flows, Theme Editor presets, `coverage_calculator` Theme Store review judgement.
-- Full `ar` 6-form pluralization requires converting flat `*_one/*_other` keys in `en.default.json` to Shopify plural objects.
-- `docs/qa-evidence/VERIFICATION-LEDGER.md` holds stage rows and prior open items.
-- **NEXT:** Owner reviews `docs/qa-evidence/MEGA-REPORT.md` and verifies live store flows (never push without owner instruction).
+- Owner-verified (manual, recorded in `docs/qa-evidence/VERIFICATION-LEDGER.md`): home page content, Hindi and Arabic wording, subscriptions with Shopify Subscriptions app.
+- Before Theme Store submission: replace placeholder `theme_documentation_url` and `theme_support_url` in `config/settings_schema.json` (listed in `CHANGELOG.md`); verify pickup dialog, gift card currency/QR, checkout/payment flows, and `coverage_calculator` review judgement on live store.
+- **NEXT:** Owner reviews `docs/qa-evidence/V02-VISUAL-REVIEW.md`, `docs/qa-evidence/O05-OVERLAP-REPORT.md`, and `dist/ironwood.zip` (never push without owner instruction).
