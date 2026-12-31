@@ -12,15 +12,13 @@ const qv = fs.readFileSync(path.join(ROOT, 'sections/quick-view.liquid'), 'utf8'
 const qvJs = fs.readFileSync(path.join(ROOT, 'assets/component--quick-view.js'), 'utf8');
 
 test('R11: product gallery and quick view render all media types and pause on switch/close', () => {
-  for (const src of [gallery, qv]) {
-    assert.match(src, /when 'video'/);
-    assert.match(src, /when 'external_video'/);
-    assert.match(src, /when 'model'/);
-    assert.match(src, /video_tag/);
-    assert.match(src, /external_video_tag/);
-    assert.match(src, /model_viewer_tag/);
-  }
-  assert.match(qv, /for media in product\.media/);
+  assert.match(gallery, /when 'video'/);
+  assert.match(gallery, /when 'external_video'/);
+  assert.match(gallery, /when 'model'/);
+  assert.match(gallery, /video_tag/);
+  assert.match(gallery, /external_video_tag/);
+  assert.match(gallery, /model_viewer_tag/);
+  assert.match(qv, /render 'product-gallery'/);
   assert.match(galleryJs, /_pauseOtherMedia/);
   assert.match(qvJs, /_pauseMedia/);
   assert.match(qvJs, /DIALOG_CLOSED/);

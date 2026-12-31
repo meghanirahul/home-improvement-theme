@@ -51,7 +51,7 @@
       thumbnails (left, bottom, none), mobile indicator (dots, counter, none), arrows on/off, media
       width (small, medium, large), media ratio (natural, square, portrait), sticky media on desktop.
       Every combination renders; grid and column layouts scroll to the variant image.
-- [ ] G06 Quick view uses the same gallery in compact mode. Desktop: media and information are two
+- [BLOCKED: live E2E quick view check pending 127.0.0.1:9292 HTTP 401; compact gallery + sticky CSS committed] G06 Quick view uses the same gallery in compact mode. Desktop: media and information are two
       columns, only one scroll area, information stays sticky. Mobile: slideshow with arrows and dots
       on top, information below, Add to cart always reachable (sticky bottom bar).
 - [ ] G07 Gallery edge suite: 0, 1, 2, 12 media; video first; 3D model; variant without image; rapid

@@ -134,6 +134,9 @@ export class IronwoodQuickView extends BaseElement {
     }
 
     this._body.innerHTML = fetched.outerHTML;
+    if (this._body.querySelector('ironwood-product-gallery') && !customElements.get('ironwood-product-gallery')) {
+      import('@ironwood/component--product-gallery').catch(() => {});
+    }
     this._dialog.open(this._trigger);
   }
 
