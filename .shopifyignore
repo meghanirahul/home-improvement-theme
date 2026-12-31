@@ -17,6 +17,10 @@ AGENTS.md
 docs/
 .agents/
 _skeleton_tmp/
+dist/
+release/
+scripts/
+tests/
 tests/
 node_modules/
 package.json

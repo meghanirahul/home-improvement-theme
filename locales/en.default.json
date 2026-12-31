@@ -56,9 +56,11 @@
       "empty_collection": "This collection has no products yet.",
       "no_matches_filtered": "No products match the selected filters.",
       "clear_all": "Clear all filters",
-      "product_count_one": "{{ count }} product",
-      "product_count_other": "{{ count }} products",
-      "subcollections": "Browse categories"
+      "subcollections": "Browse categories",
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
     }
   },
   "facets": {
@@ -78,8 +80,10 @@
     "active_filters_label": "Active filters",
     "show_more": "Show {{ count }} more",
     "show_less": "Show less",
-    "show_results_one": "Show {{ count }} result",
-    "show_results_other": "Show {{ count }} results"
+    "show_results": {
+      "one": "Show {{ count }} result",
+      "other": "Show {{ count }} results"
+    }
   },
   "pagination": {
     "label": "Pagination",
@@ -135,10 +139,11 @@
     "accessibility": {
       "nav_primary": "Main navigation",
       "nav_footer": "Footer navigation",
-      "cart_count": "Cart ({{ count }} items)",
-      "cart_count_zero": "Cart (0 items)",
-      "cart_count_one": "Cart ({{ count }} item)",
-      "cart_count_other": "Cart ({{ count }} items)",
+      "cart_count": {
+        "zero": "Cart (0 items)",
+        "one": "Cart ({{ count }} item)",
+        "other": "Cart ({{ count }} items)"
+      },
       "skip_to_content": "Skip to content",
       "menu": "Menu",
       "breadcrumb": "Breadcrumb",
@@ -194,9 +199,11 @@
         "ft2": "Square feet",
         "waste": "Waste percent",
         "apply": "Use this quantity",
-        "units_one": "{{ count }} unit needed",
-        "units_other": "{{ count }} units needed",
-        "empty_hint": "Connect a coverage metafield to show this calculator."
+        "empty_hint": "Connect a coverage metafield to show this calculator.",
+        "units": {
+          "one": "{{ count }} unit needed",
+          "other": "{{ count }} units needed"
+        }
       },
       "volume_pricing": {
         "title": "Volume pricing",
@@ -308,11 +315,13 @@
       "group_articles": "Articles",
       "view_all": "View all results for “{{ terms }}”",
       "no_results": "No suggestions found for “{{ terms }}”",
-      "results_count_one": "{{ count }} suggestion found.",
-      "results_count_other": "{{ count }} suggestions found.",
       "popular_heading": "Popular searches",
       "recent_heading": "Recent searches",
-      "clear_recent": "Clear"
+      "clear_recent": "Clear",
+      "results_count": {
+        "one": "{{ count }} suggestion found.",
+        "other": "{{ count }} suggestions found."
+      }
     }
   },
   "sections": {

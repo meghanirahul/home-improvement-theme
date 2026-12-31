@@ -122,11 +122,7 @@
 
   {%- when 'count' -%}
     <p class="facets__count" data-facets-count>
-      {%- if count_value == 1 -%}
-        {{ 'collection.general.product_count_one' | t: count: count_value }}
-      {%- else -%}
-        {{ 'collection.general.product_count_other' | t: count: count_value }}
-      {%- endif -%}
+      {{ 'collection.general.product_count' | t: count: count_value }}
     </p>
 
   {%- when 'active' -%}
@@ -400,11 +396,7 @@
             {{ 'facets.clear_all' | t }}
           </a>
           <button type="submit" class="btn btn--primary facets__submit">
-            {%- if count_value == 1 -%}
-              {{ 'facets.show_results_one' | t: count: count_value }}
-            {%- else -%}
-              {{ 'facets.show_results_other' | t: count: count_value }}
-            {%- endif -%}
+            {{ 'facets.show_results' | t: count: count_value }}
           </button>
         {%- else -%}
           <button type="submit" class="btn btn--primary btn--full-width facets__submit">

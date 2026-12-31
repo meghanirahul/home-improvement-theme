@@ -143,22 +143,14 @@
         ></shopify-account>
       {%- endif -%}
 
-      {%- liquid
-        if cart.item_count == 0
-          assign cart_aria_label = 'general.accessibility.cart_count_zero' | t
-        elsif cart.item_count == 1
-          assign cart_aria_label = 'general.accessibility.cart_count_one' | t: count: cart.item_count
-        else
-          assign cart_aria_label = 'general.accessibility.cart_count_other' | t: count: cart.item_count
-        endif
-      -%}
+      {%- assign cart_aria_label = 'general.accessibility.cart_count' | t: count: cart.item_count -%}
       <a
         href="{{ routes.cart_url }}"
         class="header__icon header__cart"
         data-header-cart
-        data-label-zero="{{ 'general.accessibility.cart_count_zero' | t | escape_once }}"
-        data-label-one="{{ 'general.accessibility.cart_count_one' | t: count: 1 | escape_once }}"
-        data-label-other="{{ 'general.accessibility.cart_count_other' | t: count: '__COUNT__' | escape_once }}"
+        data-label-zero="{{ 'general.accessibility.cart_count' | t: count: 0 | escape_once }}"
+        data-label-one="{{ 'general.accessibility.cart_count' | t: count: 1 | escape_once }}"
+        data-label-other="{{ 'general.accessibility.cart_count' | t: count: 100 | replace: '100', '__COUNT__' | escape_once }}"
         aria-label="{{ cart_aria_label }}"
       >
         {%- render 'icon', name: 'cart' -%}
@@ -215,8 +207,8 @@
           data-label-popular="{{ 'search.predictive.popular_heading' | t | escape_once }}"
           data-label-recent="{{ 'search.predictive.recent_heading' | t | escape_once }}"
           data-label-clear-recent="{{ 'search.predictive.clear_recent' | t | escape_once }}"
-          data-results-label-one="{{ 'search.predictive.results_count_one' | t: count: 1 | escape_once }}"
-          data-results-label-other="{{ 'search.predictive.results_count_other' | t: count: '__COUNT__' | escape_once }}"
+          data-results-label-one="{{ 'search.predictive.results_count' | t: count: 1 | escape_once }}"
+          data-results-label-other="{{ 'search.predictive.results_count' | t: count: 100 | replace: '100', '__COUNT__' | escape_once }}"
         >
           <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
             <label for="predictive-search-input-{{ section.id }}" class="visually-hidden">

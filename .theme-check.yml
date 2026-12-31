@@ -2,6 +2,7 @@ extends: theme-check:recommended
 
 ignore:
   - node_modules/**
+  - dist/**
 
 OrphanedSnippet:
   enabled: false

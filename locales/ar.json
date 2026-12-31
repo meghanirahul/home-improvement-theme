@@ -56,9 +56,15 @@
       "empty_collection": "لا تحتوي هذه المجموعة على منتجات بعد.",
       "no_matches_filtered": "لا توجد منتجات تطابق عوامل التصفية المحددة.",
       "clear_all": "مسح جميع عوامل التصفية",
-      "product_count_one": "منتج واحد ({{ count }})",
-      "product_count_other": "{{ count }} منتج",
-      "subcollections": "تصفح الفئات"
+      "subcollections": "تصفح الفئات",
+      "product_count": {
+        "zero": "لا توجد منتجات ({{ count }})",
+        "one": "منتج واحد ({{ count }})",
+        "two": "منتجان ({{ count }})",
+        "few": "{{ count }} منتجات",
+        "many": "{{ count }} منتجًا",
+        "other": "{{ count }} منتج"
+      }
     }
   },
   "facets": {
@@ -78,8 +84,14 @@
     "active_filters_label": "عوامل التصفية النشطة",
     "show_more": "عرض {{ count }} المزيد",
     "show_less": "عرض أقل",
-    "show_results_one": "عرض نتيجة واحدة ({{ count }})",
-    "show_results_other": "عرض {{ count }} نتيجة"
+    "show_results": {
+      "zero": "عرض {{ count }} نتيجة",
+      "one": "عرض نتيجة واحدة ({{ count }})",
+      "two": "عرض نتيجتين ({{ count }})",
+      "few": "عرض {{ count }} نتائج",
+      "many": "عرض {{ count }} نتيجة",
+      "other": "عرض {{ count }} نتيجة"
+    }
   },
   "pagination": {
     "label": "ترقيم الصفحات",
@@ -135,10 +147,14 @@
     "accessibility": {
       "nav_primary": "التنقل الرئيسي",
       "nav_footer": "تنقل التذييل",
-      "cart_count": "السلة ({{ count }} منتجات)",
-      "cart_count_zero": "السلة (0 منتج)",
-      "cart_count_one": "السلة (منتج {{ count }})",
-      "cart_count_other": "السلة ({{ count }} منتج)",
+      "cart_count": {
+        "zero": "السلة (0 منتج)",
+        "one": "السلة (منتج واحد {{ count }})",
+        "two": "السلة (منتجان {{ count }})",
+        "few": "السلة ({{ count }} منتجات)",
+        "many": "السلة ({{ count }} منتجًا)",
+        "other": "السلة ({{ count }} منتج)"
+      },
       "skip_to_content": "الانتقال إلى المحتوى",
       "menu": "القائمة",
       "breadcrumb": "مسار التنقل",
@@ -194,9 +210,15 @@
         "ft2": "قدم مربع",
         "waste": "نسبة الهدر",
         "apply": "استخدم هذه الكمية",
-        "units_one": "وحدة واحدة ({{ count }}) مطلوبة",
-        "units_other": "{{ count }} وحدة مطلوبة",
-        "empty_hint": "اربط حقلًا مخصصًا للتغطية لإظهار هذه الحاسبة."
+        "empty_hint": "اربط حقلًا مخصصًا للتغطية لإظهار هذه الحاسبة.",
+        "units": {
+          "zero": "{{ count }} وحدة مطلوبة",
+          "one": "وحدة واحدة ({{ count }}) مطلوبة",
+          "two": "وحدتان ({{ count }}) مطلوبتان",
+          "few": "{{ count }} وحدات مطلوبة",
+          "many": "{{ count }} وحدة مطلوبة",
+          "other": "{{ count }} وحدة مطلوبة"
+        }
       },
       "volume_pricing": {
         "title": "تسعير الكميات",
@@ -308,11 +330,17 @@
       "group_articles": "المقالات",
       "view_all": "عرض كل النتائج لـ “{{ terms }}”",
       "no_results": "لا توجد اقتراحات لـ “{{ terms }}”",
-      "results_count_one": "اقتراح واحد ({{ count }}).",
-      "results_count_other": "{{ count }} اقتراح.",
       "popular_heading": "عمليات بحث شائعة",
       "recent_heading": "عمليات البحث الأخيرة",
-      "clear_recent": "مسح"
+      "clear_recent": "مسح",
+      "results_count": {
+        "zero": "لا توجد اقتراحات ({{ count }}).",
+        "one": "اقتراح واحد ({{ count }}).",
+        "two": "اقتراحان ({{ count }}).",
+        "few": "{{ count }} اقتراحات.",
+        "many": "{{ count }} اقتراحًا.",
+        "other": "{{ count }} اقتراح."
+      }
     }
   },
   "sections": {

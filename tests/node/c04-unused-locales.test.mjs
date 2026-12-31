@@ -7,9 +7,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 
-// Explicit allowlist for keys built or resolved dynamically at runtime.
+const PLURAL_KEYS = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
 const ALLOWLIST_EN = new Set([]);
 const ALLOWLIST_SCHEMA = new Set([]);
+
+function isPluralObject(val) {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
+  const keys = Object.keys(val);
+  return keys.length > 0 && keys.every((k) => PLURAL_KEYS.has(k) && typeof val[k] === 'string');
+}
 
 function walkFiles(dirs, exts) {
   const out = [];
@@ -25,11 +31,12 @@ function walkFiles(dirs, exts) {
   return out;
 }
 
-function flatten(obj, prefix = '') {
+function flattenLogical(obj, prefix = '') {
   const keys = [];
   for (const [k, v] of Object.entries(obj)) {
     const key = prefix ? `${prefix}.${k}` : k;
-    if (v && typeof v === 'object' && !Array.isArray(v)) keys.push(...flatten(v, key));
+    if (isPluralObject(v)) keys.push(key);
+    else if (v && typeof v === 'object' && !Array.isArray(v)) keys.push(...flattenLogical(v, key));
     else keys.push(key);
   }
   return keys;
@@ -43,9 +50,9 @@ test('C04: no unused storefront locale keys and en/hi/ar key parity holds', () =
   const hi = JSON.parse(fs.readFileSync(path.join(ROOT, 'locales/hi.json'), 'utf8'));
   const ar = JSON.parse(fs.readFileSync(path.join(ROOT, 'locales/ar.json'), 'utf8'));
 
-  const enKeys = flatten(en);
-  const hiKeys = new Set(flatten(hi));
-  const arKeys = new Set(flatten(ar));
+  const enKeys = flattenLogical(en);
+  const hiKeys = new Set(flattenLogical(hi));
+  const arKeys = new Set(flattenLogical(ar));
 
   const unused = enKeys.filter((k) => !ALLOWLIST_EN.has(k) && !corpus.includes(k));
   const extraHi = [...hiKeys].filter((k) => !enKeys.includes(k));
@@ -65,7 +72,7 @@ test('C04: no unused schema locale keys in locales/en.default.schema.json', () =
   const corpus = srcFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 
   const sch = JSON.parse(fs.readFileSync(path.join(ROOT, 'locales/en.default.schema.json'), 'utf8'));
-  const schKeys = flatten(sch);
+  const schKeys = flattenLogical(sch);
   const unused = schKeys.filter((k) => !ALLOWLIST_SCHEMA.has(k) && !corpus.includes(`t:${k}`));
 
   assert.deepEqual(unused, [], `Unused en.default.schema.json keys: ${unused.join(', ')}`);

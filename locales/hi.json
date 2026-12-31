@@ -56,9 +56,11 @@
       "empty_collection": "इस संग्रह में अभी कोई उत्पाद नहीं है।",
       "no_matches_filtered": "चुने गए फ़िल्टर से कोई उत्पाद मेल नहीं खाता।",
       "clear_all": "सभी फ़िल्टर हटाएं",
-      "product_count_one": "{{ count }} उत्पाद",
-      "product_count_other": "{{ count }} उत्पाद",
-      "subcollections": "श्रेणियां देखें"
+      "subcollections": "श्रेणियां देखें",
+      "product_count": {
+        "one": "{{ count }} उत्पाद",
+        "other": "{{ count }} उत्पाद"
+      }
     }
   },
   "facets": {
@@ -78,8 +80,10 @@
     "active_filters_label": "सक्रिय फ़िल्टर",
     "show_more": "{{ count }} और दिखाएं",
     "show_less": "कम दिखाएं",
-    "show_results_one": "{{ count }} परिणाम दिखाएं",
-    "show_results_other": "{{ count }} परिणाम दिखाएं"
+    "show_results": {
+      "one": "{{ count }} परिणाम दिखाएं",
+      "other": "{{ count }} परिणाम दिखाएं"
+    }
   },
   "pagination": {
     "label": "पृष्ठांकन",
@@ -135,10 +139,11 @@
     "accessibility": {
       "nav_primary": "मुख्य नेविगेशन",
       "nav_footer": "फ़ुटर नेविगेशन",
-      "cart_count": "कार्ट ({{ count }} आइटम)",
-      "cart_count_zero": "कार्ट (0 आइटम)",
-      "cart_count_one": "कार्ट ({{ count }} आइटम)",
-      "cart_count_other": "कार्ट ({{ count }} आइटम)",
+      "cart_count": {
+        "zero": "कार्ट (0 आइटम)",
+        "one": "कार्ट ({{ count }} आइटम)",
+        "other": "कार्ट ({{ count }} आइटम)"
+      },
       "skip_to_content": "सामग्री पर जाएं",
       "menu": "मेनू",
       "breadcrumb": "ब्रेडक्रंब",
@@ -194,9 +199,11 @@
         "ft2": "वर्ग फुट",
         "waste": "अतिरिक्त अपशिष्ट प्रतिशत",
         "apply": "यह मात्रा उपयोग करें",
-        "units_one": "{{ count }} इकाई आवश्यक",
-        "units_other": "{{ count }} इकाइयां आवश्यक",
-        "empty_hint": "कैलकुलेटर दिखाने के लिए कवरेज मेटाफ़ील्ड जोड़ें।"
+        "empty_hint": "कैलकुलेटर दिखाने के लिए कवरेज मेटाफ़ील्ड जोड़ें।",
+        "units": {
+          "one": "{{ count }} यूनिट आवश्यक",
+          "other": "{{ count }} यूनिट आवश्यक"
+        }
       },
       "volume_pricing": {
         "title": "थोक मूल्य",
@@ -308,11 +315,13 @@
       "group_articles": "लेख",
       "view_all": "“{{ terms }}” के सभी परिणाम देखें",
       "no_results": "“{{ terms }}” के लिए कोई सुझाव नहीं मिला",
-      "results_count_one": "{{ count }} सुझाव मिला।",
-      "results_count_other": "{{ count }} सुझाव मिले।",
       "popular_heading": "लोकप्रिय खोजें",
       "recent_heading": "हाल की खोजें",
-      "clear_recent": "साफ़ करें"
+      "clear_recent": "साफ़ करें",
+      "results_count": {
+        "one": "{{ count }} सुझाव मिला।",
+        "other": "{{ count }} सुझाव मिले।"
+      }
     }
   },
   "sections": {

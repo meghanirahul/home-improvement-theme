@@ -75,8 +75,8 @@
                 data-coverage-per-unit="{{ cov_num }}"
                 data-coverage-unit="{{ block.settings.coverage_unit | default: 'm2' }}"
                 data-form-id="{{ product_form_id }}"
-                data-label-one="{{ 'product.general.coverage.units_one' | t: count: '__COUNT__' | escape_once }}"
-                data-label-other="{{ 'product.general.coverage.units_other' | t: count: '__COUNT__' | escape_once }}"
+                data-label-one="{{ 'product.general.coverage.units' | t: count: 1 | replace: '1', '__COUNT__' | escape_once }}"
+                data-label-other="{{ 'product.general.coverage.units' | t: count: 100 | replace: '100', '__COUNT__' | escape_once }}"
                 {{ block.shopify_attributes }}
               >
                 <h3 class="coverage-calc__heading">{{ 'product.general.coverage.heading' | t }}</h3>
