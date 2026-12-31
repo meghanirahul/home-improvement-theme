@@ -12,8 +12,8 @@ Invoke the `phase-gate` skill.
 2. Read `docs/QA-SMOKE.md` — confirm all phase flows are present and passing.
 
 **CODE_WRITTEN check:**
-3. Run `theme-check` — zero errors required.
-4. Validate all JSON files. Check JS syntax.
+3. Run `shopify theme check` — zero offenses required.
+4. Run `npm run test:node` — zero failures required.
 
 **INTEGRATED check:**
 5. Confirm: CSS tokens consumed (grep for `var(--` in new CSS; grep for hard-coded colours/px values).
@@ -30,7 +30,7 @@ Invoke the `phase-gate` skill.
     - No dev store → mark `UNVERIFIED(no dev store — functional testing pending)`.
 
 **REGRESSION_VERIFIED check:**
-11. Re-run full `docs/QA-SMOKE.md`. All critical non-negotiables must pass.
+11. Run `npm run test:e2e` and verify `docs/QA-SMOKE.md` flows. All critical non-negotiables must pass.
 
 **DONE:**
 12. Update `docs/IMPLEMENTATION-STATUS.md` — phase status = `REGRESSION_VERIFIED (= DONE)`.

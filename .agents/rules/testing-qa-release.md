@@ -8,9 +8,9 @@ description: "Apply when running validation, conducting visual QA, writing test 
 **Full spec:** `docs/specs/09-theme-store-compliance.md` (TS-012–015); `docs/QA-SMOKE.md`
 
 ## Batch Validation (every batch, per AGENTS.md Batch Protocol)
-- `theme-check` — zero errors; document warnings
-- Liquid/JSON validity check
-- JS syntax check (no console errors in browser)
+- `shopify theme check` — zero offenses
+- `npm run test:node` — zero failures
+- `npm run test:e2e` — zero failures (against `http://127.0.0.1:9292`)
 - Re-run `docs/QA-SMOKE.md` regression flows
 
 ## Visual QA [DSN-029–032]
@@ -39,4 +39,3 @@ Phase is DONE only when: `CODE_WRITTEN → INTEGRATED → VISUALLY_VERIFIED → 
 
 ## Status Tracking
 - Update `docs/IMPLEMENTATION-STATUS.md` every batch (INTENT before editing; results after)
-- Move log entries older than 3 batches to `docs/status-archive/`

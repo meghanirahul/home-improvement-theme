@@ -7,8 +7,7 @@ description: "Task-to-file read map and skip list to minimize context."
 Never scan the whole repo; open only what the item names; use Select-String on a path, not directory reads.
 
 ## DO NOT OPEN (unless the item names the file)
-- Dev-only (~120 KB): `assets/dev--*.js`, `assets/dev--*.css`, `sections/dev-harness.liquid`, `templates/page.ironwood-harness.json`
-- Archives/binaries: `docs/archive/**`, `docs/source/**`, `docs/qa-evidence/**/*.png`
+- Sources/binaries: `docs/source/**`, `docs/qa-evidence/**/*.png`
 - Prior specs: `docs/BATCH-*-SPEC.md` except current batch
 - Config/locales: `config/settings_data.json`, `locales/*.json` (Select-String one key instead)
 

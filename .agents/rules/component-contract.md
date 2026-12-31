@@ -6,7 +6,7 @@ description: "model_decision: enforce markup contract, attribute registry, pure-
 Markup contract source: `docs/WEB-COMPONENTS.md` (selectors, attributes, slot structure).
 Any attribute a component reads MUST be listed in that doc; add it before implementing.
 
-**Harness fixture markup must match WEB-COMPONENTS.md contract.** Harness deviates → fix harness. Component deviates → fix component. Docs ambiguous → report and skip.
+**E2E suites verify runtime behavior against WEB-COMPONENTS.md contract.** Suite deviates → fix suite. Component deviates → fix component. Docs ambiguous → report and skip.
 
 **Pure-logic-first:** Any decision a fix changes that can be a pure function goes in `assets/core--ui-logic.js` with a node test BEFORE the DOM edit.
 

@@ -38,7 +38,7 @@
       BATCH-3A-SPEC.md, BATCH-4-PLAN.md, BATCH-MEGA.md. KEEP docs/source, docs/specs, ADRs, design,
       palette, UX, architecture docs, status, ledger, MEGA-REPORT. Update DOCS-MANIFEST and
       REMOVE-BEFORE-RELEASE; rewrite QA-SMOKE as a one-page list of test commands.
-- [ ] C07 Agent files (AGENTS.md, .agents/rules, skills, workflows): remove harness and old gate
+- [x] C07 Agent files (AGENTS.md, .agents/rules, skills, workflows): remove harness and old gate
       references, point to the e2e suites, keep always-on rules within their size cap.
 
 ## Stage 1 - Original code (see R20 in MEGA-REPORT; only Skeleton v1.0.0 or original code is allowed)

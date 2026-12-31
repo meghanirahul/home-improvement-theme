@@ -22,7 +22,7 @@ A phase is DONE only when ALL six ladder steps pass.
 - [ ] New sections have valid schemas, defaults, and presets
 
 ### 3. VISUALLY_VERIFIED
-- [ ] Screenshots taken at: 360×800 · 390×844 · 430×932 · 768×1024 · 1024×768 · 1440×900 · 1920×1080
+- [ ] E2E screenshot suite (`npm run test:e2e`) passes at 390 and 1440 (plus key viewports)
 - [ ] No visual collisions, broken alignments, text overflow, horizontal scroll
 - [ ] *(If no browser tool: mark as UNVERIFIED and note in IMPLEMENTATION-STATUS.md)*
 
@@ -33,7 +33,7 @@ A phase is DONE only when ALL six ladder steps pass.
 - [ ] *(If no dev store: mark as UNVERIFIED)*
 
 ### 5. REGRESSION_VERIFIED
-- [ ] All `docs/QA-SMOKE.md` flows pass
+- [ ] `npm run test:node`, `shopify theme check`, and `npm run test:e2e` pass (`docs/QA-SMOKE.md`)
 - [ ] Critical non-negotiables unchanged
 
 ### 6. DONE ✓
