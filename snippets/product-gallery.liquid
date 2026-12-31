@@ -1,12 +1,20 @@
 {% doc %}
-  Renders all product media (image, video, external_video, model) with CSS
-  scroll-snap swipe, thumbnails when more than 1 media item exists, and image
-  zoom using the existing `<ironwood-dialog>`. Stacks vertically without JS.
+  Renders all product media (image, video, external_video, model) with Embla
+  Carousel progressive enhancement, synced thumbnails, prev/next arrows, dots,
+  "n / total" counter, live region, and CSS scroll-snap no-JS fallback.
 
   @param {object} product - Required. Shopify product object.
   @param {string} section_id - Required. Owning Shopify section ID.
   @param {object} [selected_variant] - Optional. Currently selected variant to focus its featured media.
   @param {boolean} [lazy] - Optional. Lazy-load the first image without fetchpriority. Default: false.
+  @param {string} [layout] - Optional. 'slideshow' | 'grid' | 'stacked'. Default: 'slideshow'.
+  @param {string} [thumbnails] - Optional. 'left' | 'bottom' | 'none'. Default: 'left'.
+  @param {string} [mobile_indicator] - Optional. 'dots' | 'counter' | 'none'. Default: 'dots'.
+  @param {boolean} [show_arrows] - Optional. Show previous/next arrow buttons. Default: true.
+  @param {string} [media_ratio] - Optional. 'natural' | 'square' | 'portrait'. Default: 'natural'.
+  @param {boolean} [enable_zoom] - Optional. Enable zoom trigger. Default: true.
+  @param {string} [zoom_trigger] - Optional. 'click' | 'button'. Default: 'click'.
+  @param {boolean} [compact] - Optional. Compact mode for quick view. Default: false.
 
   @example
   {%- render 'product-gallery', product: product, section_id: section.id, selected_variant: current_variant -%}
@@ -15,9 +23,28 @@
 {%- liquid
   assign media_count = product.media.size
   assign gallery_lazy = lazy | default: false
+  assign g_layout = layout | default: 'slideshow'
+  assign g_thumbs = thumbnails | default: 'left'
+  assign g_indicator = mobile_indicator | default: 'dots'
+  assign g_arrows = show_arrows
+  if g_arrows == nil
+    assign g_arrows = true
+  endif
+  assign g_ratio = media_ratio | default: 'natural'
+  assign g_zoom = enable_zoom
+  if g_zoom == nil
+    assign g_zoom = true
+  endif
+  assign g_zoom_trigger = zoom_trigger | default: 'click'
+  assign g_compact = compact | default: false
+
   assign has_thumbs = false
-  if media_count > 1
+  if media_count > 1 and g_layout == 'slideshow' and g_thumbs != 'none' and g_compact == false
     assign has_thumbs = true
+  endif
+  assign show_controls = false
+  if media_count > 1 and g_layout == 'slideshow'
+    assign show_controls = true
   endif
   assign has_model = false
   for m in product.media
@@ -27,7 +54,17 @@
     endif
   endfor
   assign initial_media_id = selected_variant.featured_media.id | default: product.media.first.id
+  assign initial_index = 0
+  for m in product.media
+    if m.id == initial_media_id
+      assign initial_index = forloop.index0
+      break
+    endif
+  endfor
+  assign initial_num = initial_index | plus: 1
   assign zoom_dialog_id = 'product-zoom-' | append: section_id
+  assign load_mode = settings.gallery_script_loading | default: 'visible'
+  assign slide_of_tpl = 'sections.slideshow.slide_of' | t: index: '__INDEX__', total: '__TOTAL__'
 -%}
 
 {%- if has_model -%}
@@ -41,135 +78,214 @@
 
 {%- if media_count > 0 -%}
   <ironwood-product-gallery
-    class="product-gallery{% if has_thumbs %} product-gallery--has-thumbs{% endif %}"
+    class="product-gallery product-gallery--layout-{{ g_layout }}{% if has_thumbs %} product-gallery--has-thumbs product-gallery--thumbs-{{ g_thumbs }}{% endif %}{% if g_compact %} product-gallery--compact{% endif %}"
     data-section-id="{{ section_id }}"
     data-product-id="{{ product.id }}"
     data-zoom-dialog-id="{{ zoom_dialog_id }}"
+    data-gallery-layout="{{ g_layout }}"
+    data-thumb-position="{{ g_thumbs }}"
+    data-load-mode="{{ load_mode }}"
+    data-zoom-enabled="{% if g_zoom %}true{% else %}false{% endif %}"
+    data-zoom-trigger="{{ g_zoom_trigger }}"
+    data-label-slide-of="{{ slide_of_tpl | escape }}"
     data-media-ids="{% for m in product.media %}{{ m.id }}{% unless forloop.last %},{% endunless %}{% endfor %}"
+    data-media-types="{% for m in product.media %}{{ m.media_type }}{% unless forloop.last %},{% endunless %}{% endfor %}"
+    {% if g_compact %}data-compact{% endif %}
   >
-    <div
-      class="product-gallery__viewport"
-      role="region"
-      aria-label="{{ 'product.media.gallery_label' | t }}"
-      data-gallery-viewport
-    >
-      {%- for media in product.media -%}
-        {%- liquid
-          assign media_alt = media.alt | default: product.title | escape
-          assign is_first = forloop.first
-          assign ratio = media.aspect_ratio | default: media.preview_image.aspect_ratio | default: 0.8
-        -%}
-        <div
-          class="product-gallery__slide"
-          data-gallery-slide
-          data-media-id="{{ media.id }}"
-          data-media-index="{{ forloop.index0 }}"
-          data-media-type="{{ media.media_type }}"
-        >
-          <div class="product-gallery__media-box" style="--media-ratio: {{ ratio }};">
-            {%- case media.media_type -%}
-              {%- when 'image' -%}
-                {%- if is_first and gallery_lazy == false -%}
-                  {{
-                    media
-                    | image_url: width: 1600
-                    | image_tag:
-                      loading: 'eager',
-                      fetchpriority: 'high',
-                      widths: '400, 640, 960, 1200, 1600',
-                      sizes: '(min-width: 62rem) 55vw, 100vw',
-                      alt: media_alt,
-                      class: 'product-gallery__image'
-                  }}
-                {%- else -%}
-                  {{
-                    media
-                    | image_url: width: 1600
-                    | image_tag:
-                      loading: 'lazy',
-                      widths: '400, 640, 960, 1200, 1600',
-                      sizes: '(min-width: 62rem) 55vw, 100vw',
-                      alt: media_alt,
-                      class: 'product-gallery__image'
-                  }}
-                {%- endif -%}
-                <button
-                  type="button"
-                  class="product-gallery__zoom-btn"
-                  data-gallery-zoom
-                  data-zoom-src="{{ media | image_url: width: 2048 }}"
-                  data-zoom-alt="{{ media_alt }}"
-                  aria-label="{{ 'product.media.zoom' | t }}"
-                >
-                  {%- render 'icon', name: 'search' -%}
-                </button>
-              {%- when 'video' -%}
-                {{
-                  media
-                  | video_tag:
-                    image_size: '1200x',
-                    controls: true,
-                    preload: 'metadata',
-                    class: 'product-gallery__video'
-                }}
-              {%- when 'external_video' -%}
-                {{
-                  media
-                  | external_video_tag:
-                    title: media_alt,
-                    class: 'product-gallery__external-video'
-                }}
-              {%- when 'model' -%}
-                {{
-                  media
-                  | model_viewer_tag:
-                    image_size: '1200x',
-                    class: 'product-gallery__model'
-                }}
-            {%- endcase -%}
+    <div class="product-gallery__main">
+      <div
+        class="product-gallery__viewport"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="{{ 'product.media.gallery_label' | t }}"
+        tabindex="0"
+        data-gallery-viewport
+      >
+        <div class="product-gallery__container" data-gallery-container>
+          {%- for media in product.media -%}
+            {%- liquid
+              assign media_alt = media.alt | default: product.title | escape
+              assign is_first = forloop.first
+              assign natural_ratio = media.aspect_ratio | default: media.preview_image.aspect_ratio | default: 0.8
+              if g_ratio == 'square'
+                assign frame_ratio = '1 / 1'
+              elsif g_ratio == 'portrait'
+                assign frame_ratio = '4 / 5'
+              else
+                assign frame_ratio = natural_ratio
+              endif
+            -%}
+            <div
+              class="product-gallery__slide{% if forloop.index0 == initial_index %} is-active{% endif %}"
+              data-gallery-slide
+              data-media-id="{{ media.id }}"
+              data-media-index="{{ forloop.index0 }}"
+              data-media-type="{{ media.media_type }}"
+            >
+              <div class="product-gallery__media-box" style="--media-ratio: {{ frame_ratio }};">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- if is_first and gallery_lazy == false -%}
+                      {{
+                        media
+                        | image_url: width: 1600
+                        | image_tag:
+                          loading: 'eager',
+                          fetchpriority: 'high',
+                          widths: '400, 640, 960, 1200, 1600',
+                          sizes: '(min-width: 62rem) 55vw, 100vw',
+                          alt: media_alt,
+                          class: 'product-gallery__image',
+                          data-pswp-width: media.width,
+                          data-pswp-height: media.height
+                      }}
+                    {%- else -%}
+                      {{
+                        media
+                        | image_url: width: 1600
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '400, 640, 960, 1200, 1600',
+                          sizes: '(min-width: 62rem) 55vw, 100vw',
+                          alt: media_alt,
+                          class: 'product-gallery__image',
+                          data-pswp-width: media.width,
+                          data-pswp-height: media.height
+                      }}
+                    {%- endif -%}
+                    {%- if g_zoom -%}
+                      <button
+                        type="button"
+                        class="product-gallery__zoom-btn"
+                        data-gallery-zoom
+                        data-zoom-src="{{ media | image_url: width: 2048 }}"
+                        data-zoom-alt="{{ media_alt }}"
+                        data-pswp-width="{{ media.width }}"
+                        data-pswp-height="{{ media.height }}"
+                        aria-label="{{ 'product.media.zoom' | t }}"
+                      >
+                        {%- render 'icon', name: 'search' -%}
+                      </button>
+                    {%- endif -%}
+                  {%- when 'video' -%}
+                    {{
+                      media
+                      | video_tag:
+                        image_size: '1200x',
+                        controls: true,
+                        playsinline: true,
+                        preload: 'metadata',
+                        class: 'product-gallery__video'
+                    }}
+                  {%- when 'external_video' -%}
+                    {{
+                      media
+                      | external_video_tag:
+                        title: media_alt,
+                        class: 'product-gallery__external-video'
+                    }}
+                  {%- when 'model' -%}
+                    {{
+                      media
+                      | model_viewer_tag:
+                        image_size: '1200x',
+                        reveal: 'interaction',
+                        toggleable: true,
+                        class: 'product-gallery__model'
+                    }}
+                {%- endcase -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if show_controls and g_arrows -%}
+        <div class="product-gallery__arrows">
+          <button
+            type="button"
+            class="product-gallery__arrow product-gallery__arrow--prev"
+            data-gallery-prev
+            aria-label="{{ 'sections.slideshow.previous' | t }}"
+            {% if initial_index == 0 %}disabled{% endif %}
+          >
+            {%- render 'icon', name: 'chevron-left' -%}
+          </button>
+          <button
+            type="button"
+            class="product-gallery__arrow product-gallery__arrow--next"
+            data-gallery-next
+            aria-label="{{ 'sections.slideshow.next' | t }}"
+            {% if initial_num == media_count %}disabled{% endif %}
+          >
+            {%- render 'icon', name: 'chevron-right' -%}
+          </button>
+        </div>
+      {%- endif -%}
+
+      {%- if show_controls -%}
+        <div class="product-gallery__indicators product-gallery__indicators--{{ g_indicator }}">
+          <span class="product-gallery__counter" data-gallery-counter aria-hidden="true">
+            {{- initial_num }} / {{ media_count -}}
+          </span>
+          <div class="product-gallery__dots" data-gallery-dots role="group" aria-label="{{ 'sections.slideshow.slides' | t }}">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="product-gallery__dot"
+                data-gallery-dot
+                data-media-index="{{ forloop.index0 }}"
+                aria-current="{% if forloop.index0 == initial_index %}true{% else %}false{% endif %}"
+                aria-label="{{ 'sections.slideshow.go_to_slide' | t: index: forloop.index }}"
+              ></button>
+            {%- endfor -%}
           </div>
         </div>
-      {%- endfor -%}
+        <span class="visually-hidden" data-gallery-live aria-live="polite" aria-atomic="true"></span>
+      {%- endif -%}
     </div>
 
     {%- if has_thumbs -%}
-      <ul
-        class="product-gallery__thumbs"
-        role="list"
-        aria-label="{{ 'product.media.thumbnails_label' | t }}"
-      >
-        {%- for media in product.media -%}
-          {%- liquid
-            assign is_current = false
-            if media.id == initial_media_id
-              assign is_current = true
-            endif
-            assign thumb_alt = media.alt | default: product.title | escape
-          -%}
-          <li>
-            <button
-              type="button"
-              class="product-gallery__thumb"
-              data-gallery-thumb
-              data-media-id="{{ media.id }}"
-              data-media-index="{{ forloop.index0 }}"
-              aria-current="{% if is_current %}true{% else %}false{% endif %}"
-              aria-label="{{ 'product.media.view_media' | t: index: forloop.index }}"
-            >
-              {%- if media.preview_image -%}
-                {{
-                  media.preview_image
-                  | image_url: width: 160
-                  | image_tag:
-                    loading: 'lazy',
-                    alt: thumb_alt,
-                    class: 'product-gallery__thumb-img'
-                }}
-              {%- endif -%}
-            </button>
-          </li>
-        {%- endfor -%}
-      </ul>
+      <div class="product-gallery__thumbs-viewport" data-gallery-thumbs-viewport>
+        <ul
+          class="product-gallery__thumbs"
+          data-gallery-thumbs-container
+          role="list"
+          aria-label="{{ 'product.media.thumbnails_label' | t }}"
+        >
+          {%- for media in product.media -%}
+            {%- liquid
+              assign is_current = false
+              if media.id == initial_media_id
+                assign is_current = true
+              endif
+              assign thumb_alt = media.alt | default: product.title | escape
+            -%}
+            <li class="product-gallery__thumb-item">
+              <button
+                type="button"
+                class="product-gallery__thumb"
+                data-gallery-thumb
+                data-media-id="{{ media.id }}"
+                data-media-index="{{ forloop.index0 }}"
+                aria-current="{% if is_current %}true{% else %}false{% endif %}"
+                aria-label="{{ 'product.media.view_media' | t: index: forloop.index }}"
+              >
+                {%- if media.preview_image -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 160
+                    | image_tag:
+                      loading: 'lazy',
+                      alt: thumb_alt,
+                      class: 'product-gallery__thumb-img'
+                  }}
+                {%- endif -%}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
     {%- endif -%}
   </ironwood-product-gallery>
 

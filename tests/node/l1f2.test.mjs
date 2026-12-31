@@ -52,18 +52,12 @@ test('F2.1: activeSlideIndex falls back to current when none meet threshold or e
   assert.equal(activeSlideIndex([{ index: -1, intersectionRatio: 1, isIntersecting: true }], 'bad'), -1);
 });
 
-test('F2.1: product-gallery avoids scrollIntoView and uses viewport scrollBy + IntersectionObserver', () => {
+test('F2.1: product-gallery upgrades to Embla Carousel with reduced-motion and teardown (ADR-021)', () => {
   const src = read('assets/component--product-gallery.js');
-  assert.equal(src.includes('scrollIntoView'), false, 'gallery JS must not contain scrollIntoView');
-  assert.match(src, /getBoundingClientRect\(\)\.left\s*-\s*this\._viewport\.getBoundingClientRect\(\)\.left/);
-  assert.match(src, /this\._viewport\.scrollBy\(\{\s*left:\s*delta,\s*behavior/);
+  assert.match(src, /import\(['"]embla-carousel['"]\)/);
   assert.match(src, /prefers-reduced-motion:\s*reduce/);
-  assert.match(src, /_scrollToSlide\(currentThumbIdx,\s*'auto'\)/);
-  assert.match(src, /new IntersectionObserver\(/);
-  assert.match(src, /root:\s*this\._viewport,\s*threshold:\s*0\.6/);
-  assert.match(src, /activeSlideIndex\(/);
-  assert.match(src, /this\._setActive\(nextIdx,\s*false\)/);
-  assert.match(src, /disconnectedCallback\(\)[\s\S]*?_observer\?\.disconnect\(\)/);
+  assert.match(src, /_thumbEmbla/);
+  assert.match(src, /disconnectedCallback\(\)[\s\S]*?_destroyEmbla\(\)/);
 });
 
 // ─── F2.3 Gift card recipient without JS ─────────────────────────────────────

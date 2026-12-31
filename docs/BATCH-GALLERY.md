@@ -37,7 +37,7 @@
 ## Stage 1 - Media gallery (Embla + PhotoSwipe)
 - [x] G01 Vendor the two libraries; import map entries; LICENSE notes; package-theme includes them;
       static test pins versions by checksum.
-- [ ] G02 ironwood-product-gallery on Embla: main slideshow plus thumbnail slideshow, synced both ways;
+- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; Embla + node tests committed] G02 ironwood-product-gallery on Embla: main slideshow plus thumbnail slideshow, synced both ways;
       previous/next buttons, pagination dots, "n / total" counter, swipe, drag, arrow keys, live region.
       Variant change scrolls both to the variant's media. Pause video and model when leaving a slide.
       No native scrollbar. Without JS the CSS scroll gallery still works.

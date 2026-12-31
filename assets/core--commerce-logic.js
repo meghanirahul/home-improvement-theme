@@ -1027,3 +1027,93 @@ export function calculateCoverageUnits(input) {
   const needed = normalizedArea * (1 + waste / 100);
   return Math.max(1, Math.ceil(needed / perUnit - 1e-9));
 }
+
+/**
+ * Formats a 1-based gallery slide counter as "n / total".
+ * Returns empty string when total <= 0.
+ *
+ * @param {number} index - 0-based active slide index.
+ * @param {number} total - Total slide count.
+ * @returns {string}
+ */
+export function galleryCounterText(index, total) {
+  const count = Math.floor(Number(total));
+  if (!Number.isFinite(count) || count <= 0) return '';
+  const raw = Math.floor(Number(index));
+  const safeIdx = Number.isFinite(raw) ? Math.max(0, Math.min(raw, count - 1)) : 0;
+  return `${safeIdx + 1} / ${count}`;
+}
+
+/**
+ * Resolves a CSS aspect-ratio string for a product gallery media frame.
+ *
+ * @param {'natural'|'square'|'portrait'|string} setting
+ * @param {number|null|undefined} naturalRatio
+ * @returns {string}
+ */
+export function galleryRatioCss(setting, naturalRatio) {
+  if (setting === 'square') return '1 / 1';
+  if (setting === 'portrait') return '4 / 5';
+  const ratio = Number(naturalRatio);
+  if (Number.isFinite(ratio) && ratio > 0) return String(ratio);
+  return '4 / 5';
+}
+
+/**
+ * Decides whether the gallery JS library should be loaded now given the
+ * merchant loading setting and current page state.
+ *
+ * @param {'visible'|'load'|'interaction'|string} mode
+ * @param {{ inView?: boolean, interacted?: boolean }} [state]
+ * @returns {boolean}
+ */
+export function shouldLoadGalleryNow(mode, state = {}) {
+  const inView = Boolean(state && state.inView);
+  const interacted = Boolean(state && state.interacted);
+  if (mode === 'load') return true;
+  if (mode === 'interaction') return interacted;
+  if (mode === 'visible') return inView || interacted;
+  return inView || interacted;
+}
+
+/**
+ * Maps a media slide index (across image/video/model slides) to its
+ * 0-based index among image-only PhotoSwipe slides, or -1 if not an image.
+ *
+ * @param {string[]} mediaTypes
+ * @param {number} mediaIndex
+ * @returns {number}
+ */
+export function imageSlideIndexForMedia(mediaTypes, mediaIndex) {
+  if (!Array.isArray(mediaTypes)) return -1;
+  const idx = Math.floor(Number(mediaIndex));
+  if (!Number.isInteger(idx) || idx < 0 || idx >= mediaTypes.length) return -1;
+  if (mediaTypes[idx] !== 'image') return -1;
+  let imageIdx = 0;
+  for (let i = 0; i < idx; i++) {
+    if (mediaTypes[i] === 'image') imageIdx++;
+  }
+  return imageIdx;
+}
+
+/**
+ * Maps a 0-based PhotoSwipe image slide index back to the corresponding
+ * media slide index across all product media, or -1 if out of range.
+ *
+ * @param {string[]} mediaTypes
+ * @param {number} imageIndex
+ * @returns {number}
+ */
+export function mediaIndexForImageSlide(mediaTypes, imageIndex) {
+  if (!Array.isArray(mediaTypes)) return -1;
+  const target = Math.floor(Number(imageIndex));
+  if (!Number.isInteger(target) || target < 0) return -1;
+  let seen = 0;
+  for (let i = 0; i < mediaTypes.length; i++) {
+    if (mediaTypes[i] === 'image') {
+      if (seen === target) return i;
+      seen++;
+    }
+  }
+  return -1;
+}
