@@ -72,7 +72,7 @@
       on wide screens; do not repeat vendor in the details table when the vendor block shows.
 - [x] D02 Collection toolbar: sort sits top right above the grid on desktop; "Apply" shows only without
       JS; sidebar starts at the first filter after updates.
-- [ ] D03 Image banner settings: overlay strength (0-90, default 30), content position. Current overlay
+- [x] D03 Image banner settings: overlay strength (0-90, default 30), content position. Current overlay
       washes out the photo.
 - [ ] D04 Section spacing top and bottom settings on home sections; rich text alignment (left, center).
 - [ ] D05 assets/component--media.css is loaded by no page. Either load it where its classes are used or

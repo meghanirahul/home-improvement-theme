@@ -1333,6 +1333,21 @@
         },
         "secondary_link": {
           "label": "Second button link"
+        },
+        "overlay_strength": {
+          "label": "Overlay strength"
+        },
+        "content_position": {
+          "label": "Content position"
+        }
+      },
+      "options": {
+        "content_position": {
+          "top_left": "Top start",
+          "top_center": "Top center",
+          "center": "Center",
+          "bottom_left": "Bottom start",
+          "bottom_center": "Bottom center"
         }
       }
     },

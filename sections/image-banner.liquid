@@ -15,11 +15,14 @@
     assign banner_fetchpriority = 'high'
   endif
   assign img_alt = section.settings.image.alt | default: section.settings.heading | default: ''
+  assign overlay_strength = section.settings.overlay_strength | default: 30
+  assign content_position = section.settings.content_position | default: 'bottom_left'
 -%}
 
 <section
-  class="image-banner"
+  class="image-banner image-banner--pos-{{ content_position }}"
   id="{{ section.id }}-root"
+  style="--banner-overlay-opacity: {{ overlay_strength }}%;"
   {{ section.shopify_attributes }}
 >
   <div class="image-banner__media"{% if section.settings.image != blank and section.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
@@ -130,6 +133,29 @@
       "type": "url",
       "id": "secondary_link",
       "label": "t:sections.image_banner.settings.secondary_link.label"
+    },
+    {
+      "type": "range",
+      "id": "overlay_strength",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "label": "t:sections.image_banner.settings.overlay_strength.label"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "default": "bottom_left",
+      "label": "t:sections.image_banner.settings.content_position.label",
+      "options": [
+        { "value": "top_left", "label": "t:sections.image_banner.options.content_position.top_left" },
+        { "value": "top_center", "label": "t:sections.image_banner.options.content_position.top_center" },
+        { "value": "center", "label": "t:sections.image_banner.options.content_position.center" },
+        { "value": "bottom_left", "label": "t:sections.image_banner.options.content_position.bottom_left" },
+        { "value": "bottom_center", "label": "t:sections.image_banner.options.content_position.bottom_center" }
+      ]
     }
   ],
   "presets": [
