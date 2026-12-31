@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 test('L01: no hard-coded customer-facing English text inside UI tags of sections and snippets', () => {
   const dirs = ['sections', 'snippets'];
   const findings = [];
-  const skipFiles = new Set(['dev-harness.liquid']);
+  const skipFiles = new Set();
 
   for (const dir of dirs) {
     const full = path.join(ROOT, dir);

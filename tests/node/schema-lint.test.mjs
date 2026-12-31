@@ -22,9 +22,7 @@ const HOMEPAGE_RE = /\bhomepage\b/i;
 
 // Pre-existing violations outside sections/header.liquid (file -> count).
 // Counts may only go DOWN (burn-down); header.liquid must stay at 0.
-const KNOWN_DEBT = {
-  'dev-harness.liquid': 10,
-};
+const KNOWN_DEBT = {};
 
 function resolveLocale(dict, key) {
   if (typeof key !== 'string' || !key.startsWith('t:')) return null;
