@@ -42,7 +42,7 @@
       references, point to the e2e suites, keep always-on rules within their size cap.
 
 ## Stage 1 - Original code (see R20 in MEGA-REPORT; only Skeleton v1.0.0 or original code is allowed)
-- [ ] O01 Rewrite meta-tags.liquid from the requirements (title, description, canonical, Open Graph,
+- [x] O01 Rewrite meta-tags.liquid from the requirements (title, description, canonical, Open Graph,
       Twitter, product and article data). Tests keep behaviour.
 - [ ] O02 Rewrite retained parts of layout/password.liquid, theme.liquid, gift_card.liquid.
 - [ ] O03 Rewrite retained rules in critical.css, base.css, css-variables.liquid on your own tokens.
