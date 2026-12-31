@@ -31,7 +31,7 @@
 - [x] C03 Leftovers: sections/main-index.liquid, its placeholder_text key, hello_world.* locale keys.
 - [x] C04 Other unused locale keys (about 39 found by literal search). Check each for keys built at
       runtime. Keep en, hi and ar in parity. Add a test that fails on unused keys (explicit allowlist).
-- [ ] C05 Settings that do nothing: card_image_ratio, card_show_vendor, animations_enabled,
+- [x] C05 Settings that do nothing: card_image_ratio, card_show_vendor, animations_enabled,
       product_image_ratio, product_show_vendor, and their schema strings. Add a test that every theme,
       section and block setting id is read somewhere; fix what it finds.
 - [ ] C06 Old docs: docs/archive/, docs/qa-evidence/phase1, phase2, phase3, gate-attempt-9.md,

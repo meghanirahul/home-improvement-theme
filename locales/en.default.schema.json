@@ -196,29 +196,12 @@
       "settings": {
         "card_border_radius": {
           "label": "Border radius"
-        },
-        "card_image_ratio": {
-          "label": "Image aspect ratio"
-        },
-        "card_show_vendor": {
-          "label": "Show vendor name"
-        }
-      },
-      "options": {
-        "image_ratio": {
-          "natural": "Natural",
-          "square": "Square (1:1)",
-          "portrait": "Portrait (3:4)",
-          "landscape": "Landscape (4:3)"
         }
       }
     },
     "motion": {
       "name": "Animations",
       "settings": {
-        "animations_enabled": {
-          "label": "Enable animations"
-        },
         "animation_duration": {
           "label": "Animation speed"
         },
@@ -267,17 +250,6 @@
         "cart_type": {
           "page": "Cart page",
           "drawer": "Cart drawer (slide-out)"
-        }
-      }
-    },
-    "product": {
-      "name": "Product pages",
-      "settings": {
-        "product_image_ratio": {
-          "label": "Image aspect ratio"
-        },
-        "product_show_vendor": {
-          "label": "Show vendor name"
         }
       }
     },
