@@ -1221,6 +1221,23 @@
     },
     "rich_text": {
       "name": "Rich text",
+      "settings": {
+        "text_alignment": {
+          "label": "Text alignment"
+        },
+        "padding_top": {
+          "label": "Top spacing"
+        },
+        "padding_bottom": {
+          "label": "Bottom spacing"
+        }
+      },
+      "options": {
+        "text_alignment": {
+          "left": "Left",
+          "center": "Center"
+        }
+      },
       "blocks": {
         "heading": {
           "name": "Heading",

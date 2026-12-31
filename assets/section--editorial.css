@@ -54,6 +54,12 @@
   max-inline-size: 65ch;
 }
 
+.rich-text--align-center .rich-text__inner {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
 .editorial__heading {
   margin: 0;
   font-family: var(--font-heading-family);

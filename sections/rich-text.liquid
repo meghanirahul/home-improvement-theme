@@ -5,9 +5,12 @@
 
 {{ 'section--editorial.css' | asset_url | stylesheet_tag }}
 
+{%- assign rt_align = section.settings.text_alignment | default: 'left' -%}
+
 <section
-  class="rich-text"
+  class="rich-text rich-text--align-{{ rt_align }}"
   id="{{ section.id }}-root"
+  style="padding-block: {{ section.settings.padding_top | default: 60 }}px {{ section.settings.padding_bottom | default: 60 }}px;"
   {{ section.shopify_attributes }}
 >
   <div class="page-width">
@@ -47,7 +50,38 @@
   "name": "t:sections.rich_text.name",
   "tag": "section",
   "class": "section-rich-text",
-  "settings": [],
+  "settings": [
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "default": "left",
+      "label": "t:sections.rich_text.settings.text_alignment.label",
+      "options": [
+        { "value": "left", "label": "t:sections.rich_text.options.text_alignment.left" },
+        { "value": "center", "label": "t:sections.rich_text.options.text_alignment.center" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.rich_text.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.rich_text.settings.padding_bottom.label"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",

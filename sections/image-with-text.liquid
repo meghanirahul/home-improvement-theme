@@ -12,6 +12,7 @@
 <section
   class="image-with-text"
   id="{{ section.id }}-root"
+  style="padding-block: {{ section.settings.padding_top | default: 60 }}px {{ section.settings.padding_bottom | default: 60 }}px;"
   {{ section.shopify_attributes }}
 >
   <div class="page-width">
@@ -92,6 +93,26 @@
         { "value": "start", "label": "t:sections.image_with_text.settings.image_side.options.start" },
         { "value": "end", "label": "t:sections.image_with_text.settings.image_side.options.end" }
       ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.rich_text.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.rich_text.settings.padding_bottom.label"
     }
   ],
   "blocks": [

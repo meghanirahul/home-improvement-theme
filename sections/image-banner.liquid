@@ -22,7 +22,7 @@
 <section
   class="image-banner image-banner--pos-{{ content_position }}"
   id="{{ section.id }}-root"
-  style="--banner-overlay-opacity: {{ overlay_strength }}%;"
+  style="--banner-overlay-opacity: {{ overlay_strength }}%; margin-block: {{ section.settings.padding_top | default: 0 }}px {{ section.settings.padding_bottom | default: 0 }}px;"
   {{ section.shopify_attributes }}
 >
   <div class="image-banner__media"{% if section.settings.image != blank and section.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
@@ -156,6 +156,26 @@
         { "value": "bottom_left", "label": "t:sections.image_banner.options.content_position.bottom_left" },
         { "value": "bottom_center", "label": "t:sections.image_banner.options.content_position.bottom_center" }
       ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.rich_text.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.rich_text.settings.padding_bottom.label"
     }
   ],
   "presets": [
