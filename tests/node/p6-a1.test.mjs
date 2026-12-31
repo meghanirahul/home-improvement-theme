@@ -58,7 +58,7 @@ test('A1: product-card supports ratio, lazy fine-pointer hover image, sale %, sw
   assert.match(card, /settings\.product_card_show_swatches/);
   assert.match(card, /loading: 'lazy'/);
   assert.match(card, /product\.badges\.sale_percent/);
-  assert.match(card, /limit: 4/);
+  assert.match(card, /limit: card_swatches_max/);
   assert.match(card, /product\.card\.swatch_overflow/);
   assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)/);
   assert.match(css, /--card-ratio/);

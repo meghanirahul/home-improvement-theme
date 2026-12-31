@@ -94,7 +94,7 @@ function scanCss(file) {
 test('assets/*.css (excluding dev--*) avoid physical-direction CSS beyond KNOWN_DEBT', () => {
   const files = fs
     .readdirSync(ASSETS_DIR)
-    .filter((f) => f.endsWith('.css') && !f.startsWith('dev--'))
+    .filter((f) => f.endsWith('.css') && !f.startsWith('dev--') && !f.startsWith('vendor--'))
     .sort();
 
   let totalHits = 0;

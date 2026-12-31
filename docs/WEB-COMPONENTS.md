@@ -627,7 +627,26 @@ Pure Liquid/HTML — works without JS.
 |---|---|---|
 | `data-section-id` | `<ironwood-product-gallery>` | Owning section ID matched against `theme:variant:changed` |
 | `data-product-id` | `<ironwood-product-gallery>` | Product ID matched against `theme:variant:changed` |
-| `data-zoom-dialog-id` | `<ironwood-product-gallery>` | ID of `<ironwood-dialog>` used for image zoom |
+| `data-zoom-dialog-id` | `<ironwood-product-gallery>` | Legacy attribute (replaced by PhotoSwipe in ADR-021) |
+| `data-gallery-layout` | `<ironwood-product-gallery>` | Layout mode (`slideshow`, `grid`, `stacked`) |
+| `data-thumb-position` | `<ironwood-product-gallery>` | Thumbnail placement (`left`, `bottom`, `none`) |
+| `data-load-mode` | `<ironwood-product-gallery>` | Script loading mode (`visible`, `load`, `interaction`) |
+| `data-zoom-enabled` | `<ironwood-product-gallery>` | `true` or `false` to toggle PhotoSwipe zoom |
+| `data-zoom-trigger` | `<ironwood-product-gallery>` | `click` (image or button) or `button` (button only) |
+| `data-pswp-css` | `<ironwood-product-gallery>` | Asset URL for lazy-loaded `vendor--photoswipe.css` |
+| `data-label-close-zoom` | `<ironwood-product-gallery>` | Localized close button label for PhotoSwipe |
+| `data-label-prev` | `<ironwood-product-gallery>` | Localized previous arrow label for PhotoSwipe |
+| `data-label-next` | `<ironwood-product-gallery>` | Localized next arrow label for PhotoSwipe |
+| `data-label-zoom` | `<ironwood-product-gallery>` | Localized zoom button label for PhotoSwipe |
+| `data-label-slide-of` | `<ironwood-product-gallery>` | Localized slide counter template for live region |
+| `data-compact` | `<ironwood-product-gallery>` | Boolean attribute for compact quick-view mode |
+| `data-media-types` | `<ironwood-product-gallery>` | Comma-separated ordered media types |
+| `data-pswp-width` | `<img>`, `<button>` | Real image width for PhotoSwipe |
+| `data-pswp-height` | `<img>`, `<button>` | Real image height for PhotoSwipe |
+| `data-swatch-img-src` | `<button>` (`component--card-swatches.js`) | Variant featured image URL for card swatch swap |
+| `data-swatch-img-srcset` | `<button>` (`component--card-swatches.js`) | Responsive srcset for card swatch swap |
+| `data-swatch-img-alt` | `<button>` (`component--card-swatches.js`) | Alt text for swapped card image |
+| `data-swatch-variant-url` | `<button>` (`component--card-swatches.js`) | Variant URL applied to card link and quick view |
 | `data-media-ids` | `<ironwood-product-gallery>` | Comma-separated ordered media IDs |
 | `data-gallery-upgraded` | `<ironwood-product-gallery>` | Set after upgrade to enable horizontal scroll-snap carousel |
 | `data-gallery-viewport` | `<div>` | Scroll-snap viewport element |
