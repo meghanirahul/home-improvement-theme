@@ -399,3 +399,12 @@ window.themeI18n = i18nEl ? JSON.parse(i18nEl.textContent) : {};
 **Decision:** Multi-variant, gift-card, and selling-plan product cards use Quick View (`sections/quick-view.liquid` + `ironwood-quick-view`) rather than an inline quick-shop variant selector directly inside the card grid. Single-variant available standard products retain direct one-click quick add (`ironwood-product-form`).
 **Reasoning:** Keeps product cards scannable and uniform without duplicating option-picker state inside dense grids; reuses `snippets/product-block.liquid` server-side with `data-update-url="false"` and falls back cleanly to the PDP link without JS or on fetch error.
 **Status:** ACCEPTED (owner decision, Batch P6-BIG).
+
+## ADR-021 -- Vendor Embla Carousel 8.6.0 and PhotoSwipe 5.4.4 (2026-12-31)
+**Decision:** Vendor exactly two MIT-licensed libraries verbatim into `assets/` from npm published ES modules: `embla-carousel` 8.6.0 (`vendor--embla-carousel.js`) for the synced product media slideshow and thumbnails, and `photoswipe` 5.4.4 (`vendor--photoswipe-lightbox.js`, `vendor--photoswipe.js`, `vendor--photoswipe.css`) for lazy-loaded full-screen zoom.
+**Rules:**
+- No CDN loading, no edits to upstream library files, no other third-party libraries.
+- `lightGallery` is disallowed due to GPL/commercial licensing.
+- Dynamic `import()` loads Embla according to the theme gallery loading setting and loads PhotoSwipe core only on first zoom open.
+- SHA-256 checksums are pinned in `tests/node/gallery-g01-vendor.test.mjs` and license texts are recorded in `docs/THIRD-PARTY-LICENSES.md`.
+**Status:** ACCEPTED (owner decision, Batch Gallery).

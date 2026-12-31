@@ -35,7 +35,7 @@
       inline-start padding). E2E: checkbox box and its focus ring fully inside the scroll box.
 
 ## Stage 1 - Media gallery (Embla + PhotoSwipe)
-- [ ] G01 Vendor the two libraries; import map entries; LICENSE notes; package-theme includes them;
+- [x] G01 Vendor the two libraries; import map entries; LICENSE notes; package-theme includes them;
       static test pins versions by checksum.
 - [ ] G02 ironwood-product-gallery on Embla: main slideshow plus thumbnail slideshow, synced both ways;
       previous/next buttons, pagination dots, "n / total" counter, swipe, drag, arrow keys, live region.
