@@ -51,7 +51,7 @@
 - [x] O05 Repeat the overlap report against e612f21 and explain every line that remains.
 
 ## Stage 2 - Visual review
-- [ ] V01 E2E screenshot suite at 390 and 1440: every template, plus quick view, search, filter drawer,
+- [x] V01 E2E screenshot suite at 390 and 1440: every template, plus quick view, search, filter drawer,
       cart drawer, mega menu, mobile menu, empty cart, no results, 404. Fail if an image is not
       written. Build tests/e2e/shots/index.html as a contact sheet.
 - [ ] V02 Open every screenshot and review it against docs/DESIGN-BRIEF.md: spacing, alignment,
