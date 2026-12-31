@@ -177,25 +177,6 @@
     "title": "بطاقة هدية {{ shop }} الخاصة بك",
     "use_at_checkout": "استخدم بطاقة الهدية هذه عند إتمام الشراء"
   },
-  "hello_world": {
-    "title": "مرحبًا بالعالم!",
-    "intro": "قالب آيرون وود هو قالب Shopify مصمم لقطاع المنزل والتحسينات.",
-    "description": "تجارة تحريرية صناعية حديثة — مبنية أصليًا على Shopify OS 2.0.",
-    "key_concepts_title": "مفاهيم أساسية",
-    "key_concepts_body": "قوالب Shopify هي حزمة من ملفات القوالب والكتل البرمجية والأصول الداعمة.",
-    "key_concepts_link": "تعرف على المزيد حول المفاهيم الأساسية",
-    "liquid_title": "Liquid",
-    "liquid_body": "لغة القوالب Liquid هي العمود الفقري لقوالب Shopify.",
-    "liquid_link": "عرض مرجع Liquid",
-    "best_practices_title": "أفضل الممارسات",
-    "best_practices_body": "أفضل ممارسات Shopify لتطوير القوالب.",
-    "best_practices_link": "اتبع أفضل الممارسات",
-    "liquid_tips_title": "نصائح Liquid",
-    "liquid_tips_refresh": "عرض نصيحة أخرى",
-    "liquid_tips_1": "يفضل التحكم في المسافات البيضاء باستخدام {%- -%} للحفاظ على نظافة الكود",
-    "liquid_tips_2": "استخدم وسم render بدلًا من include لمنح كل مقتطف نطاقه الخاص",
-    "liquid_tips_3": "قم بتعيين عمليات البحث المكلفة إلى متغير مرة واحدة وأعد استخدامه"
-  },
   "password": {
     "title": "هذا المتجر خاص",
     "password": "كلمة المرور",
@@ -443,9 +424,6 @@
         "language_label": "اللغة",
         "update_language": "تحديث اللغة"
       }
-    },
-    "main_index": {
-      "placeholder_text": "المنزل والتحسينات. مصمم للحرفيين."
     },
     "featured_collection": {
       "view_all": "عرض الكل",

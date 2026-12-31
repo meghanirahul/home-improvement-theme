@@ -17,7 +17,6 @@
     "footer": "Footer",
     "group": "Group",
     "header": "Header",
-    "hello_world": "Hello world",
     "layout": "Layout",
     "liquid_tips": "Liquid tips",
     "main": "Main",
@@ -774,9 +773,6 @@
           }
         }
       }
-    },
-    "main_index": {
-      "name": "Home page"
     },
     "main_list_collections": {
       "name": "Collections list",

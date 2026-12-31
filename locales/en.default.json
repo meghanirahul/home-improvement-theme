@@ -177,25 +177,6 @@
     "title": "Your {{ shop }} gift card",
     "use_at_checkout": "Use this gift card at checkout"
   },
-  "hello_world": {
-    "title": "Hello, World!",
-    "intro": "The Ironwood theme is a premium Shopify theme built for the Home & Improvement industry.",
-    "description": "Modern Industrial Editorial Commerce — built natively on Shopify OS 2.0.",
-    "key_concepts_title": "Key Concepts",
-    "key_concepts_body": "Shopify themes are a package of template files, building blocks, and supporting assets.",
-    "key_concepts_link": "Learn more about key concepts",
-    "liquid_title": "Liquid",
-    "liquid_body": "The Liquid templating language is the backbone of Shopify themes.",
-    "liquid_link": "View the Liquid reference",
-    "best_practices_title": "Best Practices",
-    "best_practices_body": "Shopify best practices for theme development.",
-    "best_practices_link": "Follow best practices",
-    "liquid_tips_title": "Liquid tips",
-    "liquid_tips_refresh": "Show another tip",
-    "liquid_tips_1": "Prefer whitespace control with {%- -%} to keep rendered markup clean",
-    "liquid_tips_2": "Reach for the render tag instead of include so each snippet gets its own scope",
-    "liquid_tips_3": "Assign expensive lookups to a variable once and reuse it across the template"
-  },
   "password": {
     "title": "This shop is private",
     "password": "Password",
@@ -443,9 +424,6 @@
         "language_label": "Language",
         "update_language": "Update language"
       }
-    },
-    "main_index": {
-      "placeholder_text": "Home & Improvement. Built for the trade."
     },
     "featured_collection": {
       "view_all": "View all",

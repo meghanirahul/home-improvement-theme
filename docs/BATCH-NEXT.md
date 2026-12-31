@@ -28,7 +28,7 @@
 - [x] C02 Components used only by the harness: component--toast, component--tabs,
       component--loading-indicator (js and css), component--media.css, plus their contract entries.
       (Kept component--media.css: referenced by tests/node/r13-focal-points.test.mjs and matches snippets/responsive-image.liquid classes.)
-- [ ] C03 Leftovers: sections/main-index.liquid, its placeholder_text key, hello_world.* locale keys.
+- [x] C03 Leftovers: sections/main-index.liquid, its placeholder_text key, hello_world.* locale keys.
 - [ ] C04 Other unused locale keys (about 39 found by literal search). Check each for keys built at
       runtime. Keep en, hi and ar in parity. Add a test that fails on unused keys (explicit allowlist).
 - [ ] C05 Settings that do nothing: card_image_ratio, card_show_vendor, animations_enabled,

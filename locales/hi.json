@@ -177,25 +177,6 @@
     "title": "आपका {{ shop }} गिफ्ट कार्ड",
     "use_at_checkout": "चेकआउट पर इस गिफ्ट कार्ड का उपयोग करें"
   },
-  "hello_world": {
-    "title": "नमस्ते, दुनिया!",
-    "intro": "आयरनवुड थीम होम एंड इम्प्रूवमेंट उद्योग के लिए बनाई गई Shopify थीम है।",
-    "description": "मॉडर्न इंडस्ट्रियल एडिटोरियल कॉमर्स — Shopify OS 2.0 पर मूल रूप से निर्मित।",
-    "key_concepts_title": "मुख्य अवधारणाएं",
-    "key_concepts_body": "Shopify थीम टेम्प्लेट फ़ाइलों, बिल्डिंग ब्लॉक्स और सहायक संपत्तियों का पैकेज हैं।",
-    "key_concepts_link": "मुख्य अवधारणाओं के बारे में अधिक जानें",
-    "liquid_title": "Liquid",
-    "liquid_body": "Liquid टेम्प्लेटिंग भाषा Shopify थीम की रीढ़ है।",
-    "liquid_link": "Liquid संदर्भ देखें",
-    "best_practices_title": "सर्वोत्तम अभ्यास",
-    "best_practices_body": "थीम विकास के लिए Shopify के सर्वोत्तम अभ्यास।",
-    "best_practices_link": "सर्वोत्तम अभ्यासों का पालन करें",
-    "liquid_tips_title": "Liquid सुझाव",
-    "liquid_tips_refresh": "एक और सुझाव दिखाएं",
-    "liquid_tips_1": "साफ़ मार्कअप के लिए {%- -%} के साथ व्हाइटस्पेस नियंत्रण पसंद करें",
-    "liquid_tips_2": "include के बजाय render टैग का उपयोग करें ताकि प्रत्येक स्निपेट का अलग स्कोप हो",
-    "liquid_tips_3": "महंगे लुकअप को एक बार वेरिएबल में सहेजें और पूरे टेम्प्लेट में पुनः उपयोग करें"
-  },
   "password": {
     "title": "यह दुकान निजी है",
     "password": "पासवर्ड",
@@ -443,9 +424,6 @@
         "language_label": "भाषा",
         "update_language": "भाषा अपडेट करें"
       }
-    },
-    "main_index": {
-      "placeholder_text": "होम और इम्प्रूवमेंट। व्यापार के लिए निर्मित।"
     },
     "featured_collection": {
       "view_all": "सभी देखें",
