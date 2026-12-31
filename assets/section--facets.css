@@ -151,6 +151,7 @@
     max-block-size: calc(100dvh - var(--header-height, 72px) - var(--space-6));
     overflow-y: auto;
     overscroll-behavior: contain;
+    padding-inline-start: var(--space-2);
     padding-inline-end: var(--space-2);
   }
 
@@ -171,6 +172,7 @@
     position: static;
     max-block-size: none;
     overflow: visible;
+    padding-inline-start: 0;
     padding-inline-end: 0;
     border-block-end: var(--border-width-thin) solid var(--color-border);
     padding-block-end: var(--space-3);

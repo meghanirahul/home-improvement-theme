@@ -31,7 +31,7 @@
 - [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B02 Selecting variants shows the wrong image: .product-gallery__slide has scroll-snap-stop:always,
       so a jump over two slides stops one early. Set normal. E2E: 1>2>3>1>3>2>1 slowly and at 60ms
       intervals; visible slide and current thumbnail must both match the selected variant.
-- [ ] B03 Desktop filter sidebar cuts the left edge of checkboxes and focus rings (overflow:auto with no
+- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B03 Desktop filter sidebar cuts the left edge of checkboxes and focus rings (overflow:auto with no
       inline-start padding). E2E: checkbox box and its focus ring fully inside the scroll box.
 
 ## Stage 1 - Media gallery (Embla + PhotoSwipe)
