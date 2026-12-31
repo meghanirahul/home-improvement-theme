@@ -80,7 +80,7 @@
   inline-size: 100%;
   min-inline-size: 0;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
+  scroll-snap-stop: normal;
   background-color: var(--color-mineral-1);
 }
 

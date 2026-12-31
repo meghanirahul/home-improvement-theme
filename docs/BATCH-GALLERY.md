@@ -28,7 +28,7 @@
 - [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B01 Sold out and sale badges are invisible on every product card: .product-card__media .media is
       positioned after the badge and paints over it (--z-base). Put the badge on --z-raised. E2E uses
       the "Visible" rule on collection, search, recommendations, featured collection, recently viewed.
-- [ ] B02 Selecting variants shows the wrong image: .product-gallery__slide has scroll-snap-stop:always,
+- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B02 Selecting variants shows the wrong image: .product-gallery__slide has scroll-snap-stop:always,
       so a jump over two slides stops one early. Set normal. E2E: 1>2>3>1>3>2>1 slowly and at 60ms
       intervals; visible slide and current thumbnail must both match the selected variant.
 - [ ] B03 Desktop filter sidebar cuts the left edge of checkboxes and focus rings (overflow:auto with no
