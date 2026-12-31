@@ -34,7 +34,7 @@
 - [x] C05 Settings that do nothing: card_image_ratio, card_show_vendor, animations_enabled,
       product_image_ratio, product_show_vendor, and their schema strings. Add a test that every theme,
       section and block setting id is read somewhere; fix what it finds.
-- [ ] C06 Old docs: docs/archive/, docs/qa-evidence/phase1, phase2, phase3, gate-attempt-9.md,
+- [x] C06 Old docs: docs/archive/, docs/qa-evidence/phase1, phase2, phase3, gate-attempt-9.md,
       BATCH-3A-SPEC.md, BATCH-4-PLAN.md, BATCH-MEGA.md. KEEP docs/source, docs/specs, ADRs, design,
       palette, UX, architecture docs, status, ledger, MEGA-REPORT. Update DOCS-MANIFEST and
       REMOVE-BEFORE-RELEASE; rewrite QA-SMOKE as a one-page list of test commands.

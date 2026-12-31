@@ -1,43 +1,18 @@
 # REMOVE-BEFORE-RELEASE
 
-Files in this list must be removed before Theme Store submission (Phase 12 gate).
+Dev harness files (`dev-harness.liquid`, `page.ironwood-harness.json`, `dev--*`, `tests/node/dev-listener-logic.test.mjs`) and harness-only components (`component--toast`, `component--tabs`, `component--loading-indicator`) were removed in `BATCH-NEXT` C01-C02.
 
-Each file begins with the comment `/* REMOVE-BEFORE-RELEASE */` or `{%- comment -%}REMOVE-BEFORE-RELEASE{%- endcomment -%}`.
+## Release Packaging Check
 
-## Dev-only files (Batch 2d)
+Run `node scripts/package-theme.mjs` to build `dist/ironwood.zip` from theme folders only. The packager checks for:
 
-| File | Purpose | Added |
-|------|---------|-------|
-| `templates/page.ironwood-harness.json` | Dev-only page template for harness | Batch 2d |
-| `sections/dev-harness.liquid`          | Dev-only harness section            | Batch 2d |
-| `assets/dev--harness.js`               | Automated harness checks            | Batch 2d |
-| `assets/dev--harness.css`              | Harness-only styles                 | Batch 2d |
-| `assets/dev--instrument.js`           | Listener-leak proxy (classic script) | Batch 2e |
-| `assets/dev--listener-logic.js`       | Pure stack parser and origin classifier (ES module) | Batch 2k.2 |
-| `tests/node/dev-listener-logic.test.mjs` | Node unit tests for `dev--listener-logic.js` | Batch 2k.2 |
-
-## Phase 12 Gate Row
-
-Add to Phase 12 gate checklist:
-
-```
-- [ ] Run: Get-ChildItem r:\home-improvement-theme\assets,r:\home-improvement-theme\sections,r:\home-improvement-theme\templates | Where-Object { Select-String -Path $_.FullName -Pattern "REMOVE-BEFORE-RELEASE" -Quiet } | Select-Object FullName
-      → Must return 0 results.
-```
-
-## Removal Commands (Phase 12)
-
-```powershell
-Remove-Item "r:\home-improvement-theme\templates\page.ironwood-harness.json"
-Remove-Item "r:\home-improvement-theme\sections\dev-harness.liquid"
-Remove-Item "r:\home-improvement-theme\assets\dev--harness.js"
-Remove-Item "r:\home-improvement-theme\assets\dev--harness.css"
-Remove-Item "r:\home-improvement-theme\assets\dev--instrument.js"
-Remove-Item "r:\home-improvement-theme\assets\dev--listener-logic.js"
-Remove-Item "r:\home-improvement-theme\tests\node\dev-listener-logic.test.mjs"
-```
+- `shopify://` URLs
+- UTF-8 BOMs
+- `REMOVE-BEFORE-RELEASE` or dev markers
+- Dev-store handles (`ironwood-main`, test promos)
 
 ## Dev-Store-Only Config & Data
 
-- `sections/header-group.json` and `config/settings_data.json` are bot-synced and carry dev values (menu `"ironwood-main"`, test promos, expanded `current`): at Phase 12 reset menu to `"main-menu"`, remove demo promos (or move them into the Phase 7 demo preset), and reset `current` to `"Foundry"`.
-- Seed data lives only in the dev store (`docs/qa-evidence/SEED-MANIFEST.md`); nothing to ship in the theme package.
+- `config/settings_data.json`, `sections/header-group.json`, and `sections/footer-group.json` in the working repo carry dev-store values and are NOT overwritten during development.
+- The release packager resets `templates/index.json` (from `release/templates/`), sets the header menu to `main-menu` without test promos, and selects preset `Foundry` on the packaged COPY only.
+- Seed data lives only in the dev store (`docs/qa-evidence/SEED-MANIFEST.md`).
