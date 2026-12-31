@@ -20,6 +20,23 @@
     gap: var(--space-10);
   }
 
+  .main-product__layout--media-small {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .main-product__layout--media-medium {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .main-product__layout--media-large {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+
+  .main-product__media--sticky {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+  }
+
   .main-product__info {
     position: sticky;
     inset-block-start: calc(var(--header-height) + var(--space-6));

@@ -47,7 +47,7 @@
 - [BLOCKED: live E2E zoom check pending 127.0.0.1:9292 HTTP 401; PhotoSwipe lazy zoom + tests committed] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,
       counter, caption from alt, Escape closes, focus returns, images carry real width and height.
       Settings: zoom on/off, open on click or button only. Remove the old single-image dialog.
-- [ ] G05 Product and featured product settings: layout (slideshow, 2-column grid, single column),
+- [x] G05 Product and featured product settings: layout (slideshow, 2-column grid, single column),
       thumbnails (left, bottom, none), mobile indicator (dots, counter, none), arrows on/off, media
       width (small, medium, large), media ratio (natural, square, portrait), sticky media on desktop.
       Every combination renders; grid and column layouts scroll to the variant image.

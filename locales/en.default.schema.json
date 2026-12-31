@@ -969,6 +969,64 @@
       "settings": {
         "show_breadcrumbs": {
           "label": "Show breadcrumbs"
+        },
+        "gallery_layout": {
+          "label": "Media layout"
+        },
+        "gallery_thumbnails": {
+          "label": "Thumbnails"
+        },
+        "gallery_mobile_indicator": {
+          "label": "Mobile indicator"
+        },
+        "gallery_show_arrows": {
+          "label": "Show arrows"
+        },
+        "gallery_media_width": {
+          "label": "Media width"
+        },
+        "gallery_media_ratio": {
+          "label": "Media ratio"
+        },
+        "gallery_sticky_media": {
+          "label": "Sticky media on desktop"
+        },
+        "enable_zoom": {
+          "label": "Enable image zoom"
+        },
+        "zoom_trigger": {
+          "label": "Open zoom on"
+        }
+      },
+      "options": {
+        "gallery_layout": {
+          "slideshow": "Slideshow",
+          "grid": "2-column grid",
+          "stacked": "Single column"
+        },
+        "gallery_thumbnails": {
+          "left": "Left",
+          "bottom": "Bottom",
+          "none": "None"
+        },
+        "gallery_mobile_indicator": {
+          "dots": "Dots",
+          "counter": "Counter",
+          "none": "None"
+        },
+        "gallery_media_width": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "gallery_media_ratio": {
+          "natural": "Natural",
+          "square": "Square",
+          "portrait": "Portrait"
+        },
+        "zoom_trigger": {
+          "click": "Click image or button",
+          "button": "Button only"
         }
       },
       "blocks": {

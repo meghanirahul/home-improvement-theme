@@ -42,12 +42,19 @@
     {%- if section.settings.show_breadcrumbs -%}
       {%- render 'breadcrumbs' -%}
     {%- endif -%}
-    <div class="main-product__layout">
-      <div class="main-product__media">
+    <div class="main-product__layout main-product__layout--media-{{ section.settings.gallery_media_width | default: 'medium' }}">
+      <div class="main-product__media{% if section.settings.gallery_sticky_media %} main-product__media--sticky{% endif %}">
         {%- render 'product-gallery',
           product: product,
           section_id: section.id,
-          selected_variant: current_variant
+          selected_variant: current_variant,
+          layout: section.settings.gallery_layout,
+          thumbnails: section.settings.gallery_thumbnails,
+          mobile_indicator: section.settings.gallery_mobile_indicator,
+          show_arrows: section.settings.gallery_show_arrows,
+          media_ratio: section.settings.gallery_media_ratio,
+          enable_zoom: section.settings.enable_zoom,
+          zoom_trigger: section.settings.zoom_trigger
         -%}
       </div>
 
@@ -132,6 +139,89 @@
       "id": "show_breadcrumbs",
       "default": true,
       "label": "t:sections.main_product.settings.show_breadcrumbs.label"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "default": "slideshow",
+      "label": "t:sections.main_product.settings.gallery_layout.label",
+      "options": [
+        { "value": "slideshow", "label": "t:sections.main_product.options.gallery_layout.slideshow" },
+        { "value": "grid", "label": "t:sections.main_product.options.gallery_layout.grid" },
+        { "value": "stacked", "label": "t:sections.main_product.options.gallery_layout.stacked" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "gallery_thumbnails",
+      "default": "left",
+      "label": "t:sections.main_product.settings.gallery_thumbnails.label",
+      "options": [
+        { "value": "left", "label": "t:sections.main_product.options.gallery_thumbnails.left" },
+        { "value": "bottom", "label": "t:sections.main_product.options.gallery_thumbnails.bottom" },
+        { "value": "none", "label": "t:sections.main_product.options.gallery_thumbnails.none" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "gallery_mobile_indicator",
+      "default": "dots",
+      "label": "t:sections.main_product.settings.gallery_mobile_indicator.label",
+      "options": [
+        { "value": "dots", "label": "t:sections.main_product.options.gallery_mobile_indicator.dots" },
+        { "value": "counter", "label": "t:sections.main_product.options.gallery_mobile_indicator.counter" },
+        { "value": "none", "label": "t:sections.main_product.options.gallery_mobile_indicator.none" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "gallery_show_arrows",
+      "default": true,
+      "label": "t:sections.main_product.settings.gallery_show_arrows.label"
+    },
+    {
+      "type": "select",
+      "id": "gallery_media_width",
+      "default": "medium",
+      "label": "t:sections.main_product.settings.gallery_media_width.label",
+      "options": [
+        { "value": "small", "label": "t:sections.main_product.options.gallery_media_width.small" },
+        { "value": "medium", "label": "t:sections.main_product.options.gallery_media_width.medium" },
+        { "value": "large", "label": "t:sections.main_product.options.gallery_media_width.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "gallery_media_ratio",
+      "default": "natural",
+      "label": "t:sections.main_product.settings.gallery_media_ratio.label",
+      "options": [
+        { "value": "natural", "label": "t:sections.main_product.options.gallery_media_ratio.natural" },
+        { "value": "square", "label": "t:sections.main_product.options.gallery_media_ratio.square" },
+        { "value": "portrait", "label": "t:sections.main_product.options.gallery_media_ratio.portrait" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "gallery_sticky_media",
+      "default": true,
+      "label": "t:sections.main_product.settings.gallery_sticky_media.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "default": true,
+      "label": "t:sections.main_product.settings.enable_zoom.label"
+    },
+    {
+      "type": "select",
+      "id": "zoom_trigger",
+      "default": "click",
+      "label": "t:sections.main_product.settings.zoom_trigger.label",
+      "options": [
+        { "value": "click", "label": "t:sections.main_product.options.zoom_trigger.click" },
+        { "value": "button", "label": "t:sections.main_product.options.zoom_trigger.button" }
+      ]
     }
   ],
   "blocks": [
