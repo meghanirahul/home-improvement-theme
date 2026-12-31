@@ -16,6 +16,9 @@
   @param {string} [title_tag] - Optional. Heading tag for the title block. Default: 'h1'.
   @param {boolean} [link_title] - Optional. Wrap title text in a link to product.url. Default: false.
   @param {boolean} [update_url] - Optional. Allow variant picker to call replaceState. Default: true.
+  @param {string} [picker_style] - Optional. Override variant picker style when block is omitted.
+  @param {string} [swatch_shape] - Optional. Override swatch shape when block is omitted.
+  @param {string} [swatch_size] - Optional. Override swatch size when block is omitted.
 
   @example
   {%- render 'product-block',
@@ -165,6 +168,11 @@
     </p>
 
   {%- when 'variant_picker' -%}
+    {%- liquid
+      assign vp_style = block.settings.picker_style | default: picker_style | default: settings.variant_picker_style | default: 'buttons'
+      assign vp_shape = block.settings.swatch_shape | default: swatch_shape | default: settings.variant_swatch_shape | default: 'circle'
+      assign vp_size = block.settings.swatch_size | default: swatch_size | default: settings.variant_swatch_size | default: 'medium'
+    -%}
     <div {{ block.shopify_attributes }}>
       <ironwood-variant-picker
         data-section-id="{{ section_id }}"
@@ -176,7 +184,13 @@
         data-label-unavailable="{{ 'product.buy_buttons.unavailable' | t | escape_once }}"
         data-label-error="{{ 'product.buy_buttons.variant_error' | t | escape_once }}"
       >
-        {%- render 'variant-picker', product: product, section_id: section_id -%}
+        {%- render 'variant-picker',
+          product: product,
+          section_id: section_id,
+          style: vp_style,
+          swatch_shape: vp_shape,
+          swatch_size: vp_size
+        -%}
       </ironwood-variant-picker>
     </div>
 

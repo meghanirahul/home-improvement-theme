@@ -547,6 +547,92 @@
   object-fit: cover;
 }
 
+.variant-picker__select-wrap {
+  max-inline-size: 20rem;
+}
+
+.variant-picker__select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-line-strong);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.variant-picker__select:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.variant-picker--style-pills .variant-picker__label {
+  border-radius: 999px;
+  padding-inline: var(--space-4);
+}
+
+.variant-picker--size-small {
+  --vp-swatch-dim: 28px;
+}
+
+.variant-picker--size-medium {
+  --vp-swatch-dim: 36px;
+}
+
+.variant-picker--size-large {
+  --vp-swatch-dim: 44px;
+}
+
+.variant-picker--shape-circle .variant-picker__swatch,
+.variant-picker--shape-circle .variant-picker__tile,
+.variant-picker--style-color_swatches.variant-picker--shape-circle .variant-picker__label--has-visual,
+.variant-picker--style-image_tiles.variant-picker--shape-circle .variant-picker__label--has-visual {
+  border-radius: 50%;
+}
+
+.variant-picker--style-color_swatches .variant-picker__label--has-visual,
+.variant-picker--style-image_tiles .variant-picker__label--has-visual {
+  position: relative;
+  padding: 2px;
+  min-inline-size: var(--vp-swatch-dim, 36px);
+  min-block-size: var(--vp-swatch-dim, 36px);
+  inline-size: var(--vp-swatch-dim, 36px);
+  block-size: var(--vp-swatch-dim, 36px);
+  overflow: hidden;
+}
+
+.variant-picker--style-color_swatches .variant-picker__swatch,
+.variant-picker--style-image_tiles .variant-picker__tile {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  overflow: hidden;
+}
+
+.variant-picker--style-color_swatches .variant-picker__label--unavailable::after,
+.variant-picker--style-image_tiles .variant-picker__label--unavailable::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--color-ink) 50%,
+    transparent calc(50% + 1px)
+  );
+  pointer-events: none;
+}
+
+.variant-picker__tile {
+  display: inline-block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: var(--border-width-thin) solid var(--color-border);
+  overflow: hidden;
+}
+
 /* ── Quantity & Buy buttons ───────────────────────────────────────────────── */
 
 .main-product__quantity {

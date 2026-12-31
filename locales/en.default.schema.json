@@ -1043,7 +1043,36 @@
           "name": "Tax note"
         },
         "variant_picker": {
-          "name": "Variant picker"
+          "name": "Variant picker",
+          "settings": {
+            "picker_style": {
+              "label": "Style"
+            },
+            "swatch_shape": {
+              "label": "Swatch shape"
+            },
+            "swatch_size": {
+              "label": "Swatch size"
+            }
+          },
+          "options": {
+            "picker_style": {
+              "buttons": "Buttons",
+              "pills": "Pills",
+              "dropdown": "Dropdown",
+              "color_swatches": "Color swatches",
+              "image_tiles": "Image tiles"
+            },
+            "swatch_shape": {
+              "circle": "Circle",
+              "square": "Square"
+            },
+            "swatch_size": {
+              "small": "Small",
+              "medium": "Medium",
+              "large": "Large"
+            }
+          }
         },
         "quantity_selector": {
           "name": "Quantity selector"

@@ -48,8 +48,23 @@ export class IronwoodVariantPicker extends BaseElement {
 
     this.on(this, 'change', (e) => {
       const input = e.target.closest('input[type="radio"][data-option-value-id]');
-      if (!input || !this.contains(input)) return;
-      this._handleOptionChange(input);
+      if (input && this.contains(input)) {
+        this._handleOptionChange(input);
+        return;
+      }
+      const select = e.target.closest('select[data-option-value-select]');
+      if (select && this.contains(select)) {
+        const opt = select.selectedOptions && select.selectedOptions[0];
+        if (!opt) return;
+        this._handleOptionChange({
+          getAttribute: (name) => {
+            if (name === 'data-option-position') return select.getAttribute('data-option-position');
+            if (name === 'data-option-value-id') return opt.getAttribute('data-option-value-id') || opt.value;
+            if (name === 'data-product-url') return opt.getAttribute('data-product-url');
+            return null;
+          },
+        });
+      }
     });
   }
 
@@ -63,6 +78,11 @@ export class IronwoodVariantPicker extends BaseElement {
       const checked = fieldset.querySelector('input[type="radio"][data-option-value-id]:checked');
       if (checked) {
         ids.push(checked.getAttribute('data-option-value-id'));
+        continue;
+      }
+      const select = fieldset.querySelector('select[data-option-value-select]');
+      if (select && select.value) {
+        ids.push(select.value);
       }
     }
     return ids.filter(Boolean);
@@ -161,7 +181,14 @@ export class IronwoodVariantPicker extends BaseElement {
       const radio = this.querySelector(
         `input[type="radio"][data-option-value-id="${CSS.escape(id)}"]`
       );
-      if (radio) radio.checked = true;
+      if (radio) {
+        radio.checked = true;
+        continue;
+      }
+      const opt = this.querySelector(
+        `select[data-option-value-select] option[value="${CSS.escape(id)}"]`
+      );
+      if (opt && opt.parentElement) opt.parentElement.value = id;
     }
 
     const root = this._sectionRoot();
@@ -256,6 +283,11 @@ export class IronwoodVariantPicker extends BaseElement {
     if (!target && optionPos) {
       target = this.querySelector(
         `input[type="radio"][data-option-position="${CSS.escape(optionPos)}"]:checked`
+      );
+    }
+    if (!target && optionPos) {
+      target = this.querySelector(
+        `select[data-option-value-select][data-option-position="${CSS.escape(optionPos)}"]`
       );
     }
     if (target) {

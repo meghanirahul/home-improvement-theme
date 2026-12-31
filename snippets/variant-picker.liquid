@@ -1,17 +1,31 @@
 {% doc %}
   Renders option fieldsets from `product.options_with_values` using native radio
-  inputs styled as buttons. Skips rendering for `product.has_only_default_variant`.
-  No variant JSON and no `product.variants` loop.
+  inputs (buttons, pills, color_swatches, image_tiles) or native select
+  (dropdown). Skips rendering for `product.has_only_default_variant`.
+  No variant JSON and no `product.variants` loop (ADR-019).
 
   @param {object} product - Required. Shopify product object.
   @param {string} section_id - Required. Owning Shopify section ID.
+  @param {string} [style] - Optional. 'buttons' | 'pills' | 'dropdown' | 'color_swatches' | 'image_tiles'. Default: 'buttons'.
+  @param {string} [swatch_shape] - Optional. 'circle' | 'square'. Default: 'circle'.
+  @param {string} [swatch_size] - Optional. 'small' | 'medium' | 'large'. Default: 'medium'.
 
   @example
-  {%- render 'variant-picker', product: product, section_id: section.id -%}
+  {%- render 'variant-picker', product: product, section_id: section.id, style: 'buttons' -%}
 {% enddoc %}
 
+{%- liquid
+  assign picker_style = style | default: 'buttons'
+  assign p_shape = swatch_shape | default: 'circle'
+  assign p_size = swatch_size | default: 'medium'
+-%}
+
 {%- unless product.has_only_default_variant -%}
-  <div class="variant-picker" data-variant-picker>
+  <div
+    class="variant-picker variant-picker--style-{{ picker_style }} variant-picker--shape-{{ p_shape }} variant-picker--size-{{ p_size }}"
+    data-variant-picker
+    data-picker-style="{{ picker_style }}"
+  >
     {%- for option in product.options_with_values -%}
       {%- assign option_index = option.position -%}
       <fieldset class="variant-picker__fieldset">
@@ -22,58 +36,112 @@
           </span>
         </legend>
 
-        <div class="variant-picker__values">
-          {%- for option_value in option.values -%}
-            {%- liquid
-              assign input_id = 'option-' | append: section_id | append: '-' | append: option_index | append: '-' | append: forloop.index0
-              assign swatch = option_value.swatch
-              assign is_unavailable = false
-              unless option_value.available
-                assign is_unavailable = true
-              endunless
-            -%}
-            <div class="variant-picker__item">
-              <input
-                type="radio"
-                id="{{ input_id }}"
-                class="variant-picker__input"
-                name="option-{{ section_id }}-{{ option_index }}"
-                value="{{ option_value.id }}"
-                data-option-value-id="{{ option_value.id }}"
-                data-option-position="{{ option_index }}"
-                {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %}
-                {% if option_value.selected %}checked{% endif %}
-              >
-              <label
-                for="{{ input_id }}"
-                class="variant-picker__label{% if is_unavailable %} variant-picker__label--unavailable{% endif %}"
-              >
-                {%- if swatch.image -%}
-                  <span class="variant-picker__swatch" aria-hidden="true">
-                    {{
-                      swatch.image
-                      | image_url: width: 64
-                      | image_tag:
-                        loading: 'lazy',
-                        alt: '',
-                        class: 'variant-picker__swatch-img'
-                    }}
+        {%- if picker_style == 'dropdown' -%}
+          {%- assign select_id = 'option-select-' | append: section_id | append: '-' | append: option_index -%}
+          <div class="variant-picker__select-wrap">
+            <label for="{{ select_id }}" class="visually-hidden">{{ option.name | escape }}</label>
+            <select
+              id="{{ select_id }}"
+              class="variant-picker__select"
+              name="option-{{ section_id }}-{{ option_index }}"
+              data-option-value-select
+              data-option-position="{{ option_index }}"
+            >
+              {%- for option_value in option.values -%}
+                {%- liquid
+                  assign is_unavailable = false
+                  unless option_value.available
+                    assign is_unavailable = true
+                  endunless
+                -%}
+                <option
+                  value="{{ option_value.id }}"
+                  data-option-value-id="{{ option_value.id }}"
+                  {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %}
+                  {% if option_value.selected %}selected{% endif %}
+                >
+                  {{- option_value.name | escape -}}
+                  {%- if is_unavailable %} ({{ 'product.variant.unavailable' | t }}){% endif -%}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <div class="variant-picker__values">
+            {%- for option_value in option.values -%}
+              {%- liquid
+                assign input_id = 'option-' | append: section_id | append: '-' | append: option_index | append: '-' | append: forloop.index0
+                assign swatch = option_value.swatch
+                assign tile_image = nil
+                if picker_style == 'image_tiles' and option_value.variant.featured_image != blank
+                  assign tile_image = option_value.variant.featured_image
+                endif
+                assign is_unavailable = false
+                unless option_value.available
+                  assign is_unavailable = true
+                endunless
+                assign has_visual = false
+                if tile_image != blank or swatch.image or swatch.color
+                  assign has_visual = true
+                endif
+              -%}
+              <div class="variant-picker__item">
+                <input
+                  type="radio"
+                  id="{{ input_id }}"
+                  class="variant-picker__input"
+                  name="option-{{ section_id }}-{{ option_index }}"
+                  value="{{ option_value.id }}"
+                  data-option-value-id="{{ option_value.id }}"
+                  data-option-position="{{ option_index }}"
+                  {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %}
+                  {% if option_value.selected %}checked{% endif %}
+                >
+                <label
+                  for="{{ input_id }}"
+                  class="variant-picker__label{% if is_unavailable %} variant-picker__label--unavailable{% endif %}{% if has_visual %} variant-picker__label--has-visual{% else %} variant-picker__label--text-only{% endif %}"
+                  title="{{ option_value.name | escape }}"
+                >
+                  {%- if tile_image != blank -%}
+                    <span class="variant-picker__tile" aria-hidden="true">
+                      {{
+                        tile_image
+                        | image_url: width: 120
+                        | image_tag:
+                          loading: 'lazy',
+                          alt: '',
+                          class: 'variant-picker__swatch-img'
+                      }}
+                    </span>
+                  {%- elsif swatch.image -%}
+                    <span class="variant-picker__swatch" aria-hidden="true">
+                      {{
+                        swatch.image
+                        | image_url: width: 96
+                        | image_tag:
+                          loading: 'lazy',
+                          alt: '',
+                          class: 'variant-picker__swatch-img'
+                      }}
+                    </span>
+                  {%- elsif swatch.color -%}
+                    <span
+                      class="variant-picker__swatch"
+                      style="--swatch-color: {{ swatch.color }};"
+                      aria-hidden="true"
+                    ></span>
+                  {%- endif -%}
+                  <span class="variant-picker__text{% if picker_style == 'color_swatches' and has_visual %} visually-hidden{% endif %}{% if picker_style == 'image_tiles' and has_visual %} visually-hidden{% endif %}">
+                    {{- option_value.name | escape -}}
                   </span>
-                {%- elsif swatch.color -%}
-                  <span
-                    class="variant-picker__swatch"
-                    style="--swatch-color: {{ swatch.color }};"
-                    aria-hidden="true"
-                  ></span>
-                {%- endif -%}
-                <span class="variant-picker__text">{{ option_value.name | escape }}</span>
-                {%- if is_unavailable -%}
-                  <span class="visually-hidden"> {{ 'product.variant.unavailable' | t }}</span>
-                {%- endif -%}
-              </label>
-            </div>
-          {%- endfor -%}
-        </div>
+                  {%- if is_unavailable -%}
+                    <span class="visually-hidden"> {{ 'product.variant.unavailable' | t }}</span>
+                  {%- endif -%}
+                </label>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
       </fieldset>
     {%- endfor -%}
   </div>

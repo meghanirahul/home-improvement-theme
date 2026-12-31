@@ -88,7 +88,10 @@
       section_id: section.id,
       current_variant: current_variant,
       product_form_id: product_form_id,
-      update_url: false
+      update_url: false,
+      picker_style: settings.variant_picker_style,
+      swatch_shape: settings.variant_swatch_shape,
+      swatch_size: settings.variant_swatch_size
     -%}
 
     {%- render 'product-block',

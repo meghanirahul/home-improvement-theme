@@ -59,7 +59,7 @@
       quick view opened twice; theme editor section reload (destroy and re-create instances).
 
 ## Stage 2 - Variant selector styles
-- [ ] V01 Variant picker block setting "Style": buttons (default), pills, dropdown, color swatches, image
+- [x] V01 Variant picker block setting "Style": buttons (default), pills, dropdown, color swatches, image
       tiles (variant image). Swatch shape (circle, square) and size. swatch.image, swatch.color and a
       text fallback. Sold out and unavailable shown in every style. Selected value name stays in the
       label. Same setting applies in featured product and quick view.

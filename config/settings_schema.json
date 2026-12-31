@@ -649,6 +649,40 @@
             "label": "t:settings_schema.product_gallery.options.gallery_script_loading.interaction"
           }
         ]
+      },
+      {
+        "type": "select",
+        "id": "variant_picker_style",
+        "label": "t:sections.main_product.blocks.variant_picker.settings.picker_style.label",
+        "default": "buttons",
+        "options": [
+          { "value": "buttons", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.buttons" },
+          { "value": "pills", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.pills" },
+          { "value": "dropdown", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.dropdown" },
+          { "value": "color_swatches", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.color_swatches" },
+          { "value": "image_tiles", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.image_tiles" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "variant_swatch_shape",
+        "label": "t:sections.main_product.blocks.variant_picker.settings.swatch_shape.label",
+        "default": "circle",
+        "options": [
+          { "value": "circle", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_shape.circle" },
+          { "value": "square", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_shape.square" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "variant_swatch_size",
+        "label": "t:sections.main_product.blocks.variant_picker.settings.swatch_size.label",
+        "default": "medium",
+        "options": [
+          { "value": "small", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_size.small" },
+          { "value": "medium", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_size.medium" },
+          { "value": "large", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_size.large" }
+        ]
       }
     ]
   }

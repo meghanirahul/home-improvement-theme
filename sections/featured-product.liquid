@@ -231,7 +231,42 @@
       "type": "variant_picker",
       "name": "t:sections.main_product.blocks.variant_picker.name",
       "limit": 1,
-      "settings": []
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_style",
+          "default": "buttons",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.picker_style.label",
+          "options": [
+            { "value": "buttons", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.buttons" },
+            { "value": "pills", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.pills" },
+            { "value": "dropdown", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.dropdown" },
+            { "value": "color_swatches", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.color_swatches" },
+            { "value": "image_tiles", "label": "t:sections.main_product.blocks.variant_picker.options.picker_style.image_tiles" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "swatch_shape",
+          "default": "circle",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.swatch_shape.label",
+          "options": [
+            { "value": "circle", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_shape.circle" },
+            { "value": "square", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_shape.square" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "swatch_size",
+          "default": "medium",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.swatch_size.label",
+          "options": [
+            { "value": "small", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_size.small" },
+            { "value": "medium", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_size.medium" },
+            { "value": "large", "label": "t:sections.main_product.blocks.variant_picker.options.swatch_size.large" }
+          ]
+        }
+      ]
     },
     {
       "type": "quantity_selector",
