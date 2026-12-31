@@ -399,9 +399,11 @@
             {{ 'facets.show_results' | t: count: count_value }}
           </button>
         {%- else -%}
-          <button type="submit" class="btn btn--primary btn--full-width facets__submit">
-            {{ 'facets.apply' | t }}
-          </button>
+          <noscript>
+            <button type="submit" class="btn btn--primary btn--full-width facets__submit">
+              {{ 'facets.apply' | t }}
+            </button>
+          </noscript>
           {%- if has_active -%}
             <a href="{{ clear_url }}" class="facets__clear facets__clear--form" data-facet-clear>
               {{ 'facets.clear_all' | t }}

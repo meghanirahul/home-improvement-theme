@@ -302,8 +302,26 @@
     gap: var(--space-3);
   }
 
-  .facets__mobile-trigger,
+  .facets__mobile-trigger {
+    display: none;
+  }
+
   .facets__toolbar-sort-form {
+    display: inline-flex;
+    inline-size: auto;
+    margin-inline-start: auto;
+  }
+
+  .facets__toolbar-sort-select {
+    inline-size: auto;
+    min-inline-size: 11rem;
+  }
+
+  .facets__toolbar-controls {
+    order: 2;
+  }
+
+  .facets-layout--with-sidebar .facets__sidebar .facets__sort {
     display: none;
   }
 

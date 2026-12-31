@@ -70,7 +70,7 @@
 ## Stage 3 - Design fixes seen in screenshots
 - [x] D01 Product buy area: gap between Add to cart and Buy it now; compact quantity beside Add to cart
       on wide screens; do not repeat vendor in the details table when the vendor block shows.
-- [ ] D02 Collection toolbar: sort sits top right above the grid on desktop; "Apply" shows only without
+- [x] D02 Collection toolbar: sort sits top right above the grid on desktop; "Apply" shows only without
       JS; sidebar starts at the first filter after updates.
 - [ ] D03 Image banner settings: overlay strength (0-90, default 30), content position. Current overlay
       washes out the photo.

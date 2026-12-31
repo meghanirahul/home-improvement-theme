@@ -264,6 +264,9 @@ export class IronwoodFacets extends BaseElement {
     this._applyListLimits();
     this._stripSectionParamsFromLinks();
 
+    const sidebar = this.qs('.facets__sidebar');
+    if (sidebar) sidebar.scrollTop = 0;
+
     if (push) {
       window.history.pushState({}, '', browserUrl);
     }
