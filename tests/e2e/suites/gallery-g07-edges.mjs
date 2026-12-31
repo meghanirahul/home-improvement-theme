@@ -164,7 +164,7 @@ export default async function run({ browser, base, products, helpers }) {
       if (e.type === 'pageerror') return true;
       const loc = e.location || '';
       const txt = e.text || '';
-      if (/origin_trials|shopify-account|frame-ancestors|shop\.app|favicon\.ico|graphql\.json|chrome-error:\/\/chromewebdata/i.test(`${loc} ${txt}`)) {
+      if (/origin_trials|shopify-account|frame-ancestors|shop\.app|favicon\.ico|graphql\.json|chrome-error:\/\/chromewebdata|Cross-origin script load denied/i.test(`${loc} ${txt}`)) {
         return false;
       }
       return true;

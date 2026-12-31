@@ -41,7 +41,7 @@
       previous/next buttons, pagination dots, "n / total" counter, swipe, drag, arrow keys, live region.
       Variant change scrolls both to the variant's media. Pause video and model when leaving a slide.
       No native scrollbar. Without JS the CSS scroll gallery still works.
-- [ ] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
+- [x] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
       interaction. Use dynamic import(). Reserve the media box so CLS < 0.1 (product page is 0.12 now).
       First image keeps eager + fetchpriority high and never waits for the script.
 - [x] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,
@@ -79,9 +79,9 @@
       delete it and move the focal point test to the CSS that is loaded.
 
 ## Stage 4 - Proof
-- [ ] Z01 E2E screenshot sheet at 390 and 1440 for every gallery layout, every picker style, quick view,
+- [x] Z01 E2E screenshot sheet at 390 and 1440 for every gallery layout, every picker style, quick view,
       collection with badges and filters. Open each image and list any defect you fixed.
-- [ ] Z02 Cross-browser run (Chromium, Firefox, WebKit), package zip, theme check on the zip, sizes of
+- [x] Z02 Cross-browser run (Chromium, Firefox, WebKit), package zip, theme check on the zip, sizes of
       vendor files loaded before and after interaction.
 
 ## Final report (<= 20 lines)
