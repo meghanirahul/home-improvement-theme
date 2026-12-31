@@ -18,12 +18,21 @@
     <div class="image-with-text__grid{% if side == 'end' %} image-with-text__grid--media-end{% endif %}">
       <div class="image-with-text__media">
         {%- if section.settings.image != blank -%}
+          {%- if section.index == 1 -%}
+            {%- assign _iwt_loading = 'eager' -%}
+            {%- assign _iwt_priority = 'high' -%}
+          {%- else -%}
+            {%- assign _iwt_loading = 'lazy' -%}
+            {%- assign _iwt_priority = 'auto' -%}
+          {%- endif -%}
           {%- render 'responsive-image',
             image: section.settings.image,
             ratio: '4/3',
             fit: 'cover',
             sizes: '(min-width: 62rem) 48vw, 100vw',
             widths: '480,720,960,1280',
+            loading: _iwt_loading,
+            fetchpriority: _iwt_priority,
             alt: img_alt
           -%}
         {%- else -%}
