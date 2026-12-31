@@ -281,6 +281,21 @@
         }
       }
     },
+    "product_gallery": {
+      "name": "Product gallery",
+      "settings": {
+        "gallery_script_loading": {
+          "label": "Load gallery script"
+        }
+      },
+      "options": {
+        "gallery_script_loading": {
+          "visible": "When visible",
+          "load": "On page load",
+          "interaction": "On first interaction"
+        }
+      }
+    },
     "social": {
       "name": "Social media",
       "settings": {

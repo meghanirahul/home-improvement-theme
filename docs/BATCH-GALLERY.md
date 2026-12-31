@@ -41,7 +41,7 @@
       previous/next buttons, pagination dots, "n / total" counter, swipe, drag, arrow keys, live region.
       Variant change scrolls both to the variant's media. Pause video and model when leaving a slide.
       No native scrollbar. Without JS the CSS scroll gallery still works.
-- [ ] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
+- [BLOCKED: live E2E CLS check pending 127.0.0.1:9292 HTTP 401; setting + dynamic import + box reservation committed] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
       interaction. Use dynamic import(). Reserve the media box so CLS < 0.1 (product page is 0.12 now).
       First image keeps eager + fetchpriority high and never waits for the script.
 - [ ] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,

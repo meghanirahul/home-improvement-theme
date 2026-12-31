@@ -224,6 +224,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
+  min-block-size: 28px;
   margin-block-start: var(--space-2);
 }
 
