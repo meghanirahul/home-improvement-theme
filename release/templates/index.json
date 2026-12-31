@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "banner": {
+      "type": "image-banner",
+      "settings": {
+        "heading": "Built for everyday spaces",
+        "text": "Explore hardware, lighting, and home essentials.",
+        "button_label": "Shop all products",
+        "button_link": "",
+        "secondary_label": "",
+        "secondary_link": ""
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured collection",
+        "products_to_show": 4,
+        "columns_desktop": "4",
+        "show_view_all": true,
+        "show_quick_add": true
+      }
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "blocks": {
+        "col_1": { "type": "featured_collection", "settings": {} },
+        "col_2": { "type": "featured_collection", "settings": {} },
+        "col_3": { "type": "featured_collection", "settings": {} }
+      },
+      "block_order": ["col_1", "col_2", "col_3"],
+      "settings": {
+        "heading": "Shop by category",
+        "columns_desktop": "3"
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Crafted for home and trade"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Add your store story, sourcing notes, or service details here in the Theme Editor.</p>"
+          }
+        }
+      },
+      "block_order": ["heading", "text"],
+      "settings": {}
+    }
+  },
+  "order": ["banner", "featured_collection", "collection_list", "rich_text"]
+}

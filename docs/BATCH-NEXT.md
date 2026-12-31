@@ -59,7 +59,7 @@
       list each problem with its before and after file names.
 
 ## Stage 3 - Release readiness
-- [ ] P01 scripts/package-theme.mjs builds dist/ironwood.zip (gitignored) from theme folders only. On
+- [x] P01 scripts/package-theme.mjs builds dist/ironwood.zip (gitignored) from theme folders only. On
       the COPY: home template from release/templates/ with no store resources, header menu main-menu
       without test promos, settings preset Foundry. Fail on shopify:// URLs, BOMs, dev markers or
       store handles. Run theme check on the unpacked copy.
