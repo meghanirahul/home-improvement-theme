@@ -38,8 +38,9 @@ export default async function run({ browser, base, products, helpers }) {
 
   try {
     await page.goto(`${base}/products/${encodeURIComponent(candidate.handle)}`, {
-      waitUntil: 'networkidle'
+      waitUntil: 'load'
     });
+    await page.waitForTimeout(400);
 
     const thumbs = page.locator('.product-gallery__thumb');
     const thumbCount = await thumbs.count();
@@ -108,8 +109,9 @@ export default async function run({ browser, base, products, helpers }) {
       for (const idx of order) {
         const v = distinctVariants[idx];
         await page.goto(`${base}/products/${encodeURIComponent(candidate.handle)}?variant=${v.id}`, {
-          waitUntil: 'networkidle'
+          waitUntil: 'load'
         });
+        await page.waitForTimeout(300);
         const mid = String(v.featured_media?.id || v.featured_image?.id);
         const match = await page.evaluate((expectedMid) => {
           const curThumb = document.querySelector('.product-gallery__thumb[aria-current="true"]');

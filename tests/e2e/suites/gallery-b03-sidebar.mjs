@@ -22,7 +22,8 @@ export default async function run({ browser, base }) {
   const page = await context.newPage();
 
   try {
-    await page.goto(`${base}/collections/all`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/collections/all`, { waitUntil: 'load' });
+    await page.waitForTimeout(300);
 
     const res = await page.evaluate(() => {
       const sb = document.querySelector('.facets__sidebar');

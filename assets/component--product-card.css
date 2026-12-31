@@ -96,7 +96,7 @@
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
-  z-index: var(--z-raised);
+  z-index: calc(var(--z-raised) + 1);
   display: inline-block;
   padding-block: var(--space-1);
   padding-inline: var(--space-2);
@@ -107,7 +107,6 @@
   line-height: 1;
   letter-spacing: var(--label-letter-spacing, 0.08em);
   text-transform: uppercase;
-  pointer-events: none;
 }
 
 .product-card__badge--sold-out {

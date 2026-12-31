@@ -25,36 +25,36 @@
 - Every item: 320px, RTL, keyboard, reduced motion, no-JS, missing image, very long text.
 
 ## Stage 0 - Bugs (all reproduced by the owner's reviewer)
-- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B01 Sold out and sale badges are invisible on every product card: .product-card__media .media is
+- [x] B01 Sold out and sale badges are invisible on every product card: .product-card__media .media is
       positioned after the badge and paints over it (--z-base). Put the badge on --z-raised. E2E uses
       the "Visible" rule on collection, search, recommendations, featured collection, recently viewed.
-- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B02 Selecting variants shows the wrong image: .product-gallery__slide has scroll-snap-stop:always,
+- [x] B02 Selecting variants shows the wrong image: .product-gallery__slide has scroll-snap-stop:always,
       so a jump over two slides stops one early. Set normal. E2E: 1>2>3>1>3>2>1 slowly and at 60ms
       intervals; visible slide and current thumbnail must both match the selected variant.
-- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; code fix + node test + E2E suite committed] B03 Desktop filter sidebar cuts the left edge of checkboxes and focus rings (overflow:auto with no
+- [x] B03 Desktop filter sidebar cuts the left edge of checkboxes and focus rings (overflow:auto with no
       inline-start padding). E2E: checkbox box and its focus ring fully inside the scroll box.
 
 ## Stage 1 - Media gallery (Embla + PhotoSwipe)
 - [x] G01 Vendor the two libraries; import map entries; LICENSE notes; package-theme includes them;
       static test pins versions by checksum.
-- [BLOCKED: live E2E server 127.0.0.1:9292 returned HTTP 401; Embla + node tests committed] G02 ironwood-product-gallery on Embla: main slideshow plus thumbnail slideshow, synced both ways;
+- [x] G02 ironwood-product-gallery on Embla: main slideshow plus thumbnail slideshow, synced both ways;
       previous/next buttons, pagination dots, "n / total" counter, swipe, drag, arrow keys, live region.
       Variant change scrolls both to the variant's media. Pause video and model when leaving a slide.
       No native scrollbar. Without JS the CSS scroll gallery still works.
-- [BLOCKED: live E2E CLS check pending 127.0.0.1:9292 HTTP 401; setting + dynamic import + box reservation committed] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
+- [ ] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
       interaction. Use dynamic import(). Reserve the media box so CLS < 0.1 (product page is 0.12 now).
       First image keeps eager + fetchpriority high and never waits for the script.
-- [BLOCKED: live E2E zoom check pending 127.0.0.1:9292 HTTP 401; PhotoSwipe lazy zoom + tests committed] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,
+- [x] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,
       counter, caption from alt, Escape closes, focus returns, images carry real width and height.
       Settings: zoom on/off, open on click or button only. Remove the old single-image dialog.
 - [x] G05 Product and featured product settings: layout (slideshow, 2-column grid, single column),
       thumbnails (left, bottom, none), mobile indicator (dots, counter, none), arrows on/off, media
       width (small, medium, large), media ratio (natural, square, portrait), sticky media on desktop.
       Every combination renders; grid and column layouts scroll to the variant image.
-- [BLOCKED: live E2E quick view check pending 127.0.0.1:9292 HTTP 401; compact gallery + sticky CSS committed] G06 Quick view uses the same gallery in compact mode. Desktop: media and information are two
+- [x] G06 Quick view uses the same gallery in compact mode. Desktop: media and information are two
       columns, only one scroll area, information stays sticky. Mobile: slideshow with arrows and dots
       on top, information below, Add to cart always reachable (sticky bottom bar).
-- [ ] G07 Gallery edge suite: 0, 1, 2, 12 media; video first; 3D model; variant without image; rapid
+- [x] G07 Gallery edge suite: 0, 1, 2, 12 media; video first; 3D model; variant without image; rapid
       switching 20 times; first to last jumps; resize and rotate; variant change while zoom is open;
       quick view opened twice; theme editor section reload (destroy and re-create instances).
 

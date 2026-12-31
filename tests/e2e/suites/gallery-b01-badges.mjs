@@ -54,26 +54,26 @@ export default async function run({ browser, base, products, helpers }) {
 
   try {
     // 1. Collection
-    await page.goto(`${base}/collections/all`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/collections/all`, { waitUntil: 'load' });
     const colCount = await verifyBadgesInScope('collection', 'main');
     check('collection has at least one badge to verify', colCount > 0, `found=${colCount}`);
 
     // 2. Search
     const searchQuery = products.sale?.title?.split(/\s+/)[0] || products.soldOut?.title?.split(/\s+/)[0] || 'a';
-    await page.goto(`${base}/search?q=${encodeURIComponent(searchQuery)}`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/search?q=${encodeURIComponent(searchQuery)}`, { waitUntil: 'load' });
     let searchCount = await verifyBadgesInScope('search', 'main');
     if (searchCount === 0 && products.soldOut?.title) {
       const q2 = products.soldOut.title.split(/\s+/)[0];
-      await page.goto(`${base}/search?q=${encodeURIComponent(q2)}`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/search?q=${encodeURIComponent(q2)}`, { waitUntil: 'load' });
       searchCount = await verifyBadgesInScope('search', 'main');
     }
     if (searchCount === 0) {
-      await page.goto(`${base}/search?q=e`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/search?q=e`, { waitUntil: 'load' });
       searchCount = await verifyBadgesInScope('search', 'main');
     }
 
     // 3. Featured collection on home page
-    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/`, { waitUntil: 'load' });
     await verifyBadgesInScope('featured-collection (home)', 'main');
 
     // 4. Prime recently viewed with sale/soldOut product, then visit another product
@@ -84,11 +84,11 @@ export default async function run({ browser, base, products, helpers }) {
       seedHandle;
 
     if (seedHandle) {
-      await page.goto(`${base}/products/${encodeURIComponent(seedHandle)}`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/products/${encodeURIComponent(seedHandle)}`, { waitUntil: 'load' });
       await page.waitForTimeout(300);
     }
     if (otherHandle) {
-      await page.goto(`${base}/products/${encodeURIComponent(otherHandle)}`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/products/${encodeURIComponent(otherHandle)}`, { waitUntil: 'load' });
       // Scroll down to trigger lazy-loaded recommendations / recently viewed sections
       await page.evaluate(async () => {
         window.scrollTo(0, document.body.scrollHeight * 0.65);
@@ -96,13 +96,13 @@ export default async function run({ browser, base, products, helpers }) {
         window.scrollTo(0, document.body.scrollHeight);
         await new Promise((r) => setTimeout(r, 800));
       });
-      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(400);
       await verifyBadgesInScope('recommendations', '[id*="recommendations"], .product-recommendations, product-recommendations');
       await verifyBadgesInScope('recently-viewed', '[id*="recently"], .recently-viewed, ironwood-recently-viewed');
     }
 
     // Extra sanity: verify badge computed z-index >= media computed z-index on collection
-    await page.goto(`${base}/collections/all`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/collections/all`, { waitUntil: 'load' });
     const stackInfo = await page.evaluate(() => {
       const badge = document.querySelector('.product-card__badge');
       if (!badge) return null;

@@ -12,14 +12,14 @@ function extractRuleBody(css, selectorPattern) {
   return m ? m[1] : null;
 }
 
-test('B01: .product-card__badge sits on --z-raised above .media', () => {
+test('B01: .product-card__badge sits above .media and stretched card link', () => {
   const css = read('assets/component--product-card.css');
   const body = extractRuleBody(css, '\\.product-card__badge');
   assert.ok(body, '.product-card__badge rule should exist');
   assert.match(
     body,
-    /z-index:\s*var\(--z-raised\)\s*;/,
-    `expected z-index: var(--z-raised); in .product-card__badge, got:\n${body}`
+    /z-index:\s*calc\(var\(--z-raised\)\s*\+\s*1\)\s*;/,
+    `expected z-index: calc(var(--z-raised) + 1); in .product-card__badge, got:\n${body}`
   );
 });
 
