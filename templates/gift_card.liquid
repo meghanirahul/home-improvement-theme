@@ -1,10 +1,10 @@
 {% layout none %}
 <!doctype html>
-{%- capture text_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
-<html lang="{{ request.locale.iso_code }}" dir="{{ text_dir | strip }}">
+{%- capture doc_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
+<html lang="{{ request.locale.iso_code }}" dir="{{ doc_dir | strip }}">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="{{ settings.color_surface }}">
 
@@ -12,27 +12,17 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- assign formatted_balance = gift_card.balance | money_with_currency -%}
+    {%- assign balance_label = gift_card.balance | money_with_currency -%}
     <title>{{ 'gift_card.title' | t: shop: shop.name }}</title>
-    <meta name="description" content="{{ 'gift_card.card' | t }} - {{ formatted_balance | escape }}">
+    <meta name="description" content="{{ 'gift_card.card' | t }} - {{ balance_label | escape }}">
 
-    {% render 'css-variables' %}
+    {%- render 'css-variables' -%}
+    {%- render 'document-fonts' -%}
 
-    {%- unless settings.type_heading_font.system? -%}
-      {%- assign preload_heading_font = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-      {{ preload_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {%- endunless -%}
-    {%- unless settings.type_body_font.system? -%}
-      {%- unless settings.type_body_font == preload_heading_font -%}
-        {{ settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-      {%- endunless -%}
-    {%- endunless -%}
-
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
-    {{ 'tokens.css' | asset_url | stylesheet_tag }}
-    {{ 'base.css' | asset_url | stylesheet_tag }}
-    {{ 'section--gift-card.css' | asset_url | stylesheet_tag }}
+    {{- 'critical.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'tokens.css' | asset_url | stylesheet_tag -}}
+    {{- 'base.css' | asset_url | stylesheet_tag -}}
+    {{- 'section--gift-card.css' | asset_url | stylesheet_tag -}}
 
     <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
 
@@ -41,30 +31,23 @@
 
   <body class="gift-card-page">
     {%- liquid
-      assign is_inactive = false
+      assign card_inactive = false
       if gift_card.expired or gift_card.enabled == false
-        assign is_inactive = true
+        assign card_inactive = true
       endif
-      assign formatted_initial = gift_card.initial_value | money_with_currency
-      assign expiry_formatted = ''
+      assign initial_label = gift_card.initial_value | money_with_currency
+      assign expires_label = ''
       if gift_card.expires_on
-        assign expiry_formatted = gift_card.expires_on | date: format: 'abbreviated_date'
+        assign expires_label = gift_card.expires_on | date: format: 'abbreviated_date'
       endif
     -%}
 
-    <main class="gift-card-page__main" id="main-content" role="main">
-      <article class="gift-card{% if is_inactive %} gift-card--inactive{% endif %}">
+    <main class="gift-card-page__main" id="main-content">
+      <article class="gift-card{% if card_inactive %} gift-card--inactive{% endif %}">
         <header class="gift-card__header">
           <div class="gift-card__brand">
             {%- if shop.brand.logo != blank -%}
-              {{
-                shop.brand.logo
-                | image_url: width: 320
-                | image_tag:
-                  alt: shop.name,
-                  width: 160,
-                  class: 'gift-card__logo'
-              }}
+              {{- shop.brand.logo | image_url: width: 320 | image_tag: alt: shop.name, width: 160, class: 'gift-card__logo' -}}
             {%- else -%}
               <span class="gift-card__shop-name">{{ shop.name | escape }}</span>
             {%- endif -%}
@@ -72,29 +55,23 @@
           <p class="gift-card__eyebrow">{{ 'gift_card.card' | t }}</p>
         </header>
 
-        <div class="gift-card__balance-block">
+        <section class="gift-card__balance-block" aria-label="{{ 'gift_card.balance' | t }}">
           <p class="gift-card__label">{{ 'gift_card.balance' | t }}</p>
-          <p class="gift-card__balance">{{ formatted_balance }}</p>
+          <p class="gift-card__balance">{{ balance_label }}</p>
           {%- if gift_card.balance != gift_card.initial_value -%}
-            <p class="gift-card__initial">
-              {{ 'gift_card.initial_value' | t: value: formatted_initial }}
-            </p>
+            <p class="gift-card__initial">{{ 'gift_card.initial_value' | t: value: initial_label }}</p>
           {%- endif -%}
-        </div>
+        </section>
 
         {%- if gift_card.enabled == false -%}
-          <p class="gift-card__status" role="status">
-            {{ 'gift_card.disabled' | t }}
-          </p>
+          <p class="gift-card__status" role="status">{{ 'gift_card.disabled' | t }}</p>
         {%- elsif gift_card.expired -%}
-          <p class="gift-card__status" role="status">
-            {{ 'gift_card.expired' | t }}
-          </p>
+          <p class="gift-card__status" role="status">{{ 'gift_card.expired' | t }}</p>
         {%- endif -%}
 
         <hr class="gift-card__rule">
 
-        <div class="gift-card__code-block">
+        <section class="gift-card__code-block" aria-label="{{ 'gift_card.code_label' | t }}">
           <p class="gift-card__label">{{ 'gift_card.code_label' | t }}</p>
           <p class="gift-card__code" data-gift-card-code>{{ gift_card.code | format_code }}</p>
           <button
@@ -104,11 +81,11 @@
             data-copy-value="{{ gift_card.code | escape }}"
             data-copied-label="{{ 'gift_card.copied' | t | escape_once }}"
           >
-            {{ 'gift_card.copy_code' | t }}
+            {{- 'gift_card.copy_code' | t -}}
           </button>
           <span class="gift-card__copy-status visually-hidden" role="status" aria-live="polite" data-gift-card-copy-status></span>
           <p class="gift-card__hint">{{ 'gift_card.use_at_checkout' | t }}</p>
-        </div>
+        </section>
 
         <div
           class="gift-card__qr"
@@ -117,10 +94,8 @@
           aria-label="{{ 'gift_card.qr_label' | t }}"
         ></div>
 
-        {%- if expiry_formatted != '' -%}
-          <p class="gift-card__expiry">
-            {{ 'gift_card.expires_on' | t: expires_on: expiry_formatted }}
-          </p>
+        {%- if expires_label != '' -%}
+          <p class="gift-card__expiry">{{ 'gift_card.expires_on' | t: expires_on: expires_label }}</p>
         {%- endif -%}
 
         {%- if gift_card.pass_url -%}
@@ -138,56 +113,43 @@
         {%- endif -%}
 
         <footer class="gift-card__actions no-print">
-          <a href="{{ shop.url }}" class="gift-card__shop-link">
-            {{ 'gift_card.shop_link' | t }}
-          </a>
-          <button
-            type="button"
-            class="gift-card__print-btn"
-            onclick="window.print();"
-          >
-            {{ 'gift_card.print' | t }}
-          </button>
+          <a href="{{ shop.url }}" class="gift-card__shop-link">{{ 'gift_card.shop_link' | t }}</a>
+          <button type="button" class="gift-card__print-btn" onclick="window.print();">{{ 'gift_card.print' | t }}</button>
         </footer>
       </article>
     </main>
 
     <script>
       document.addEventListener('DOMContentLoaded', function () {
-        var qrEl = document.querySelector('[data-qr-identifier]');
-        if (!qrEl) return;
-        var identifier = qrEl.getAttribute('data-qr-identifier');
-        if (!identifier || typeof QRCode !== 'function') return;
-        new QRCode(qrEl, {
-          text: identifier,
-          width: 160,
-          height: 160
-        });
+        var host = document.querySelector('[data-qr-identifier]');
+        var value = host && host.getAttribute('data-qr-identifier');
+        if (!host || !value || typeof QRCode !== 'function') return;
+        new QRCode(host, { text: value, width: 160, height: 160 });
       });
 
-      document.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-gift-card-copy]');
-        if (!btn) return;
-        var code = btn.getAttribute('data-copy-value') || '';
-        var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
-        var status = document.querySelector('[data-gift-card-copy-status]');
-        var done = function () {
-          if (status) status.textContent = copiedLabel;
-          btn.textContent = copiedLabel;
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest('[data-gift-card-copy]');
+        if (!trigger) return;
+        var raw = trigger.getAttribute('data-copy-value') || '';
+        var confirmText = trigger.getAttribute('data-copied-label') || '';
+        var live = document.querySelector('[data-gift-card-copy-status]');
+        var announce = function () {
+          if (live) live.textContent = confirmText;
+          if (confirmText) trigger.textContent = confirmText;
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(done).catch(function () {});
-        } else {
-          var codeEl = document.querySelector('[data-gift-card-code]');
-          if (codeEl && window.getSelection) {
-            var range = document.createRange();
-            range.selectNodeContents(codeEl);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-          }
-          done();
+          navigator.clipboard.writeText(raw).then(announce).catch(function () {});
+          return;
         }
+        var target = document.querySelector('[data-gift-card-code]');
+        if (target && window.getSelection) {
+          var sel = window.getSelection();
+          var range = document.createRange();
+          range.selectNodeContents(target);
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        announce();
       });
     </script>
   </body>

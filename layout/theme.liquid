@@ -1,45 +1,29 @@
 <!doctype html>
-{%- capture text_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
-<html lang="{{ request.locale.iso_code }}" dir="{{ text_dir | strip }}"{% if settings.enable_scroll_reveal %} data-scroll-reveal="enabled"{% endif %}>
+{%- capture doc_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
+<html lang="{{ request.locale.iso_code }}" dir="{{ doc_dir | strip }}"{% if settings.enable_scroll_reveal %} data-scroll-reveal="enabled"{% endif %}>
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_background }}">
 
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
     <title>
-      {{ page_title }}
+      {{- page_title -}}
       {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
       {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {%- comment -%} CSS variables from settings (colour schemes, tokens) {%- endcomment -%}
-    {% render 'css-variables' %}
+    {%- render 'css-variables' -%}
+    {%- render 'document-fonts' -%}
 
-    {%- comment -%} Font preloading {%- endcomment -%}
-    {%- unless settings.type_heading_font.system? -%}
-      {%- assign preload_heading_font = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-      {{ preload_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {%- endunless -%}
-    {%- unless settings.type_body_font.system? -%}
-      {%- unless settings.type_body_font == preload_heading_font -%}
-        {{ settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-      {%- endunless -%}
-    {%- endunless -%}
+    {{- 'critical.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'tokens.css' | asset_url | stylesheet_tag -}}
+    {{- 'base.css' | asset_url | stylesheet_tag -}}
 
-    {%- comment -%}
-      CSS load order:
-      1. critical.css  — reset + paint-critical rules (preloaded)
-      2. tokens.css    — static non-settings design tokens (z-index, shadow, spacing, radius scale)
-      3. base.css      — typography, links, forms, buttons, layout utils, a11y, reduced-motion
-      Settings-driven tokens (colour, font, layout) are emitted inline by css-variables.liquid above.
-    {%- endcomment -%}
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
-    {{ 'tokens.css' | asset_url | stylesheet_tag }}
-    {{ 'base.css' | asset_url | stylesheet_tag }}
-
-    {%- comment -%} Import map: pins cross-module ES imports to asset_url versions {%- endcomment -%}
     <script type="importmap">
       {
         "imports": {
@@ -60,35 +44,29 @@
       }
     </script>
 
-    {%- comment -%} SEO & social meta {%- endcomment -%}
-    {% render 'meta-tags' %}
+    {%- render 'meta-tags' -%}
 
     {{ content_for_header }}
   </head>
 
-  <body class="template-{{ template.name | replace: '/', '-' | replace: '_', '-' }}{% if template.suffix %} template-{{ template.name | replace: '/', '-' | replace: '_', '-' }}-{{ template.suffix }}{% endif %}">
+  <body class="template-{{ template.name | handleize }}{% if template.suffix %} template-{{ template.name | handleize }}-{{ template.suffix | handleize }}{% endif %}">
     <a href="#main-content" class="skip-to-content visually-hidden focusable">
-      {{ 'general.accessibility.skip_to_content' | t }}
+      {{- 'general.accessibility.skip_to_content' | t -}}
     </a>
 
-    {%- comment -%} Header section group — renders announcement bar + header {%- endcomment -%}
-    {% sections 'header-group' %}
+    {%- sections 'header-group' -%}
 
-    <main id="main-content" role="main" tabindex="-1">
+    <main id="main-content" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
-    {%- comment -%} Footer section group {%- endcomment -%}
-    {% sections 'footer-group' %}
+    {%- sections 'footer-group' -%}
 
     {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
-      {% section 'cart-drawer' %}
+      {%- section 'cart-drawer' -%}
     {%- endif -%}
 
-    {%- comment -%} JS locale bridge — must appear before theme.js (JS-017, ADR-014) {%- endcomment -%}
-    {% render 'theme-i18n' %}
-
-    {%- comment -%} Theme JS entry point — ES module, deferred by spec (JS-001, ADR-014) {%- endcomment -%}
+    {%- render 'theme-i18n' -%}
     <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
   </body>
 </html>

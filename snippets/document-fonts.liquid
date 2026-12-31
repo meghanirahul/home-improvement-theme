@@ -1,0 +1,27 @@
+{% doc %}
+  Preloads the configured custom heading and body fonts when non-system fonts
+  are selected in theme settings.
+{% enddoc %}
+
+{%- liquid
+  assign ironwood_heading_face = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font
+  assign ironwood_needs_preconnect = false
+  unless settings.type_heading_font.system?
+    assign ironwood_needs_preconnect = true
+  endunless
+  unless settings.type_body_font.system?
+    assign ironwood_needs_preconnect = true
+  endunless
+-%}
+
+{%- if ironwood_needs_preconnect -%}
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+{%- endif -%}
+{%- unless settings.type_heading_font.system? -%}
+  {{- ironwood_heading_face | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' -}}
+{%- endunless -%}
+{%- unless settings.type_body_font.system? -%}
+  {%- unless settings.type_body_font == ironwood_heading_face -%}
+    {{- settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' -}}
+  {%- endunless -%}
+{%- endunless -%}
