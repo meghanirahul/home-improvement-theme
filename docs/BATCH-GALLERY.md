@@ -75,7 +75,7 @@
 - [x] D03 Image banner settings: overlay strength (0-90, default 30), content position. Current overlay
       washes out the photo.
 - [x] D04 Section spacing top and bottom settings on home sections; rich text alignment (left, center).
-- [ ] D05 assets/component--media.css is loaded by no page. Either load it where its classes are used or
+- [x] D05 assets/component--media.css is loaded by no page. Either load it where its classes are used or
       delete it and move the focal point test to the CSS that is loaded.
 
 ## Stage 4 - Proof
