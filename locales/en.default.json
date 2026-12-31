@@ -6,7 +6,6 @@
   },
   "blog": {
     "article_comments": "Comments",
-    "article_metadata_html": "{{ date }} by {{ author }}",
     "comment_form_body": "Comment",
     "comment_form_email": "Email",
     "comment_form_name": "Name",
@@ -30,7 +29,6 @@
     "quantity": "Quantity for {{ title }}",
     "quantity_decrease": "Decrease quantity for {{ title }}",
     "quantity_increase": "Increase quantity for {{ title }}",
-    "subtotal": "Subtotal",
     "total": "Total",
     "note_label": "Order note",
     "note_placeholder": "Add delivery instructions or a note for your order",
@@ -65,7 +63,6 @@
   },
   "facets": {
     "title": "Filters",
-    "open_filters": "Filter & sort",
     "filter_button": "Filter",
     "filter_button_count": "Filter ({{ count }})",
     "close_filters": "Close filters",
@@ -79,7 +76,6 @@
     "price_to_label": "Maximum price",
     "price_range_chip": "{{ min }} – {{ max }}",
     "active_filters_label": "Active filters",
-    "results_updated": "{{ count }} results shown.",
     "show_more": "Show {{ count }} more",
     "show_less": "Show less",
     "show_results_one": "Show {{ count }} result",
@@ -100,7 +96,6 @@
     "login": {
       "email": "Email",
       "password": "Password",
-      "submit": "Sign in",
       "sign_in": "Sign in",
       "title": "Login"
     },
@@ -140,13 +135,11 @@
     "accessibility": {
       "nav_primary": "Main navigation",
       "nav_footer": "Footer navigation",
-      "account": "Account",
       "cart_count": "Cart ({{ count }} items)",
       "cart_count_zero": "Cart (0 items)",
       "cart_count_one": "Cart ({{ count }} item)",
       "cart_count_other": "Cart ({{ count }} items)",
       "skip_to_content": "Skip to content",
-      "close": "Close",
       "menu": "Menu",
       "breadcrumb": "Breadcrumb",
       "home": "Home",
@@ -154,10 +147,6 @@
     },
     "meta": {
       "page": "Page {{ page }}"
-    },
-    "search": {
-      "submit": "Search",
-      "placeholder": "Search products…"
     }
   },
   "gift_card": {
@@ -189,8 +178,6 @@
     },
     "buy_buttons": {
       "add_to_cart": "Add to cart",
-      "adding": "Adding...",
-      "added": "Added to cart",
       "sold_out": "Sold out",
       "unavailable": "Unavailable",
       "variant_error": "Couldn't load that option. Please try again.",
@@ -223,8 +210,7 @@
       "specs": "Specifications"
     },
     "variant": {
-      "unavailable": "Unavailable",
-      "options": "Options"
+      "unavailable": "Unavailable"
     },
     "media": {
       "gallery_label": "Product media",
@@ -252,9 +238,7 @@
     },
     "quick_view": {
       "title": "Quick view",
-      "close": "Close quick view",
-      "view_details": "View full details",
-      "loading": "Loading product…"
+      "view_details": "View full details"
     },
     "specifications": {
       "editor_hint": "Add rows and connect product details to show specifications here."
@@ -420,9 +404,7 @@
       },
       "localization": {
         "country_label": "Country/region",
-        "update_country": "Update country",
-        "language_label": "Language",
-        "update_language": "Update language"
+        "language_label": "Language"
       }
     },
     "featured_collection": {
@@ -459,22 +441,12 @@
       "expand": "Expand",
       "collapse": "Collapse"
     },
-    "tabs": {
-      "label": "Tabs"
-    },
     "quantity": {
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",
       "value_updated": "Quantity updated to {{ value }}",
       "max_reached": "Maximum quantity {{ max }} reached",
       "min_reached": "Minimum quantity {{ min }} reached"
-    },
-    "toast": {
-      "region_label": "Notifications",
-      "dismiss": "Dismiss notification"
-    },
-    "loading": {
-      "label": "Loading…"
     }
   }
 }

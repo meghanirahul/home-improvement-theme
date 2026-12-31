@@ -29,7 +29,7 @@
       component--loading-indicator (js and css), component--media.css, plus their contract entries.
       (Kept component--media.css: referenced by tests/node/r13-focal-points.test.mjs and matches snippets/responsive-image.liquid classes.)
 - [x] C03 Leftovers: sections/main-index.liquid, its placeholder_text key, hello_world.* locale keys.
-- [ ] C04 Other unused locale keys (about 39 found by literal search). Check each for keys built at
+- [x] C04 Other unused locale keys (about 39 found by literal search). Check each for keys built at
       runtime. Keep en, hi and ar in parity. Add a test that fails on unused keys (explicit allowlist).
 - [ ] C05 Settings that do nothing: card_image_ratio, card_show_vendor, animations_enabled,
       product_image_ratio, product_show_vendor, and their schema strings. Add a test that every theme,

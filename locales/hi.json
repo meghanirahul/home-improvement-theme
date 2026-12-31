@@ -6,7 +6,6 @@
   },
   "blog": {
     "article_comments": "टिप्पणियां",
-    "article_metadata_html": "{{ date }} — {{ author }} द्वारा",
     "comment_form_body": "टिप्पणी",
     "comment_form_email": "ईमेल",
     "comment_form_name": "नाम",
@@ -30,7 +29,6 @@
     "quantity": "{{ title }} की मात्रा",
     "quantity_decrease": "{{ title }} की मात्रा घटाएं",
     "quantity_increase": "{{ title }} की मात्रा बढ़ाएं",
-    "subtotal": "उप-योग",
     "total": "कुल",
     "note_label": "ऑर्डर नोट",
     "note_placeholder": "डिलीवरी निर्देश या अपने ऑर्डर के लिए नोट जोड़ें",
@@ -65,7 +63,6 @@
   },
   "facets": {
     "title": "फ़िल्टर",
-    "open_filters": "फ़िल्टर और क्रम",
     "filter_button": "फ़िल्टर",
     "filter_button_count": "फ़िल्टर ({{ count }})",
     "close_filters": "फ़िल्टर बंद करें",
@@ -79,7 +76,6 @@
     "price_to_label": "अधिकतम मूल्य",
     "price_range_chip": "{{ min }} – {{ max }}",
     "active_filters_label": "सक्रिय फ़िल्टर",
-    "results_updated": "{{ count }} परिणाम दिखाए जा रहे हैं।",
     "show_more": "{{ count }} और दिखाएं",
     "show_less": "कम दिखाएं",
     "show_results_one": "{{ count }} परिणाम दिखाएं",
@@ -100,7 +96,6 @@
     "login": {
       "email": "ईमेल",
       "password": "पासवर्ड",
-      "submit": "साइन इन करें",
       "sign_in": "साइन इन करें",
       "title": "लॉगिन"
     },
@@ -140,13 +135,11 @@
     "accessibility": {
       "nav_primary": "मुख्य नेविगेशन",
       "nav_footer": "फ़ुटर नेविगेशन",
-      "account": "खाता",
       "cart_count": "कार्ट ({{ count }} आइटम)",
       "cart_count_zero": "कार्ट (0 आइटम)",
       "cart_count_one": "कार्ट ({{ count }} आइटम)",
       "cart_count_other": "कार्ट ({{ count }} आइटम)",
       "skip_to_content": "सामग्री पर जाएं",
-      "close": "बंद करें",
       "menu": "मेनू",
       "breadcrumb": "ब्रेडक्रंब",
       "home": "होम",
@@ -154,10 +147,6 @@
     },
     "meta": {
       "page": "पृष्ठ {{ page }}"
-    },
-    "search": {
-      "submit": "खोजें",
-      "placeholder": "उत्पाद खोजें…"
     }
   },
   "gift_card": {
@@ -189,8 +178,6 @@
     },
     "buy_buttons": {
       "add_to_cart": "कार्ट में जोड़ें",
-      "adding": "जोड़ा जा रहा है...",
-      "added": "कार्ट में जोड़ा गया",
       "sold_out": "बिक चुका है",
       "unavailable": "अनुपलब्ध",
       "variant_error": "वह विकल्प लोड नहीं हो सका। कृपया पुनः प्रयास करें।",
@@ -223,8 +210,7 @@
       "specs": "विनिर्देश"
     },
     "variant": {
-      "unavailable": "अनुपलब्ध",
-      "options": "विकल्प"
+      "unavailable": "अनुपलब्ध"
     },
     "media": {
       "gallery_label": "उत्पाद मीडिया",
@@ -252,9 +238,7 @@
     },
     "quick_view": {
       "title": "त्वरित दृश्य",
-      "close": "त्वरित दृश्य बंद करें",
-      "view_details": "पूरा विवरण देखें",
-      "loading": "उत्पाद लोड हो रहा है…"
+      "view_details": "पूरा विवरण देखें"
     },
     "specifications": {
       "editor_hint": "विनिर्देश दिखाने के लिए पंक्तियां जोड़ें और उत्पाद विवरण कनेक्ट करें।"
@@ -420,9 +404,7 @@
       },
       "localization": {
         "country_label": "देश/क्षेत्र",
-        "update_country": "देश अपडेट करें",
-        "language_label": "भाषा",
-        "update_language": "भाषा अपडेट करें"
+        "language_label": "भाषा"
       }
     },
     "featured_collection": {
@@ -459,22 +441,12 @@
       "expand": "फैलाएं",
       "collapse": "समेटें"
     },
-    "tabs": {
-      "label": "टैब"
-    },
     "quantity": {
       "decrease": "मात्रा घटाएं",
       "increase": "मात्रा बढ़ाएं",
       "value_updated": "मात्रा {{ value }} पर अपडेट की गई",
       "max_reached": "अधिकतम मात्रा {{ max }} तक पहुंच गई",
       "min_reached": "न्यूनतम मात्रा {{ min }} तक पहुंच गई"
-    },
-    "toast": {
-      "region_label": "सूचनाएं",
-      "dismiss": "सूचना हटाएं"
-    },
-    "loading": {
-      "label": "लोड हो रहा है…"
     }
   }
 }

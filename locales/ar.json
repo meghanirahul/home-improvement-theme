@@ -6,7 +6,6 @@
   },
   "blog": {
     "article_comments": "التعليقات",
-    "article_metadata_html": "{{ date }} بواسطة {{ author }}",
     "comment_form_body": "تعليق",
     "comment_form_email": "البريد الإلكتروني",
     "comment_form_name": "الاسم",
@@ -30,7 +29,6 @@
     "quantity": "كمية {{ title }}",
     "quantity_decrease": "تقليل كمية {{ title }}",
     "quantity_increase": "زيادة كمية {{ title }}",
-    "subtotal": "المجموع الفرعي",
     "total": "الإجمالي",
     "note_label": "ملاحظة الطلب",
     "note_placeholder": "أضف تعليمات التوصيل أو ملاحظة لطلبك",
@@ -65,7 +63,6 @@
   },
   "facets": {
     "title": "عوامل التصفية",
-    "open_filters": "تصفية وترتيب",
     "filter_button": "تصفية",
     "filter_button_count": "تصفية ({{ count }})",
     "close_filters": "إغلاق عوامل التصفية",
@@ -79,7 +76,6 @@
     "price_to_label": "الحد الأقصى للسعر",
     "price_range_chip": "{{ min }} – {{ max }}",
     "active_filters_label": "عوامل التصفية النشطة",
-    "results_updated": "تم عرض {{ count }} من النتائج.",
     "show_more": "عرض {{ count }} المزيد",
     "show_less": "عرض أقل",
     "show_results_one": "عرض نتيجة واحدة ({{ count }})",
@@ -100,7 +96,6 @@
     "login": {
       "email": "البريد الإلكتروني",
       "password": "كلمة المرور",
-      "submit": "تسجيل الدخول",
       "sign_in": "تسجيل الدخول",
       "title": "تسجيل الدخول"
     },
@@ -140,13 +135,11 @@
     "accessibility": {
       "nav_primary": "التنقل الرئيسي",
       "nav_footer": "تنقل التذييل",
-      "account": "الحساب",
       "cart_count": "السلة ({{ count }} منتجات)",
       "cart_count_zero": "السلة (0 منتج)",
       "cart_count_one": "السلة (منتج {{ count }})",
       "cart_count_other": "السلة ({{ count }} منتج)",
       "skip_to_content": "الانتقال إلى المحتوى",
-      "close": "إغلاق",
       "menu": "القائمة",
       "breadcrumb": "مسار التنقل",
       "home": "الرئيسية",
@@ -154,10 +147,6 @@
     },
     "meta": {
       "page": "صفحة {{ page }}"
-    },
-    "search": {
-      "submit": "بحث",
-      "placeholder": "ابحث عن المنتجات…"
     }
   },
   "gift_card": {
@@ -189,8 +178,6 @@
     },
     "buy_buttons": {
       "add_to_cart": "أضف إلى السلة",
-      "adding": "جارٍ الإضافة...",
-      "added": "تمت الإضافة إلى السلة",
       "sold_out": "نفدت الكمية",
       "unavailable": "غير متوفر",
       "variant_error": "تعذر تحميل هذا الخيار. يرجى المحاولة مرة أخرى.",
@@ -223,8 +210,7 @@
       "specs": "المواصفات"
     },
     "variant": {
-      "unavailable": "غير متوفر",
-      "options": "الخيارات"
+      "unavailable": "غير متوفر"
     },
     "media": {
       "gallery_label": "وسائط المنتج",
@@ -252,9 +238,7 @@
     },
     "quick_view": {
       "title": "نظرة سريعة",
-      "close": "إغلاق النظرة السريعة",
-      "view_details": "عرض التفاصيل الكاملة",
-      "loading": "جارٍ تحميل المنتج…"
+      "view_details": "عرض التفاصيل الكاملة"
     },
     "specifications": {
       "editor_hint": "أضف صفوفًا واربط تفاصيل المنتج لعرض المواصفات هنا."
@@ -420,9 +404,7 @@
       },
       "localization": {
         "country_label": "الدولة/المنطقة",
-        "update_country": "تحديث الدولة",
-        "language_label": "اللغة",
-        "update_language": "تحديث اللغة"
+        "language_label": "اللغة"
       }
     },
     "featured_collection": {
@@ -459,22 +441,12 @@
       "expand": "توسيع",
       "collapse": "طي"
     },
-    "tabs": {
-      "label": "علامات التبويب"
-    },
     "quantity": {
       "decrease": "تقليل الكمية",
       "increase": "زيادة الكمية",
       "value_updated": "تم تحديث الكمية إلى {{ value }}",
       "max_reached": "تم الوصول إلى الحد الأقصى {{ max }}",
       "min_reached": "تم الوصول إلى الحد الأدنى {{ min }}"
-    },
-    "toast": {
-      "region_label": "الإشعارات",
-      "dismiss": "إغلاق الإشعار"
-    },
-    "loading": {
-      "label": "جارٍ التحميل…"
     }
   }
 }
