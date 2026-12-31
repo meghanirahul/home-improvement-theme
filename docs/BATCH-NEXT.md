@@ -69,7 +69,7 @@
 - [x] P04 Plural forms: count strings become plural objects in every locale, including all Arabic forms.
 - [ ] P05 Cross-browser: run e2e in Firefox and WebKit (npx playwright install firefox webkit); fix
       failures. If the download fails, mark BLOCKED.
-- [ ] P06 docs/DEMO-CONTENT.md: the products, collections, pages and photographs a demo store needs,
+- [x] P06 docs/DEMO-CONTENT.md: the products, collections, pages and photographs a demo store needs,
       with image sizes. No invented claims or reviews.
 
 ## Final report (<= 20 lines)
