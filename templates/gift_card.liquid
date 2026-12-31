@@ -1,7 +1,7 @@
 {% layout none %}
 <!doctype html>
-{%- capture doc_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
-<html lang="{{ request.locale.iso_code }}" dir="{{ doc_dir | strip }}">
+{%- capture text_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
+<html lang="{{ request.locale.iso_code }}" dir="{{ text_dir | strip }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
