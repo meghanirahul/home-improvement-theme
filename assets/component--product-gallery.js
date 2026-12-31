@@ -19,19 +19,47 @@ import { BaseElement, registerElement } from '@ironwood/core--base-element';
 import {
   galleryCounterText,
   galleryKeyIndex,
+  imageSlideIndexForMedia,
   isMatchingSection,
   mediaIndexForId,
+  mediaIndexForImageSlide,
   shouldLoadGalleryNow,
 } from '@ironwood/core--commerce-logic';
 import { EVENTS } from '@ironwood/core--events';
 
 let emblaModulePromise = null;
+let pswpLightboxPromise = null;
+let pswpCssPromise = null;
 
 function loadEmbla() {
   if (!emblaModulePromise) {
     emblaModulePromise = import('embla-carousel').then((m) => m.default || m);
   }
   return emblaModulePromise;
+}
+
+function ensurePswpCss(href) {
+  if (!href || typeof document === 'undefined') return Promise.resolve();
+  if (document.querySelector('link[data-ironwood-pswp-css]')) return Promise.resolve();
+  if (!pswpCssPromise) {
+    pswpCssPromise = new Promise((resolve) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.setAttribute('data-ironwood-pswp-css', '');
+      link.onload = () => resolve();
+      link.onerror = () => resolve();
+      document.head.appendChild(link);
+    });
+  }
+  return pswpCssPromise;
+}
+
+function loadPswpLightbox() {
+  if (!pswpLightboxPromise) {
+    pswpLightboxPromise = import('photoswipe/lightbox').then((m) => m.default || m);
+  }
+  return pswpLightboxPromise;
 }
 
 export class IronwoodProductGallery extends BaseElement {
@@ -51,15 +79,23 @@ export class IronwoodProductGallery extends BaseElement {
 
     this._sectionId = this.getAttribute('data-section-id') || '';
     this._productId = this.getAttribute('data-product-id') || '';
-    this._zoomDialogId = this.getAttribute('data-zoom-dialog-id') || '';
     this._layout = this.getAttribute('data-gallery-layout') || 'slideshow';
     this._thumbPosition = this.getAttribute('data-thumb-position') || 'left';
     this._loadMode = this.getAttribute('data-load-mode') || 'visible';
+    this._zoomEnabled = this.getAttribute('data-zoom-enabled') !== 'false';
+    this._zoomTrigger = this.getAttribute('data-zoom-trigger') || 'click';
+    this._pswpCss = this.getAttribute('data-pswp-css') || '';
+    this._labelCloseZoom = this.getAttribute('data-label-close-zoom') || 'Close';
+    this._labelPrev = this.getAttribute('data-label-prev') || 'Previous';
+    this._labelNext = this.getAttribute('data-label-next') || 'Next';
+    this._labelZoom = this.getAttribute('data-label-zoom') || 'Zoom';
     this._slideOfTpl = this.getAttribute('data-label-slide-of') || '';
     this._compact = this.hasAttribute('data-compact');
 
     const rawIds = this.getAttribute('data-media-ids') || '';
     this._mediaIds = rawIds ? rawIds.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    const rawTypes = this.getAttribute('data-media-types') || '';
+    this._mediaTypes = rawTypes ? rawTypes.split(',').map((s) => s.trim()).filter(Boolean) : [];
 
     this._embla = null;
     this._thumbEmbla = null;
@@ -70,6 +106,9 @@ export class IronwoodProductGallery extends BaseElement {
     this._mq = null;
     this._onMqChange = null;
     this._thumbAxis = null;
+    this._lightbox = null;
+    this._pswp = null;
+    this._lastZoomTrigger = null;
 
     if (this._slides.length === 0) return;
 
@@ -100,8 +139,28 @@ export class IronwoodProductGallery extends BaseElement {
     }
     this._mq = null;
     this._onMqChange = null;
+    this._destroyLightbox();
     this._destroyEmbla();
     super.disconnectedCallback();
+  }
+
+  _destroyLightbox() {
+    if (this._pswp) {
+      try {
+        this._pswp.close();
+      } catch (_) {
+        // Ignore teardown errors.
+      }
+      this._pswp = null;
+    }
+    if (this._lightbox) {
+      try {
+        this._lightbox.destroy();
+      } catch (_) {
+        // Ignore teardown errors.
+      }
+      this._lightbox = null;
+    }
   }
 
   _destroyEmbla() {
@@ -388,27 +447,111 @@ export class IronwoodProductGallery extends BaseElement {
     }
   }
 
-  _openZoom(btn) {
-    if (!this._zoomDialogId) return;
-    const dialogEl = document.getElementById(this._zoomDialogId);
-    if (!dialogEl) return;
-    const body = dialogEl.querySelector('[data-zoom-body]');
-    const src = btn.getAttribute('data-zoom-src') || '';
-    const alt = btn.getAttribute('data-zoom-alt') || '';
-    if (body && src) {
-      let img = body.querySelector('[data-zoom-image]');
-      if (!img) {
-        img = document.createElement('img');
-        img.className = 'product-zoom__img';
-        img.setAttribute('data-zoom-image', '');
-        body.appendChild(img);
-      }
-      img.src = src;
-      img.alt = alt;
+  _buildZoomDataSource() {
+    const items = [];
+    for (const slide of this._slides) {
+      if (slide.getAttribute('data-media-type') !== 'image') continue;
+      const img = slide.querySelector('img.product-gallery__image');
+      if (!img) continue;
+      const btn = slide.querySelector('[data-gallery-zoom]');
+      const src = btn?.getAttribute('data-zoom-src') || img.currentSrc || img.src || '';
+      if (!src) continue;
+      const width = Number(img.getAttribute('data-pswp-width') || btn?.getAttribute('data-pswp-width') || img.naturalWidth || 1200);
+      const height = Number(img.getAttribute('data-pswp-height') || btn?.getAttribute('data-pswp-height') || img.naturalHeight || 1200);
+      items.push({
+        src,
+        msrc: img.currentSrc || img.src || src,
+        width: width > 0 ? width : 1200,
+        height: height > 0 ? height : 1200,
+        alt: img.alt || '',
+        element: img,
+      });
     }
-    if (typeof dialogEl.open === 'function') {
-      dialogEl.open(btn);
+    return items;
+  }
+
+  async _openZoom(mediaIndex, triggerEl) {
+    if (!this._zoomEnabled || this._destroyed) return;
+    const dataSource = this._buildZoomDataSource();
+    if (dataSource.length === 0) return;
+
+    const imageIdx = imageSlideIndexForMedia(this._mediaTypes, mediaIndex);
+    if (imageIdx < 0 || imageIdx >= dataSource.length) return;
+
+    this._lastZoomTrigger = triggerEl || null;
+    await ensurePswpCss(this._pswpCss);
+
+    let PhotoSwipeLightbox;
+    try {
+      PhotoSwipeLightbox = await loadPswpLightbox();
+    } catch (_) {
+      return;
     }
+    if (this._destroyed || !this.isConnected) return;
+
+    if (!this._lightbox) {
+      this._lightbox = new PhotoSwipeLightbox({
+        dataSource,
+        pswpModule: () => import('photoswipe'),
+        arrowPrevTitle: this._labelPrev,
+        arrowNextTitle: this._labelNext,
+        closeTitle: this._labelCloseZoom,
+        zoomTitle: this._labelZoom,
+        wheelToZoom: true,
+        pinchToClose: true,
+        escKey: true,
+        counter: true,
+        showHideAnimationType: this._reducedMotion() ? 'none' : 'zoom',
+      });
+
+      this._lightbox.on('uiRegister', () => {
+        const pswp = this._lightbox.pswp;
+        if (!pswp || !pswp.ui) return;
+        pswp.ui.registerElement({
+          name: 'ironwood-caption',
+          order: 9,
+          isButton: false,
+          appendTo: 'root',
+          html: '',
+          onInit: (el) => {
+            el.className = 'pswp__ironwood-caption';
+            const update = () => {
+              el.textContent = pswp.currSlide?.data?.alt || '';
+            };
+            pswp.on('change', update);
+            update();
+          },
+        });
+      });
+
+      this._lightbox.on('afterInit', () => {
+        this._pswp = this._lightbox.pswp || null;
+      });
+
+      this._lightbox.on('change', () => {
+        const pswp = this._lightbox?.pswp;
+        if (!pswp) return;
+        const nextMediaIdx = mediaIndexForImageSlide(this._mediaTypes, pswp.currIndex);
+        if (nextMediaIdx >= 0 && nextMediaIdx !== this._activeIndex) {
+          this._setActive(nextMediaIdx, true, true);
+        }
+      });
+
+      this._lightbox.on('close', () => {
+        this._pswp = null;
+        const target = this._lastZoomTrigger;
+        this._lastZoomTrigger = null;
+        if (target && target.isConnected && typeof target.focus === 'function') {
+          target.focus();
+        }
+      });
+
+      this._lightbox.init();
+    } else {
+      this._lightbox.options.dataSource = dataSource;
+    }
+
+    this._lightbox.loadAndOpen(imageIdx);
   }
 
   _initModelViewerUi() {
@@ -466,7 +609,24 @@ export class IronwoodProductGallery extends BaseElement {
 
       const zoomBtn = e.target.closest('[data-gallery-zoom]');
       if (zoomBtn && this.contains(zoomBtn)) {
-        this._openZoom(zoomBtn);
+        const slide = zoomBtn.closest('[data-gallery-slide]');
+        const idx = slide ? Number(slide.getAttribute('data-media-index')) : this._activeIndex;
+        if (Number.isInteger(idx)) {
+          this._openZoom(idx, zoomBtn);
+        }
+        return;
+      }
+
+      if (this._zoomEnabled && this._zoomTrigger === 'click') {
+        const img = e.target.closest('img.product-gallery__image');
+        if (img && this.contains(img)) {
+          const slide = img.closest('[data-gallery-slide]');
+          const idx = slide ? Number(slide.getAttribute('data-media-index')) : this._activeIndex;
+          const btn = slide?.querySelector('[data-gallery-zoom]') || slide;
+          if (Number.isInteger(idx)) {
+            this._openZoom(idx, btn);
+          }
+        }
       }
     });
 
@@ -501,6 +661,13 @@ export class IronwoodProductGallery extends BaseElement {
       }
       if (detail.featuredMediaId) {
         this.selectMediaById(detail.featuredMediaId);
+        if (this._pswp) {
+          const nextMediaIdx = mediaIndexForId(this._mediaIds, detail.featuredMediaId);
+          const nextImageIdx = imageSlideIndexForMedia(this._mediaTypes, nextMediaIdx);
+          if (nextImageIdx >= 0) {
+            this._pswp.goTo(nextImageIdx);
+          }
+        }
       }
     });
   }

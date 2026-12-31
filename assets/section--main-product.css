@@ -355,45 +355,24 @@
   object-fit: cover;
 }
 
-.product-zoom__panel {
-  inline-size: min(92vw, 64rem);
-  max-block-size: 92dvh;
-  padding: var(--space-4);
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+.product-gallery[data-zoom-enabled="true"][data-zoom-trigger="click"] .product-gallery__image {
+  cursor: zoom-in;
 }
 
-.product-zoom__header {
-  display: flex;
-  justify-content: flex-end;
+.pswp__ironwood-caption {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline: var(--space-4);
+  text-align: center;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.75);
+  pointer-events: none;
 }
 
-.product-zoom__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--color-ink);
-  cursor: pointer;
-}
-
-.product-zoom__close:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-
-.product-zoom__img {
-  display: block;
-  max-inline-size: 100%;
-  max-block-size: 80dvh;
-  margin-inline: auto;
-  object-fit: contain;
+.pswp__ironwood-caption:empty {
+  display: none;
 }
 
 /* ── Product info typography ──────────────────────────────────────────────── */

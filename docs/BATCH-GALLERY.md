@@ -44,7 +44,7 @@
 - [BLOCKED: live E2E CLS check pending 127.0.0.1:9292 HTTP 401; setting + dynamic import + box reservation committed] G03 Loading: setting "Load gallery script": when visible (default), on page load, on first
       interaction. Use dynamic import(). Reserve the media box so CLS < 0.1 (product page is 0.12 now).
       First image keeps eager + fetchpriority high and never waits for the script.
-- [ ] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,
+- [BLOCKED: live E2E zoom check pending 127.0.0.1:9292 HTTP 401; PhotoSwipe lazy zoom + tests committed] G04 Zoom with PhotoSwipe, core loaded on first open only: arrows, swipe, pinch and wheel zoom,
       counter, caption from alt, Escape closes, focus returns, images carry real width and height.
       Settings: zoom on/off, open on click or button only. Remove the old single-image dialog.
 - [ ] G05 Product and featured product settings: layout (slideshow, 2-column grid, single column),
