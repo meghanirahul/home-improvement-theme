@@ -48,7 +48,7 @@
 - [x] O03 Rewrite retained rules in critical.css, base.css, css-variables.liquid on your own tokens.
 - [x] O04 Rewrite retained structure in settings_schema.json and the English locale files. Setting ids
       do not change.
-- [ ] O05 Repeat the overlap report against e612f21 and explain every line that remains.
+- [x] O05 Repeat the overlap report against e612f21 and explain every line that remains.
 
 ## Stage 2 - Visual review
 - [ ] V01 E2E screenshot suite at 390 and 1440: every template, plus quick view, search, filter drawer,
