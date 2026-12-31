@@ -2,14 +2,18 @@
   Section: Main Page (generic content page)
 {%- endcomment -%}
 
+{{ 'section--secondary-pages.css' | asset_url | stylesheet_tag }}
+
 <section
   class="main-page"
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="container container--narrow">
-    <h1 class="main-page__title">{{ page.title | escape }}</h1>
-    <div class="main-page__content rte">{{ page.content }}</div>
+  <div class="page-width">
+    <div class="main-page__inner">
+      <h1 class="main-page__title">{{ page.title | escape }}</h1>
+      <div class="main-page__content rte">{{ page.content }}</div>
+    </div>
   </div>
 </section>
 

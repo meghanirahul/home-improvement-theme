@@ -2,12 +2,15 @@
   Section: Main 404 Page (R05)
 {%- endcomment -%}
 
+{{ 'section--secondary-pages.css' | asset_url | stylesheet_tag }}
+
 <section
   class="main-404"
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="container container--narrow">
+  <div class="page-width">
+    <div class="main-404__inner">
     <h1 class="main-404__title">{{ '404.title' | t }}</h1>
     <p class="main-404__message">{{ '404.not_found' | t }}</p>
     <form action="{{ routes.search_url }}" method="get" role="search" class="main-404__search">
@@ -22,6 +25,7 @@
       <button type="submit" class="btn btn--secondary">{{ 'search.submit' | t }}</button>
     </form>
     <a href="{{ routes.root_url }}" class="btn btn--primary">{{ '404.back_to_shopping' | t }}</a>
+    </div>
   </div>
 </section>
 

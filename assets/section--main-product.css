@@ -525,6 +525,31 @@
   color: var(--color-ink);
 }
 
+.main-product__description h2,
+.main-product__description h3 {
+  margin-block: var(--space-5) var(--space-2);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.main-product__description table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block-end: var(--space-3);
+}
+
+.main-product__description th,
+.main-product__description td {
+  padding-block: var(--space-2);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.main-product__description th {
+  padding-inline-end: var(--space-3);
+}
+
 .main-product__collapsible {
   border-block-start: var(--border-width-thin) solid var(--color-border);
   border-block-end: var(--border-width-thin) solid var(--color-border);

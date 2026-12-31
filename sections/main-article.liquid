@@ -4,13 +4,16 @@
   new_comment form with error/success/moderated/unmoderated/disabled states.
 {%- endcomment -%}
 
+{{ 'section--secondary-pages.css' | asset_url | stylesheet_tag }}
+
 <article
   class="main-article"
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
   aria-label="{{ article.title | escape }}"
 >
-  <div class="container container--narrow">
+  <div class="page-width">
+    <div class="main-article__inner">
     <header class="main-article__header">
       <h1 class="main-article__title">{{ article.title | escape }}</h1>
       <p class="main-article__meta">
@@ -136,6 +139,7 @@
         <p class="main-article__comments-disabled">{{ 'blog.comments_disabled' | t }}</p>
       {%- endif -%}
     </section>
+    </div>
   </div>
 </article>
 

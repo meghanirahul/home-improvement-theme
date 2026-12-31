@@ -54,7 +54,7 @@
 - [x] V01 E2E screenshot suite at 390 and 1440: every template, plus quick view, search, filter drawer,
       cart drawer, mega menu, mobile menu, empty cart, no results, 404. Fail if an image is not
       written. Build tests/e2e/shots/index.html as a contact sheet.
-- [ ] V02 Open every screenshot and review it against docs/DESIGN-BRIEF.md: spacing, alignment,
+- [x] V02 Open every screenshot and review it against docs/DESIGN-BRIEF.md: spacing, alignment,
       hierarchy, large blank areas, clipped text, image crops, button consistency. Fix, retake, and
       list each problem with its before and after file names.
 

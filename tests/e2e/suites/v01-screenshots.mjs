@@ -63,6 +63,12 @@ async function discoverRoutes(base, products) {
 
 async function waitForImages(page) {
   await page.evaluate(async () => {
+    const step = Math.max(400, window.innerHeight * 0.8);
+    for (let y = 0; y <= document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    window.scrollTo(0, 0);
     const imgs = [...document.querySelectorAll('img')];
     imgs.forEach((img) => {
       if (img.loading === 'lazy') img.loading = 'eager';
@@ -79,7 +85,7 @@ async function waitForImages(page) {
       )
     );
   });
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(350);
 }
 
 async function saveShot(page, filename, { fullPage = false } = {}) {

@@ -89,6 +89,17 @@
   min-inline-size: 0;
 }
 
+.quick-view__info a:not(.btn):not(.quick-view__details-link) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.quick-view__info a:not(.btn):not(.quick-view__details-link):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-underline-offset: 0.2em;
+}
+
 .quick-view__details-link {
   align-self: flex-start;
   font-size: var(--font-size-body-sm, 0.9375rem);

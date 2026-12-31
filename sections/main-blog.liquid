@@ -4,12 +4,14 @@
   excerpt_or_content, and empty state.
 {%- endcomment -%}
 
+{{ 'section--secondary-pages.css' | asset_url | stylesheet_tag }}
+
 <section
   class="main-blog"
   id="{{ section.id }}-root"
   {{ section.shopify_attributes }}
 >
-  <div class="container">
+  <div class="page-width">
     <header class="main-blog__header">
       <h1 class="main-blog__title">{{ blog.title | escape }}</h1>
     </header>
