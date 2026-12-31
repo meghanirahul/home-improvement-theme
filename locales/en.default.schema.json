@@ -270,9 +270,20 @@
         },
         "product_card_show_swatches": {
           "label": "Show color swatches"
+        },
+        "product_card_swatch_style": {
+          "label": "Swatch style"
+        },
+        "product_card_swatches_max": {
+          "label": "Maximum swatches shown"
         }
       },
       "options": {
+        "product_card_swatch_style": {
+          "circle": "Circle",
+          "square": "Square",
+          "none": "None"
+        },
         "product_card_image_ratio": {
           "square": "Square",
           "landscape": "Landscape",

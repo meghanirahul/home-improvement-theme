@@ -624,6 +624,26 @@
         "id": "product_card_show_swatches",
         "label": "t:settings_schema.product_cards.settings.product_card_show_swatches.label",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "product_card_swatch_style",
+        "label": "t:settings_schema.product_cards.settings.product_card_swatch_style.label",
+        "default": "circle",
+        "options": [
+          { "value": "circle", "label": "t:settings_schema.product_cards.options.product_card_swatch_style.circle" },
+          { "value": "square", "label": "t:settings_schema.product_cards.options.product_card_swatch_style.square" },
+          { "value": "none", "label": "t:settings_schema.product_cards.options.product_card_swatch_style.none" }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "product_card_swatches_max",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 4,
+        "label": "t:settings_schema.product_cards.settings.product_card_swatches_max.label"
       }
     ]
   },

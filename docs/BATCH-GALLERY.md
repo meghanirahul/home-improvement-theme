@@ -63,7 +63,7 @@
       tiles (variant image). Swatch shape (circle, square) and size. swatch.image, swatch.color and a
       text fallback. Sold out and unavailable shown in every style. Selected value name stays in the
       label. Same setting applies in featured product and quick view.
-- [ ] V02 Card swatches (Product cards settings): style (circle, square, none), maximum shown; choosing a
+- [x] V02 Card swatches (Product cards settings): style (circle, square, none), maximum shown; choosing a
       swatch changes the card image and links to that variant; keyboard and touch work; "+N" links to
       the product.
 
