@@ -49,17 +49,25 @@
 
     {%- if blog.articles_count > 0 -%}
       {%- paginate blog.articles by 9 -%}
+        {%- liquid
+          assign mb_shape = section.settings.image_shape | default: 'landscape'
+          assign mb_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+        -%}
         <div class="article-grid">
           {%- for article in blog.articles -%}
             <article class="article-card">
               <a href="{{ article.url }}" class="article-card__link">
                 {%- if article.image -%}
                   {%- assign card_alt = article.image.alt | default: article.title -%}
-                  {{
-                    article.image
-                    | image_url: width: 600
-                    | image_tag: loading: 'lazy', alt: card_alt, class: 'article-card__image'
-                  }}
+                  {%- render 'responsive-image',
+                    image: article.image,
+                    ratio: mb_shape,
+                    ratio_mobile: mb_shape_mobile,
+                    fit: 'cover',
+                    sizes: '(min-width: 62rem) 33vw, (min-width: 48rem) 50vw, 100vw',
+                    widths: '360,540,720',
+                    alt: card_alt
+                  -%}
                 {%- endif -%}
                 <h2 class="article-card__title">{{ article.title | escape }}</h2>
               </a>
@@ -88,6 +96,33 @@
   "tag": "section",
   "class": "section-main-blog",
   "settings": [
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
     {
       "type": "header",
       "content": "t:sections.shared.settings.layout_header.content"

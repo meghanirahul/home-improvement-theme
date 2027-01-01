@@ -21,7 +21,7 @@
     {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
-      <div class="multicolumn__grid">
+      <div class="multicolumn__grid" data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}">
         {%- for block in section.blocks -%}
           <div class="multicolumn__item" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}
@@ -102,6 +102,16 @@
         { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
         { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
         { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:sections.shared.settings.mobile_layout.label",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "t:sections.shared.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.shared.settings.mobile_layout.options.slideshow" }
       ]
     },
     {

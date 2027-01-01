@@ -32,6 +32,8 @@
   assign feat_col = section.settings.collection
   assign limit = section.settings.products_to_show | default: 4
   assign cols = section.settings.columns_desktop | default: 4
+  assign card_shape = section.settings.image_shape | default: 'square'
+  assign card_shape_mobile = section.settings.image_shape_mobile | default: 'same'
   assign show_heading = section.settings.heading
   if show_heading == blank and feat_col != blank
     assign show_heading = feat_col.title
@@ -65,7 +67,9 @@
               product: product,
               sizes: '(min-width: 1024px) 25vw, 50vw',
               show_quick_add: section.settings.show_quick_add,
-              section_id: section.id
+              section_id: section.id,
+              ratio: card_shape,
+              ratio_mobile: card_shape_mobile
             -%}
           </li>
         {%- endfor -%}
@@ -161,6 +165,33 @@
       "id": "show_quick_add",
       "default": true,
       "label": "t:sections.featured_collection.settings.show_quick_add.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "square",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
     },
     {
       "type": "header",

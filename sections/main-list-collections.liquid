@@ -32,20 +32,26 @@
               assign sorted_collections = collections | sort: 'all_products_count'
           endcase
         -%}
-        <div class="collections-grid">
+        {%- liquid
+          assign lc_shape = section.settings.image_shape | default: 'landscape'
+          assign lc_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+          assign lc_mobile_layout = section.settings.mobile_layout | default: 'grid'
+        -%}
+        <div class="collections-grid" data-mobile-layout="{{ lc_mobile_layout }}">
           {%- for collection in sorted_collections -%}
             <div class="collection-card">
               <a href="{{ collection.url }}" class="collection-card__link">
-                {%- if collection.featured_image -%}
-                  {%- assign col_alt = collection.featured_image.alt | default: collection.title -%}
-                  {{
-                    collection.featured_image
-                    | image_url: width: 600
-                    | image_tag: loading: 'lazy', alt: col_alt, class: 'collection-card__image'
-                  }}
-                {%- else -%}
-                  {{ 'collection-1' | placeholder_svg_tag: 'collection-card__image placeholder-svg' }}
-                {%- endif -%}
+                {%- assign col_alt = collection.featured_image.alt | default: collection.title -%}
+                {%- render 'responsive-image',
+                  image: collection.featured_image,
+                  ratio: lc_shape,
+                  ratio_mobile: lc_shape_mobile,
+                  fit: 'cover',
+                  sizes: '(min-width: 64rem) 25vw, 50vw',
+                  widths: '360,540,720',
+                  alt: col_alt,
+                  placeholder: 'collection-1'
+                -%}
                 <h2 class="collection-card__title">{{ collection.title | escape }}</h2>
               </a>
             </div>
@@ -95,6 +101,43 @@
           "value": "products_low",
           "label": "t:sections.main_list_collections.settings.sort.options.products_low"
         }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:sections.shared.settings.mobile_layout.label",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "t:sections.shared.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.shared.settings.mobile_layout.options.slideshow" }
       ]
     },
     {

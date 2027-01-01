@@ -1621,6 +1621,13 @@
             "landscape": "Landscape 4:3",
             "wide": "Wide 16:9"
           }
+        },
+        "mobile_layout": {
+          "label": "Phone layout",
+          "options": {
+            "grid": "Grid",
+            "slideshow": "Slideshow"
+          }
         }
       }
     }

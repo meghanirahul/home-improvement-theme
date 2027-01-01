@@ -41,13 +41,20 @@
         </h2>
       {%- endif -%}
 
-      <ul class="product-recommendations__grid" role="list">
+      {%- liquid
+        assign rec_shape = section.settings.image_shape | default: 'square'
+        assign rec_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+        assign rec_mobile_layout = section.settings.mobile_layout | default: 'grid'
+      -%}
+      <ul class="product-recommendations__grid" data-mobile-layout="{{ rec_mobile_layout }}" role="list">
         {%- for recommendation in recommendations.products -%}
           <li data-recommendations-item>
             {%- render 'product-card',
               product: recommendation,
               show_quick_add: section.settings.show_quick_add,
-              section_id: section.id
+              section_id: section.id,
+              ratio: rec_shape,
+              ratio_mobile: rec_shape_mobile
             -%}
           </li>
         {%- endfor -%}
@@ -85,6 +92,43 @@
       "id": "show_quick_add",
       "default": true,
       "label": "t:sections.product_recommendations.settings.show_quick_add.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "square",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:sections.shared.settings.mobile_layout.label",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "t:sections.shared.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.shared.settings.mobile_layout.options.slideshow" }
+      ]
     },
     {
       "type": "header",

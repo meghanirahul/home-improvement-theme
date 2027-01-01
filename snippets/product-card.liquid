@@ -10,6 +10,8 @@
   @param {string} [heading_tag] - Optional. Heading element for product title ('h2' or 'h3'). Default: 'h3'.
   @param {string} [loading] - Optional. Image loading ('lazy' | 'eager'). Default: 'lazy'.
   @param {string} [fetchpriority] - Optional. Image fetchpriority ('auto' | 'high' | 'low'). Default: 'auto'.
+  @param {string} [ratio] - Optional. Override image shape ('original'|'square'|'portrait'|'landscape'|'wide'|'1/1'|'4/5'|'4/3'|'16/9').
+  @param {string} [ratio_mobile] - Optional. Override phone image shape ('same'|'original'|'square'|'portrait'|'landscape'|'wide').
 
   @example
   {%- render 'product-card', product: product, sizes: '(min-width: 1024px) 25vw, 50vw' -%}
@@ -34,7 +36,20 @@
     assign card_show_swatches = false
   endif
 
-  assign card_ratio = settings.product_card_image_ratio | default: '1/1'
+  assign card_ratio = ratio | default: settings.product_card_image_ratio | default: '1/1'
+  case card_ratio
+    when 'original'
+      assign card_ratio = 'natural'
+    when 'square'
+      assign card_ratio = '1/1'
+    when 'portrait'
+      assign card_ratio = '4/5'
+    when 'landscape'
+      assign card_ratio = '4/3'
+    when 'wide'
+      assign card_ratio = '16/9'
+  endcase
+  assign card_ratio_mobile = ratio_mobile | default: 'same'
   assign card_sizes = sizes | default: '(min-width: 1024px) 25vw, (min-width: 750px) 33vw, 50vw'
   assign card_alt = product.featured_image.alt | default: product.title
   assign card_loading = loading | default: 'lazy'
@@ -119,6 +134,7 @@
     {%- render 'responsive-image',
       image: product.featured_image,
       ratio: card_ratio,
+      ratio_mobile: card_ratio_mobile,
       fit: 'contain',
       sizes: card_sizes,
       widths: '240,360,540,720,900',

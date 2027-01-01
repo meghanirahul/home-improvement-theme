@@ -581,3 +581,29 @@ html[data-scroll-locked] {
 [data-heading-align="center"] .section-header-row {
   flex-wrap: wrap;
 }
+
+/* Shared phone slideshow layout for card/content grids (I03) */
+@media (max-width: 749px) {
+  [data-mobile-layout="slideshow"] {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--layout-page-padding-mobile, 16px));
+    padding-inline: var(--layout-page-padding-mobile, 16px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--layout-page-padding-mobile, 16px);
+    scrollbar-width: none;
+  }
+
+  [data-mobile-layout="slideshow"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-mobile-layout="slideshow"] > * {
+    scroll-snap-align: start;
+    min-inline-size: 0;
+  }
+}
