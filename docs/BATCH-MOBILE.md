@@ -64,7 +64,7 @@
       Badges stay Visible and never collide with the button.
 - [x] M10 Collection: compact header, one-line breadcrumbs, banner max 180, sticky Filter and Sort bar,
       first product row visible at 390x844 without scrolling.
-- [ ] M11 Product gallery: edge to edge, no side gutter, counter pill bottom right, thumbnails hidden by
+- [x] M11 Product gallery: edge to edge, no side gutter, counter pill bottom right, thumbnails hidden by
       default, zoom button 44, swipe does not block page scroll.
 - [ ] M12 Product information order: vendor, title, price, tax note, options, quantity with Add to cart,
       Buy it now, pickup, short description; description, specifications, downloads and shipping in

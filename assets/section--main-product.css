@@ -1143,6 +1143,60 @@
   flex-shrink: 0;
 }
 
+/* ── Phone product gallery (M11: < 750px) ──────────────────────────────────── */
+@media (max-width: 749px) {
+  .main-product__media {
+    margin-inline: calc(-1 * var(--layout-page-padding-mobile, 16px));
+  }
+
+  .product-gallery {
+    gap: 0;
+  }
+
+  .product-gallery__viewport {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .product-gallery__zoom-btn {
+    inset-block-start: var(--space-3);
+    inset-block-end: auto;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+
+  .product-gallery__thumbs-viewport {
+    display: none;
+  }
+
+  .product-gallery__indicators {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-end: var(--space-3);
+    z-index: var(--z-raised);
+    margin-block-start: 0;
+    min-block-size: 0;
+  }
+
+  .product-gallery__indicators--dots .product-gallery__dots {
+    display: none;
+  }
+
+  .product-gallery__indicators--dots .product-gallery__counter,
+  .product-gallery__counter {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-full, 9999px);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--border-width-thin) solid var(--color-line-strong);
+    font-size: var(--font-size-label, 0.75rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sticky-atc {
     transition: none;
