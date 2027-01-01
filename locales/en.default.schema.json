@@ -21,13 +21,13 @@
           "label": "Primary button / link"
         },
         "color_primary_contrast": {
-          "label": "Primary button text"
+          "label": "Primary button label"
         },
         "color_secondary": {
           "label": "Secondary button"
         },
         "color_secondary_contrast": {
-          "label": "Secondary button text"
+          "label": "Secondary button label"
         },
         "color_accent": {
           "label": "Accent (copper)"
@@ -693,7 +693,7 @@
           "label": "Show payment icons"
         },
         "show_social": {
-          "label": "Show social links"
+          "label": "Show social media icons"
         },
         "enable_country_selector": {
           "label": "Enable country/region selector"
@@ -754,7 +754,7 @@
           "label": "Logo height"
         },
         "menu": {
-          "label": "Main navigation menu"
+          "label": "Main menu"
         },
         "sticky_header": {
           "label": "Enable sticky header"

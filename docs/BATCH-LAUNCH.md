@@ -41,7 +41,7 @@
       Fix every FAIL in this item.
 - [x] C02 Valid HTML: run html-validate on every template rendered by the dev server. Fix errors,
       duplicate ids and labels without matching ids. Focus order matches DOM order.
-- [ ] C03 Editor wording: sentence case, American English, no "&", no questions; "heading" not "title",
+- [x] C03 Editor wording: sentence case, American English, no "&", no questions; "heading" not "title",
       "button label", "slideshow", "home page", "signup", "social media", "main menu", "footer menu".
       Merchant docs use the same words.
 - [ ] C04 Every background color setting has a foreground setting; contrast 4.5:1 for text and 3:1 for
