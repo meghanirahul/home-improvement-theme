@@ -27,6 +27,7 @@
 
   assign has_promo_1 = false
   assign has_promo_2 = false
+  assign has_guide = false
   assign promo_count = 0
   if promo_block != nil
     if promo_block.settings.image != blank or promo_block.settings.heading != blank
@@ -35,6 +36,10 @@
     endif
     if promo_block.settings.image_2 != blank or promo_block.settings.heading_2 != blank
       assign has_promo_2 = true
+      assign promo_count = promo_count | plus: 1
+    endif
+    if promo_block.settings.guide_article != blank
+      assign has_guide = true
       assign promo_count = promo_count | plus: 1
     endif
   endif
@@ -167,6 +172,14 @@
             image: promo_block.settings.image_2,
             heading: promo_block.settings.heading_2,
             link: promo_block.settings.link_2
+          -%}
+        {%- endif -%}
+        {%- if has_guide -%}
+          {%- assign guide_art = promo_block.settings.guide_article -%}
+          {%- render 'mega-promo',
+            image: guide_art.image,
+            heading: guide_art.title,
+            link: guide_art.url
           -%}
         {%- endif -%}
       </div>

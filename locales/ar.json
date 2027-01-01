@@ -411,6 +411,11 @@
       "calc_updated": "تم تحديث {{ count }} صفًا من المواد حسب قياساتك.",
       "stock_limit": "يتبقى {{ count }} فقط في المخزون."
     },
+    "project_cards": {
+      "view_all": "عرض كل الأدلة",
+      "read_guide": "اقرأ الدليل",
+      "placeholder_title": "عنوان دليل المشروع"
+    },
     "shop_the_room": {
       "pin_label": "نقطة منتج",
       "product_placeholder": "اختر منتجًا",

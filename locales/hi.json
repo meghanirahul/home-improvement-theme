@@ -392,6 +392,11 @@
       "calc_updated": "आपके माप से {{ count }} सामग्री पंक्तियाँ अपडेट की गईं।",
       "stock_limit": "स्टॉक में केवल {{ count }} शेष हैं।"
     },
+    "project_cards": {
+      "view_all": "सभी गाइड देखें",
+      "read_guide": "गाइड पढ़ें",
+      "placeholder_title": "प्रोजेक्ट गाइड शीर्षक"
+    },
     "shop_the_room": {
       "pin_label": "उत्पाद हॉटस्पॉट",
       "product_placeholder": "उत्पाद चुनें",

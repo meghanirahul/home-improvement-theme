@@ -60,7 +60,7 @@ Add only options that visibly do something in that section.
       sold out, variants, partial stock and no JavaScript.
 - [x] P02 Article template article.project-guide.json using the guide; skill level and time are plain
       merchant fields, hidden when empty.
-- [ ] P03 Project cards: a home section listing guides from a blog, and a mega menu card for a guide.
+- [x] P03 Project cards: a home section listing guides from a blog, and a mega menu card for a guide.
 
 ## Stage 3 - New sections and blocks (all with the standard options and presets)
 - [ ] N01 Before and after image comparison; keyboard and touch; phone images.

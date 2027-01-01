@@ -392,6 +392,11 @@
       "calc_updated": "Updated {{ count }} material row(s) from your measurements.",
       "stock_limit": "Only {{ count }} left in stock."
     },
+    "project_cards": {
+      "view_all": "View all guides",
+      "read_guide": "Read guide",
+      "placeholder_title": "Project guide title"
+    },
     "shop_the_room": {
       "pin_label": "Product hotspot",
       "product_placeholder": "Choose a product",

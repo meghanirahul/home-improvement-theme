@@ -863,6 +863,9 @@
             },
             "link_2": {
               "label": "Link"
+            },
+            "guide_article": {
+              "label": "Project guide article"
             }
           }
         }
@@ -1543,6 +1546,32 @@
     },
     "main-customers-activate-account": {
       "name": "Activate account"
+    },
+    "project_cards": {
+      "name": "Project cards",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Shop by project"
+        },
+        "blog": {
+          "label": "Guides blog"
+        },
+        "post_limit": {
+          "label": "Guides to show"
+        },
+        "columns_desktop": {
+          "label": "Columns on desktop",
+          "options": {
+            "two": "2",
+            "three": "3",
+            "four": "4"
+          }
+        },
+        "show_view_all": {
+          "label": "Show view all link"
+        }
+      }
     },
     "project_guide": {
       "name": "Project guide",

@@ -1,0 +1,248 @@
+{%- comment -%}
+  Section: Project Cards (P03)
+  Home/editorial section listing project guide articles from a selected blog,
+  with desktop column choice, desktop/phone image shapes, and phone slideshow.
+{%- endcomment -%}
+
+{{ 'section--project-cards.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign blog_obj = section.settings.blog
+  assign post_limit = section.settings.post_limit | default: 3
+  assign cols = section.settings.columns_desktop | default: 3
+  assign card_shape = section.settings.image_shape | default: 'landscape'
+  assign card_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+  assign mobile_layout = section.settings.mobile_layout | default: 'grid'
+-%}
+
+<section
+  class="project-cards section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <div class="project-cards__header section-header-row">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="project-cards__heading section-header-row__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if blog_obj != blank and section.settings.show_view_all -%}
+        <a href="{{ blog_obj.url }}" class="project-cards__view-all">
+          {{ 'sections.project_cards.view_all' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if blog_obj != blank and blog_obj.articles_count > 0 -%}
+      <div class="project-cards__grid" data-columns="{{ cols }}" data-mobile-layout="{{ mobile_layout }}">
+        {%- for article in blog_obj.articles limit: post_limit -%}
+          <article class="project-cards__card">
+            <a href="{{ article.url }}" class="project-cards__link">
+              {%- assign art_alt = article.image.alt | default: article.title -%}
+              {%- render 'responsive-image',
+                image: article.image,
+                ratio: card_shape,
+                ratio_mobile: card_shape_mobile,
+                fit: 'cover',
+                sizes: '(min-width: 62rem) 33vw, (min-width: 48rem) 50vw, 100vw',
+                widths: '360,540,720',
+                alt: art_alt,
+                placeholder: 'lifestyle-1'
+              -%}
+              <h3 class="project-cards__title">{{ article.title | escape }}</h3>
+            </a>
+            {%- if article.excerpt_or_content != blank -%}
+              <p class="project-cards__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+            {%- endif -%}
+            <a href="{{ article.url }}" class="project-cards__cta">{{ 'sections.project_cards.read_guide' | t }}</a>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="project-cards__grid" data-columns="{{ cols }}" data-mobile-layout="{{ mobile_layout }}">
+        {%- for i in (1..post_limit) -%}
+          <article class="project-cards__card">
+            {%- render 'responsive-image',
+              image: nil,
+              ratio: card_shape,
+              ratio_mobile: card_shape_mobile,
+              placeholder: 'lifestyle-1'
+            -%}
+            <h3 class="project-cards__title">{{ 'sections.project_cards.placeholder_title' | t }}</h3>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.project_cards.name",
+  "tag": "section",
+  "class": "section-project-cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.project_cards.settings.heading.default",
+      "label": "t:sections.project_cards.settings.heading.label"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.project_cards.settings.blog.label"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.project_cards.settings.post_limit.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "default": "3",
+      "label": "t:sections.project_cards.settings.columns_desktop.label",
+      "options": [
+        { "value": "2", "label": "t:sections.project_cards.settings.columns_desktop.options.two" },
+        { "value": "3", "label": "t:sections.project_cards.settings.columns_desktop.options.three" },
+        { "value": "4", "label": "t:sections.project_cards.settings.columns_desktop.options.four" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:sections.shared.settings.mobile_layout.label",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "t:sections.shared.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.shared.settings.mobile_layout.options.slideshow" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "t:sections.project_cards.settings.show_view_all.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.heading_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shared.settings.heading_size.label",
+      "default": "medium",
+      "options": [
+        { "value": "small", "label": "t:sections.shared.settings.heading_size.options.small" },
+        { "value": "medium", "label": "t:sections.shared.settings.heading_size.options.medium" },
+        { "value": "large", "label": "t:sections.shared.settings.heading_size.options.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.shared.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "t:sections.shared.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.shared.settings.heading_align.options.center" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.project_cards.name"
+    }
+  ]
+}
+{% endschema %}
