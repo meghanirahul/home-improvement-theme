@@ -20,9 +20,9 @@
 -%}
 
 <section
-  class="image-banner image-banner--pos-{{ content_position }}"
+  class="image-banner image-banner--pos-{{ content_position }} section-margin-y"
   id="{{ section.id }}-root"
-  style="--banner-overlay-opacity: {{ overlay_strength }}%; margin-block: {{ section.settings.padding_top | default: 0 }}px {{ section.settings.padding_bottom | default: 0 }}px;"
+  style="--banner-overlay-opacity: {{ overlay_strength }}%; --section-mt: {{ section.settings.padding_top | default: 0 }}px; --section-mb: {{ section.settings.padding_bottom | default: 0 }}px;"
   {{ section.shopify_attributes }}
 >
   <div class="image-banner__media"{% if section.settings.image != blank and section.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ section.settings.image.presentation.focal_point }}"{% endif %}>

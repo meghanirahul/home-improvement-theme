@@ -78,7 +78,8 @@
     --layout-page-padding-mobile: {{ settings.layout_page_padding_mobile }}px;
 
     {% comment %} ─── SPACING TOKENS ─── {% endcomment %}
-    --spacing-section: {{ settings.spacing_section_vertical }}px;
+    --spacing-section-desktop: {{ settings.spacing_section_vertical }}px;
+    --spacing-section: var(--spacing-section-desktop);
     --spacing-grid-gap: {{ settings.spacing_grid_gap }}px;
     --spacing-gap: {{ settings.spacing_component_gap }}px;
 

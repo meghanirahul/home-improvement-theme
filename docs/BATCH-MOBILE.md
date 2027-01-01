@@ -42,7 +42,7 @@
       collection. Save BEFORE screenshots at 390 and 1440 (do not overwrite later).
 
 ## Stage 1 - Foundations
-- [ ] M02 Mobile spacing and type tokens from section 1; every section uses them (inline padding settings
+- [x] M02 Mobile spacing and type tokens from section 1; every section uses them (inline padding settings
       must scale through CSS variables, not fixed inline padding).
 - [ ] M03 Touch targets and forms: sizes above, input type, inputmode, autocomplete, enterkeyhint; no
       hover-only actions; visible pressed state.

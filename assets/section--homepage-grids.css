@@ -16,7 +16,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-block-end: var(--space-6);
+  margin-block-end: var(--spacing-heading-content, var(--space-6));
 }
 
 .section-header-row__title {

@@ -244,6 +244,41 @@ button:disabled,
   padding-block: var(--spacing-section, 60px);
 }
 
+.section-pad-y,
+section.section-pad-y {
+  padding-block: var(--section-pt, var(--spacing-section, 60px)) var(--section-pb, var(--spacing-section, 60px));
+}
+
+.section-margin-y,
+section.section-margin-y {
+  margin-block: var(--section-mt, 0px) var(--section-mb, 0px);
+}
+
+@media (max-width: 749px) {
+  body {
+    font-size: var(--font-size-body-mobile, 1rem);
+    line-height: 1.55;
+  }
+
+  small {
+    font-size: max(0.75rem, 0.875em);
+  }
+
+  .section-pad-y,
+  section.section-pad-y {
+    padding-block:
+      clamp(24px, calc(var(--section-pt, 60px) * 0.55), 40px)
+      clamp(24px, calc(var(--section-pb, 60px) * 0.55), 40px);
+  }
+
+  .section-margin-y,
+  section.section-margin-y {
+    margin-block:
+      clamp(0px, calc(var(--section-mt, 0px) * 0.55), 40px)
+      clamp(0px, calc(var(--section-mb, 0px) * 0.55), 40px);
+  }
+}
+
 /* ─────────────────────────────────────────────
    ACCESSIBILITY UTILITIES
    ───────────────────────────────────────────── */

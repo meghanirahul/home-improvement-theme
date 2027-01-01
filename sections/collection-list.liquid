@@ -8,9 +8,9 @@
 {%- assign cols = section.settings.columns_desktop | default: 3 -%}
 
 <section
-  class="collection-list"
+  class="collection-list section-pad-y"
   id="{{ section.id }}-root"
-  style="padding-block: {{ section.settings.padding_top | default: 60 }}px {{ section.settings.padding_bottom | default: 60 }}px;"
+  style="--section-pt: {{ section.settings.padding_top | default: 60 }}px; --section-pb: {{ section.settings.padding_bottom | default: 60 }}px;"
   {{ section.shopify_attributes }}
 >
   <div class="page-width">

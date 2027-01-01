@@ -8,9 +8,9 @@
 {%- assign rt_align = section.settings.text_alignment | default: 'left' -%}
 
 <section
-  class="rich-text rich-text--align-{{ rt_align }}"
+  class="rich-text rich-text--align-{{ rt_align }} section-pad-y"
   id="{{ section.id }}-root"
-  style="padding-block: {{ section.settings.padding_top | default: 60 }}px {{ section.settings.padding_bottom | default: 60 }}px;"
+  style="--section-pt: {{ section.settings.padding_top | default: 60 }}px; --section-pb: {{ section.settings.padding_bottom | default: 60 }}px;"
   {{ section.shopify_attributes }}
 >
   <div class="page-width">
