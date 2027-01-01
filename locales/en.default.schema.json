@@ -276,6 +276,9 @@
         },
         "product_card_swatches_max": {
           "label": "Maximum swatches shown"
+        },
+        "product_card_quick_add_mobile": {
+          "label": "Phone quick add style"
         }
       },
       "options": {
@@ -289,6 +292,11 @@
           "landscape": "Landscape",
           "portrait": "Portrait",
           "natural": "Adapt to image"
+        },
+        "product_card_quick_add_mobile": {
+          "icon": "Icon on image",
+          "button": "Full button",
+          "none": "None"
         }
       }
     },

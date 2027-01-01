@@ -59,7 +59,7 @@
       keyboard does not cover "View all results".
 
 ## Stage 3 - Shopping pages
-- [ ] M09 Cards and grid: 2 columns, 12 column gap, 24 row gap, equal image boxes, clamped titles. Quick
+- [x] M09 Cards and grid: 2 columns, 12 column gap, 24 row gap, equal image boxes, clamped titles. Quick
       add on phones is a 44px icon button on the image (setting: icon, button, none; default icon).
       Badges stay Visible and never collide with the button.
 - [ ] M10 Collection: compact header, one-line breadcrumbs, banner max 180, sticky Filter and Sort bar,

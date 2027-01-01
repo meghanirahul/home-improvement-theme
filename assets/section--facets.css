@@ -737,6 +737,14 @@ ironwood-drawer .facets-drawer__panel {
   gap: var(--space-4);
 }
 
+@media (max-width: 749px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 24px;
+  }
+}
+
 @media (min-width: 48rem) {
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

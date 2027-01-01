@@ -76,6 +76,7 @@
   endif
 
   assign card_show_quick_add = show_quick_add | default: false
+  assign qa_mobile = settings.product_card_quick_add_mobile | default: 'icon'
   assign card_section_id = section_id | default: 'card'
   assign quick_add_mode = 'none'
   if card_show_quick_add and product.available
@@ -95,7 +96,7 @@
   endif
 -%}
 
-<article class="product-card{% if secondary_image != blank %} product-card--has-secondary{% endif %}">
+<article class="product-card product-card--qa-mobile-{{ qa_mobile }}{% if secondary_image != blank %} product-card--has-secondary{% endif %}">
   <div class="product-card__media" data-ratio="{{ card_ratio }}"{% if ratio_style != blank %} style="{{ ratio_style }}"{% endif %}>
     {%- if is_sold_out -%}
       <span class="product-card__badge product-card__badge--sold-out">
@@ -135,6 +136,28 @@
             alt: secondary_alt
         }}
       </span>
+    {%- endif -%}
+
+    {%- if qa_mobile == 'icon' and quick_add_mode == 'add' -%}
+      <button
+        type="submit"
+        form="{{ qa_form_id }}"
+        name="add"
+        class="product-card__quick-add-mobile-btn"
+        aria-label="{{ 'product.quick_add.add_with_title' | t: title: product.title | escape_once }}"
+      >
+        {%- render 'icon', name: 'cart' -%}
+      </button>
+    {%- elsif qa_mobile == 'icon' and quick_add_mode == 'choose' -%}
+      <a
+        href="{{ product.url }}"
+        class="product-card__quick-add-mobile-btn"
+        data-quick-view-trigger
+        data-quick-view-url="{{ product.url | escape_once }}"
+        aria-label="{{ 'product.quick_add.choose_options_with_title' | t: title: product.title | escape_once }}"
+      >
+        {%- render 'icon', name: 'cart' -%}
+      </a>
     {%- endif -%}
   </div>
 

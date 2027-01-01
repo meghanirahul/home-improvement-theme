@@ -644,6 +644,17 @@
         "step": 1,
         "default": 4,
         "label": "t:settings_schema.product_cards.settings.product_card_swatches_max.label"
+      },
+      {
+        "type": "select",
+        "id": "product_card_quick_add_mobile",
+        "label": "t:settings_schema.product_cards.settings.product_card_quick_add_mobile.label",
+        "default": "icon",
+        "options": [
+          { "value": "icon", "label": "t:settings_schema.product_cards.options.product_card_quick_add_mobile.icon" },
+          { "value": "button", "label": "t:settings_schema.product_cards.options.product_card_quick_add_mobile.button" },
+          { "value": "none", "label": "t:settings_schema.product_cards.options.product_card_quick_add_mobile.none" }
+        ]
       }
     ]
   },
