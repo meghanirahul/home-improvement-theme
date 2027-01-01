@@ -1000,6 +1000,45 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-project-guide
+
+**File:** `assets/component--project-guide.js`  
+**CSS:** `assets/section--project-guide.css` (`sections/project-guide.liquid`)  
+**No-JS fallback:** Native `<form action="/cart/add" method="post">` submits selected items directly to cart.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-add-url` | `<ironwood-project-guide>` | `/cart/add.js` endpoint |
+| `data-currency-code` | `<ironwood-project-guide>` | Cart ISO currency code for live total |
+| `data-msg-empty` | `<ironwood-project-guide>` | Error when no available items are checked |
+| `data-msg-added` | `<ironwood-project-guide>` | Success message after batch add |
+| `data-msg-network` | `<ironwood-project-guide>` | Ambiguous response message (never re-POSTs) |
+| `data-msg-error` | `<ironwood-project-guide>` | Fallback HTTP/422 error message |
+| `data-msg-calc-filled` | `<ironwood-project-guide>` | Status template after filling quantities from calculator (`__COUNT__`) |
+| `data-guide-form` | `<form>` | Native `/cart/add` form intercepted for single AJAX batch add |
+| `data-guide-row` | `<li>` | Material row wrapper |
+| `data-guide-check` | `<input>` | Selection checkbox |
+| `data-guide-variant` | `<select>` / `<input>` | Selected variant ID source |
+| `data-guide-qty` | `<input>` | Quantity input clamped to `max` when set |
+| `data-max-qty` | `<option>` / `<input>` | Real Shopify inventory limit when tracked and deny policy |
+| `data-stock-note` | `<option>` | Localized remaining stock note for selected variant |
+| `data-guide-stock` | `<p>` | Inline stock limit note element |
+| `data-guide-total` | `<span>` | Live total display |
+| `data-guide-submit` | `<button>` | Single batched add-to-cart button |
+| `data-guide-status` | `<p>` | Accessible status/alert feedback |
+| `data-guide-calc` | `<div>` | Optional coverage calculator container |
+| `data-guide-calc-area` | `<input>` | Target area input |
+| `data-guide-calc-unit` | `<select>` | Target area unit (`m2` / `ft2`) |
+| `data-guide-calc-waste` | `<input>` | Waste percentage input |
+| `data-guide-calc-apply` | `<button>` | Fills quantities for rows with `data-uses-coverage="true"` |
+| `data-guide-calc-status` | `<p>` | Calculator fill feedback |
+| `data-uses-coverage` | `<li>` | Marks material rows updated by calculator |
+| `data-coverage-per-unit` | `<li>` | Coverage per unit in square meters |
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

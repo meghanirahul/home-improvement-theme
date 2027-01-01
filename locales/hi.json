@@ -381,6 +381,17 @@
       "uncertain_result": "हम पुष्टि नहीं कर सके कि किट जोड़ा गया या नहीं। पुनः भेजने से पहले कार्ट जांचें।",
       "error_generic": "चयनित आइटम कार्ट में नहीं जोड़े जा सके।"
     },
+    "project_guide": {
+      "skill_level": "कौशल स्तर",
+      "estimated_time": "अनुमानित समय",
+      "steps_heading": "चरण",
+      "materials_heading": "औज़ार और सामग्री",
+      "add_all": "चयनित आइटम कार्ट में जोड़ें",
+      "calc_heading": "मात्रा का अनुमान लगाएं",
+      "calc_apply": "मात्रा भरें",
+      "calc_updated": "आपके माप से {{ count }} सामग्री पंक्तियाँ अपडेट की गईं।",
+      "stock_limit": "स्टॉक में केवल {{ count }} शेष हैं।"
+    },
     "shop_the_room": {
       "pin_label": "उत्पाद हॉटस्पॉट",
       "product_placeholder": "उत्पाद चुनें",

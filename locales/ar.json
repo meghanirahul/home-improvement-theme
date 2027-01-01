@@ -400,6 +400,17 @@
       "uncertain_result": "تعذر تأكيد إضافة المجموعة. يرجى التحقق من سلتك قبل المحاولة مرة أخرى.",
       "error_generic": "تعذر إضافة العناصر المحددة إلى سلتك."
     },
+    "project_guide": {
+      "skill_level": "مستوى المهارة",
+      "estimated_time": "الوقت المتوقع",
+      "steps_heading": "الخطوات",
+      "materials_heading": "الأدوات والمواد",
+      "add_all": "أضف المحدد إلى السلة",
+      "calc_heading": "تقدير الكميات",
+      "calc_apply": "تعبئة الكميات",
+      "calc_updated": "تم تحديث {{ count }} صفًا من المواد حسب قياساتك.",
+      "stock_limit": "يتبقى {{ count }} فقط في المخزون."
+    },
     "shop_the_room": {
       "pin_label": "نقطة منتج",
       "product_placeholder": "اختر منتجًا",

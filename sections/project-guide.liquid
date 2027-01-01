@@ -1,0 +1,517 @@
+{%- comment -%}
+  Section: Project Guide (P01)
+  Shop-by-project signature section: numbered steps (image + text) alongside a
+  tools and materials list from real products with quantities, variant picking,
+  partial-stock limits, optional coverage calculator, and single-request add all
+  to cart. Falls back cleanly to a native POST /cart/add form without JS.
+{%- endcomment -%}
+
+{{ 'section--project-guide.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--project-guide.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign step_blocks = section.blocks | where: 'type', 'step'
+  assign material_blocks = section.blocks | where: 'type', 'material'
+  assign guide_shape = section.settings.image_shape | default: 'landscape'
+  assign guide_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+  assign has_split = false
+  if step_blocks.size > 0 and material_blocks.size > 0
+    assign has_split = true
+  endif
+  assign has_calc_rows = false
+  for b in material_blocks
+    if b.settings.uses_coverage and b.settings.coverage_per_unit != blank
+      assign has_calc_rows = true
+      break
+    endif
+  endfor
+  assign calc_note_tpl = 'sections.project_guide.calc_updated' | t: count: '__COUNT__'
+-%}
+
+<section
+  class="project-guide section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <header class="project-guide__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="project-guide__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.skill_level != blank or section.settings.estimated_time != blank -%}
+        <dl class="project-guide__meta">
+          {%- if section.settings.skill_level != blank -%}
+            <div class="project-guide__meta-item">
+              <dt class="project-guide__meta-label">{{ 'sections.project_guide.skill_level' | t }}</dt>
+              <dd>{{ section.settings.skill_level | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.estimated_time != blank -%}
+            <div class="project-guide__meta-item">
+              <dt class="project-guide__meta-label">{{ 'sections.project_guide.estimated_time' | t }}</dt>
+              <dd>{{ section.settings.estimated_time | escape }}</dd>
+            </div>
+          {%- endif -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if section.settings.intro != blank -%}
+        <div class="project-guide__intro rte">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </header>
+
+    <div class="project-guide__layout{% if has_split %} project-guide__layout--split{% endif %}">
+      {%- if step_blocks.size > 0 -%}
+        <div class="project-guide__steps-col">
+          <h3 class="project-guide__subheading">{{ 'sections.project_guide.steps_heading' | t }}</h3>
+          <ol class="project-guide__steps">
+            {%- for block in step_blocks -%}
+              {%- assign has_img = false -%}
+              {%- if block.settings.image != blank or block.settings.image_mobile != blank -%}
+                {%- assign has_img = true -%}
+              {%- endif -%}
+              <li class="project-guide__step{% if has_img %} project-guide__step--has-media{% endif %}" {{ block.shopify_attributes }}>
+                {%- if has_img -%}
+                  <div class="project-guide__step-media">
+                    {%- assign step_alt = block.settings.image.alt | default: block.settings.title | default: '' -%}
+                    {%- render 'responsive-image',
+                      image: block.settings.image,
+                      image_mobile: block.settings.image_mobile,
+                      ratio: guide_shape,
+                      ratio_mobile: guide_shape_mobile,
+                      fit: 'cover',
+                      sizes: '(min-width: 62rem) 28vw, 100vw',
+                      widths: '360,540,720,960',
+                      alt: step_alt,
+                      placeholder: 'image'
+                    -%}
+                  </div>
+                {%- endif -%}
+                <div class="project-guide__step-body">
+                  <span class="project-guide__step-num" aria-hidden="true">{{ forloop.index }}</span>
+                  {%- if block.settings.title != blank -%}
+                    <h4 class="project-guide__step-title">{{ block.settings.title | escape }}</h4>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <div class="project-guide__step-text rte">{{ block.settings.text }}</div>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- endif -%}
+
+      {%- if material_blocks.size > 0 -%}
+        <ironwood-project-guide
+          class="project-guide__materials"
+          data-add-url="{{ routes.cart_add_url }}.js"
+          data-currency-code="{{ cart.currency.iso_code }}"
+          data-msg-empty="{{ 'sections.project_kit.empty_selection' | t | escape_once }}"
+          data-msg-added="{{ 'sections.project_kit.added' | t | escape_once }}"
+          data-msg-network="{{ 'sections.project_kit.uncertain_result' | t | escape_once }}"
+          data-msg-error="{{ 'sections.project_kit.error_generic' | t | escape_once }}"
+          data-msg-calc-filled="{{ calc_note_tpl | escape_once }}"
+        >
+          <h3 class="project-guide__subheading">{{ 'sections.project_guide.materials_heading' | t }}</h3>
+
+          {%- if section.settings.enable_calculator and has_calc_rows -%}
+            <div class="project-guide__calc" data-guide-calc>
+              <p class="project-guide__calc-title">{{ 'sections.project_guide.calc_heading' | t }}</p>
+              <div class="project-guide__calc-grid">
+                <label class="project-guide__calc-field">
+                  <span class="project-guide__calc-label">{{ 'product.general.coverage.area' | t }}</span>
+                  <input type="number" class="project-guide__calc-input" min="0.1" step="0.1" value="6" data-guide-calc-area>
+                </label>
+                <label class="project-guide__calc-field">
+                  <span class="project-guide__calc-label">{{ 'product.general.coverage.unit' | t }}</span>
+                  <select class="project-guide__calc-select" data-guide-calc-unit>
+                    <option value="m2">{{ 'product.general.coverage.m2' | t }}</option>
+                    <option value="ft2">{{ 'product.general.coverage.ft2' | t }}</option>
+                  </select>
+                </label>
+                <label class="project-guide__calc-field">
+                  <span class="project-guide__calc-label">{{ 'product.general.coverage.waste' | t }}</span>
+                  <input type="number" class="project-guide__calc-input" min="0" max="50" step="1" value="10" data-guide-calc-waste>
+                </label>
+              </div>
+              <button type="button" class="btn btn--secondary" data-guide-calc-apply>
+                {{ 'sections.project_guide.calc_apply' | t }}
+              </button>
+              <p class="project-guide__calc-note" data-guide-calc-status role="status" hidden></p>
+            </div>
+          {%- endif -%}
+
+          <form action="{{ routes.cart_add_url }}" method="post" data-guide-form>
+            <ul class="project-guide__list" role="list">
+              {%- for block in material_blocks -%}
+                {%- assign prod = block.settings.product -%}
+                {%- assign row_idx = forloop.index0 -%}
+                {%- assign default_qty = block.settings.quantity | default: 1 -%}
+                <li
+                  class="project-guide__item"
+                  data-guide-row
+                  {% if block.settings.uses_coverage and block.settings.coverage_per_unit != blank %}
+                    data-uses-coverage="true"
+                    data-coverage-per-unit="{{ block.settings.coverage_per_unit | strip }}"
+                  {% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if prod != blank -%}
+                    {%- liquid
+                      assign v = prod.selected_or_first_available_variant
+                      assign max_qty = 0
+                      assign stock_note = ''
+                      if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0
+                        assign max_qty = v.inventory_quantity
+                        assign stock_note = 'sections.project_guide.stock_limit' | t: count: max_qty
+                      endif
+                      if default_qty > max_qty and max_qty > 0
+                        assign default_qty = max_qty
+                      endif
+                    -%}
+                    <div>
+                      <input
+                        type="checkbox"
+                        id="guide-check-{{ section.id }}-{{ block.id }}"
+                        class="project-guide__checkbox"
+                        data-guide-check
+                        {% if v.available %}checked{% else %}disabled{% endif %}
+                        aria-label="{{ prod.title | escape_once }}"
+                      >
+                    </div>
+
+                    <div class="project-guide__media">
+                      {%- render 'responsive-image',
+                        image: prod.featured_image,
+                        ratio: '1/1',
+                        fit: 'contain',
+                        sizes: '64px',
+                        widths: '64,128',
+                        alt: prod.title
+                      -%}
+                    </div>
+
+                    <div class="project-guide__item-info">
+                      <a href="{{ prod.url }}" class="project-guide__item-title">{{ prod.title | escape }}</a>
+                      {%- if prod.has_only_default_variant -%}
+                        <input
+                          type="hidden"
+                          name="items[{{ row_idx }}][id]"
+                          data-guide-variant
+                          value="{{ v.id }}"
+                          data-price-cents="{{ v.price }}"
+                          data-available="{% if v.available %}true{% else %}false{% endif %}"
+                          {% if max_qty > 0 %}data-max-qty="{{ max_qty }}"{% endif %}
+                        >
+                        <p class="project-guide__item-meta">
+                          {{ v.price | money }}
+                          {%- unless v.available %} - {{ 'product.buy_buttons.sold_out' | t }}{% endunless -%}
+                        </p>
+                      {%- else -%}
+                        <label for="guide-var-{{ section.id }}-{{ block.id }}" class="visually-hidden">
+                          {{ 'sections.project_kit.select_variant' | t: title: prod.title }}
+                        </label>
+                        <select
+                          id="guide-var-{{ section.id }}-{{ block.id }}"
+                          name="items[{{ row_idx }}][id]"
+                          class="project-guide__variant"
+                          data-guide-variant
+                        >
+                          {%- for variant in prod.variants -%}
+                            {%- liquid
+                              assign v_max = 0
+                              assign v_note = ''
+                              if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0
+                                assign v_max = variant.inventory_quantity
+                                assign v_note = 'sections.project_guide.stock_limit' | t: count: v_max
+                              endif
+                            -%}
+                            <option
+                              value="{{ variant.id }}"
+                              data-price-cents="{{ variant.price }}"
+                              data-available="{% if variant.available %}true{% else %}false{% endif %}"
+                              {% if v_max > 0 %}data-max-qty="{{ v_max }}"{% endif %}
+                              {% if v_note != blank %}data-stock-note="{{ v_note | escape_once }}"{% endif %}
+                              {% if variant.id == v.id %}selected{% endif %}
+                              {% unless variant.available %}disabled{% endunless %}
+                            >
+                              {{ variant.title | escape }} - {{ variant.price | money }}{% unless variant.available %} ({{ 'product.buy_buttons.sold_out' | t }}){% endunless %}
+                            </option>
+                          {%- endfor -%}
+                        </select>
+                      {%- endif -%}
+                      {%- if block.settings.note != blank -%}
+                        <p class="project-guide__item-note">{{ block.settings.note | escape }}</p>
+                      {%- endif -%}
+                      <p class="project-guide__stock" data-guide-stock{% if stock_note == blank %} hidden{% endif %}>{{ stock_note }}</p>
+                    </div>
+
+                    <div>
+                      <label for="guide-qty-{{ section.id }}-{{ block.id }}" class="visually-hidden">
+                        {{ 'sections.project_kit.quantity_for' | t: title: prod.title }}
+                      </label>
+                      <input
+                        type="number"
+                        id="guide-qty-{{ section.id }}-{{ block.id }}"
+                        name="items[{{ row_idx }}][quantity]"
+                        class="project-guide__qty"
+                        min="1"
+                        {% if max_qty > 0 %}max="{{ max_qty }}"{% endif %}
+                        value="{{ default_qty }}"
+                        data-guide-qty
+                        {% unless v.available %}disabled{% endunless %}
+                      >
+                    </div>
+                  {%- else -%}
+                    <span aria-hidden="true"></span>
+                    <div class="project-guide__media">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                    <div class="project-guide__item-info">
+                      <span class="project-guide__item-meta">{{ 'sections.project_kit.product_placeholder' | t }}</span>
+                    </div>
+                    <span aria-hidden="true"></span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+
+            <div class="project-guide__footer">
+              <p class="project-guide__total">
+                {{ 'sections.project_kit.total' | t }}: <span data-guide-total>{{ 0 | money }}</span>
+              </p>
+              <button type="submit" class="btn btn--primary" data-guide-submit>
+                {{ 'sections.project_guide.add_all' | t }}
+              </button>
+            </div>
+            <p class="project-guide__status" data-guide-status role="status" hidden></p>
+          </form>
+        </ironwood-project-guide>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.project_guide.name",
+  "tag": "section",
+  "class": "section-project-guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.project_guide.settings.heading.default",
+      "label": "t:sections.project_guide.settings.heading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.project_guide.settings.intro.label"
+    },
+    {
+      "type": "text",
+      "id": "skill_level",
+      "label": "t:sections.project_guide.settings.skill_level.label"
+    },
+    {
+      "type": "text",
+      "id": "estimated_time",
+      "label": "t:sections.project_guide.settings.estimated_time.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_calculator",
+      "default": false,
+      "label": "t:sections.project_guide.settings.enable_calculator.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.heading_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shared.settings.heading_size.label",
+      "default": "medium",
+      "options": [
+        { "value": "small", "label": "t:sections.shared.settings.heading_size.options.small" },
+        { "value": "medium", "label": "t:sections.shared.settings.heading_size.options.medium" },
+        { "value": "large", "label": "t:sections.shared.settings.heading_size.options.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.shared.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "t:sections.shared.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.shared.settings.heading_align.options.center" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.project_guide.blocks.step.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.project_guide.blocks.step.settings.title.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.project_guide.blocks.step.settings.image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "t:sections.shared.settings.image_mobile.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.project_guide.blocks.step.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "material",
+      "name": "t:sections.project_guide.blocks.material.name",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.project_guide.blocks.material.settings.product.label"
+        },
+        {
+          "type": "range",
+          "id": "quantity",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "default": 1,
+          "label": "t:sections.project_guide.blocks.material.settings.quantity.label"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.project_guide.blocks.material.settings.note.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "uses_coverage",
+          "default": false,
+          "label": "t:sections.project_guide.blocks.material.settings.uses_coverage.label"
+        },
+        {
+          "type": "text",
+          "id": "coverage_per_unit",
+          "label": "t:sections.project_guide.blocks.material.settings.coverage_per_unit.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.project_guide.name",
+      "blocks": [
+        { "type": "step" },
+        { "type": "step" },
+        { "type": "material" }
+      ]
+    }
+  ]
+}
+{% endschema %}

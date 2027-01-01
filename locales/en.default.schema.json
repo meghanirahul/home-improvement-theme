@@ -1544,6 +1544,63 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "project_guide": {
+      "name": "Project guide",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Project guide"
+        },
+        "intro": {
+          "label": "Introduction"
+        },
+        "skill_level": {
+          "label": "Skill level"
+        },
+        "estimated_time": {
+          "label": "Estimated time"
+        },
+        "enable_calculator": {
+          "label": "Show quantity calculator"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "title": {
+              "label": "Step title"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "text": {
+              "label": "Instructions"
+            }
+          }
+        },
+        "material": {
+          "name": "Tool or material",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Default quantity"
+            },
+            "note": {
+              "label": "Note"
+            },
+            "uses_coverage": {
+              "label": "Fill from calculator"
+            },
+            "coverage_per_unit": {
+              "label": "Coverage per unit (m2)"
+            }
+          }
+        }
+      }
+    },
     "shared": {
       "settings": {
         "layout_header": {

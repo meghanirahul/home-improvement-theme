@@ -381,6 +381,17 @@
       "uncertain_result": "We could not confirm whether your kit was added. Please check your cart before submitting again.",
       "error_generic": "Could not add selected items to your cart."
     },
+    "project_guide": {
+      "skill_level": "Skill level",
+      "estimated_time": "Time needed",
+      "steps_heading": "Steps",
+      "materials_heading": "Tools and materials",
+      "add_all": "Add selected to cart",
+      "calc_heading": "Estimate quantities",
+      "calc_apply": "Fill quantities",
+      "calc_updated": "Updated {{ count }} material row(s) from your measurements.",
+      "stock_limit": "Only {{ count }} left in stock."
+    },
     "shop_the_room": {
       "pin_label": "Product hotspot",
       "product_placeholder": "Choose a product",

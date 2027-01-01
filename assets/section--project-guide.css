@@ -1,0 +1,234 @@
+/* section--project-guide.css -- Shop by project step guide + materials list (P01) */
+.project-guide__header {
+  margin-block-end: var(--space-6);
+}
+
+.project-guide__heading {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.project-guide__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-small, 0.875rem);
+  color: var(--color-ink-muted);
+}
+
+.project-guide__meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.project-guide__meta-label {
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+}
+
+.project-guide__intro {
+  max-inline-size: 65ch;
+  color: var(--color-ink-muted);
+}
+
+.project-guide__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+@media (min-width: 62rem) {
+  .project-guide__layout--split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.project-guide__subheading {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h3);
+}
+
+.project-guide__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide-step;
+}
+
+.project-guide__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block-end: var(--space-6);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+  counter-increment: guide-step;
+}
+
+@media (min-width: 40rem) {
+  .project-guide__step--has-media {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.project-guide__step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-block-end: var(--space-2);
+  border: var(--border-width-thin) solid var(--color-line-strong);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h5);
+  font-weight: 700;
+}
+
+.project-guide__step-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+}
+
+.project-guide__step-text {
+  color: var(--color-ink-muted);
+}
+
+.project-guide__materials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-paper);
+}
+
+.project-guide__calc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border);
+}
+
+.project-guide__calc-title {
+  margin: 0;
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+}
+
+.project-guide__calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.project-guide__calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.project-guide__calc-label {
+  font-size: var(--font-size-small, 0.875rem);
+}
+
+.project-guide__calc-input,
+.project-guide__calc-select {
+  min-block-size: 44px;
+}
+
+.project-guide__calc-note {
+  margin: 0;
+  font-size: var(--font-size-small, 0.875rem);
+  color: var(--color-ink-muted);
+}
+
+.project-guide__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.project-guide__item {
+  display: grid;
+  grid-template-columns: auto 4rem minmax(0, 1fr) 4.5rem;
+  gap: var(--space-3);
+  align-items: center;
+  padding-block: var(--space-3);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.project-guide__checkbox {
+  inline-size: 20px;
+  block-size: 20px;
+  cursor: pointer;
+}
+
+.project-guide__item-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.project-guide__item-title {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-guide__item-title:hover {
+  text-decoration: underline;
+}
+
+.project-guide__item-meta,
+.project-guide__item-note,
+.project-guide__stock {
+  margin: 0;
+  font-size: var(--font-size-small, 0.875rem);
+  color: var(--color-ink-muted);
+}
+
+.project-guide__variant,
+.project-guide__qty {
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+}
+
+.project-guide__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.project-guide__total {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-guide__status {
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border);
+  font-size: var(--font-size-small, 0.875rem);
+}

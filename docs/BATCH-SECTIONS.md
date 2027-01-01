@@ -55,7 +55,7 @@ Add only options that visibly do something in that section.
 - [x] M01 Run the matrix over all existing sections and fix every FAIL.
 
 ## Stage 2 - Shop by project (the theme's signature)
-- [ ] P01 Section "Project guide": numbered steps (image, text) and a tools and materials list from
+- [x] P01 Section "Project guide": numbered steps (image, text) and a tools and materials list from
       real products with quantities, add all to cart, coverage calculator filling quantities. Handles
       sold out, variants, partial stock and no JavaScript.
 - [ ] P02 Article template article.project-guide.json using the guide; skill level and time are plain
