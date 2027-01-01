@@ -66,7 +66,7 @@
 - [x] R03 docs/DEMO-STORE.md: client transfer store steps, test gateway, no apps, products with sale,
       sold out, many variants and gift card; original copy; image sizes. Add a product import CSV with
       original text and no reviews or invented claims.
-- [ ] R04 Listing draft: short description, feature list of built features only, release notes.
+- [x] R04 Listing draft: short description, feature list of built features only, release notes.
 - [ ] R05 docs/UNIQUENESS.md: what is distinct in header and navigation, product cards, media and page
       structure, with screenshots, and an honest list of areas that look generic. Include the review risk
       of the coverage calculator (app-like features are not allowed).
