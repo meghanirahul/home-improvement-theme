@@ -39,19 +39,28 @@ Screenshot:
 - Barlow Condensed headings paired with IBM Plex Sans body copy across a clear `h1`-`h6` scale (`44px` down to `14px` desktop) with bold, italic, and bold-italic `@font-face` variants.
 - Hairline structural borders, `tabular-nums` alignment across every commerce figure, and full RTL mirroring via logical CSS properties.
 
+### 5. Shop by Project and Trade Utility System
+- **Project guide** section and `templates/article.project-guide.json` template turn how-to blog articles into shoppable installation workflows: numbered steps (desktop + phone images) paired with a real-product tools and materials list, variant pickers, partial-stock quantity limits, optional coverage calculation, and a single-request `/cart/add.js` action (with native `POST /cart/add` fallback without JavaScript).
+- **Project cards** home section and optional mega menu **Guide article** promo card connect navigation and homepage editorial flow directly into project guides.
+- **Quick order list** gives trade buyers a clean variant table with thumbnail, SKU, price, quantity rules, and one-request add all (responsive mobile layout placing SKU neatly under the variant title so Price and Quantity fit inside 390px without clipping).
+- **Before and after** accessible image comparison uses a native `<input type="range">` for keyboard, touch, and pointer control with optional phone images and logical CSS only.
+
+### 6. Unified Section Control System
+- Shared `section-attrs` contract across sections provides uniform top/bottom spacing (`0-120px`), phone spacing (`auto`, `compact`, `none`, `desktop`), section width (`page`, `full`), palette-safe color schemes (`default`, `soft`, `dark`, `ink` verified >= 4.5:1 across Foundry, Workshop, and Slate), heading size/alignment, and a single `responsive-image` snippet handling `<picture>` phone sources, aspect shapes, focal points, and `section_index == 1` LCP eagerness.
+
 ## Honest Assessment: Areas That Look Generic
 
 To keep expectations realistic for Theme Store review, these areas currently follow conventional OS 2.0 patterns rather than introducing a strong signature layout:
-- **Standard page templates**: `main-cart`, `main-blog`, `main-article`, `main-404`, `main-contact`, and customer account templates use familiar single-column or 2-column stacked utility layouts.
-- **Secondary homepage sections**: `multicolumn`, `logo-list`, `testimonials`, `newsletter`, and `collapsible-content` follow standard centered heading + grid/list compositions common across modern Shopify themes.
+- **Standard page templates**: `main-cart`, `main-blog`, `main-article` (default template), `main-404`, `main-contact`, and customer account templates use familiar single-column or 2-column stacked utility layouts.
+- **Secondary homepage sections**: `multicolumn`, `logo-list`, `testimonials`, `newsletter`, `icon-features`, `scrolling-text`, and `collapsible-content` follow established grid/band compositions common across modern Shopify themes.
 - **Facets sidebar and drawer**: Collection filtering uses standard stacked `<details>` groups with checkboxes and price-range inputs. Distinctness comes mostly from palette/hairline styling rather than novel filter interaction.
 - **Icon-only chrome**: Utility header icons (menu, search, cart) and chevrons use familiar minimal line SVGs.
 - **Placeholder photography dependence**: Without cohesive, high-contrast architectural hardware photography in the demo store, the flat card plates can read plain compared to photography-heavy editorial themes.
 
-## Review Risk: Coverage Calculator Block
+## Review Risk: Coverage Calculator Block and Option
 
 > **HIGH REVIEW RISK:** Shopify Theme Store guidelines prohibit "app-like" functionality inside themes (features better served by dedicated apps that perform calculations or store-specific logic).
 
-- The optional `coverage_calculator` block in `sections/main-product.liquid` accepts a metafield-backed `coverage_per_unit`, unit (`m2` / `ft2`), and waste percentage to compute required units and fill the quantity input.
-- It stays hidden cleanly whenever the metafield is blank, so merchants without coverage data never see it.
-- **Mitigation before/during review:** Reviewers may still flag any interactive calculator block as app-like. Keep a clean removal decision ready — if a reviewer requests removal during QA, remove the `coverage_calculator` block type from `sections/main-product.liquid` and its helper logic without impacting any core template.
+- Both the optional `coverage_calculator` block in `sections/main-product.liquid` and the optional `enable_calculator` toggle in `sections/project-guide.liquid` compute required units from area, coverage per unit, and waste percentage to fill quantity inputs.
+- Both stay hidden cleanly whenever blank/disabled, so merchants without coverage data never see them.
+- **Mitigation before/during review:** Reviewers may still flag any interactive calculator as app-like. Keep a clean removal decision ready: if requested during QA, remove the `coverage_calculator` block from `sections/main-product.liquid` and the `enable_calculator` toggle/UI from `sections/project-guide.liquid` without impacting any core template or Shop by Project cart flow.

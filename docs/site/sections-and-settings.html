@@ -62,6 +62,7 @@
 <li><strong>Content column width</strong> (<code>range</code>)</li>
 <li><strong>Page side padding (desktop)</strong> (<code>range</code>)</li>
 <li><strong>Page side padding (mobile)</strong> (<code>range</code>)</li>
+<li><strong>Show back to top button</strong> (<code>checkbox</code>)</li>
 </ul>
 <h3>Spacing</h3>
 <ul>
@@ -122,6 +123,16 @@
 <li><strong>Show vendor</strong> (<code>checkbox</code>)</li>
 <li><strong>Show sale percentage</strong> (<code>checkbox</code>)</li>
 <li><strong>Show color swatches</strong> (<code>checkbox</code>)</li>
+<li><strong>Swatch style</strong> (<code>select</code>)</li>
+<li><strong>Maximum swatches shown</strong> (<code>range</code>)</li>
+<li><strong>Phone quick add style</strong> (<code>select</code>)</li>
+</ul>
+<h3>Product gallery</h3>
+<ul>
+<li><strong>Load gallery script</strong> (<code>select</code>)</li>
+<li><strong>Style</strong> (<code>select</code>)</li>
+<li><strong>Swatch shape</strong> (<code>select</code>)</li>
+<li><strong>Swatch size</strong> (<code>select</code>)</li>
 </ul>
 <h2>Sections</h2>
 <h3>Announcement bar (<code>announcement-bar</code>)</h3>
@@ -130,11 +141,46 @@
 <li><strong>Link</strong> (<code>url</code>)</li>
 <li><strong>Show bottom divider</strong> (<code>checkbox</code>)</li>
 <li><strong>Show country and language selectors</strong> (<code>checkbox</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+</ul>
+<h3>Before and after (<code>before-after</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Before image</strong> (<code>image_picker</code>)</li>
+<li><strong>Before phone image</strong> (<code>image_picker</code>)</li>
+<li><strong>Before label</strong> (<code>text</code>)</li>
+<li><strong>After image</strong> (<code>image_picker</code>)</li>
+<li><strong>After phone image</strong> (<code>image_picker</code>)</li>
+<li><strong>After label</strong> (<code>text</code>)</li>
+<li><strong>Starting split position</strong> (<code>range</code>)</li>
+<li><strong>Caption</strong> (<code>text</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Cart drawer (<code>cart-drawer</code>)</h3>
 <h3>Collage (<code>collage</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Image</strong></li>
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
 <li>Block: <strong>Product</strong></li>
@@ -148,6 +194,13 @@
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Include FAQ structured data</strong> (<code>checkbox</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Row</strong></li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Answer</strong> (<code>richtext</code>)</li>
@@ -155,7 +208,17 @@
 <h3>Collection list (<code>collection-list</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
 <li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Collection</strong></li>
 <li><strong>Collection</strong> (<code>collection</code>)</li>
 </ul>
@@ -163,10 +226,21 @@
 <h3>Contact form (<code>contact-form</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Custom Liquid (<code>custom-liquid</code>)</h3>
 <ul>
 <li><strong>Custom code</strong> (<code>liquid</code>) - Add custom markup or snippets. This content is not sanitized.</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 </ul>
 <h3>Blog posts (<code>featured-blog</code>)</h3>
 <ul>
@@ -174,6 +248,16 @@
 <li><strong>Blog</strong> (<code>blog</code>)</li>
 <li><strong>Number of posts</strong> (<code>range</code>)</li>
 <li><strong>Show view all link</strong> (<code>checkbox</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Featured collection (<code>featured-collection</code>)</h3>
 <ul>
@@ -181,16 +265,43 @@
 <li><strong>Collection</strong> (<code>collection</code>)</li>
 <li><strong>Products to show</strong> (<code>range</code>)</li>
 <li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
 <li><strong>Show view all link</strong> (<code>checkbox</code>)</li>
 <li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Featured product (<code>featured-product</code>)</h3>
 <ul>
 <li><strong>Product</strong> (<code>product</code>)</li>
+<li><strong>Media layout</strong> (<code>select</code>)</li>
+<li><strong>Thumbnails</strong> (<code>select</code>)</li>
+<li><strong>Mobile indicator</strong> (<code>select</code>)</li>
+<li><strong>Show arrows</strong> (<code>checkbox</code>)</li>
+<li><strong>Media width</strong> (<code>select</code>)</li>
+<li><strong>Media ratio</strong> (<code>select</code>)</li>
+<li><strong>Sticky media on desktop</strong> (<code>checkbox</code>)</li>
+<li><strong>Enable image zoom</strong> (<code>checkbox</code>)</li>
+<li><strong>Open zoom on</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Vendor</strong></li>
 <li>Block: <strong>Title</strong></li>
 <li>Block: <strong>Price</strong></li>
 <li>Block: <strong>Variant picker</strong></li>
+<li><strong>Style</strong> (<code>select</code>)</li>
+<li><strong>Swatch shape</strong> (<code>select</code>)</li>
+<li><strong>Swatch size</strong> (<code>select</code>)</li>
 <li>Block: <strong>Quantity selector</strong></li>
 <li>Block: <strong>Buy buttons</strong></li>
 <li><strong>Show dynamic checkout button</strong> (<code>checkbox</code>)</li>
@@ -211,6 +322,11 @@
 <li><strong>Enable country/region selector</strong> (<code>checkbox</code>)</li>
 <li><strong>Enable language selector</strong> (<code>checkbox</code>)</li>
 <li><strong>Show Follow on Shop button</strong> (<code>checkbox</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Menu</strong></li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Menu</strong> (<code>link_list</code>)</li>
@@ -235,6 +351,11 @@
 <li><strong>Card image shape</strong> (<code>select</code>)</li>
 <li><strong>Enable predictive search</strong> (<code>checkbox</code>)</li>
 <li><strong>Popular searches</strong> (<code>text</code>) - Comma-separated terms shown when the search box is empty.</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Mega menu item</strong></li>
 <li><strong>Menu item name</strong> (<code>text</code>) - Type the top-level link exactly as in your menu, for example Shop.</li>
 <li><strong>Layout for this item</strong> (<code>select</code>)</li>
@@ -244,21 +365,75 @@
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Link</strong> (<code>url</code>)</li>
+<li><strong>Project guide article</strong> (<code>article</code>)</li>
+</ul>
+<h3>Icon features (<code>icon-features</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+<li>Block: <strong>Feature</strong></li>
+<li><strong>Icon</strong> (<code>select</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>text</code>)</li>
 </ul>
 <h3>Image banner (<code>image-banner</code>)</h3>
 <ul>
 <li><strong>Background image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone image (optional)</strong> (<code>image_picker</code>)</li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Text</strong> (<code>textarea</code>)</li>
 <li><strong>First button label</strong> (<code>text</code>)</li>
 <li><strong>First button link</strong> (<code>url</code>)</li>
 <li><strong>Second button label</strong> (<code>text</code>)</li>
 <li><strong>Second button link</strong> (<code>url</code>)</li>
+<li><strong>Overlay strength</strong> (<code>range</code>)</li>
+<li><strong>Content position</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+</ul>
+<h3>Image gallery (<code>image-gallery</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Enable image zoom</strong> (<code>checkbox</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+<li>Block: <strong>Image</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Caption</strong> (<code>text</code>)</li>
 </ul>
 <h3>Image with text (<code>image-with-text</code>)</h3>
 <ul>
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone image</strong> (<code>image_picker</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
 <li><strong>Image placement</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Heading</strong></li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li>Block: <strong>Text</strong></li>
@@ -270,22 +445,53 @@
 <h3>Logo list (<code>logo-list</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Logo</strong></li>
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
 <li><strong>Link</strong> (<code>url</code>)</li>
 </ul>
 <h3>Page not found (<code>main-404</code>)</h3>
+<ul>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+</ul>
 <h3>Article (<code>main-article</code>)</h3>
 <ul>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>App block</strong> (<code>@app</code>)</li>
 </ul>
 <h3>Blog posts (<code>main-blog</code>)</h3>
 <ul>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>App block</strong> (<code>@app</code>)</li>
 </ul>
 <h3>Cart (<code>main-cart</code>)</h3>
 <ul>
 <li><strong>Show accelerated checkout buttons</strong> (<code>checkbox</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>App block</strong> (<code>@app</code>)</li>
 </ul>
 <h3>Collection (<code>main-collection</code>)</h3>
@@ -299,6 +505,11 @@
 <li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
 <li><strong>Filter layout</strong> (<code>select</code>)</li>
 <li><strong>Open filter groups</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>App block</strong> (<code>@app</code>)</li>
 <li>Block: <strong>Promo tile</strong></li>
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
@@ -318,30 +529,63 @@
 <h3>Collections list (<code>main-list-collections</code>)</h3>
 <ul>
 <li><strong>Sort collections by</strong> (<code>select</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 </ul>
 <h3>Page (<code>main-page</code>)</h3>
 <ul>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>App block</strong> (<code>@app</code>)</li>
 </ul>
 <h3>Password page (<code>main-password</code>)</h3>
 <ul>
 <li><strong>Logo</strong> (<code>image_picker</code>)</li>
 <li><strong>Logo width</strong> (<code>range</code>)</li>
+<li><strong>Background image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone background image</strong> (<code>image_picker</code>)</li>
 </ul>
 <h3>Product information (<code>main-product</code>)</h3>
 <ul>
 <li><strong>Show breadcrumbs</strong> (<code>checkbox</code>)</li>
+<li><strong>Media layout</strong> (<code>select</code>)</li>
+<li><strong>Thumbnails</strong> (<code>select</code>)</li>
+<li><strong>Mobile indicator</strong> (<code>select</code>)</li>
+<li><strong>Show arrows</strong> (<code>checkbox</code>)</li>
+<li><strong>Media width</strong> (<code>select</code>)</li>
+<li><strong>Media ratio</strong> (<code>select</code>)</li>
+<li><strong>Sticky media on desktop</strong> (<code>checkbox</code>)</li>
+<li><strong>Enable image zoom</strong> (<code>checkbox</code>)</li>
+<li><strong>Open zoom on</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Vendor</strong></li>
 <li>Block: <strong>Title</strong></li>
 <li>Block: <strong>Price</strong></li>
 <li>Block: <strong>Tax note</strong></li>
 <li>Block: <strong>Variant picker</strong></li>
+<li><strong>Style</strong> (<code>select</code>)</li>
+<li><strong>Swatch shape</strong> (<code>select</code>)</li>
+<li><strong>Swatch size</strong> (<code>select</code>)</li>
 <li>Block: <strong>Quantity selector</strong></li>
 <li>Block: <strong>Pickup availability</strong></li>
 <li>Block: <strong>Complementary products</strong></li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Maximum products to show</strong> (<code>range</code>)</li>
 <li>Block: <strong>Sticky add to cart</strong></li>
+<li><strong>Show on</strong> (<code>select</code>)</li>
 <li>Block: <strong>Specifications table</strong></li>
 <li>Block: <strong>Description</strong></li>
 <li>Block: <strong>Collapsible row</strong></li>
@@ -349,6 +593,12 @@
 <li><strong>Row content</strong> (<code>richtext</code>)</li>
 <li>Block: <strong>Custom code</strong></li>
 <li><strong>Custom code</strong> (<code>liquid</code>) - Add custom markup or snippets.</li>
+<li>Block: <strong>Popup guide</strong></li>
+<li><strong>Link label</strong> (<code>text</code>)</li>
+<li><strong>Guide page</strong> (<code>page</code>)</li>
+<li>Block: <strong>Ask about this product</strong></li>
+<li><strong>Toggle label</strong> (<code>text</code>)</li>
+<li><strong>Form heading</strong> (<code>text</code>)</li>
 <li>Block: <strong>Buy buttons</strong></li>
 <li><strong>Show dynamic checkout button</strong> (<code>checkbox</code>)</li>
 <li><strong>Show gift card recipient form</strong> (<code>checkbox</code>)</li>
@@ -363,12 +613,46 @@
 <li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
 <li><strong>Filter layout</strong> (<code>select</code>)</li>
 <li><strong>Open filter groups</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Map (<code>map</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Map image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone image</strong> (<code>image_picker</code>)</li>
+<li><strong>Address</strong> (<code>richtext</code>)</li>
+<li><strong>Opening hours</strong> (<code>richtext</code>)</li>
+<li><strong>Directions label</strong> (<code>text</code>)</li>
+<li><strong>Directions link</strong> (<code>url</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Columns (<code>multicolumn</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
 <li><strong>Columns per row</strong> (<code>range</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Column</strong></li>
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
 <li><strong>Icon</strong> (<code>select</code>)</li>
@@ -381,12 +665,26 @@
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Text</strong> (<code>richtext</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Pickup availability (<code>pickup-availability</code>)</h3>
 <h3>Predictive search (<code>predictive-search</code>)</h3>
 <h3>Downloads (<code>product-downloads</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Download link</strong></li>
 <li><strong>Label</strong> (<code>text</code>)</li>
 <li><strong>Link</strong> (<code>url</code>)</li>
@@ -397,19 +695,144 @@
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Maximum products to show</strong> (<code>range</code>)</li>
 <li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Specifications (<code>product-specifications</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Specification row</strong></li>
 <li><strong>Label</strong> (<code>text</code>)</li>
 <li><strong>Value</strong> (<code>text</code>)</li>
 </ul>
+<h3>Product tabs (<code>product-tabs</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Products to show</strong> (<code>range</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+<li>Block: <strong>Collection tab</strong></li>
+<li><strong>Collection</strong> (<code>collection</code>)</li>
+<li><strong>Tab label</strong> (<code>text</code>)</li>
+</ul>
+<h3>Project cards (<code>project-cards</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Guides blog</strong> (<code>blog</code>)</li>
+<li><strong>Guides to show</strong> (<code>range</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Show view all link</strong> (<code>checkbox</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+</ul>
+<h3>Project guide (<code>project-guide</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Introduction</strong> (<code>richtext</code>)</li>
+<li><strong>Skill level</strong> (<code>text</code>)</li>
+<li><strong>Estimated time</strong> (<code>text</code>)</li>
+<li><strong>Show quantity calculator</strong> (<code>checkbox</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+<li>Block: <strong>Step</strong></li>
+<li><strong>Step title</strong> (<code>text</code>)</li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone image</strong> (<code>image_picker</code>)</li>
+<li><strong>Instructions</strong> (<code>richtext</code>)</li>
+<li>Block: <strong>Tool or material</strong></li>
+<li><strong>Product</strong> (<code>product</code>)</li>
+<li><strong>Default quantity</strong> (<code>range</code>)</li>
+<li><strong>Note</strong> (<code>text</code>)</li>
+<li><strong>Fill from calculator</strong> (<code>checkbox</code>)</li>
+<li><strong>Coverage per unit (m2)</strong> (<code>text</code>)</li>
+</ul>
 <h3>Project kit (<code>project-kit</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Product</strong></li>
 <li><strong>Product</strong> (<code>product</code>)</li>
+</ul>
+<h3>Promo tiles (<code>promo-tiles</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Phone layout</strong> (<code>select</code>)</li>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Phone image shape</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
+<li>Block: <strong>Tile</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone image</strong> (<code>image_picker</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>text</code>)</li>
+<li><strong>Link label</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Quick order list (<code>quick-order-list</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Product</strong> (<code>product</code>)</li>
+<li><strong>Show variant image</strong> (<code>checkbox</code>)</li>
+<li><strong>Show SKU</strong> (<code>checkbox</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Quick view (<code>quick-view</code>)</h3>
 <h3>Recently viewed (<code>recently-viewed-card</code>)</h3>
@@ -417,9 +840,22 @@
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Maximum products</strong> (<code>range</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
 <h3>Rich text (<code>rich-text</code>)</h3>
 <ul>
+<li><strong>Text alignment</strong> (<code>select</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Heading</strong></li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li>Block: <strong>Text</strong></li>
@@ -428,10 +864,29 @@
 <li><strong>Button label</strong> (<code>text</code>)</li>
 <li><strong>Button link</strong> (<code>url</code>)</li>
 </ul>
+<h3>Scrolling text (<code>scrolling-text</code>)</h3>
+<ul>
+<li><strong>Loop duration</strong> (<code>range</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li>Block: <strong>Text item</strong></li>
+<li><strong>Text</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+</ul>
 <h3>Shop the room (<code>shop-the-room</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Room image</strong> (<code>image_picker</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Hotspot</strong></li>
 <li><strong>Product</strong> (<code>product</code>)</li>
 <li><strong>Horizontal position</strong> (<code>range</code>)</li>
@@ -441,8 +896,13 @@
 <ul>
 <li><strong>Auto-rotate slides</strong> (<code>checkbox</code>)</li>
 <li><strong>Change slides every</strong> (<code>range</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
 <li>Block: <strong>Slide</strong></li>
 <li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Phone image</strong> (<code>image_picker</code>)</li>
 <li><strong>Heading</strong> (<code>text</code>)</li>
 <li><strong>Text</strong> (<code>textarea</code>)</li>
 <li><strong>Button label</strong> (<code>text</code>)</li>
@@ -451,6 +911,13 @@
 <h3>Testimonials (<code>testimonials</code>)</h3>
 <ul>
 <li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 <li>Block: <strong>Testimonial</strong></li>
 <li><strong>Quote</strong> (<code>textarea</code>)</li>
 <li><strong>Author</strong> (<code>text</code>)</li>
@@ -460,6 +927,11 @@
 <ul>
 <li><strong>Style</strong> (<code>select</code>)</li>
 <li><strong>Show country and language selectors</strong> (<code>checkbox</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
 <li>Block: <strong>Link</strong></li>
 <li><strong>Label</strong> (<code>text</code>)</li>
 <li><strong>Link</strong> (<code>url</code>)</li>
@@ -471,6 +943,13 @@
 <li><strong>Video</strong> (<code>video</code>)</li>
 <li><strong>Video URL</strong> (<code>video_url</code>)</li>
 <li><strong>Video alt text</strong> (<code>text</code>)</li>
+<li><strong>Top spacing</strong> (<code>range</code>)</li>
+<li><strong>Bottom spacing</strong> (<code>range</code>)</li>
+<li><strong>Phone spacing</strong> (<code>select</code>)</li>
+<li><strong>Width</strong> (<code>select</code>)</li>
+<li><strong>Color</strong> (<code>select</code>)</li>
+<li><strong>Heading size</strong> (<code>select</code>)</li>
+<li><strong>Heading alignment</strong> (<code>select</code>)</li>
 </ul>
   </main>
   <footer>Ironwood Theme v1.0.0 documentation</footer>

@@ -32,3 +32,7 @@ Block settings (exact Theme Editor labels):
 - **Default waste (%)** (`range`): `0%` to `30%`, step `5%`, default `10%`.
 
 > **Note:** When **Coverage per unit** is blank or non-numeric, the calculator stays hidden cleanly so products without coverage data never show an empty or broken widget.
+
+## 3. Project Guide Section (`project-guide`)
+
+The **Project guide** section (used standalone or inside `templates/article.project-guide.json`) includes an optional **Enable coverage calculator** checkbox. When enabled, any **Material** block with **Uses coverage calculator** checked and a plain numeric **Coverage per unit** value (for example `2.5`) is automatically updated when shoppers click **Calculate quantities**. Skill level and time needed are plain text fields and stay hidden when blank.

@@ -15,9 +15,13 @@ Ironwood (v1.0.0) is a Shopify OS 2.0 theme designed for home, hardware, lightin
 
 ## Documentation Index
 
-- [Sections and Settings Reference](sections-and-settings.md) — exact Theme Editor labels for every global setting, section, and block.
-- [Metafields for Specifications and Calculator](metafields.md) — connecting product metafields as dynamic sources.
-- [FAQ and Support Policy](faq-and-support.md) — common merchant questions and support scope.
+- [Sections and Settings Reference](sections-and-settings.md) - exact Theme Editor labels for every global setting, all 60 sections, and blocks (including standard spacing, phone spacing, width, color scheme, heading scale/alignment, and desktop/phone image shape controls).
+- [Metafields for Specifications and Calculator](metafields.md) - connecting product metafields as dynamic sources for specifications and coverage calculations.
+- [FAQ and Support Policy](faq-and-support.md) - common merchant questions and support scope.
+
+## Shop by Project
+
+Assign the `project-guide` alternate template (`templates/article.project-guide.json`) to any blog article to pair numbered installation steps with a real-product tools and materials list (variant selection, partial-stock quantity limits, optional coverage calculator, and single-request add all to cart). Surface guides on the home page with the **Project cards** section or inside a **Mega menu promo** block.
 
 ## Languages and RTL
 
