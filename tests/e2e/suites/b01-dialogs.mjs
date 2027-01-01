@@ -81,6 +81,65 @@ async function testDialogLifecycle(page, helpers, { name, triggerSel, dialogHost
   }
 }
 
+async function testPhotoSwipeLifecycle(page, helpers, { name, triggerSel, closeMethod }) {
+  const trigger = page.locator(triggerSel).first();
+  if ((await trigger.count()) === 0) {
+    return { status: 'skip', reason: `trigger not present (${triggerSel})` };
+  }
+
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.focus();
+  await trigger.click();
+
+  const pswp = page.locator('.pswp.pswp--open').first();
+  await pswp.waitFor({ state: 'visible', timeout: 10000 });
+  try {
+    // Let PhotoSwipe open animation settle
+    await page.waitForTimeout(450);
+
+    const activeImg = '.pswp.pswp--open .pswp__item[aria-hidden="false"] .pswp__img:not(.pswp__img--placeholder)';
+    const vis = await helpers.visible(page, activeImg);
+    if (!vis.ok) {
+      return { status: 'fail', reason: `${name} active PhotoSwipe image NOT visible: ${vis.reasons.join('; ')} ${JSON.stringify(vis.details)}` };
+    }
+
+    const hasDialogRole = await pswp.evaluate((el) => el.getAttribute('role') === 'dialog');
+    if (!hasDialogRole) {
+      return { status: 'fail', reason: `${name} PhotoSwipe root missing role="dialog"` };
+    }
+
+    if (closeMethod === 'escape') {
+      await page.keyboard.press('Escape');
+    } else {
+      // Click on the PhotoSwipe backdrop outside the centered image and toolbar
+      const box = await page.locator(activeImg).first().boundingBox();
+      const clickX = box && box.x > 24 ? 12 : 12;
+      const clickY = box && box.y > 80 ? 72 : Math.min(page.viewportSize().height - 16, (box?.y ?? 0) + (box?.height ?? 0) - 16);
+      await page.mouse.click(clickX, clickY);
+    }
+
+    await page.waitForFunction(
+      () => !document.querySelector('.pswp.pswp--open'),
+      null,
+      { timeout: 10000 }
+    );
+    await page.waitForTimeout(150);
+
+    const focusReturned = await trigger.evaluate((t) => Boolean(t && document.activeElement === t));
+    if (!focusReturned) {
+      return { status: 'fail', reason: `${name} focus did not return to trigger after ${closeMethod} close` };
+    }
+
+    return { status: 'pass', details: vis.details };
+  } finally {
+    const stillOpen = await page.evaluate(() => Boolean(document.querySelector('.pswp.pswp--open')));
+    if (stillOpen) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.waitForTimeout(400);
+    }
+  }
+}
+
 export default async function runB01({ browser, base, products, helpers }) {
   let passed = 0;
   let failed = 0;
@@ -162,20 +221,16 @@ export default async function runB01({ browser, base, products, helpers }) {
       await assertNotPasswordPage(page, base);
       await page.waitForTimeout(500);
       await runCheck('image-zoom (Escape)', () =>
-        testDialogLifecycle(page, helpers, {
+        testPhotoSwipeLifecycle(page, helpers, {
           name: 'image-zoom',
           triggerSel: '[data-gallery-zoom]',
-          dialogHostSel: 'ironwood-dialog[id*="zoom"]',
-          panelSel: '.product-zoom__panel',
           closeMethod: 'escape'
         })
       );
       await runCheck('image-zoom (Backdrop)', () =>
-        testDialogLifecycle(page, helpers, {
+        testPhotoSwipeLifecycle(page, helpers, {
           name: 'image-zoom',
           triggerSel: '[data-gallery-zoom]',
-          dialogHostSel: 'ironwood-dialog[id*="zoom"]',
-          panelSel: '.product-zoom__panel',
           closeMethod: 'backdrop'
         })
       );

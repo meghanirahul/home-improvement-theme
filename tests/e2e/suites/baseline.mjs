@@ -107,14 +107,50 @@ export default async function runBaseline({ browser, base, products, helpers }) 
         });
 
         const overflow = await helpers.noOverflowX(page);
+        const isDevStoreAccountNoise = (e) => {
+          const text = e.text || '';
+          const loc = e.location || '';
+          // <shopify-account> Storefront API menu fallback warning on dev store
+          if (
+            /\[shopify-account\] Menu "customer-account-main-menu" not found in Storefront API/i.test(text) &&
+            /cdn\.shopify\.com\/storefront\/web-components\/account\.js/i.test(loc)
+          ) return true;
+          // Accompanying 400 from the same dev store Storefront API graphql query
+          if (
+            /responded with a status of 400/i.test(text) &&
+            /\.myshopify\.com\/api\/[^/]+\/graphql\.json/i.test(loc)
+          ) return true;
+          // Shop.app account menu embed blocked by frame-ancestors CSP on localhost
+          if (
+            /Framing 'https:\/\/shop\.app\/' violates the following Content Security Policy directive: "frame-ancestors/i.test(text)
+          ) return true;
+          // Accompanying 403 frame error emitted by Chromium for the blocked shop.app iframe
+          if (
+            /responded with a status of 403/i.test(text) &&
+            loc === 'chrome-error://chromewebdata/'
+          ) return true;
+          // Shopify storefront origin_trials script lacks CORS header on localhost dev proxy
+          if (
+            /cdn\.shopify\.com\/shopifycloud\/storefront\/assets\/storefront\/origin_trials-[^/']+\.js/i.test(text) ||
+            /cdn\.shopify\.com\/shopifycloud\/storefront\/assets\/storefront\/origin_trials-[^/']+\.js/i.test(loc)
+          ) return true;
+          // Unconfigured dev-store favicon (no favicon setting in settings_data.json)
+          if (
+            /responded with a status of 404/i.test(text) &&
+            /\/favicon\.ico(\?|$)/i.test(loc)
+          ) return true;
+          return false;
+        };
+
         const errs = errTracker.list().filter((e) => {
           // Ignore expected 404 resource log on the 404 route itself
           if (route.name === '404' && /status of 404/i.test(e.text)) return false;
+          if (isDevStoreAccountNoise(e)) return false;
           return true;
         });
 
         const issues = [];
-        if (errs.length > 0) issues.push(`consoleErrors(${errs.length}): ${errs.map((e) => e.text).join(' | ')}`);
+        if (errs.length > 0) issues.push(`consoleErrors(${errs.length}): ${errs.map((e) => `${e.text}${e.location ? ` [${e.location}]` : ''}`).join(' | ')}`);
         if (!overflow.ok) issues.push(`overflowX +${overflow.overflow}px (${overflow.scrollWidth}>${overflow.innerWidth})`);
         if (checks.hasLiquidError) issues.push('Liquid error in HTML');
         if (checks.hasTranslationMissing) issues.push('translation missing in DOM');
