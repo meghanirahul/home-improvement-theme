@@ -63,7 +63,7 @@
 - [x] R02 docs/site/: static documentation pages built from docs/merchant, ready for GitHub Pages, with
       FAQ and support policy (reply within two business days). Specify the support form: name, email,
       store URL with example, problem description, file upload, auto-reply.
-- [ ] R03 docs/DEMO-STORE.md: client transfer store steps, test gateway, no apps, products with sale,
+- [x] R03 docs/DEMO-STORE.md: client transfer store steps, test gateway, no apps, products with sale,
       sold out, many variants and gift card; original copy; image sizes. Add a product import CSV with
       original text and no reviews or invented claims.
 - [ ] R04 Listing draft: short description, feature list of built features only, release notes.

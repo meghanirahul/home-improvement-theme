@@ -1,0 +1,23 @@
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
+solid-brass-bar-pull,Solid Brass Bar Pull,"<p>Machined straight cabinet pull with chamfered ends and included M4 mounting screws.</p><h2>Specifications</h2><table><tr><th>Material</th><td>Solid brass</td></tr><tr><th>Projection</th><td>32 mm</td></tr></table>",Ironwood Hardware,Hardware > Cabinet Hardware,Cabinet Pull,"hardware,brass,sale",TRUE,Length,128 mm,Finish,Brushed Brass,IW-BP-128-BB,140,shopify,25,deny,manual,18.00,24.00,TRUE,TRUE,active
+solid-brass-bar-pull,,,,,,,,,128 mm,,Matte Black,IW-BP-128-MB,140,shopify,18,deny,manual,18.00,24.00,TRUE,TRUE,active
+solid-brass-bar-pull,,,,,,,,,160 mm,,Brushed Brass,IW-BP-160-BB,175,shopify,20,deny,manual,22.00,28.00,TRUE,TRUE,active
+solid-brass-bar-pull,,,,,,,,,160 mm,,Matte Black,IW-BP-160-MB,175,shopify,14,deny,manual,22.00,28.00,TRUE,TRUE,active
+solid-brass-bar-pull,,,,,,,,,224 mm,,Brushed Brass,IW-BP-224-BB,230,shopify,12,deny,manual,29.00,36.00,TRUE,TRUE,active
+solid-brass-bar-pull,,,,,,,,,224 mm,,Satin Nickel,IW-BP-224-SN,230,shopify,16,deny,manual,29.00,36.00,TRUE,TRUE,active
+cast-aluminum-wall-sconce,Cast Aluminum Wall Sconce,"<p>Downward-facing exterior sconce with powder-coated aluminum housing and frosted glass diffuser.</p><p>Rated for damp and wet locations when installed by a licensed electrician.</p>",Ironwood Lighting,Lighting > Wall Fixtures,Wall Light,"lighting,outdoor,sconce",TRUE,Finish,Charcoal,,IW-SC-CH,950,shopify,10,deny,manual,128.00,,TRUE,TRUE,active
+cast-aluminum-wall-sconce,,,,,,,,,Oil-Rubbed Bronze,,IW-SC-ORB,950,shopify,6,deny,manual,138.00,,TRUE,TRUE,active
+cast-aluminum-wall-sconce,,,,,,,,,Raw Aluminum,,IW-SC-RA,950,shopify,0,deny,manual,128.00,,TRUE,TRUE,active
+forged-framing-hammer-16oz,Forged Framing Hammer 16 oz,"<p>Single-piece forged steel hammer with milled face and balanced ash handle.</p>",Ironwood Tools,Hardware > Hand Tools,Hand Tool,"tools,sold-out",TRUE,Title,Default Title,,,IW-FH-16,740,shopify,0,deny,manual,54.00,,TRUE,TRUE,active
+heavy-duty-shelf-bracket-pair,Heavy-Duty Shelf Bracket Pair,"<p>Welded steel L-brackets supplied in matched pairs with countersunk wall anchor holes.</p>",Ironwood Hardware,Hardware > Shelving,Shelf Bracket,"hardware,shelving,steel",TRUE,Depth,200 mm,Finish,Matte Black,IW-SB-200-MB,620,shopify,30,deny,manual,32.00,40.00,TRUE,TRUE,active
+heavy-duty-shelf-bracket-pair,,,,,,,,,250 mm,,Matte Black,IW-SB-250-MB,780,shopify,22,deny,manual,38.00,,TRUE,TRUE,active
+heavy-duty-shelf-bracket-pair,,,,,,,,,300 mm,,Matte Black,IW-SB-300-MB,940,shopify,15,deny,manual,44.00,,TRUE,TRUE,active
+heavy-duty-shelf-bracket-pair,,,,,,,,,300 mm,,Raw Steel,IW-SB-300-RS,940,shopify,8,deny,manual,42.00,,TRUE,TRUE,active
+architectural-mortise-knob-set,Architectural Mortise Knob Set,"<p>Low-profile passage knob set designed for interior timber doors 35 to 45 mm thick.</p>",Ironwood Hardware,Hardware > Door Hardware,Door Knob,"hardware,door",TRUE,Function,Passage,Finish,Satin Brass,IW-MK-PS-SB,880,shopify,12,deny,manual,76.00,,TRUE,TRUE,active
+architectural-mortise-knob-set,,,,,,,,,Privacy,,Satin Brass,IW-MK-PR-SB,910,shopify,9,deny,manual,84.00,,TRUE,TRUE,active
+architectural-mortise-knob-set,,,,,,,,,Passage,,Matte Black,IW-MK-PS-MB,880,shopify,14,deny,manual,76.00,,TRUE,TRUE,active
+architectural-mortise-knob-set,,,,,,,,,Privacy,,Matte Black,IW-MK-PR-MB,910,shopify,7,deny,manual,84.00,,TRUE,TRUE,active
+ironwood-store-gift-card,Ironwood Store Gift Card,"<p>Digital gift card delivered by email with instructions to redeem at checkout.</p>",Ironwood Hardware,Gift Cards,Gift Card,"gift-card",TRUE,Denomination,$25,,,IW-GC-25,0,,999,continue,manual,25.00,,FALSE,FALSE,active
+ironwood-store-gift-card,,,,,,,,,$50,,,IW-GC-50,0,,999,continue,manual,50.00,,FALSE,FALSE,active
+ironwood-store-gift-card,,,,,,,,,$100,,,IW-GC-100,0,,999,continue,manual,100.00,,FALSE,FALSE,active
+ironwood-store-gift-card,,,,,,,,,$200,,,IW-GC-200,0,,999,continue,manual,200.00,,FALSE,FALSE,active
