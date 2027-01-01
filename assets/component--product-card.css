@@ -517,11 +517,5 @@
     .complementary-products__grid .product-card__media {
       margin-block-end: var(--space-2);
     }
-
-    .featured-collection__grid[data-mobile-layout="slideshow"] > li {
-      grid-row: auto;
-      grid-template-rows: auto auto auto auto auto auto;
-      margin-block-end: 0;
-    }
   }
 }

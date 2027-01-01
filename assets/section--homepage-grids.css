@@ -85,6 +85,12 @@
   .collection-list__grid[data-mobile-layout="slideshow"] > li {
     scroll-snap-align: start;
   }
+
+  .featured-collection__grid[data-mobile-layout="slideshow"] > li {
+    grid-row: auto;
+    grid-template-rows: auto auto auto auto auto auto;
+    margin-block-end: 0;
+  }
 }
 
 @media (min-width: 62rem) {
