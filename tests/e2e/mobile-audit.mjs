@@ -314,7 +314,7 @@ async function runForBrowser(browserName, products) {
           // Quick view 1440
           await page.goto(`${BASE}/collections/all`, { waitUntil: 'domcontentloaded' });
           await waitReady(page);
-          const qvBtn = page.locator('[data-quick-view-trigger]').first();
+          const qvBtn = page.locator('[data-quick-view-trigger]:visible').first();
           if (await qvBtn.count()) {
             await qvBtn.scrollIntoViewIfNeeded();
             await qvBtn.click();
@@ -406,11 +406,12 @@ async function runForBrowser(browserName, products) {
         }
 
         // 9. QUICK VIEW
-        const qvBtn = page.locator('[data-quick-view-trigger]').first();
+        const qvBtn = page.locator('[data-quick-view-trigger]:visible').first();
         if (await qvBtn.count()) {
           await qvBtn.scrollIntoViewIfNeeded();
           await qvBtn.click();
-          await page.waitForTimeout(750);
+          await page.waitForSelector('dialog[open] .quick-view-dialog__panel', { timeout: 8000 }).catch(() => {});
+          await page.waitForTimeout(450);
           vpResults['quick-view'] = await auditSurface(page, 'quick-view', { isOverlay: true });
           if (vp.takeShots && browserName === 'chromium') {
             await saveShot(page, 'quick-view-390', false);

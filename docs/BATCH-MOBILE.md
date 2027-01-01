@@ -86,7 +86,7 @@
       logo list, FAQ, blog, newsletter, project kit, hotspots, calculator) against section 1.
 
 ## Stage 5 - Proof
-- [ ] M19 AFTER screenshots; tests/e2e/shots/mobile-compare.html pairing BEFORE and AFTER. Compare 1440
+- [x] M19 AFTER screenshots; tests/e2e/shots/mobile-compare.html pairing BEFORE and AFTER. Compare 1440
       shots and explain every desktop difference. RTL and 320px pass. Text at 200% does not clip.
 - [ ] M20 Phone performance: CLS < 0.1 on home, collection, product; LCP image eager; report JS and CSS
       bytes per page.

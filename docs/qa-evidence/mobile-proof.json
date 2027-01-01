@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2027-01-01T04:46:11.955Z",
+  "compare": {
+    "outPath": "C:\\shopify theme\\home-improvement-theme\\tests\\e2e\\shots\\mobile-compare.html",
+    "pairs": 22,
+    "desktopDiffs": [
+      {
+        "file": "cart-empty-1440.png",
+        "same": false,
+        "beforeKB": 49,
+        "afterKB": 49
+      },
+      {
+        "file": "cart-filled-1440.png",
+        "same": false,
+        "beforeKB": 580,
+        "afterKB": 565
+      },
+      {
+        "file": "collection-1440.png",
+        "same": false,
+        "beforeKB": 1196,
+        "afterKB": 1197
+      },
+      {
+        "file": "home-1440.png",
+        "same": false,
+        "beforeKB": 900,
+        "afterKB": 873
+      },
+      {
+        "file": "product-1440.png",
+        "same": false,
+        "beforeKB": 465,
+        "afterKB": 468
+      },
+      {
+        "file": "quick-view-1440.png",
+        "same": false,
+        "beforeKB": 104,
+        "afterKB": 104
+      },
+      {
+        "file": "search-1440.png",
+        "same": false,
+        "beforeKB": 1713,
+        "afterKB": 1679
+      }
+    ]
+  },
+  "edge": {
+    "channel": "msedge",
+    "checks": [
+      {
+        "kind": "320px",
+        "route": "home",
+        "overflowX": 0,
+        "pass": true
+      },
+      {
+        "kind": "320px",
+        "route": "collection",
+        "overflowX": 0,
+        "pass": true
+      },
+      {
+        "kind": "320px",
+        "route": "product",
+        "overflowX": 0,
+        "pass": true
+      },
+      {
+        "kind": "rtl-390",
+        "route": "home",
+        "overflowX": 0,
+        "pass": true
+      },
+      {
+        "kind": "rtl-390",
+        "route": "collection",
+        "overflowX": 0,
+        "pass": true
+      },
+      {
+        "kind": "rtl-390",
+        "route": "product",
+        "overflowX": 0,
+        "pass": true
+      },
+      {
+        "kind": "text-200pct",
+        "route": "home",
+        "overflowX": 0,
+        "clippedBtns": 0,
+        "pass": true
+      },
+      {
+        "kind": "text-200pct",
+        "route": "collection",
+        "overflowX": 0,
+        "clippedBtns": 0,
+        "pass": true
+      },
+      {
+        "kind": "text-200pct",
+        "route": "product",
+        "overflowX": 0,
+        "clippedBtns": 0,
+        "pass": true
+      }
+    ]
+  },
+  "perf": {
+    "channel": "msedge",
+    "pages": [
+      {
+        "route": "home",
+        "cls": 0,
+        "lcp": {
+          "tag": "img",
+          "loading": "eager",
+          "fetchpriority": "high",
+          "startTime": 1392
+        },
+        "jsKB": 2990.5,
+        "cssKB": 230.1,
+        "themeJsKB": 234.3,
+        "themeCssKB": 163.1,
+        "jsCount": 102,
+        "cssCount": 25
+      },
+      {
+        "route": "collection",
+        "cls": 0,
+        "lcp": {
+          "tag": "img",
+          "loading": "eager",
+          "fetchpriority": null,
+          "startTime": 1644
+        },
+        "jsKB": 3020.6,
+        "cssKB": 241.3,
+        "themeJsKB": 247,
+        "themeCssKB": 174.4,
+        "jsCount": 103,
+        "cssCount": 24
+      },
+      {
+        "route": "product",
+        "cls": 0,
+        "lcp": {
+          "tag": "img",
+          "loading": "eager",
+          "fetchpriority": "high",
+          "startTime": 1548
+        },
+        "jsKB": 3220.4,
+        "cssKB": 240.1,
+        "themeJsKB": 321.1,
+        "themeCssKB": 159.6,
+        "jsCount": 104,
+        "cssCount": 27
+      }
+    ]
+  }
+}
