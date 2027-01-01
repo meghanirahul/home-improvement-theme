@@ -101,6 +101,12 @@
         </nav>
 
         <div class="mobile-nav__utilities">
+          {%- if shop.customer_accounts_enabled -%}
+            <a href="{{ routes.account_url }}" class="mobile-nav__utility-link">
+              {%- render 'icon', name: 'account' -%}
+              <span>{{ 'customers.account.title' | t }}</span>
+            </a>
+          {%- endif -%}
           <a href="{{ routes.search_url }}" class="mobile-nav__utility-link">
             {%- render 'icon', name: 'search' -%}
             <span>{{ 'general.accessibility.search' | t }}</span>

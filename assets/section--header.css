@@ -299,6 +299,50 @@
 }
 
 @media (max-width: 749px) {
+  .header__inner {
+    min-block-size: 56px;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__inner {
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+    min-block-size: 56px;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__menu-toggle {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__logo {
+    grid-column: 2;
+    justify-self: center;
+    margin-inline-end: 0;
+  }
+
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__icons {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .header__account {
+    display: none;
+  }
+
+  .header__shop-name {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  .header__cart-count {
+    font-size: 0.75rem;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
   .header__nav {
     margin-inline: calc(var(--layout-page-padding-mobile, 16px) * -1);
     padding-inline: var(--layout-page-padding-mobile, 16px);

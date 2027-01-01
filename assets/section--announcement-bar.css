@@ -79,6 +79,26 @@
   border-radius: var(--radius-xs, 2px);
 }
 
+@media (max-width: 749px) {
+  .announcement-bar {
+    font-size: 0.75rem;
+    line-height: 1.33;
+  }
+
+  .announcement-bar__inner {
+    min-block-size: 32px;
+    padding-block: var(--space-1, 4px);
+  }
+
+  .announcement-bar__text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
 @media (max-width: 767px) {
   .announcement-bar__inner--with-selectors {
     display: flex;

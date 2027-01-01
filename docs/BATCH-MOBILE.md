@@ -47,7 +47,7 @@
 - [x] M03 Touch targets and forms: sizes above, input type, inputmode, autocomplete, enterkeyhint; no
       hover-only actions; visible pressed state.
 - [x] M04 viewport-fit=cover, safe-area padding, dvh/svh; no content hidden under the home indicator.
-- [ ] M05 Header 56 high: menu left, logo centered, search and cart right, account inside the menu.
+- [x] M05 Header 56 high: menu left, logo centered, search and cart right, account inside the menu.
       Announcement bar one line, 12px, 32 high, long text wraps to two lines without clipping.
 
 ## Stage 2 - Navigation and overlays
