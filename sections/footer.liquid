@@ -186,10 +186,29 @@
 
 <script>
   (function () {
-    if (!window.matchMedia('(max-width: 749px)').matches) return;
-    document.querySelectorAll('[data-footer-accordion]').forEach(function (el) {
-      el.removeAttribute('open');
-    });
+    var mq = window.matchMedia('(max-width: 749px)');
+    function sync(scope) {
+      var root = scope && scope.querySelectorAll ? scope : document;
+      root.querySelectorAll('[data-footer-accordion]').forEach(function (el) {
+        if (mq.matches) {
+          el.removeAttribute('open');
+        } else {
+          el.setAttribute('open', '');
+        }
+      });
+    }
+    sync(document);
+    if (!window.__ironwoodFooterAccordionBound) {
+      window.__ironwoodFooterAccordionBound = true;
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', function () {
+          sync(document);
+        });
+      }
+      document.addEventListener('shopify:section:load', function (e) {
+        sync(e.target);
+      });
+    }
   })();
 </script>
 

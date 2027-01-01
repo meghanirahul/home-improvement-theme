@@ -24,7 +24,7 @@
       fits 320px). Restore the r16 assertion that forbids hiding it.
 - [x] L02 Remove line clamping from product titles on cards, collection, search and recommendations.
       Keep price and button rows aligned with grid layout. Test very long titles.
-- [ ] L03 Footer panels close once at load, so after a phone rotates (390 to 844) the links vanish.
+- [x] L03 Footer panels close once at load, so after a phone rotates (390 to 844) the links vanish.
       Follow matchMedia changes and theme editor section loads. E2E resizes both ways.
 - [ ] L04 snippets/product-gallery.liquid hard-codes https for the model viewer stylesheet. Use a
       protocol-relative URL; static test forbids hard-coded http(s) asset URLs.

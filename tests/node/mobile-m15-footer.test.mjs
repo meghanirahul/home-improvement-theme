@@ -12,6 +12,14 @@ test('M15: footer menu columns render as accordions', () => {
   assert.match(src, /footer__accordion-summary/);
 });
 
+test('L03: footer accordions follow matchMedia changes and shopify:section:load', () => {
+  const src = read('sections/footer.liquid');
+  assert.match(src, /addEventListener\(\s*['"]change['"]/);
+  assert.match(src, /shopify:section:load/);
+  assert.match(src, /setAttribute\(\s*['"]open['"]/);
+  assert.match(src, /removeAttribute\(\s*['"]open['"]/);
+});
+
 test('M15: mobile footer stacks newsletter full width, side-by-side selectors, centered payments, >=24px links', () => {
   const css = read('assets/section--footer.css');
   assert.match(css, /@media\s*\(\s*max-width:\s*749px\s*\)/);
