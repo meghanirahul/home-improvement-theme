@@ -1547,6 +1547,60 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "promo_tiles": {
+      "name": "Promo tiles",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Tile",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "image_gallery": {
+      "name": "Image gallery",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "enable_zoom": {
+          "label": "Enable image zoom"
+        }
+      },
+      "blocks": {
+        "image": {
+          "name": "Image",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "caption": {
+              "label": "Caption"
+            }
+          }
+        }
+      }
+    },
     "product_tabs": {
       "name": "Product tabs",
       "settings": {

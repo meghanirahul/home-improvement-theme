@@ -1092,6 +1092,22 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-image-gallery
+
+**File:** `assets/component--image-gallery.js`  
+**CSS:** `assets/section--image-gallery.css` (`sections/image-gallery.liquid`)  
+**No-JS fallback:** Direct anchor links to full-resolution images.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-gallery-zoom-enabled` | `<ironwood-image-gallery>` | `"true"` or `"false"` |
+| `data-pswp-css` | `<ironwood-image-gallery>` | Asset URL for lazy-loaded `vendor--photoswipe.css` |
+| `data-gallery-item-link` | `<a>` | Gallery image link opening PhotoSwipe lightbox |
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |
