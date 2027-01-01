@@ -1131,6 +1131,28 @@
             }
           }
         },
+        "popup_guide": {
+          "name": "Popup guide",
+          "settings": {
+            "label": {
+              "label": "Link label"
+            },
+            "page": {
+              "label": "Guide page"
+            }
+          }
+        },
+        "ask_question": {
+          "name": "Ask about this product",
+          "settings": {
+            "label": {
+              "label": "Toggle label"
+            },
+            "heading": {
+              "label": "Form heading"
+            }
+          }
+        },
         "coverage_calculator": {
           "name": "Coverage calculator",
           "settings": {

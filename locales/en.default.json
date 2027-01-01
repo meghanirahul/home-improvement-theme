@@ -190,6 +190,12 @@
       "variant_error": "Couldn't load that option. Please try again.",
       "add_unconfirmed": "We couldn't confirm that. Check your cart before adding again."
     },
+    "ask_question": {
+      "default_label": "Ask about this product",
+      "message_label": "Question",
+      "submit": "Send question",
+      "success": "Thanks for your question. We will reply soon."
+    },
     "general": {
       "vendor": "Vendor",
       "sku": "SKU",

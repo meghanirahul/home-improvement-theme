@@ -1260,3 +1260,42 @@
     transition: none;
   }
 }
+
+/* ── N07: Popup guide & Ask about this product blocks ──────────────────────── */
+.main-product__popup-trigger {
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.main-product__popup-panel {
+  inline-size: min(92vw, 42rem);
+  max-block-size: 85dvh;
+  overflow-y: auto;
+}
+
+.main-product__ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.main-product__ask-product,
+.main-product__ask-status,
+.main-product__ask-errors {
+  margin: 0;
+  font-size: var(--font-size-small, 0.875rem);
+}
+
+.main-product__ask-label {
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+}
