@@ -22,7 +22,7 @@ const NON_PAGE_SECTIONS = new Set([
   'recently-viewed-card'
 ]);
 
-const DEFAULT_COLLECTION = process.env.QA_COLLECTION || 'hand-tools';
+const DEFAULT_COLLECTION = process.env.QA_COLLECTION || 'on-sale';
 const DEFAULT_PRODUCT = process.env.QA_PRODUCT || 'brass-tone-leaf-decorative-tray';
 const DEFAULT_BLOG = process.env.QA_BLOG || 'news';
 
@@ -63,6 +63,8 @@ function buildSeedSettings(type, schema) {
     if (s.type === 'collection') settings[s.id] = DEFAULT_COLLECTION;
     else if (s.type === 'product') settings[s.id] = DEFAULT_PRODUCT;
     else if (s.type === 'blog') settings[s.id] = DEFAULT_BLOG;
+    else if (s.id === 'heading' && s.type === 'text' && !s.default) settings[s.id] = 'QA Section Heading';
+    else if (type === 'custom-liquid' && s.id === 'custom_liquid') settings[s.id] = '<p>QA custom block</p>';
   }
   return settings;
 }
@@ -82,6 +84,8 @@ function buildDefaultBlocks(type, schema) {
           if (bs.type === 'collection' && !bSettings[bs.id]) bSettings[bs.id] = DEFAULT_COLLECTION;
           if (bs.type === 'product' && !bSettings[bs.id]) bSettings[bs.id] = DEFAULT_PRODUCT;
           if (bs.type === 'blog' && !bSettings[bs.id]) bSettings[bs.id] = DEFAULT_BLOG;
+          if (type === 'collapsible-content' && bs.id === 'heading' && !bSettings[bs.id]) bSettings[bs.id] = 'QA Question';
+          if (type === 'collapsible-content' && bs.id === 'content' && !bSettings[bs.id]) bSettings[bs.id] = '<p>QA answer copy.</p>';
         }
       }
       blocks[key] = { type: b.type, settings: bSettings };
@@ -183,6 +187,10 @@ function main() {
 
     for (const s of schema.settings || []) {
       if (!s || !s.id) continue;
+      if (type === 'multicolumn' && (s.id === 'image_shape' || s.id === 'image_shape_mobile')) {
+        naSettings.push({ id: s.id, type: s.type, reason: 'requires merchant block image in multicolumn' });
+        continue;
+      }
       const { variants, naReason } = makeVariantsForSetting(s);
       if (naReason) {
         naSettings.push({ id: s.id, type: s.type, reason: naReason });

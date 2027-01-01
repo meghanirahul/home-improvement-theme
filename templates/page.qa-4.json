@@ -1,392 +1,116 @@
 {
   "sections": {
-    "image_banner_def": {
-      "type": "image-banner",
+    "contact_form_def": {
+      "type": "contact-form",
       "settings": {}
     },
-    "image_banner_heading_0": {
-      "type": "image-banner",
+    "contact_form_heading_0": {
+      "type": "contact-form",
       "settings": {
         "heading": "QA Probe Label"
       }
     },
-    "image_banner_text_1": {
-      "type": "image-banner",
-      "settings": {
-        "text": "QA Probe Label"
-      }
-    },
-    "image_banner_button_label_2": {
-      "type": "image-banner",
-      "settings": {
-        "button_label": "QA Probe Label"
-      }
-    },
-    "image_banner_button_link_3": {
-      "type": "image-banner",
-      "settings": {
-        "button_link": "/collections/all"
-      }
-    },
-    "image_banner_secondary_label_4": {
-      "type": "image-banner",
-      "settings": {
-        "secondary_label": "QA Probe Label"
-      }
-    },
-    "image_banner_secondary_link_5": {
-      "type": "image-banner",
-      "settings": {
-        "secondary_link": "/collections/all"
-      }
-    },
-    "image_banner_overlay_strength_6": {
-      "type": "image-banner",
-      "settings": {
-        "overlay_strength": 90
-      }
-    },
-    "image_banner_content_position_7": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "top_left"
-      }
-    },
-    "image_banner_content_position_8": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "top_center"
-      }
-    },
-    "image_banner_content_position_9": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "center"
-      }
-    },
-    "image_banner_content_position_10": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "bottom_center"
-      }
-    },
-    "image_banner_padding_top_11": {
-      "type": "image-banner",
+    "contact_form_padding_top_1": {
+      "type": "contact-form",
       "settings": {
         "padding_top": 120
       }
     },
-    "image_banner_padding_bottom_12": {
-      "type": "image-banner",
-      "settings": {
-        "padding_bottom": 120
-      }
-    },
-    "image_with_text_def": {
-      "type": "image-with-text",
-      "settings": {},
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        },
-        "b2_button": {
-          "type": "button",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text",
-        "b2_button"
-      ]
-    },
-    "image_with_text_image_side_0": {
-      "type": "image-with-text",
-      "settings": {
-        "image_side": "end"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        },
-        "b2_button": {
-          "type": "button",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text",
-        "b2_button"
-      ]
-    },
-    "image_with_text_padding_top_1": {
-      "type": "image-with-text",
-      "settings": {
-        "padding_top": 120
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        },
-        "b2_button": {
-          "type": "button",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text",
-        "b2_button"
-      ]
-    },
-    "image_with_text_padding_top_2": {
-      "type": "image-with-text",
+    "contact_form_padding_top_2": {
+      "type": "contact-form",
       "settings": {
         "padding_top": 0
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        },
-        "b2_button": {
-          "type": "button",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text",
-        "b2_button"
-      ]
+      }
     },
-    "image_with_text_padding_bottom_3": {
-      "type": "image-with-text",
+    "contact_form_padding_bottom_3": {
+      "type": "contact-form",
       "settings": {
         "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        },
-        "b2_button": {
-          "type": "button",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text",
-        "b2_button"
-      ]
+      }
     },
-    "image_with_text_padding_bottom_4": {
-      "type": "image-with-text",
+    "contact_form_padding_bottom_4": {
+      "type": "contact-form",
       "settings": {
         "padding_bottom": 0
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        },
-        "b2_button": {
-          "type": "button",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text",
-        "b2_button"
-      ]
+      }
     },
-    "logo_list_def": {
-      "type": "logo-list",
-      "settings": {},
-      "blocks": {
-        "b0_logo": {
-          "type": "logo",
-          "settings": {}
-        },
-        "b1_logo": {
-          "type": "logo",
-          "settings": {}
-        },
-        "b2_logo": {
-          "type": "logo",
-          "settings": {}
-        },
-        "b3_logo": {
-          "type": "logo",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_logo",
-        "b1_logo",
-        "b2_logo",
-        "b3_logo"
-      ]
-    },
-    "logo_list_heading_0": {
-      "type": "logo-list",
+    "contact_form_mobile_spacing_5": {
+      "type": "contact-form",
       "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_logo": {
-          "type": "logo",
-          "settings": {}
-        },
-        "b1_logo": {
-          "type": "logo",
-          "settings": {}
-        },
-        "b2_logo": {
-          "type": "logo",
-          "settings": {}
-        },
-        "b3_logo": {
-          "type": "logo",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_logo",
-        "b1_logo",
-        "b2_logo",
-        "b3_logo"
-      ]
+        "mobile_spacing": "compact"
+      }
     },
-    "multicolumn_def": {
-      "type": "multicolumn",
-      "settings": {},
-      "blocks": {
-        "b0_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b1_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b2_column": {
-          "type": "column",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
-      ]
-    },
-    "multicolumn_heading_0": {
-      "type": "multicolumn",
+    "contact_form_mobile_spacing_6": {
+      "type": "contact-form",
       "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b1_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b2_column": {
-          "type": "column",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
-      ]
+        "mobile_spacing": "none"
+      }
     },
-    "multicolumn_columns_desktop_1": {
-      "type": "multicolumn",
+    "contact_form_mobile_spacing_7": {
+      "type": "contact-form",
       "settings": {
-        "columns_desktop": 6
-      },
-      "blocks": {
-        "b0_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b1_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b2_column": {
-          "type": "column",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
-      ]
+        "mobile_spacing": "desktop"
+      }
+    },
+    "contact_form_section_width_8": {
+      "type": "contact-form",
+      "settings": {
+        "section_width": "full"
+      }
+    },
+    "contact_form_color_scheme_9": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "soft"
+      }
+    },
+    "contact_form_color_scheme_10": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "dark"
+      }
+    },
+    "contact_form_color_scheme_11": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "ink"
+      }
+    },
+    "contact_form_heading_size_12": {
+      "type": "contact-form",
+      "settings": {
+        "heading_size": "small"
+      }
+    },
+    "contact_form_heading_size_13": {
+      "type": "contact-form",
+      "settings": {
+        "heading_size": "large"
+      }
+    },
+    "contact_form_heading_align_14": {
+      "type": "contact-form",
+      "settings": {
+        "heading_align": "center"
+      }
     }
   },
   "order": [
-    "image_banner_def",
-    "image_banner_heading_0",
-    "image_banner_text_1",
-    "image_banner_button_label_2",
-    "image_banner_button_link_3",
-    "image_banner_secondary_label_4",
-    "image_banner_secondary_link_5",
-    "image_banner_overlay_strength_6",
-    "image_banner_content_position_7",
-    "image_banner_content_position_8",
-    "image_banner_content_position_9",
-    "image_banner_content_position_10",
-    "image_banner_padding_top_11",
-    "image_banner_padding_bottom_12",
-    "image_with_text_def",
-    "image_with_text_image_side_0",
-    "image_with_text_padding_top_1",
-    "image_with_text_padding_top_2",
-    "image_with_text_padding_bottom_3",
-    "image_with_text_padding_bottom_4",
-    "logo_list_def",
-    "logo_list_heading_0",
-    "multicolumn_def",
-    "multicolumn_heading_0",
-    "multicolumn_columns_desktop_1"
+    "contact_form_def",
+    "contact_form_heading_0",
+    "contact_form_padding_top_1",
+    "contact_form_padding_top_2",
+    "contact_form_padding_bottom_3",
+    "contact_form_padding_bottom_4",
+    "contact_form_mobile_spacing_5",
+    "contact_form_mobile_spacing_6",
+    "contact_form_mobile_spacing_7",
+    "contact_form_section_width_8",
+    "contact_form_color_scheme_9",
+    "contact_form_color_scheme_10",
+    "contact_form_color_scheme_11",
+    "contact_form_heading_size_12",
+    "contact_form_heading_size_13",
+    "contact_form_heading_align_14"
   ]
 }

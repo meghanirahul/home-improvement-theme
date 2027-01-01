@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "image_banner_def": {
+      "type": "image-banner",
+      "settings": {}
+    },
+    "image_banner_heading_0": {
+      "type": "image-banner",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "image_banner_text_1": {
+      "type": "image-banner",
+      "settings": {
+        "text": "QA Probe Label"
+      }
+    },
+    "image_banner_button_label_2": {
+      "type": "image-banner",
+      "settings": {
+        "button_label": "QA Probe Label"
+      }
+    },
+    "image_banner_button_link_3": {
+      "type": "image-banner",
+      "settings": {
+        "button_link": "/collections/all"
+      }
+    },
+    "image_banner_secondary_label_4": {
+      "type": "image-banner",
+      "settings": {
+        "secondary_label": "QA Probe Label"
+      }
+    },
+    "image_banner_secondary_link_5": {
+      "type": "image-banner",
+      "settings": {
+        "secondary_link": "/collections/all"
+      }
+    },
+    "image_banner_overlay_strength_6": {
+      "type": "image-banner",
+      "settings": {
+        "overlay_strength": 90
+      }
+    },
+    "image_banner_content_position_7": {
+      "type": "image-banner",
+      "settings": {
+        "content_position": "top_left"
+      }
+    },
+    "image_banner_content_position_8": {
+      "type": "image-banner",
+      "settings": {
+        "content_position": "top_center"
+      }
+    },
+    "image_banner_content_position_9": {
+      "type": "image-banner",
+      "settings": {
+        "content_position": "center"
+      }
+    },
+    "image_banner_content_position_10": {
+      "type": "image-banner",
+      "settings": {
+        "content_position": "bottom_center"
+      }
+    },
+    "image_banner_padding_top_11": {
+      "type": "image-banner",
+      "settings": {
+        "padding_top": 120
+      }
+    },
+    "image_banner_padding_bottom_12": {
+      "type": "image-banner",
+      "settings": {
+        "padding_bottom": 120
+      }
+    },
+    "image_banner_mobile_spacing_13": {
+      "type": "image-banner",
+      "settings": {
+        "mobile_spacing": "compact"
+      }
+    },
+    "image_banner_mobile_spacing_14": {
+      "type": "image-banner",
+      "settings": {
+        "mobile_spacing": "none"
+      }
+    },
+    "image_banner_mobile_spacing_15": {
+      "type": "image-banner",
+      "settings": {
+        "mobile_spacing": "desktop"
+      }
+    },
+    "image_banner_section_width_16": {
+      "type": "image-banner",
+      "settings": {
+        "section_width": "full"
+      }
+    },
+    "image_banner_heading_size_17": {
+      "type": "image-banner",
+      "settings": {
+        "heading_size": "small"
+      }
+    },
+    "image_banner_heading_size_18": {
+      "type": "image-banner",
+      "settings": {
+        "heading_size": "large"
+      }
+    },
+    "image_banner_heading_align_19": {
+      "type": "image-banner",
+      "settings": {
+        "heading_align": "center"
+      }
+    }
+  },
+  "order": [
+    "image_banner_def",
+    "image_banner_heading_0",
+    "image_banner_text_1",
+    "image_banner_button_label_2",
+    "image_banner_button_link_3",
+    "image_banner_secondary_label_4",
+    "image_banner_secondary_link_5",
+    "image_banner_overlay_strength_6",
+    "image_banner_content_position_7",
+    "image_banner_content_position_8",
+    "image_banner_content_position_9",
+    "image_banner_content_position_10",
+    "image_banner_padding_top_11",
+    "image_banner_padding_bottom_12",
+    "image_banner_mobile_spacing_13",
+    "image_banner_mobile_spacing_14",
+    "image_banner_mobile_spacing_15",
+    "image_banner_section_width_16",
+    "image_banner_heading_size_17",
+    "image_banner_heading_size_18",
+    "image_banner_heading_align_19"
+  ]
+}

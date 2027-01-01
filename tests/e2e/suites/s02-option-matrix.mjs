@@ -196,17 +196,40 @@ export default async function runS02OptionMatrix({ browser, base, products, help
     page.setDefaultTimeout(20000);
 
     try {
-      // Seed recently-viewed history naturally by visiting one product page
-      const seedProd = products?.multiOption || products?.all?.[0];
-      if (seedProd?.handle) {
-        await page.goto(`${base}/products/${seedProd.handle}`, { waitUntil: 'domcontentloaded' });
-        await page.waitForTimeout(300);
+      // Allow recently-viewed persistence inside this QA test context only (never modifies theme code)
+      await page.addInitScript(() => {
+        const orig = window.Shopify;
+        const cp = {
+          preferencesProcessingAllowed: () => true,
+          analyticsProcessingAllowed: () => true,
+          marketingAllowed: () => false,
+          saleOfDataAllowed: () => false,
+          userCanBeTracked: () => true
+        };
+        if (orig && typeof orig === 'object') {
+          orig.customerPrivacy = orig.customerPrivacy || cp;
+        } else {
+          window.Shopify = { customerPrivacy: cp };
+        }
+      });
+
+      // Seed recently-viewed history naturally by visiting two real product pages
+      const seedList = (products?.all || []).slice(0, 2);
+      for (const sp of seedList) {
+        if (!sp?.handle) continue;
+        await page.goto(`${base}/products/${sp.handle}`, { waitUntil: 'domcontentloaded' });
+        await page.waitForTimeout(450);
       }
 
       for (const tpl of manifest.templates) {
         const url = `${base}${tpl.url}`;
-        const resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
+        let resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
         await assertNotPasswordPage(page, base);
+        if (!resp || [401, 429, 502, 503].includes(resp.status())) {
+          await page.waitForTimeout(1500);
+          resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
+          await assertNotPasswordPage(page, base);
+        }
         if (!resp || resp.status() >= 400) {
           const msg = `${tpl.view}@${vp.label}: HTTP ${resp ? resp.status() : 0}`;
           pageErrors.push(msg);
@@ -215,7 +238,20 @@ export default async function runS02OptionMatrix({ browser, base, products, help
           console.log(`  FAIL ${msg}`);
           continue;
         }
-        await page.waitForTimeout(350);
+        if (tpl.entries.some((e) => e.sectionType === 'recently-viewed')) {
+          await page
+            .waitForFunction(
+              () => {
+                const els = [...document.querySelectorAll('ironwood-recently-viewed')];
+                return els.length > 0 && els.every((el) => !el.hidden && el.querySelector('[data-recent-list] li'));
+              },
+              null,
+              { timeout: 12000 }
+            )
+            .catch(() => {});
+        } else {
+          await page.waitForTimeout(350);
+        }
         const allKeys = tpl.entries.map((e) => e.sectionKey);
         await scrollAllSections(page, allKeys);
 

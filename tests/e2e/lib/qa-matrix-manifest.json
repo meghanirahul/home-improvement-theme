@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2027-01-01T09:47:55.669Z",
+  "generatedAt": "2027-01-01T10:13:54.935Z",
   "maxPerTemplate": 25,
   "templates": [
     {
       "view": "qa-1",
       "file": "templates/page.qa-1.json",
       "url": "/pages/contact?view=qa-1",
-      "count": 22,
+      "count": 25,
       "entries": [
         {
           "kind": "default",
@@ -24,6 +24,267 @@
           "testValue": "QA Probe Label",
           "label": "probe-text"
         },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_1",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_2",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_3",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_4",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_mobile_5",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_mobile_6",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_mobile_7",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_mobile_8",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_image_shape_mobile_9",
+          "defaultSectionKey": "collage_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_padding_top_10",
+          "defaultSectionKey": "collage_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_padding_top_11",
+          "defaultSectionKey": "collage_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_padding_bottom_12",
+          "defaultSectionKey": "collage_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_padding_bottom_13",
+          "defaultSectionKey": "collage_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_mobile_spacing_14",
+          "defaultSectionKey": "collage_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_mobile_spacing_15",
+          "defaultSectionKey": "collage_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_mobile_spacing_16",
+          "defaultSectionKey": "collage_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_section_width_17",
+          "defaultSectionKey": "collage_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_color_scheme_18",
+          "defaultSectionKey": "collage_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_color_scheme_19",
+          "defaultSectionKey": "collage_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_color_scheme_20",
+          "defaultSectionKey": "collage_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_heading_size_21",
+          "defaultSectionKey": "collage_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_heading_size_22",
+          "defaultSectionKey": "collage_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_heading_align_23",
+          "defaultSectionKey": "collage_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-2",
+      "file": "templates/page.qa-2.json",
+      "url": "/pages/contact?view=qa-2",
+      "count": 25,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "collapsible-content",
@@ -52,6 +313,160 @@
           "label": "true"
         },
         {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_padding_top_2",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_padding_top_3",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_padding_bottom_4",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_padding_bottom_5",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_mobile_spacing_6",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_mobile_spacing_7",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_mobile_spacing_8",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_section_width_9",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_color_scheme_10",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_color_scheme_11",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_color_scheme_12",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_heading_size_13",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_heading_size_14",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_heading_align_15",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        },
+        {
           "kind": "default",
           "sectionType": "collection-list",
           "sectionKey": "collection_list_def"
@@ -70,8 +485,120 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_columns_desktop_1",
+          "sectionKey": "collection_list_image_shape_1",
           "defaultSectionKey": "collection_list_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_2",
+          "defaultSectionKey": "collection_list_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_3",
+          "defaultSectionKey": "collection_list_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_4",
+          "defaultSectionKey": "collection_list_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_5",
+          "defaultSectionKey": "collection_list_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_6",
+          "defaultSectionKey": "collection_list_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "square",
+          "label": "square"
+        }
+      ]
+    },
+    {
+      "view": "qa-3",
+      "file": "templates/page.qa-3.json",
+      "url": "/pages/contact?view=qa-3",
+      "count": 21,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_def_1"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_0_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_1_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_2_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_columns_desktop_3_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "columns_desktop",
           "settingType": "select",
           "defaultValue": "3",
@@ -81,8 +608,8 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_columns_desktop_2",
-          "defaultSectionKey": "collection_list_def",
+          "sectionKey": "collection_list_columns_desktop_4_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "columns_desktop",
           "settingType": "select",
           "defaultValue": "3",
@@ -92,8 +619,8 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_mobile_layout_3",
-          "defaultSectionKey": "collection_list_def",
+          "sectionKey": "collection_list_mobile_layout_5_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "mobile_layout",
           "settingType": "select",
           "defaultValue": "grid",
@@ -103,8 +630,8 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_top_4",
-          "defaultSectionKey": "collection_list_def",
+          "sectionKey": "collection_list_padding_top_6_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -114,8 +641,8 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_top_5",
-          "defaultSectionKey": "collection_list_def",
+          "sectionKey": "collection_list_padding_top_7_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -125,8 +652,8 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_bottom_6",
-          "defaultSectionKey": "collection_list_def",
+          "sectionKey": "collection_list_padding_bottom_8_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
@@ -136,14 +663,132 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_bottom_7",
-          "defaultSectionKey": "collection_list_def",
+          "sectionKey": "collection_list_padding_bottom_9_1",
+          "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
           "testValue": 0,
           "label": "0"
         },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_mobile_spacing_10_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_mobile_spacing_11_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_mobile_spacing_12_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_section_width_13_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_color_scheme_14_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_color_scheme_15_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_color_scheme_16_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_heading_size_17_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_heading_size_18_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_heading_align_19_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-4",
+      "file": "templates/page.qa-4.json",
+      "url": "/pages/contact?view=qa-4",
+      "count": 16,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "contact-form",
@@ -161,6 +806,168 @@
           "label": "probe-text"
         },
         {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_padding_top_1",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_padding_top_2",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_padding_bottom_3",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_padding_bottom_4",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_mobile_spacing_5",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_mobile_spacing_6",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_mobile_spacing_7",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_section_width_8",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_color_scheme_9",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_color_scheme_10",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_color_scheme_11",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_heading_size_12",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_heading_size_13",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_heading_align_14",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-5",
+      "file": "templates/page.qa-5.json",
+      "url": "/pages/contact?view=qa-5",
+      "count": 25,
+      "entries": [
+        {
           "kind": "default",
           "sectionType": "custom-liquid",
           "sectionKey": "custom_liquid_def"
@@ -175,6 +982,94 @@
           "defaultValue": null,
           "testValue": "<p data-qa-liquid=\"1\">QA Liquid</p>",
           "label": "probe-liquid"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_padding_top_1",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 0,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_padding_bottom_2",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 0,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_mobile_spacing_3",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_mobile_spacing_4",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_mobile_spacing_5",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_color_scheme_6",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_color_scheme_7",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_color_scheme_8",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
         },
         {
           "kind": "default",
@@ -213,15 +1108,284 @@
           "defaultValue": true,
           "testValue": false,
           "label": "false"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_3",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_4",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_5",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_6",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_mobile_7",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_mobile_8",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_mobile_9",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_mobile_10",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_image_shape_mobile_11",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_mobile_layout_12",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "mobile_layout",
+          "settingType": "select",
+          "defaultValue": "grid",
+          "testValue": "slideshow",
+          "label": "slideshow"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_padding_top_13",
+          "defaultSectionKey": "featured_blog_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
         }
       ]
     },
     {
-      "view": "qa-2",
-      "file": "templates/page.qa-2.json",
-      "url": "/pages/contact?view=qa-2",
-      "count": 12,
+      "view": "qa-6",
+      "file": "templates/page.qa-6.json",
+      "url": "/pages/contact?view=qa-6",
+      "count": 25,
       "entries": [
+        {
+          "kind": "default",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_def_1"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_padding_top_0_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_padding_bottom_1_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_padding_bottom_2_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_mobile_spacing_3_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_mobile_spacing_4_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_mobile_spacing_5_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_section_width_6_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_color_scheme_7_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_color_scheme_8_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_color_scheme_9_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_heading_size_10_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_heading_size_11_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_heading_align_12_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        },
         {
           "kind": "default",
           "sectionType": "featured-collection",
@@ -307,55 +1471,269 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_top_7",
+          "sectionKey": "featured_collection_image_shape_7",
           "defaultSectionKey": "featured_collection_def",
-          "settingId": "padding_top",
-          "settingType": "range",
-          "defaultValue": 60,
-          "testValue": 120,
-          "label": "120"
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "original",
+          "label": "original"
         },
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_top_8",
+          "sectionKey": "featured_collection_image_shape_8",
           "defaultSectionKey": "featured_collection_def",
-          "settingId": "padding_top",
-          "settingType": "range",
-          "defaultValue": 60,
-          "testValue": 0,
-          "label": "0"
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "portrait",
+          "label": "portrait"
         },
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_bottom_9",
+          "sectionKey": "featured_collection_image_shape_9",
           "defaultSectionKey": "featured_collection_def",
-          "settingId": "padding_bottom",
-          "settingType": "range",
-          "defaultValue": 60,
-          "testValue": 120,
-          "label": "120"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_bottom_10",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "padding_bottom",
-          "settingType": "range",
-          "defaultValue": 60,
-          "testValue": 0,
-          "label": "0"
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "landscape",
+          "label": "landscape"
         }
       ]
     },
     {
-      "view": "qa-3",
-      "file": "templates/page.qa-3.json",
-      "url": "/pages/contact?view=qa-3",
-      "count": 15,
+      "view": "qa-7",
+      "file": "templates/page.qa-7.json",
+      "url": "/pages/contact?view=qa-7",
+      "count": 25,
       "entries": [
+        {
+          "kind": "default",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_def_1"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_0_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_mobile_1_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_mobile_2_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_mobile_3_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_mobile_4_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_mobile_5_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_padding_top_6_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_padding_top_7_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_padding_bottom_8_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_padding_bottom_9_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_mobile_spacing_10_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_mobile_spacing_11_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_mobile_spacing_12_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_section_width_13_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_color_scheme_14_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_color_scheme_15_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_color_scheme_16_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_heading_size_17_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_heading_size_18_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_heading_align_19_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        },
         {
           "kind": "default",
           "sectionType": "featured-product",
@@ -393,12 +1771,25 @@
           "defaultValue": "left",
           "testValue": "bottom",
           "label": "bottom"
+        }
+      ]
+    },
+    {
+      "view": "qa-8",
+      "file": "templates/page.qa-8.json",
+      "url": "/pages/contact?view=qa-8",
+      "count": 23,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_thumbnails_3",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_thumbnails_0_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_thumbnails",
           "settingType": "select",
           "defaultValue": "left",
@@ -408,8 +1799,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_mobile_indicator_4",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_mobile_indicator_1_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_mobile_indicator",
           "settingType": "select",
           "defaultValue": "dots",
@@ -419,8 +1810,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_mobile_indicator_5",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_mobile_indicator_2_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_mobile_indicator",
           "settingType": "select",
           "defaultValue": "dots",
@@ -430,8 +1821,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_show_arrows_6",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_show_arrows_3_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_show_arrows",
           "settingType": "checkbox",
           "defaultValue": true,
@@ -441,8 +1832,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_width_7",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_media_width_4_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_media_width",
           "settingType": "select",
           "defaultValue": "medium",
@@ -452,8 +1843,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_width_8",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_media_width_5_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_media_width",
           "settingType": "select",
           "defaultValue": "medium",
@@ -463,8 +1854,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_ratio_9",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_media_ratio_6_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_media_ratio",
           "settingType": "select",
           "defaultValue": "natural",
@@ -474,8 +1865,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_ratio_10",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_media_ratio_7_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_media_ratio",
           "settingType": "select",
           "defaultValue": "natural",
@@ -485,8 +1876,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_sticky_media_11",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_gallery_sticky_media_8_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "gallery_sticky_media",
           "settingType": "checkbox",
           "defaultValue": true,
@@ -496,8 +1887,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_enable_zoom_12",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_enable_zoom_9_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "enable_zoom",
           "settingType": "checkbox",
           "defaultValue": true,
@@ -507,21 +1898,142 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_zoom_trigger_13",
-          "defaultSectionKey": "featured_product_def",
+          "sectionKey": "featured_product_zoom_trigger_10_1",
+          "defaultSectionKey": "featured_product_def_1",
           "settingId": "zoom_trigger",
           "settingType": "select",
           "defaultValue": "click",
           "testValue": "button",
           "label": "button"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_padding_top_11_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_padding_top_12_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_padding_bottom_13_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_padding_bottom_14_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_mobile_spacing_15_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_mobile_spacing_16_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_mobile_spacing_17_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_section_width_18_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_color_scheme_19_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_color_scheme_20_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_color_scheme_21_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
         }
       ]
     },
     {
-      "view": "qa-4",
-      "file": "templates/page.qa-4.json",
-      "url": "/pages/contact?view=qa-4",
-      "count": 25,
+      "view": "qa-9",
+      "file": "templates/page.qa-9.json",
+      "url": "/pages/contact?view=qa-9",
+      "count": 21,
       "entries": [
         {
           "kind": "default",
@@ -672,6 +2184,91 @@
           "label": "120"
         },
         {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_mobile_spacing_13",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_mobile_spacing_14",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_mobile_spacing_15",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_section_width_16",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_heading_size_17",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_heading_size_18",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_heading_align_19",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-10",
+      "file": "templates/page.qa-10.json",
+      "url": "/pages/contact?view=qa-10",
+      "count": 22,
+      "entries": [
+        {
           "kind": "default",
           "sectionType": "image-with-text",
           "sectionKey": "image_with_text_def"
@@ -679,7 +2276,106 @@
         {
           "kind": "variant",
           "sectionType": "image-with-text",
-          "sectionKey": "image_with_text_image_side_0",
+          "sectionKey": "image_with_text_image_shape_0",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_1",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_2",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_3",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_mobile_4",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_mobile_5",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_mobile_6",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_mobile_7",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_shape_mobile_8",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_image_side_9",
           "defaultSectionKey": "image_with_text_def",
           "settingId": "image_side",
           "settingType": "select",
@@ -690,7 +2386,7 @@
         {
           "kind": "variant",
           "sectionType": "image-with-text",
-          "sectionKey": "image_with_text_padding_top_1",
+          "sectionKey": "image_with_text_padding_top_10",
           "defaultSectionKey": "image_with_text_def",
           "settingId": "padding_top",
           "settingType": "range",
@@ -701,7 +2397,7 @@
         {
           "kind": "variant",
           "sectionType": "image-with-text",
-          "sectionKey": "image_with_text_padding_top_2",
+          "sectionKey": "image_with_text_padding_top_11",
           "defaultSectionKey": "image_with_text_def",
           "settingId": "padding_top",
           "settingType": "range",
@@ -712,7 +2408,7 @@
         {
           "kind": "variant",
           "sectionType": "image-with-text",
-          "sectionKey": "image_with_text_padding_bottom_3",
+          "sectionKey": "image_with_text_padding_bottom_12",
           "defaultSectionKey": "image_with_text_def",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -723,7 +2419,7 @@
         {
           "kind": "variant",
           "sectionType": "image-with-text",
-          "sectionKey": "image_with_text_padding_bottom_4",
+          "sectionKey": "image_with_text_padding_bottom_13",
           "defaultSectionKey": "image_with_text_def",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -731,6 +2427,91 @@
           "testValue": 0,
           "label": "0"
         },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_mobile_spacing_14",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_mobile_spacing_15",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_mobile_spacing_16",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_section_width_17",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_color_scheme_18",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_color_scheme_19",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_color_scheme_20",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        }
+      ]
+    },
+    {
+      "view": "qa-11",
+      "file": "templates/page.qa-11.json",
+      "url": "/pages/contact?view=qa-11",
+      "count": 16,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "logo-list",
@@ -747,6 +2528,168 @@
           "testValue": "QA Probe Label",
           "label": "probe-text"
         },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_padding_top_1",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_padding_top_2",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_padding_bottom_3",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_padding_bottom_4",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_mobile_spacing_5",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_mobile_spacing_6",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_mobile_spacing_7",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_section_width_8",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_color_scheme_9",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_color_scheme_10",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_color_scheme_11",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_heading_size_12",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_heading_size_13",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_heading_align_14",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-12",
+      "file": "templates/page.qa-12.json",
+      "url": "/pages/contact?view=qa-12",
+      "count": 18,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "multicolumn",
@@ -766,21 +2709,186 @@
         {
           "kind": "variant",
           "sectionType": "multicolumn",
-          "sectionKey": "multicolumn_columns_desktop_1",
+          "sectionKey": "multicolumn_mobile_layout_1",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "mobile_layout",
+          "settingType": "select",
+          "defaultValue": "grid",
+          "testValue": "slideshow",
+          "label": "slideshow"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_columns_desktop_2",
           "defaultSectionKey": "multicolumn_def",
           "settingId": "columns_desktop",
           "settingType": "range",
           "defaultValue": 3,
           "testValue": 6,
           "label": "6"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_padding_top_3",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_padding_top_4",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_padding_bottom_5",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_padding_bottom_6",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_mobile_spacing_7",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_mobile_spacing_8",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_mobile_spacing_9",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_section_width_10",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_color_scheme_11",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_color_scheme_12",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_color_scheme_13",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_heading_size_14",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_heading_size_15",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_heading_align_16",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
         }
       ]
     },
     {
-      "view": "qa-5",
-      "file": "templates/page.qa-5.json",
-      "url": "/pages/contact?view=qa-5",
-      "count": 24,
+      "view": "qa-13",
+      "file": "templates/page.qa-13.json",
+      "url": "/pages/contact?view=qa-13",
+      "count": 17,
       "entries": [
         {
           "kind": "default",
@@ -810,6 +2918,168 @@
           "label": "probe-richtext"
         },
         {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_padding_top_2",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_padding_top_3",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_padding_bottom_4",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_padding_bottom_5",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_mobile_spacing_6",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_mobile_spacing_7",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_mobile_spacing_8",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_section_width_9",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_color_scheme_10",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_color_scheme_11",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_color_scheme_12",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_heading_size_13",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_heading_size_14",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_heading_align_15",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-14",
+      "file": "templates/page.qa-14.json",
+      "url": "/pages/contact?view=qa-14",
+      "count": 16,
+      "entries": [
+        {
           "kind": "default",
           "sectionType": "project-kit",
           "sectionKey": "project_kit_def"
@@ -825,6 +3095,168 @@
           "testValue": "QA Probe Label",
           "label": "probe-text"
         },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_padding_top_1",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_padding_top_2",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_padding_bottom_3",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_padding_bottom_4",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_mobile_spacing_5",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_mobile_spacing_6",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_mobile_spacing_7",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_section_width_8",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_color_scheme_9",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_color_scheme_10",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_color_scheme_11",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_heading_size_12",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_heading_size_13",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_heading_align_14",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-15",
+      "file": "templates/page.qa-15.json",
+      "url": "/pages/contact?view=qa-15",
+      "count": 17,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "recently-viewed",
@@ -852,6 +3284,168 @@
           "testValue": 8,
           "label": "8"
         },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_padding_top_2",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_padding_top_3",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_padding_bottom_4",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_padding_bottom_5",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_mobile_spacing_6",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_mobile_spacing_7",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_mobile_spacing_8",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_section_width_9",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_color_scheme_10",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_color_scheme_11",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_color_scheme_12",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_heading_size_13",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_heading_size_14",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_heading_align_15",
+          "defaultSectionKey": "recently_viewed_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-16",
+      "file": "templates/page.qa-16.json",
+      "url": "/pages/contact?view=qa-16",
+      "count": 13,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "rich-text",
@@ -913,6 +3507,91 @@
           "label": "0"
         },
         {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_mobile_spacing_5",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_mobile_spacing_6",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_mobile_spacing_7",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_section_width_8",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_color_scheme_9",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_color_scheme_10",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_color_scheme_11",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        }
+      ]
+    },
+    {
+      "view": "qa-17",
+      "file": "templates/page.qa-17.json",
+      "url": "/pages/contact?view=qa-17",
+      "count": 25,
+      "entries": [
+        {
           "kind": "default",
           "sectionType": "shop-the-room",
           "sectionKey": "shop_the_room_def"
@@ -927,6 +3606,160 @@
           "defaultValue": null,
           "testValue": "QA Probe Label",
           "label": "probe-text"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_padding_top_1",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_padding_top_2",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_padding_bottom_3",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_padding_bottom_4",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_mobile_spacing_5",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_mobile_spacing_6",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_mobile_spacing_7",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_section_width_8",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_color_scheme_9",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_color_scheme_10",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_color_scheme_11",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_heading_size_12",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_heading_size_13",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_heading_align_14",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
         },
         {
           "kind": "default",
@@ -956,6 +3789,80 @@
           "label": "10"
         },
         {
+          "kind": "variant",
+          "sectionType": "slideshow",
+          "sectionKey": "slideshow_padding_top_2",
+          "defaultSectionKey": "slideshow_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 0,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "slideshow",
+          "sectionKey": "slideshow_padding_bottom_3",
+          "defaultSectionKey": "slideshow_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 0,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "slideshow",
+          "sectionKey": "slideshow_mobile_spacing_4",
+          "defaultSectionKey": "slideshow_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "slideshow",
+          "sectionKey": "slideshow_mobile_spacing_5",
+          "defaultSectionKey": "slideshow_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "slideshow",
+          "sectionKey": "slideshow_mobile_spacing_6",
+          "defaultSectionKey": "slideshow_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "slideshow",
+          "sectionKey": "slideshow_section_width_7",
+          "defaultSectionKey": "slideshow_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        }
+      ]
+    },
+    {
+      "view": "qa-18",
+      "file": "templates/page.qa-18.json",
+      "url": "/pages/contact?view=qa-18",
+      "count": 16,
+      "entries": [
+        {
           "kind": "default",
           "sectionType": "testimonials",
           "sectionKey": "testimonials_def"
@@ -971,6 +3878,168 @@
           "testValue": "QA Probe Label",
           "label": "probe-text"
         },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_padding_top_1",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_padding_top_2",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_padding_bottom_3",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_padding_bottom_4",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_mobile_spacing_5",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_mobile_spacing_6",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_mobile_spacing_7",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_section_width_8",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_color_scheme_9",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_color_scheme_10",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_color_scheme_11",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_heading_size_12",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_heading_size_13",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_heading_align_14",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "view": "qa-19",
+      "file": "templates/page.qa-19.json",
+      "url": "/pages/contact?view=qa-19",
+      "count": 17,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "video",
@@ -997,6 +4066,160 @@
           "defaultValue": null,
           "testValue": "QA Probe Label",
           "label": "probe-text"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_padding_top_2",
+          "defaultSectionKey": "video_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_padding_top_3",
+          "defaultSectionKey": "video_def",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_padding_bottom_4",
+          "defaultSectionKey": "video_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_padding_bottom_5",
+          "defaultSectionKey": "video_def",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 0,
+          "label": "0"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_mobile_spacing_6",
+          "defaultSectionKey": "video_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "compact",
+          "label": "compact"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_mobile_spacing_7",
+          "defaultSectionKey": "video_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "none",
+          "label": "none"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_mobile_spacing_8",
+          "defaultSectionKey": "video_def",
+          "settingId": "mobile_spacing",
+          "settingType": "select",
+          "defaultValue": "auto",
+          "testValue": "desktop",
+          "label": "desktop"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_section_width_9",
+          "defaultSectionKey": "video_def",
+          "settingId": "section_width",
+          "settingType": "select",
+          "defaultValue": "page",
+          "testValue": "full",
+          "label": "full"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_color_scheme_10",
+          "defaultSectionKey": "video_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "soft",
+          "label": "soft"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_color_scheme_11",
+          "defaultSectionKey": "video_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "dark",
+          "label": "dark"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_color_scheme_12",
+          "defaultSectionKey": "video_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "ink",
+          "label": "ink"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_heading_size_13",
+          "defaultSectionKey": "video_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_heading_size_14",
+          "defaultSectionKey": "video_def",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_heading_align_15",
+          "defaultSectionKey": "video_def",
+          "settingId": "heading_align",
+          "settingType": "select",
+          "defaultValue": "left",
+          "testValue": "center",
+          "label": "center"
         }
       ]
     }
@@ -1167,10 +4390,26 @@
         "id": "image",
         "type": "image_picker",
         "reason": "image_picker picker requires store media/reference"
+      },
+      {
+        "id": "image_mobile",
+        "type": "image_picker",
+        "reason": "image_picker picker requires store media/reference"
       }
     ],
     "logo-list": [],
-    "multicolumn": [],
+    "multicolumn": [
+      {
+        "id": "image_shape",
+        "type": "select",
+        "reason": "requires merchant block image in multicolumn"
+      },
+      {
+        "id": "image_shape_mobile",
+        "type": "select",
+        "reason": "requires merchant block image in multicolumn"
+      }
+    ],
     "newsletter": [],
     "project-kit": [],
     "recently-viewed": [],

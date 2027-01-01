@@ -1,101 +1,870 @@
 {
   "sections": {
-    "featured_collection_def": {
-      "type": "featured-collection",
+    "collapsible_content_def": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools"
-      }
+        "heading": "QA Section Heading"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
     },
-    "featured_collection_heading_0": {
-      "type": "featured-collection",
+    "collapsible_content_heading_0": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools",
         "heading": "QA Probe Label"
-      }
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
     },
-    "featured_collection_products_to_show_1": {
-      "type": "featured-collection",
+    "collapsible_content_enable_faq_schema_1": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools",
-        "products_to_show": 12
-      }
+        "heading": "QA Section Heading",
+        "enable_faq_schema": true
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
     },
-    "featured_collection_columns_desktop_2": {
-      "type": "featured-collection",
+    "collapsible_content_padding_top_2": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools",
-        "columns_desktop": "2"
-      }
-    },
-    "featured_collection_columns_desktop_3": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "hand-tools",
-        "columns_desktop": "3"
-      }
-    },
-    "featured_collection_mobile_layout_4": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "hand-tools",
-        "mobile_layout": "slideshow"
-      }
-    },
-    "featured_collection_show_view_all_5": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "hand-tools",
-        "show_view_all": false
-      }
-    },
-    "featured_collection_show_quick_add_6": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "hand-tools",
-        "show_quick_add": false
-      }
-    },
-    "featured_collection_padding_top_7": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "hand-tools",
+        "heading": "QA Section Heading",
         "padding_top": 120
-      }
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
     },
-    "featured_collection_padding_top_8": {
-      "type": "featured-collection",
+    "collapsible_content_padding_top_3": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools",
+        "heading": "QA Section Heading",
         "padding_top": 0
-      }
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
     },
-    "featured_collection_padding_bottom_9": {
-      "type": "featured-collection",
+    "collapsible_content_padding_bottom_4": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools",
+        "heading": "QA Section Heading",
         "padding_bottom": 120
-      }
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
     },
-    "featured_collection_padding_bottom_10": {
-      "type": "featured-collection",
+    "collapsible_content_padding_bottom_5": {
+      "type": "collapsible-content",
       "settings": {
-        "collection": "hand-tools",
+        "heading": "QA Section Heading",
         "padding_bottom": 0
-      }
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_mobile_spacing_6": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_mobile_spacing_7": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_mobile_spacing_8": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_section_width_9": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_color_scheme_10": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "soft"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_color_scheme_11": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_color_scheme_12": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "ink"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_heading_size_13": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_heading_size_14": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_heading_align_15": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collection_list_def": {
+      "type": "collection-list",
+      "settings": {},
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_heading_0": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_1": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape": "original"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_2": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape": "square"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_3": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape": "portrait"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_4": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape": "wide"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_mobile_5": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape_mobile": "original"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_mobile_6": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape_mobile": "square"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
     }
   },
   "order": [
-    "featured_collection_def",
-    "featured_collection_heading_0",
-    "featured_collection_products_to_show_1",
-    "featured_collection_columns_desktop_2",
-    "featured_collection_columns_desktop_3",
-    "featured_collection_mobile_layout_4",
-    "featured_collection_show_view_all_5",
-    "featured_collection_show_quick_add_6",
-    "featured_collection_padding_top_7",
-    "featured_collection_padding_top_8",
-    "featured_collection_padding_bottom_9",
-    "featured_collection_padding_bottom_10"
+    "collapsible_content_def",
+    "collapsible_content_heading_0",
+    "collapsible_content_enable_faq_schema_1",
+    "collapsible_content_padding_top_2",
+    "collapsible_content_padding_top_3",
+    "collapsible_content_padding_bottom_4",
+    "collapsible_content_padding_bottom_5",
+    "collapsible_content_mobile_spacing_6",
+    "collapsible_content_mobile_spacing_7",
+    "collapsible_content_mobile_spacing_8",
+    "collapsible_content_section_width_9",
+    "collapsible_content_color_scheme_10",
+    "collapsible_content_color_scheme_11",
+    "collapsible_content_color_scheme_12",
+    "collapsible_content_heading_size_13",
+    "collapsible_content_heading_size_14",
+    "collapsible_content_heading_align_15",
+    "collection_list_def",
+    "collection_list_heading_0",
+    "collection_list_image_shape_1",
+    "collection_list_image_shape_2",
+    "collection_list_image_shape_3",
+    "collection_list_image_shape_4",
+    "collection_list_image_shape_mobile_5",
+    "collection_list_image_shape_mobile_6"
   ]
 }

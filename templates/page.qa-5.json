@@ -1,394 +1,217 @@
 {
   "sections": {
-    "newsletter_def": {
-      "type": "newsletter",
-      "settings": {}
-    },
-    "newsletter_heading_0": {
-      "type": "newsletter",
+    "custom_liquid_def": {
+      "type": "custom-liquid",
       "settings": {
-        "heading": "QA Probe Label"
+        "custom_liquid": "<p>QA custom block</p>"
       }
     },
-    "newsletter_text_1": {
-      "type": "newsletter",
+    "custom_liquid_custom_liquid_0": {
+      "type": "custom-liquid",
       "settings": {
-        "text": "<p>QA probe copy.</p>"
+        "custom_liquid": "<p data-qa-liquid=\"1\">QA Liquid</p>"
       }
     },
-    "project_kit_def": {
-      "type": "project-kit",
-      "settings": {},
-      "blocks": {
-        "b0_product": {
-          "type": "product",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        },
-        "b1_product": {
-          "type": "product",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        }
-      },
-      "block_order": [
-        "b0_product",
-        "b1_product"
-      ]
-    },
-    "project_kit_heading_0": {
-      "type": "project-kit",
+    "custom_liquid_padding_top_1": {
+      "type": "custom-liquid",
       "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_product": {
-          "type": "product",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        },
-        "b1_product": {
-          "type": "product",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        }
-      },
-      "block_order": [
-        "b0_product",
-        "b1_product"
-      ]
-    },
-    "recently_viewed_def": {
-      "type": "recently-viewed",
-      "settings": {}
-    },
-    "recently_viewed_heading_0": {
-      "type": "recently-viewed",
-      "settings": {
-        "heading": "QA Probe Label"
-      }
-    },
-    "recently_viewed_products_to_show_1": {
-      "type": "recently-viewed",
-      "settings": {
-        "products_to_show": 8
-      }
-    },
-    "rich_text_def": {
-      "type": "rich-text",
-      "settings": {},
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "rich_text_text_alignment_0": {
-      "type": "rich-text",
-      "settings": {
-        "text_alignment": "center"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "rich_text_padding_top_1": {
-      "type": "rich-text",
-      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
         "padding_top": 120
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "rich_text_padding_top_2": {
-      "type": "rich-text",
-      "settings": {
-        "padding_top": 0
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "rich_text_padding_bottom_3": {
-      "type": "rich-text",
-      "settings": {
-        "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "rich_text_padding_bottom_4": {
-      "type": "rich-text",
-      "settings": {
-        "padding_bottom": 0
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "shop_the_room_def": {
-      "type": "shop-the-room",
-      "settings": {},
-      "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        }
-      },
-      "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
-      ]
-    },
-    "shop_the_room_heading_0": {
-      "type": "shop-the-room",
-      "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        }
-      },
-      "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
-      ]
-    },
-    "slideshow_def": {
-      "type": "slideshow",
-      "settings": {},
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_autoplay_0": {
-      "type": "slideshow",
-      "settings": {
-        "autoplay": true
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_autoplay_speed_1": {
-      "type": "slideshow",
-      "settings": {
-        "autoplay_speed": 10
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "testimonials_def": {
-      "type": "testimonials",
-      "settings": {},
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_heading_0": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "video_def": {
-      "type": "video",
-      "settings": {}
-    },
-    "video_heading_0": {
-      "type": "video",
-      "settings": {
-        "heading": "QA Probe Label"
       }
     },
-    "video_description_1": {
-      "type": "video",
+    "custom_liquid_padding_bottom_2": {
+      "type": "custom-liquid",
       "settings": {
-        "description": "QA Probe Label"
+        "custom_liquid": "<p>QA custom block</p>",
+        "padding_bottom": 120
+      }
+    },
+    "custom_liquid_mobile_spacing_3": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "mobile_spacing": "compact"
+      }
+    },
+    "custom_liquid_mobile_spacing_4": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "mobile_spacing": "none"
+      }
+    },
+    "custom_liquid_mobile_spacing_5": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "custom_liquid_color_scheme_6": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "color_scheme": "soft"
+      }
+    },
+    "custom_liquid_color_scheme_7": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "color_scheme": "dark"
+      }
+    },
+    "custom_liquid_color_scheme_8": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "color_scheme": "ink"
+      }
+    },
+    "featured_blog_def": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news"
+      }
+    },
+    "featured_blog_heading_0": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Probe Label",
+        "blog": "news"
+      }
+    },
+    "featured_blog_post_limit_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "post_limit": 6
+      }
+    },
+    "featured_blog_show_view_all_2": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "show_view_all": false
+      }
+    },
+    "featured_blog_image_shape_3": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape": "original"
+      }
+    },
+    "featured_blog_image_shape_4": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape": "square"
+      }
+    },
+    "featured_blog_image_shape_5": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape": "portrait"
+      }
+    },
+    "featured_blog_image_shape_6": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape": "wide"
+      }
+    },
+    "featured_blog_image_shape_mobile_7": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape_mobile": "original"
+      }
+    },
+    "featured_blog_image_shape_mobile_8": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape_mobile": "square"
+      }
+    },
+    "featured_blog_image_shape_mobile_9": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape_mobile": "portrait"
+      }
+    },
+    "featured_blog_image_shape_mobile_10": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape_mobile": "landscape"
+      }
+    },
+    "featured_blog_image_shape_mobile_11": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape_mobile": "wide"
+      }
+    },
+    "featured_blog_mobile_layout_12": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "mobile_layout": "slideshow"
+      }
+    },
+    "featured_blog_padding_top_13": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "padding_top": 120
       }
     }
   },
   "order": [
-    "newsletter_def",
-    "newsletter_heading_0",
-    "newsletter_text_1",
-    "project_kit_def",
-    "project_kit_heading_0",
-    "recently_viewed_def",
-    "recently_viewed_heading_0",
-    "recently_viewed_products_to_show_1",
-    "rich_text_def",
-    "rich_text_text_alignment_0",
-    "rich_text_padding_top_1",
-    "rich_text_padding_top_2",
-    "rich_text_padding_bottom_3",
-    "rich_text_padding_bottom_4",
-    "shop_the_room_def",
-    "shop_the_room_heading_0",
-    "slideshow_def",
-    "slideshow_autoplay_0",
-    "slideshow_autoplay_speed_1",
-    "testimonials_def",
-    "testimonials_heading_0",
-    "video_def",
-    "video_heading_0",
-    "video_description_1"
+    "custom_liquid_def",
+    "custom_liquid_custom_liquid_0",
+    "custom_liquid_padding_top_1",
+    "custom_liquid_padding_bottom_2",
+    "custom_liquid_mobile_spacing_3",
+    "custom_liquid_mobile_spacing_4",
+    "custom_liquid_mobile_spacing_5",
+    "custom_liquid_color_scheme_6",
+    "custom_liquid_color_scheme_7",
+    "custom_liquid_color_scheme_8",
+    "featured_blog_def",
+    "featured_blog_heading_0",
+    "featured_blog_post_limit_1",
+    "featured_blog_show_view_all_2",
+    "featured_blog_image_shape_3",
+    "featured_blog_image_shape_4",
+    "featured_blog_image_shape_5",
+    "featured_blog_image_shape_6",
+    "featured_blog_image_shape_mobile_7",
+    "featured_blog_image_shape_mobile_8",
+    "featured_blog_image_shape_mobile_9",
+    "featured_blog_image_shape_mobile_10",
+    "featured_blog_image_shape_mobile_11",
+    "featured_blog_mobile_layout_12",
+    "featured_blog_padding_top_13"
   ]
 }

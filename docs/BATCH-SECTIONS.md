@@ -52,7 +52,7 @@ Add only options that visibly do something in that section.
       video poster, collection banner, password background, mega menu promos. Shop the room keeps one
       image so hotspots do not drift.
 - [x] I03 Product, collection and article cards: desktop and phone image shape, grids get phone layout.
-- [ ] M01 Run the matrix over all existing sections and fix every FAIL.
+- [x] M01 Run the matrix over all existing sections and fix every FAIL.
 
 ## Stage 2 - Shop by project (the theme's signature)
 - [ ] P01 Section "Project guide": numbered steps (image, text) and a tools and materials list from

@@ -1,0 +1,218 @@
+{
+  "sections": {
+    "featured_blog_def_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news"
+      }
+    },
+    "featured_blog_padding_top_0_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "padding_top": 0
+      }
+    },
+    "featured_blog_padding_bottom_1_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "padding_bottom": 120
+      }
+    },
+    "featured_blog_padding_bottom_2_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "padding_bottom": 0
+      }
+    },
+    "featured_blog_mobile_spacing_3_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "mobile_spacing": "compact"
+      }
+    },
+    "featured_blog_mobile_spacing_4_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "mobile_spacing": "none"
+      }
+    },
+    "featured_blog_mobile_spacing_5_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "featured_blog_section_width_6_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "section_width": "full"
+      }
+    },
+    "featured_blog_color_scheme_7_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "soft"
+      }
+    },
+    "featured_blog_color_scheme_8_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "dark"
+      }
+    },
+    "featured_blog_color_scheme_9_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "ink"
+      }
+    },
+    "featured_blog_heading_size_10_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "heading_size": "small"
+      }
+    },
+    "featured_blog_heading_size_11_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "heading_size": "large"
+      }
+    },
+    "featured_blog_heading_align_12_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "heading_align": "center"
+      }
+    },
+    "featured_collection_def": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale"
+      }
+    },
+    "featured_collection_heading_0": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "heading": "QA Probe Label"
+      }
+    },
+    "featured_collection_products_to_show_1": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "products_to_show": 12
+      }
+    },
+    "featured_collection_columns_desktop_2": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "columns_desktop": "2"
+      }
+    },
+    "featured_collection_columns_desktop_3": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "columns_desktop": "3"
+      }
+    },
+    "featured_collection_mobile_layout_4": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "mobile_layout": "slideshow"
+      }
+    },
+    "featured_collection_show_view_all_5": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "show_view_all": false
+      }
+    },
+    "featured_collection_show_quick_add_6": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "show_quick_add": false
+      }
+    },
+    "featured_collection_image_shape_7": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "image_shape": "original"
+      }
+    },
+    "featured_collection_image_shape_8": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "image_shape": "portrait"
+      }
+    },
+    "featured_collection_image_shape_9": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "image_shape": "landscape"
+      }
+    }
+  },
+  "order": [
+    "featured_blog_def_1",
+    "featured_blog_padding_top_0_1",
+    "featured_blog_padding_bottom_1_1",
+    "featured_blog_padding_bottom_2_1",
+    "featured_blog_mobile_spacing_3_1",
+    "featured_blog_mobile_spacing_4_1",
+    "featured_blog_mobile_spacing_5_1",
+    "featured_blog_section_width_6_1",
+    "featured_blog_color_scheme_7_1",
+    "featured_blog_color_scheme_8_1",
+    "featured_blog_color_scheme_9_1",
+    "featured_blog_heading_size_10_1",
+    "featured_blog_heading_size_11_1",
+    "featured_blog_heading_align_12_1",
+    "featured_collection_def",
+    "featured_collection_heading_0",
+    "featured_collection_products_to_show_1",
+    "featured_collection_columns_desktop_2",
+    "featured_collection_columns_desktop_3",
+    "featured_collection_mobile_layout_4",
+    "featured_collection_show_view_all_5",
+    "featured_collection_show_quick_add_6",
+    "featured_collection_image_shape_7",
+    "featured_collection_image_shape_8",
+    "featured_collection_image_shape_9"
+  ]
+}

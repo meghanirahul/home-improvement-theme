@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "newsletter_def": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading"
+      }
+    },
+    "newsletter_heading_0": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "newsletter_text_1": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "text": "<p>QA probe copy.</p>"
+      }
+    },
+    "newsletter_padding_top_2": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 120
+      }
+    },
+    "newsletter_padding_top_3": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 0
+      }
+    },
+    "newsletter_padding_bottom_4": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 120
+      }
+    },
+    "newsletter_padding_bottom_5": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 0
+      }
+    },
+    "newsletter_mobile_spacing_6": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      }
+    },
+    "newsletter_mobile_spacing_7": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      }
+    },
+    "newsletter_mobile_spacing_8": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "newsletter_section_width_9": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      }
+    },
+    "newsletter_color_scheme_10": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "soft"
+      }
+    },
+    "newsletter_color_scheme_11": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark"
+      }
+    },
+    "newsletter_color_scheme_12": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "ink"
+      }
+    },
+    "newsletter_heading_size_13": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      }
+    },
+    "newsletter_heading_size_14": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      }
+    },
+    "newsletter_heading_align_15": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      }
+    }
+  },
+  "order": [
+    "newsletter_def",
+    "newsletter_heading_0",
+    "newsletter_text_1",
+    "newsletter_padding_top_2",
+    "newsletter_padding_top_3",
+    "newsletter_padding_bottom_4",
+    "newsletter_padding_bottom_5",
+    "newsletter_mobile_spacing_6",
+    "newsletter_mobile_spacing_7",
+    "newsletter_mobile_spacing_8",
+    "newsletter_section_width_9",
+    "newsletter_color_scheme_10",
+    "newsletter_color_scheme_11",
+    "newsletter_color_scheme_12",
+    "newsletter_heading_size_13",
+    "newsletter_heading_size_14",
+    "newsletter_heading_align_15"
+  ]
+}

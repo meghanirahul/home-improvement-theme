@@ -1,0 +1,277 @@
+{
+  "sections": {
+    "rich_text_def": {
+      "type": "rich-text",
+      "settings": {},
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_text_alignment_0": {
+      "type": "rich-text",
+      "settings": {
+        "text_alignment": "center"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_top_1": {
+      "type": "rich-text",
+      "settings": {
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_top_2": {
+      "type": "rich-text",
+      "settings": {
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_bottom_3": {
+      "type": "rich-text",
+      "settings": {
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_bottom_4": {
+      "type": "rich-text",
+      "settings": {
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_mobile_spacing_5": {
+      "type": "rich-text",
+      "settings": {
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_mobile_spacing_6": {
+      "type": "rich-text",
+      "settings": {
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_mobile_spacing_7": {
+      "type": "rich-text",
+      "settings": {
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_section_width_8": {
+      "type": "rich-text",
+      "settings": {
+        "section_width": "full"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_color_scheme_9": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "soft"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_color_scheme_10": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "dark"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_color_scheme_11": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "ink"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    }
+  },
+  "order": [
+    "rich_text_def",
+    "rich_text_text_alignment_0",
+    "rich_text_padding_top_1",
+    "rich_text_padding_top_2",
+    "rich_text_padding_bottom_3",
+    "rich_text_padding_bottom_4",
+    "rich_text_mobile_spacing_5",
+    "rich_text_mobile_spacing_6",
+    "rich_text_mobile_spacing_7",
+    "rich_text_section_width_8",
+    "rich_text_color_scheme_9",
+    "rich_text_color_scheme_10",
+    "rich_text_color_scheme_11"
+  ]
+}
