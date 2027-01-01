@@ -1108,6 +1108,21 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-scrolling-text
+
+**File:** `assets/component--scrolling-text.js`  
+**CSS:** `assets/section--scrolling-text.css` (`sections/scrolling-text.liquid`)  
+**No-JS fallback:** CSS marquee runs cleanly; static wrapped row under `prefers-reduced-motion: reduce`.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-marquee-toggle` | `<button>` | Pause/play toggle button |
+| `data-marquee-track` | `<div>` | Animated track wrapper |
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

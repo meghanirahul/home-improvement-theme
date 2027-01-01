@@ -1,0 +1,104 @@
+/* section--scrolling-text.css -- Accessible scrolling text band with pause button (N05) */
+.scrolling-text {
+  overflow: hidden;
+  border-block: var(--border-width-thin) solid var(--color-border);
+}
+
+.scrolling-text__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.scrolling-text__viewport {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.scrolling-text__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  inline-size: max-content;
+  animation: ironwood-marquee var(--marquee-duration, 25s) linear infinite;
+}
+
+.scrolling-text__track--paused,
+.scrolling-text__viewport:hover .scrolling-text__track,
+.scrolling-text__viewport:focus-within .scrolling-text__track {
+  animation-play-state: paused;
+}
+
+.scrolling-text__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scrolling-text__item {
+  flex: 0 0 auto;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.scrolling-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.scrolling-text__link:hover {
+  text-decoration: underline;
+}
+
+.scrolling-text__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: var(--border-width-thin) solid currentcolor;
+  background-color: transparent;
+  color: inherit;
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@keyframes ironwood-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrolling-text__track {
+    animation: none;
+    inline-size: auto;
+    flex-wrap: wrap;
+  }
+
+  .scrolling-text__group[aria-hidden="true"],
+  .scrolling-text__toggle {
+    display: none;
+  }
+
+  .scrolling-text__group {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+  }
+}

@@ -68,7 +68,7 @@ Add only options that visibly do something in that section.
       add all in one request.
 - [x] N03 Product tabs: collections in tabs, loaded on demand, real links without JavaScript.
 - [x] N04 Promo tiles (2 to 4, phone images) and Image gallery with zoom.
-- [ ] N05 Scrolling text band with pause button; static with reduced motion.
+- [x] N05 Scrolling text band with pause button; static with reduced motion.
 - [ ] N06 Icon features bar (merchant text only) and Map (static image, address, hours, directions link).
 - [ ] N07 Product page blocks: popup guide from a page (size or installation) and "Ask about this
       product" using the contact form, prefilled with the product.

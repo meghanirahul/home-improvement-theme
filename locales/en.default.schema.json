@@ -1547,6 +1547,27 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "scrolling_text": {
+      "name": "Scrolling text",
+      "settings": {
+        "speed": {
+          "label": "Loop duration"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Text item",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
     "promo_tiles": {
       "name": "Promo tiles",
       "settings": {

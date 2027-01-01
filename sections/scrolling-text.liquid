@@ -1,0 +1,169 @@
+{%- comment -%}
+  Section: Scrolling Text Band (N05)
+  WCAG-compliant marquee with visible Pause/Play button and static fallback
+  under prefers-reduced-motion or without JS.
+{%- endcomment -%}
+
+{{ 'section--scrolling-text.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--scrolling-text.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign duration = section.settings.speed | default: 25
+  assign _marquee_extra = '--marquee-duration: ' | append: duration | append: 's;'
+-%}
+
+<section
+  class="scrolling-text section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section, extra_style: _marquee_extra %} {{ section.shopify_attributes }}
+>
+  {%- if section.blocks.size > 0 -%}
+    <ironwood-scrolling-text
+      class="page-width scrolling-text__inner"
+      data-label-pause="{{ 'sections.slideshow.pause' | t | escape_once }}"
+      data-label-play="{{ 'sections.slideshow.play' | t | escape_once }}"
+    >
+      <div class="scrolling-text__viewport">
+        <div class="scrolling-text__track" data-marquee-track>
+          <ul class="scrolling-text__group" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <li class="scrolling-text__item" {{ block.shopify_attributes }}>
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="scrolling-text__link">{{ block.settings.text | escape }}</a>
+                  {%- else -%}
+                    <span>{{ block.settings.text | escape }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <ul class="scrolling-text__group" aria-hidden="true" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <li class="scrolling-text__item">
+                  <span>{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="scrolling-text__toggle"
+        aria-pressed="false"
+        data-marquee-toggle
+      >
+        {{ 'sections.slideshow.pause' | t }}
+      </button>
+    </ironwood-scrolling-text>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.scrolling_text.name",
+  "tag": "section",
+  "class": "section-scrolling-text",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 25,
+      "label": "t:sections.scrolling_text.settings.speed.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "full",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "dark",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.scrolling_text.blocks.item.name",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.scrolling_text.blocks.item.settings.text.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.scrolling_text.blocks.item.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.scrolling_text.name",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item" }
+      ]
+    }
+  ]
+}
+{% endschema %}
