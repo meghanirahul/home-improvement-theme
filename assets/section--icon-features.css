@@ -1,0 +1,67 @@
+/* section--icon-features.css -- Merchant-supplied icon features bar (N06) */
+.icon-features__heading {
+  margin: 0 0 var(--spacing-heading-content, var(--space-5));
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.icon-features__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .icon-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .icon-features__grid[data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .icon-features__grid[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .icon-features__grid[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.icon-features__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border);
+}
+
+.icon-features__icon {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+}
+
+.icon-features__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.icon-features__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h5);
+}
+
+.icon-features__text {
+  margin: 0;
+  font-size: var(--font-size-small, 0.875rem);
+  color: var(--color-ink-muted);
+}

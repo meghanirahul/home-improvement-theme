@@ -1547,6 +1547,50 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "icon_features": {
+      "name": "Icon features",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "blocks": {
+        "feature": {
+          "name": "Feature",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "map": {
+      "name": "Map",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "image": {
+          "label": "Map image"
+        },
+        "address": {
+          "label": "Address"
+        },
+        "hours": {
+          "label": "Opening hours"
+        },
+        "directions_label": {
+          "label": "Directions label"
+        },
+        "directions_link": {
+          "label": "Directions link"
+        }
+      }
+    },
     "scrolling_text": {
       "name": "Scrolling text",
       "settings": {

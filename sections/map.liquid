@@ -1,0 +1,224 @@
+{%- comment -%}
+  Section: Map (N06)
+  Static image map (no external scripts or iframes) with merchant address,
+  opening hours, and directions link.
+{%- endcomment -%}
+
+{{ 'section--map.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign map_shape = section.settings.image_shape | default: 'landscape'
+  assign map_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+  assign map_alt = section.settings.image.alt | default: section.settings.heading | default: ''
+-%}
+
+<section
+  class="store-map section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <div class="store-map__grid">
+      <div class="store-map__media">
+        {%- render 'responsive-image',
+          image: section.settings.image,
+          image_mobile: section.settings.image_mobile,
+          ratio: map_shape,
+          ratio_mobile: map_shape_mobile,
+          fit: 'cover',
+          sizes: '(min-width: 62rem) 56vw, 100vw',
+          sizes_mobile: '100vw',
+          widths: '480,720,960,1280',
+          alt: map_alt,
+          placeholder: 'lifestyle-2'
+        -%}
+      </div>
+
+      <div class="store-map__info">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="store-map__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.address != blank -%}
+          <div class="store-map__block rte">{{ section.settings.address }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.hours != blank -%}
+          <div class="store-map__block rte">{{ section.settings.hours }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.directions_label != blank and section.settings.directions_link != blank -%}
+          <div>
+            <a
+              href="{{ section.settings.directions_link }}"
+              class="btn btn--secondary"
+              rel="noopener"
+            >
+              {{ section.settings.directions_label | escape }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.map.name",
+  "tag": "section",
+  "class": "section-map",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.map.settings.heading.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.map.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.shared.settings.image_mobile.label"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "t:sections.map.settings.address.label"
+    },
+    {
+      "type": "richtext",
+      "id": "hours",
+      "label": "t:sections.map.settings.hours.label"
+    },
+    {
+      "type": "text",
+      "id": "directions_label",
+      "label": "t:sections.map.settings.directions_label.label"
+    },
+    {
+      "type": "url",
+      "id": "directions_link",
+      "label": "t:sections.map.settings.directions_link.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.heading_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shared.settings.heading_size.label",
+      "default": "medium",
+      "options": [
+        { "value": "small", "label": "t:sections.shared.settings.heading_size.options.small" },
+        { "value": "medium", "label": "t:sections.shared.settings.heading_size.options.medium" },
+        { "value": "large", "label": "t:sections.shared.settings.heading_size.options.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.shared.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "t:sections.shared.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.shared.settings.heading_align.options.center" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.map.name"
+    }
+  ]
+}
+{% endschema %}
