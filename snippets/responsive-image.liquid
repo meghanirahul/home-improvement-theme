@@ -1,146 +1,251 @@
 {% doc %}
-  Renders a responsive image with an optional fixed-ratio wrapper.
+  Renders a responsive image with optional phone art-direction via <picture>,
+  desktop and phone aspect-ratio shapes, focal points, srcset/sizes, and a
+  placeholder SVG when empty (ADR-010).
 
-  Falls back to placeholder_svg_tag when no image is supplied (ADR-010).
-  Prevents CLS by outputting width/height attributes on the img tag.
+  LCP callers: pass section_index: section.index (eager + fetchpriority="high"
+  only when section_index == 1) or explicit loading/fetchpriority.
 
-  LCP callers: pass loading:"eager" and fetchpriority:"high".
-
-  @param {image}  image          - Required. Shopify image object. If blank, renders placeholder.
-  @param {string} [ratio]        - "adaptive" (uses intrinsic ratio) | "1/1" | "4/5" | "3/4" | "4/3" | "16/9". Default: "adaptive".
+  @param {image}  image          - Required. Desktop Shopify image object. If blank, renders placeholder (or image_mobile if supplied).
+  @param {image}  [image_mobile] - Optional phone image rendered in <picture><source media="(max-width: 749px)">.
+  @param {string} [ratio]        - "adaptive" | "original" | "1/1" | "square" | "4/5" | "portrait" | "3/4" | "4/3" | "landscape" | "16/9" | "wide". Default: "adaptive".
+  @param {string} [ratio_mobile] - Optional phone shape: "same" (default) | "original" | "square" | "portrait" | "landscape" | "wide".
   @param {string} [sizes]        - HTML sizes attribute. Default: "100vw".
-  @param {string} [widths]       - Comma-separated list of widths for srcset. Defaults: 360,540,720,900,1080,1350,1620,1920 filtered to ≤ image.width.
-  @param {string} [loading]      - "lazy" (default) | "eager".
-  @param {string} [fetchpriority]- "auto" | "high" | "low". Pass "high" for LCP images.
+  @param {string} [sizes_mobile] - Optional mobile sizes attribute for <source>. Defaults to sizes.
+  @param {string} [widths]       - Comma-separated widths for srcset. Defaults: 360,540,720,900,1080,1350,1620,1920 filtered to <= image.width.
+  @param {string} [loading]      - "lazy" (default) | "eager". Overridden by section_index when omitted.
+  @param {string} [fetchpriority]- "auto" | "high" | "low".
+  @param {number} [section_index]- Optional section.index. Eager + high priority only when section_index == 1.
   @param {string} [fit]          - "cover" (default) | "contain".
   @param {string} [class]        - Additional CSS classes on the .media wrapper.
+  @param {string} [img_class]    - Additional CSS classes on the <img> element.
   @param {string} [alt]          - Override alt text. Pass blank string "" for decorative images (alt="").
+  @param {string} [placeholder]  - Optional placeholder_svg_tag name. Default: "image".
 
   @example
   {%- render 'responsive-image', image: product.featured_image -%}
-  {%- render 'responsive-image', image: section.settings.hero_image, ratio: "16/9", loading: "eager", fetchpriority: "high" -%}
-  {%- render 'responsive-image', image: nil, ratio: "1/1" -%}
+  {%- render 'responsive-image', image: section.settings.image, image_mobile: section.settings.image_mobile, ratio: 'wide', ratio_mobile: 'portrait', section_index: section.index -%}
 {% enddoc %}
 
 {%- liquid
-  assign _loading      = loading      | default: 'lazy'
-  assign _fetchpriority = fetchpriority | default: 'auto'
-  assign _fit          = fit          | default: 'cover'
-  assign _ratio        = ratio        | default: 'adaptive'
-  assign _sizes        = sizes        | default: '100vw'
-
-  # Build wrapper CSS class
-  assign _fit_class    = 'media--fit-cover'
-  if _fit == 'contain'
-    assign _fit_class  = 'media--fit-contain'
+  assign _desktop_img = image | default: image_mobile
+  assign _has_mobile_src = false
+  if image != blank and image_mobile != blank
+    assign _has_mobile_src = true
   endif
 
+  if loading != blank
+    assign _loading = loading
+  elsif section_index == 1
+    assign _loading = 'eager'
+  else
+    assign _loading = 'lazy'
+  endif
+
+  if fetchpriority != blank
+    assign _fetchpriority = fetchpriority
+  elsif section_index == 1
+    assign _fetchpriority = 'high'
+  else
+    assign _fetchpriority = 'auto'
+  endif
+
+  assign _fit = fit | default: 'cover'
+  assign _ratio = ratio | default: 'adaptive'
+  assign _ratio_mobile = ratio_mobile | default: 'same'
+  assign _sizes = sizes | default: '100vw'
+  assign _sizes_mobile = sizes_mobile | default: _sizes
+  assign _placeholder = placeholder | default: 'image'
+
+  assign _fit_class = 'media--fit-cover'
+  if _fit == 'contain'
+    assign _fit_class = 'media--fit-contain'
+  endif
+
+  assign _is_adaptive = false
   case _ratio
-    when '1/1'
+    when '1/1', 'square'
       assign _ratio_class = 'media--ratio-1-1'
-    when '4/5'
+    when '4/5', 'portrait'
       assign _ratio_class = 'media--ratio-4-5'
     when '3/4'
       assign _ratio_class = 'media--ratio-3-4'
-    when '4/3'
+    when '4/3', 'landscape'
       assign _ratio_class = 'media--ratio-4-3'
-    when '16/9'
+    when '16/9', 'wide'
       assign _ratio_class = 'media--ratio-16-9'
     else
       assign _ratio_class = 'media--ratio-adaptive'
+      assign _is_adaptive = true
   endcase
 
-  assign _extra_class  = class | default: ''
-  assign _wrapper_class = 'media ' | append: _ratio_class | append: ' ' | append: _fit_class | append: ' ' | append: _extra_class | strip
+  assign _mobile_ratio_class = ''
+  assign _mobile_adaptive = false
+  case _ratio_mobile
+    when '1/1', 'square'
+      assign _mobile_ratio_class = 'media--ratio-mobile-1-1'
+    when '4/5', 'portrait'
+      assign _mobile_ratio_class = 'media--ratio-mobile-4-5'
+    when '3/4'
+      assign _mobile_ratio_class = 'media--ratio-mobile-3-4'
+    when '4/3', 'landscape'
+      assign _mobile_ratio_class = 'media--ratio-mobile-4-3'
+    when '16/9', 'wide'
+      assign _mobile_ratio_class = 'media--ratio-mobile-16-9'
+    when 'adaptive', 'original'
+      assign _mobile_ratio_class = 'media--ratio-mobile-adaptive'
+      assign _mobile_adaptive = true
+  endcase
 
-  # Determine alt text
+  assign _extra_class = class | default: ''
+  assign _img_class = 'media__img'
+  if img_class != blank
+    assign _img_class = _img_class | append: ' ' | append: img_class
+  endif
+  assign _wrapper_class = 'media ' | append: _ratio_class | append: ' ' | append: _mobile_ratio_class | append: ' ' | append: _fit_class | append: ' ' | append: _extra_class | strip
+
   if alt == blank
     if alt == ''
       assign _alt = ''
     else
-      assign _alt = image.alt | default: ''
+      assign _alt = _desktop_img.alt | default: ''
     endif
   else
     assign _alt = alt
   endif
--%}
 
-{%- liquid
   assign _style_attr = ''
-  if _ratio == 'adaptive' and image != blank
-    assign _w = image.width  | default: 1
-    assign _h = image.height | default: 1
+  if _is_adaptive and _desktop_img != blank
+    assign _w = _desktop_img.width | default: 1
+    assign _h = _desktop_img.height | default: 1
     assign _ratio_val = _w | times: 1.0 | divided_by: _h
     assign _style_attr = '--media-ratio: ' | append: _ratio_val | round: 4
   endif
-  if image != blank and image.presentation.focal_point != blank
+  if _mobile_adaptive
+    assign _m_img = image_mobile | default: _desktop_img
+    if _m_img != blank
+      assign _mw = _m_img.width | default: 1
+      assign _mh = _m_img.height | default: 1
+      assign _m_ratio_val = _mw | times: 1.0 | divided_by: _mh
+      if _style_attr != ''
+        assign _style_attr = _style_attr | append: '; '
+      endif
+      assign _style_attr = _style_attr | append: '--media-ratio-mobile: ' | append: _m_ratio_val | round: 4
+    endif
+  endif
+  if _desktop_img != blank and _desktop_img.presentation.focal_point != blank
     if _style_attr != ''
       assign _style_attr = _style_attr | append: '; '
     endif
-    assign _style_attr = _style_attr | append: '--media-focal-point: ' | append: image.presentation.focal_point
+    assign _style_attr = _style_attr | append: '--media-focal-point: ' | append: _desktop_img.presentation.focal_point
+  endif
+  if _has_mobile_src and image_mobile.presentation.focal_point != blank
+    if _style_attr != ''
+      assign _style_attr = _style_attr | append: '; '
+    endif
+    assign _style_attr = _style_attr | append: '--media-focal-point-mobile: ' | append: image_mobile.presentation.focal_point
   endif
 -%}
 
 <div class="{{ _wrapper_class }}"{% if _style_attr != '' %} style="{{ _style_attr }}"{% endif %}>
-
-  {%- if image != blank -%}
+  {%- if _desktop_img != blank -%}
     {%- liquid
-      # Build widths array: filtered to <= image.width only (5.9 fix: forloop.first override removed).
       assign _default_widths = '360,540,720,900,1080,1350,1620,1920'
-      assign _widths_source  = widths | default: _default_widths
-      assign _widths_array   = _widths_source | split: ','
+      assign _widths_source = widths | default: _default_widths
+      assign _widths_array = _widths_source | split: ','
       assign _filtered_widths = ''
       assign _src_width = 360
       for _w_str in _widths_array
         assign _w_num = _w_str | strip | plus: 0
-        if _w_num <= image.width
+        if _w_num <= _desktop_img.width
           if _filtered_widths == ''
             assign _filtered_widths = _w_str | strip
           else
             assign _filtered_widths = _filtered_widths | append: ',' | append: _w_str | strip
           endif
-          # Track largest width <= image.width for src (5.9 fix: was hardcoded 1920)
           assign _src_width = _w_num
         endif
       endfor
       if _filtered_widths == ''
-        # All candidate widths are larger than image; use image's own width
-        assign _filtered_widths = image.width | append: ''
-        assign _src_width = image.width
+        assign _filtered_widths = _desktop_img.width | append: ''
+        assign _src_width = _desktop_img.width
       endif
     -%}
-    {%- comment -%}
-      5.9 fix: src uses largest filtered width (not hardcoded 1920).
-      fetchpriority omitted when "auto" (browser default; emitting it triggers a Lighthouse hint).
-    {%- endcomment -%}
-    {%- if _fetchpriority == 'auto' or _fetchpriority == blank -%}
-      {{-
-        image
-        | image_url: width: _src_width
-        | image_tag:
-          loading: _loading,
-          alt: _alt,
-          sizes: _sizes,
-          widths: _filtered_widths,
-          class: 'media__img'
-      -}}
+    {%- if _has_mobile_src -%}
+      {%- liquid
+        assign _m_widths = '360,540,720,900,1080' | split: ','
+        assign _m_srcset = ''
+        for _mw_str in _m_widths
+          assign _mw_num = _mw_str | plus: 0
+          if _mw_num <= image_mobile.width
+            assign _m_url = image_mobile | image_url: width: _mw_num
+            if _m_srcset != ''
+              assign _m_srcset = _m_srcset | append: ', '
+            endif
+            assign _m_srcset = _m_srcset | append: _m_url | append: ' ' | append: _mw_num | append: 'w'
+          endif
+        endfor
+        if _m_srcset == ''
+          assign _m_url = image_mobile | image_url: width: image_mobile.width
+          assign _m_srcset = _m_url | append: ' ' | append: image_mobile.width | append: 'w'
+        endif
+      -%}
+      <picture class="media__picture">
+        <source media="(max-width: 749px)" srcset="{{ _m_srcset }}" sizes="{{ _sizes_mobile }}">
+        {%- if _fetchpriority == 'auto' or _fetchpriority == blank -%}
+          {{-
+            _desktop_img
+            | image_url: width: _src_width
+            | image_tag:
+              loading: _loading,
+              alt: _alt,
+              sizes: _sizes,
+              widths: _filtered_widths,
+              class: _img_class
+          -}}
+        {%- else -%}
+          {{-
+            _desktop_img
+            | image_url: width: _src_width
+            | image_tag:
+              loading: _loading,
+              fetchpriority: _fetchpriority,
+              alt: _alt,
+              sizes: _sizes,
+              widths: _filtered_widths,
+              class: _img_class
+          -}}
+        {%- endif -%}
+      </picture>
     {%- else -%}
-      {{-
-        image
-        | image_url: width: _src_width
-        | image_tag:
-          loading: _loading,
-          fetchpriority: _fetchpriority,
-          alt: _alt,
-          sizes: _sizes,
-          widths: _filtered_widths,
-          class: 'media__img'
-      -}}
+      {%- if _fetchpriority == 'auto' or _fetchpriority == blank -%}
+        {{-
+          _desktop_img
+          | image_url: width: _src_width
+          | image_tag:
+            loading: _loading,
+            alt: _alt,
+            sizes: _sizes,
+            widths: _filtered_widths,
+            class: _img_class
+        -}}
+      {%- else -%}
+        {{-
+          _desktop_img
+          | image_url: width: _src_width
+          | image_tag:
+            loading: _loading,
+            fetchpriority: _fetchpriority,
+            alt: _alt,
+            sizes: _sizes,
+            widths: _filtered_widths,
+            class: _img_class
+        -}}
+      {%- endif -%}
     {%- endif -%}
   {%- else -%}
     <div class="media__placeholder" aria-hidden="true">
-      {{- 'image' | placeholder_svg_tag: 'media__placeholder-svg' -}}
+      {{- _placeholder | placeholder_svg_tag: 'media__placeholder-svg' -}}
     </div>
   {%- endif -%}
-
 </div>

@@ -34,6 +34,8 @@
 
 /* Children fill the wrapper */
 .media > img,
+.media > picture,
+.media__picture > img,
 .media > video,
 .media > iframe,
 .media > svg,
@@ -46,9 +48,21 @@
   object-position: var(--media-focal-point, center center);
 }
 
+.media__picture {
+  display: block;
+}
+
+@media (max-width: 749px) {
+  .media > picture > img,
+  .media__picture > img {
+    object-position: var(--media-focal-point-mobile, var(--media-focal-point, center center));
+  }
+}
+
 /* ── Fit variants ────────────────────────────────────────────────────────────── */
 
 .media--fit-contain > img,
+.media--fit-contain > picture > img,
 .media--fit-contain > video {
   object-fit: contain;
 }
@@ -104,6 +118,47 @@
   display: block;
   /* padding-block-start as percentage of inline-size creates the aspect box */
   padding-block-start: calc(1 / var(--media-ratio, 1) * 100%);
+}
+
+/* ── Mobile shape overrides (I01) ────────────────────────────────────────────── */
+@media (max-width: 749px) {
+  .media--ratio-mobile-1-1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .media--ratio-mobile-4-5 {
+    aspect-ratio: 4 / 5;
+  }
+
+  .media--ratio-mobile-3-4 {
+    aspect-ratio: 3 / 4;
+  }
+
+  .media--ratio-mobile-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .media--ratio-mobile-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .media--ratio-mobile-1-1::before,
+  .media--ratio-mobile-4-5::before,
+  .media--ratio-mobile-3-4::before,
+  .media--ratio-mobile-4-3::before,
+  .media--ratio-mobile-16-9::before {
+    content: none;
+  }
+
+  .media--ratio-mobile-adaptive {
+    aspect-ratio: auto;
+  }
+
+  .media--ratio-mobile-adaptive::before {
+    content: '';
+    display: block;
+    padding-block-start: calc(1 / var(--media-ratio-mobile, var(--media-ratio, 1)) * 100%);
+  }
 }
 
 /* ── Placeholder ─────────────────────────────────────────────────────────────── */
