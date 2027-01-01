@@ -1,0 +1,109 @@
+/* section--before-after.css -- Accessible before/after image comparison (N01) */
+.before-after__heading {
+  margin: 0 0 var(--spacing-heading-content, var(--space-5));
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.before-after__stage {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  --ba-pos: 50%;
+  background-color: var(--color-mineral-1);
+}
+
+.before-after__after {
+  position: relative;
+}
+
+.before-after__before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+}
+
+:where([dir="rtl"]) .before-after__before {
+  clip-path: inset(0 0 0 calc(100% - var(--ba-pos, 50%)));
+}
+
+.before-after__label {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  z-index: 3;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-structure);
+  color: var(--color-structure-text);
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.before-after__label--before {
+  inset-inline-start: var(--space-3);
+}
+
+.before-after__label--after {
+  inset-inline-end: var(--space-3);
+}
+
+.before-after__handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--ba-pos, 50%);
+  z-index: 2;
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  background-color: var(--color-paper);
+  pointer-events: none;
+}
+
+.before-after__knob {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-block-start: -22px;
+  margin-inline-start: -22px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.before-after__range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.before-after__range:focus-visible + .before-after__handle .before-after__knob {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.before-after__caption {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-small, 0.875rem);
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 749px) {
+  .before-after__range {
+    min-block-size: 44px;
+  }
+}

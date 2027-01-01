@@ -1039,6 +1039,21 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-before-after
+
+**File:** `assets/component--before-after.js`  
+**CSS:** `assets/section--before-after.css` (`sections/before-after.liquid`)  
+**No-JS fallback:** Initial split displays at `start_position` with both labels visible.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-ba-start` | `<ironwood-before-after>` | Initial split percentage (`10..90`) |
+| `data-ba-range` | `<input type="range">` | Native range slider controlling `--ba-pos` (`0..100`) |
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

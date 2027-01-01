@@ -397,6 +397,9 @@
       "read_guide": "Read guide",
       "placeholder_title": "Project guide title"
     },
+    "before_after": {
+      "slider_label": "Compare before and after images"
+    },
     "shop_the_room": {
       "pin_label": "Product hotspot",
       "product_placeholder": "Choose a product",

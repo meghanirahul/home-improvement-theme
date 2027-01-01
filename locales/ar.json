@@ -416,6 +416,9 @@
       "read_guide": "اقرأ الدليل",
       "placeholder_title": "عنوان دليل المشروع"
     },
+    "before_after": {
+      "slider_label": "مقارنة صورتَي قبل وبعد"
+    },
     "shop_the_room": {
       "pin_label": "نقطة منتج",
       "product_placeholder": "اختر منتجًا",

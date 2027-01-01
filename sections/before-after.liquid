@@ -1,0 +1,263 @@
+{%- comment -%}
+  Section: Before and After (N01)
+  Accessible image comparison using a native range input for keyboard, touch,
+  and pointer dragging. Supports separate phone images and desktop/phone shapes.
+{%- endcomment -%}
+
+{{ 'section--before-after.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--before-after.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign ba_shape = section.settings.image_shape | default: 'wide'
+  assign ba_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+  assign start_pos = section.settings.start_position | default: 50
+  assign before_alt = section.settings.before_image.alt | default: section.settings.before_label | default: ''
+  assign after_alt = section.settings.after_image.alt | default: section.settings.after_label | default: ''
+-%}
+
+<section
+  class="before-after section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="before-after__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <ironwood-before-after class="before-after__stage" data-ba-start="{{ start_pos }}" style="--ba-pos: {{ start_pos }}%;">
+      <div class="before-after__after">
+        {%- render 'responsive-image',
+          image: section.settings.after_image,
+          image_mobile: section.settings.after_image_mobile,
+          ratio: ba_shape,
+          ratio_mobile: ba_shape_mobile,
+          fit: 'cover',
+          sizes: '100vw',
+          sizes_mobile: '100vw',
+          alt: after_alt,
+          placeholder: 'lifestyle-2'
+        -%}
+      </div>
+
+      <div class="before-after__before">
+        {%- render 'responsive-image',
+          image: section.settings.before_image,
+          image_mobile: section.settings.before_image_mobile,
+          ratio: ba_shape,
+          ratio_mobile: ba_shape_mobile,
+          fit: 'cover',
+          sizes: '100vw',
+          sizes_mobile: '100vw',
+          alt: before_alt,
+          placeholder: 'lifestyle-1'
+        -%}
+      </div>
+
+      {%- if section.settings.before_label != blank -%}
+        <span class="before-after__label before-after__label--before">{{ section.settings.before_label | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.after_label != blank -%}
+        <span class="before-after__label before-after__label--after">{{ section.settings.after_label | escape }}</span>
+      {%- endif -%}
+
+      <label class="visually-hidden" for="ba-range-{{ section.id }}">
+        {{ 'sections.before_after.slider_label' | t }}
+      </label>
+      <input
+        id="ba-range-{{ section.id }}"
+        type="range"
+        class="before-after__range"
+        min="0"
+        max="100"
+        value="{{ start_pos }}"
+        data-ba-range
+      >
+      <span class="before-after__handle" aria-hidden="true">
+        <span class="before-after__knob">&#8596;</span>
+      </span>
+    </ironwood-before-after>
+
+    {%- if section.settings.caption != blank -%}
+      <p class="before-after__caption">{{ section.settings.caption | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.before_after.name",
+  "tag": "section",
+  "class": "section-before-after",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.before_after.settings.heading.default",
+      "label": "t:sections.before_after.settings.heading.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "t:sections.before_after.settings.before_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_mobile",
+      "label": "t:sections.before_after.settings.before_image_mobile.label"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "default": "t:sections.before_after.settings.before_label.default",
+      "label": "t:sections.before_after.settings.before_label.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "t:sections.before_after.settings.after_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_mobile",
+      "label": "t:sections.before_after.settings.after_image_mobile.label"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "default": "t:sections.before_after.settings.after_label.default",
+      "label": "t:sections.before_after.settings.after_label.label"
+    },
+    {
+      "type": "range",
+      "id": "start_position",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.before_after.settings.start_position.label"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:sections.before_after.settings.caption.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "wide",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.heading_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shared.settings.heading_size.label",
+      "default": "medium",
+      "options": [
+        { "value": "small", "label": "t:sections.shared.settings.heading_size.options.small" },
+        { "value": "medium", "label": "t:sections.shared.settings.heading_size.options.medium" },
+        { "value": "large", "label": "t:sections.shared.settings.heading_size.options.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.shared.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "t:sections.shared.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.shared.settings.heading_align.options.center" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.before_after.name"
+    }
+  ]
+}
+{% endschema %}

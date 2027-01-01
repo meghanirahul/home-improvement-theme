@@ -1547,6 +1547,41 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "before_after": {
+      "name": "Before and after",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Before and after"
+        },
+        "before_image": {
+          "label": "Before image"
+        },
+        "before_image_mobile": {
+          "label": "Before phone image"
+        },
+        "before_label": {
+          "label": "Before label",
+          "default": "Before"
+        },
+        "after_image": {
+          "label": "After image"
+        },
+        "after_image_mobile": {
+          "label": "After phone image"
+        },
+        "after_label": {
+          "label": "After label",
+          "default": "After"
+        },
+        "start_position": {
+          "label": "Starting split position"
+        },
+        "caption": {
+          "label": "Caption"
+        }
+      }
+    },
     "project_cards": {
       "name": "Project cards",
       "settings": {

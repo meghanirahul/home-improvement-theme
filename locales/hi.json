@@ -397,6 +397,9 @@
       "read_guide": "गाइड पढ़ें",
       "placeholder_title": "प्रोजेक्ट गाइड शीर्षक"
     },
+    "before_after": {
+      "slider_label": "पहले और बाद की छवियों की तुलना करें"
+    },
     "shop_the_room": {
       "pin_label": "उत्पाद हॉटस्पॉट",
       "product_placeholder": "उत्पाद चुनें",
