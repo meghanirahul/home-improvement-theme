@@ -196,6 +196,22 @@ ironwood-cart-drawer[data-state="closing"] .cart-drawer__panel {
   min-block-size: 44px;
 }
 
+@media (max-width: 749px) {
+  ironwood-cart-drawer .cart-drawer__panel {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  .cart-drawer__list .cart-line {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .cart-drawer__list .cart-line__media {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ironwood-cart-drawer .cart-drawer__panel {
     transition: none;

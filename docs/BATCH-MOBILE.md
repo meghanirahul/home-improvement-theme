@@ -72,7 +72,7 @@
 - [x] M13 Sticky add-to-cart bar on by default on phones (add to product.json; show on setting: phone,
       all, off): thumbnail, price, variant name, button. Hidden while a sheet or drawer is open, never
       covers the focused element or the footer's last link.
-- [ ] M14 Cart drawer and cart page: 80px thumbnails, 44px quantity controls, remove as a clear button,
+- [x] M14 Cart drawer and cart page: 80px thumbnails, 44px quantity controls, remove as a clear button,
       sticky subtotal and checkout footer, notes collapsed, long titles and 5+ lines tested.
 - [ ] M15 Footer: menu columns as accordions, full-width newsletter, selectors side by side, payment icons
       wrapped and centered, no duplicate spacing.

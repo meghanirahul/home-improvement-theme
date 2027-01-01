@@ -38,17 +38,22 @@
   </p>
 
   {%- unless settings.cart_show_note == false -%}
-    <div class="cart-summary__note">
-      <label for="{{ note_id }}" class="cart-summary__note-label">{{ 'cart.note_label' | t }}</label>
-      <textarea
-        id="{{ note_id }}"
-        name="note"
-        rows="3"
-        class="cart-summary__note-input"
-        placeholder="{{ 'cart.note_placeholder' | t }}"
-        data-cart-note
-      >{{ cart.note | escape }}</textarea>
-    </div>
+    <details class="cart-summary__note-disclosure"{% if cart.note != blank %} open{% endif %}>
+      <summary class="cart-summary__note-summary">
+        <label for="{{ note_id }}" class="cart-summary__note-label">{{ 'cart.note_label' | t }}</label>
+        <span class="cart-summary__note-chevron" aria-hidden="true">{%- render 'icon', name: 'chevron-down' -%}</span>
+      </summary>
+      <div class="cart-summary__note">
+        <textarea
+          id="{{ note_id }}"
+          name="note"
+          rows="3"
+          class="cart-summary__note-input"
+          placeholder="{{ 'cart.note_placeholder' | t }}"
+          data-cart-note
+        >{{ cart.note | escape }}</textarea>
+      </div>
+    </details>
   {%- endunless -%}
 
   <p class="cart-summary__error" role="alert" data-cart-error hidden></p>
