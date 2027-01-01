@@ -1,0 +1,481 @@
+{
+  "sections": {
+    "collage_def": {
+      "type": "collage",
+      "settings": {},
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_heading_0": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collapsible_content_def": {
+      "type": "collapsible-content",
+      "settings": {},
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {}
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {}
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_heading_0": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {}
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {}
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_enable_faq_schema_1": {
+      "type": "collapsible-content",
+      "settings": {
+        "enable_faq_schema": true
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {}
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {}
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collection_list_def": {
+      "type": "collection-list",
+      "settings": {},
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_heading_0": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_columns_desktop_1": {
+      "type": "collection-list",
+      "settings": {
+        "columns_desktop": "2"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_columns_desktop_2": {
+      "type": "collection-list",
+      "settings": {
+        "columns_desktop": "4"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_mobile_layout_3": {
+      "type": "collection-list",
+      "settings": {
+        "mobile_layout": "slideshow"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_padding_top_4": {
+      "type": "collection-list",
+      "settings": {
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_padding_top_5": {
+      "type": "collection-list",
+      "settings": {
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_padding_bottom_6": {
+      "type": "collection-list",
+      "settings": {
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_padding_bottom_7": {
+      "type": "collection-list",
+      "settings": {
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hand-tools"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "contact_form_def": {
+      "type": "contact-form",
+      "settings": {}
+    },
+    "contact_form_heading_0": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "custom_liquid_def": {
+      "type": "custom-liquid",
+      "settings": {}
+    },
+    "custom_liquid_custom_liquid_0": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p data-qa-liquid=\"1\">QA Liquid</p>"
+      }
+    },
+    "featured_blog_def": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "news"
+      }
+    },
+    "featured_blog_heading_0": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "news",
+        "heading": "QA Probe Label"
+      }
+    },
+    "featured_blog_post_limit_1": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "news",
+        "post_limit": 6
+      }
+    },
+    "featured_blog_show_view_all_2": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "news",
+        "show_view_all": false
+      }
+    }
+  },
+  "order": [
+    "collage_def",
+    "collage_heading_0",
+    "collapsible_content_def",
+    "collapsible_content_heading_0",
+    "collapsible_content_enable_faq_schema_1",
+    "collection_list_def",
+    "collection_list_heading_0",
+    "collection_list_columns_desktop_1",
+    "collection_list_columns_desktop_2",
+    "collection_list_mobile_layout_3",
+    "collection_list_padding_top_4",
+    "collection_list_padding_top_5",
+    "collection_list_padding_bottom_6",
+    "collection_list_padding_bottom_7",
+    "contact_form_def",
+    "contact_form_heading_0",
+    "custom_liquid_def",
+    "custom_liquid_custom_liquid_0",
+    "featured_blog_def",
+    "featured_blog_heading_0",
+    "featured_blog_post_limit_1",
+    "featured_blog_show_view_all_2"
+  ]
+}

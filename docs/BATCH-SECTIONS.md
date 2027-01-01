@@ -33,7 +33,7 @@ Add only options that visibly do something in that section.
 ## Stage 0 - Proof tooling first
 - [x] S01 Fix stale tests: b01 image zoom selector (now PhotoSwipe); baseline ignores only the named
       dev-store account component console errors.
-- [ ] S02 Option matrix: generate templates/page.qa-1.json, qa-2 ... (max 25 sections each) covering
+- [x] S02 Option matrix: generate templates/page.qa-1.json, qa-2 ... (max 25 sections each) covering
       every section with its option values, rendered by /pages/contact?view=qa-1. E2E at 390 and 1440:
       visible, no horizontal overflow, no Liquid error, and EVERY setting value changes something
       measurable (computed style, image source, ratio, DOM). Output docs/qa-evidence/OPTION-MATRIX.md:

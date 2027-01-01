@@ -22,12 +22,14 @@ function stripJsonCommentHeader(raw) {
   return raw.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, '');
 }
 
-function copyDir(src, dest) {
+function copyDir(src, dest, excludeRel = null, rootRel = '') {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const rel = rootRel ? `${rootRel}/${entry.name}` : entry.name;
+    if (excludeRel && excludeRel(rel)) continue;
     const s = path.join(src, entry.name);
     const d = path.join(dest, entry.name);
-    if (entry.isDirectory()) copyDir(s, d);
+    if (entry.isDirectory()) copyDir(s, d, excludeRel, rel);
     else fs.copyFileSync(s, d);
   }
 }
@@ -49,7 +51,8 @@ function main() {
   for (const dir of THEME_DIRS) {
     const src = path.join(ROOT, dir);
     if (!fs.existsSync(src)) throw new Error(`Missing theme directory: ${dir}`);
-    copyDir(src, path.join(UNPACKED, dir));
+    const exclude = dir === 'templates' ? (rel) => /^page\.qa-\d+\.json$/.test(rel) : null;
+    copyDir(src, path.join(UNPACKED, dir), exclude);
   }
 
   // 1. Replace templates/index.json from release/templates/index.json

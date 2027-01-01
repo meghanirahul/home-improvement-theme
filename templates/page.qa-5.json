@@ -1,0 +1,394 @@
+{
+  "sections": {
+    "newsletter_def": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "newsletter_heading_0": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "newsletter_text_1": {
+      "type": "newsletter",
+      "settings": {
+        "text": "<p>QA probe copy.</p>"
+      }
+    },
+    "project_kit_def": {
+      "type": "project-kit",
+      "settings": {},
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_heading_0": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "recently_viewed_def": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "recently_viewed_heading_0": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "recently_viewed_products_to_show_1": {
+      "type": "recently-viewed",
+      "settings": {
+        "products_to_show": 8
+      }
+    },
+    "rich_text_def": {
+      "type": "rich-text",
+      "settings": {},
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_text_alignment_0": {
+      "type": "rich-text",
+      "settings": {
+        "text_alignment": "center"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_top_1": {
+      "type": "rich-text",
+      "settings": {
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_top_2": {
+      "type": "rich-text",
+      "settings": {
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_bottom_3": {
+      "type": "rich-text",
+      "settings": {
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "rich_text_padding_bottom_4": {
+      "type": "rich-text",
+      "settings": {
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text"
+      ]
+    },
+    "shop_the_room_def": {
+      "type": "shop-the-room",
+      "settings": {},
+      "blocks": {
+        "b0_hotspot": {
+          "type": "hotspot",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_hotspot": {
+          "type": "hotspot",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_hotspot",
+        "b1_hotspot"
+      ]
+    },
+    "shop_the_room_heading_0": {
+      "type": "shop-the-room",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_hotspot": {
+          "type": "hotspot",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_hotspot": {
+          "type": "hotspot",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_hotspot",
+        "b1_hotspot"
+      ]
+    },
+    "slideshow_def": {
+      "type": "slideshow",
+      "settings": {},
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_autoplay_0": {
+      "type": "slideshow",
+      "settings": {
+        "autoplay": true
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_autoplay_speed_1": {
+      "type": "slideshow",
+      "settings": {
+        "autoplay_speed": 10
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "testimonials_def": {
+      "type": "testimonials",
+      "settings": {},
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_heading_0": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "video_def": {
+      "type": "video",
+      "settings": {}
+    },
+    "video_heading_0": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "video_description_1": {
+      "type": "video",
+      "settings": {
+        "description": "QA Probe Label"
+      }
+    }
+  },
+  "order": [
+    "newsletter_def",
+    "newsletter_heading_0",
+    "newsletter_text_1",
+    "project_kit_def",
+    "project_kit_heading_0",
+    "recently_viewed_def",
+    "recently_viewed_heading_0",
+    "recently_viewed_products_to_show_1",
+    "rich_text_def",
+    "rich_text_text_alignment_0",
+    "rich_text_padding_top_1",
+    "rich_text_padding_top_2",
+    "rich_text_padding_bottom_3",
+    "rich_text_padding_bottom_4",
+    "shop_the_room_def",
+    "shop_the_room_heading_0",
+    "slideshow_def",
+    "slideshow_autoplay_0",
+    "slideshow_autoplay_speed_1",
+    "testimonials_def",
+    "testimonials_heading_0",
+    "video_def",
+    "video_heading_0",
+    "video_description_1"
+  ]
+}
