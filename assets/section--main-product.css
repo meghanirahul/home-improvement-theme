@@ -1195,6 +1195,30 @@
     font-weight: 600;
     line-height: 1;
   }
+
+  /* M12: phone PDP typography, 12px block rhythm, 36px swatches in 44px hit area */
+  .main-product__info {
+    gap: var(--spacing-product-block, 12px);
+  }
+
+  .main-product__title {
+    font-size: var(--font-size-product-title, 1.625rem);
+  }
+
+  .main-product__price .price__current {
+    font-size: var(--font-size-product-price, 1.5rem);
+  }
+
+  .variant-picker__swatch {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+
+  .variant-picker__label:has(.variant-picker__swatch) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

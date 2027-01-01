@@ -214,7 +214,8 @@
         "maximum": "अधिकतम {{ count }}"
       },
       "weight": "वजन",
-      "specs": "विनिर्देश"
+      "specs": "विनिर्देश",
+      "description": "विवरण"
     },
     "variant": {
       "unavailable": "अनुपलब्ध"

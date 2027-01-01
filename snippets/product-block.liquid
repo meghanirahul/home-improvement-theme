@@ -382,9 +382,17 @@
 
   {%- when 'description' -%}
     {%- if product.description != blank -%}
-      <div class="main-product__description rte" {{ block.shopify_attributes }}>
-        {{ product.description }}
-      </div>
+      <details class="main-product__collapsible main-product__description-accordion" open {{ block.shopify_attributes }}>
+        <summary class="main-product__collapsible-summary">
+          <span>{{ 'product.general.description' | t }}</span>
+          <span class="main-product__collapsible-icon" aria-hidden="true">
+            {%- render 'icon', name: 'chevron-down' -%}
+          </span>
+        </summary>
+        <div class="main-product__collapsible-body main-product__description rte">
+          {{ product.description }}
+        </div>
+      </details>
     {%- endif -%}
 
   {%- when 'collapsible_row' -%}

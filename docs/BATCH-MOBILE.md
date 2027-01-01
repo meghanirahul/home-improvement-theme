@@ -66,7 +66,7 @@
       first product row visible at 390x844 without scrolling.
 - [x] M11 Product gallery: edge to edge, no side gutter, counter pill bottom right, thumbnails hidden by
       default, zoom button 44, swipe does not block page scroll.
-- [ ] M12 Product information order: vendor, title, price, tax note, options, quantity with Add to cart,
+- [x] M12 Product information order: vendor, title, price, tax note, options, quantity with Add to cart,
       Buy it now, pickup, short description; description, specifications, downloads and shipping in
       accordions (first open).
 - [ ] M13 Sticky add-to-cart bar on by default on phones (add to product.json; show on setting: phone,

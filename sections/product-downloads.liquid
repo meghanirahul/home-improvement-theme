@@ -21,25 +21,27 @@
     {{ section.shopify_attributes }}
   >
     <div class="page-width">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="product-downloads__heading">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
-
       {%- if valid_links > 0 -%}
-        <ul class="product-downloads__list" role="list">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'download' and block.settings.label != blank and block.settings.url != blank -%}
-              <li class="product-downloads__item" {{ block.shopify_attributes }}>
-                <a href="{{ block.settings.url }}" class="product-downloads__link">
-                  {{ block.settings.label | escape }}
-                </a>
-                {%- if block.settings.note != blank -%}
-                  <p class="product-downloads__note">{{ block.settings.note | escape }}</p>
-                {%- endif -%}
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
+        <details class="product-details__accordion">
+          <summary class="product-details__summary">
+            <h2 class="product-downloads__heading">{{ section.settings.heading | default: 'Downloads' | escape }}</h2>
+            <span class="product-details__chevron" aria-hidden="true">{%- render 'icon', name: 'chevron-down' -%}</span>
+          </summary>
+          <ul class="product-downloads__list" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'download' and block.settings.label != blank and block.settings.url != blank -%}
+                <li class="product-downloads__item" {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.url }}" class="product-downloads__link">
+                    {{ block.settings.label | escape }}
+                  </a>
+                  {%- if block.settings.note != blank -%}
+                    <p class="product-downloads__note">{{ block.settings.note | escape }}</p>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </details>
       {%- elsif request.design_mode -%}
         <p class="product-downloads__hint">{{ 'product.downloads.editor_hint' | t }}</p>
       {%- endif -%}

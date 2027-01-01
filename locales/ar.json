@@ -229,7 +229,8 @@
         "maximum": "الحد الأقصى {{ count }}"
       },
       "weight": "الوزن",
-      "specs": "المواصفات"
+      "specs": "المواصفات",
+      "description": "الوصف"
     },
     "variant": {
       "unavailable": "غير متوفر"
