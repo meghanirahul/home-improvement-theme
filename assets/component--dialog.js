@@ -84,6 +84,74 @@ export class IronwoodDialog extends BaseElement {
     // Trigger buttons: one delegated document listener per instance (7.2 fix):
     // catches triggers inserted after connectedCallback or re-rendered by a section reload.
     this._bindDelegatedTrigger();
+
+    // M07: swipe down on sheet header closes on phones without stealing content scroll
+    this._bindSheetSwipe();
+  }
+
+  _bindSheetSwipe() {
+    const headerSel = '[data-sheet-handle], .quick-view-dialog__header, .facets-drawer__header, .predictive-search__header';
+    const panelSel = '.dialog__panel, .drawer__panel, .quick-view-dialog__panel, .facets-drawer__panel, .predictive-search__panel-wrap';
+    let startY = null;
+    let startX = null;
+    let deltaY = 0;
+    let activePanel = null;
+    let pointerId = null;
+
+    const reset = () => {
+      if (activePanel) {
+        activePanel.style.transition = '';
+        activePanel.style.transform = '';
+      }
+      startY = null;
+      startX = null;
+      deltaY = 0;
+      activePanel = null;
+      pointerId = null;
+    };
+
+    this.on(this._dialog, 'pointerdown', (e) => {
+      if (!this.isOpen || !this._isDismissable()) return;
+      if (!window.matchMedia('(max-width: 749px)').matches) return;
+      if (e.target.closest('button, a, input, select, textarea')) return;
+      const header = e.target.closest(headerSel);
+      if (!header) return;
+      const panel = header.closest(panelSel);
+      if (!panel) return;
+      startY = e.clientY;
+      startX = e.clientX;
+      deltaY = 0;
+      activePanel = panel;
+      pointerId = e.pointerId;
+      panel.style.transition = 'none';
+      if (typeof header.setPointerCapture === 'function') {
+        try { header.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+      }
+    });
+
+    this.on(this._dialog, 'pointermove', (e) => {
+      if (startY === null || e.pointerId !== pointerId || !activePanel) return;
+      const dy = e.clientY - startY;
+      const dx = e.clientX - startX;
+      if (dy <= 0) {
+        deltaY = 0;
+        activePanel.style.transform = 'translateY(0)';
+        return;
+      }
+      if (dy > Math.abs(dx) * 1.2) {
+        deltaY = dy;
+        activePanel.style.transform = `translateY(${Math.round(dy)}px)`;
+      }
+    });
+
+    this.on(this._dialog, 'pointerup', (e) => {
+      if (startY === null || e.pointerId !== pointerId) return;
+      const shouldClose = deltaY > 64;
+      reset();
+      if (shouldClose && this._isDismissable()) this.close();
+    });
+
+    this.on(this._dialog, 'pointercancel', reset);
   }
 
   get isOpen() {

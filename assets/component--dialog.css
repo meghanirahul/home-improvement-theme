@@ -86,10 +86,77 @@ ironwood-dialog[data-state="closing"] .dialog__panel {
   opacity: 0;
 }
 
+/* ── Shared Mobile Bottom Sheets (M07: quick view, filters, sort, search) ─── */
+@media (max-width: 749px) {
+  ironwood-dialog dialog[open]:has(.quick-view-dialog__panel),
+  ironwood-dialog dialog[open]:has(.predictive-search__panel-wrap),
+  ironwood-drawer dialog[open]:has(.facets-drawer__panel) {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  ironwood-dialog .quick-view-dialog__panel,
+  ironwood-dialog .predictive-search__panel-wrap,
+  ironwood-drawer .facets-drawer__panel {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+    max-block-size: 92dvh;
+    margin-block-start: auto;
+    margin-inline: 0;
+    border-radius: 16px 16px 0 0;
+    transform: translateY(100%);
+    transition: transform 220ms var(--motion-easing-entrance, ease-out);
+  }
+
+  ironwood-dialog[data-state="opening"] .quick-view-dialog__panel,
+  ironwood-dialog[data-state="open"] .quick-view-dialog__panel,
+  ironwood-dialog[data-state="opening"] .predictive-search__panel-wrap,
+  ironwood-dialog[data-state="open"] .predictive-search__panel-wrap,
+  ironwood-drawer[data-state="opening"] .facets-drawer__panel,
+  ironwood-drawer[data-state="open"] .facets-drawer__panel {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  ironwood-dialog[data-state="closing"] .quick-view-dialog__panel,
+  ironwood-dialog[data-state="closing"] .predictive-search__panel-wrap,
+  ironwood-drawer[data-state="closing"] .facets-drawer__panel {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+
+  .quick-view-dialog__header,
+  .facets-drawer__header,
+  .predictive-search__header {
+    position: relative;
+    padding-block-start: 20px;
+    touch-action: none;
+  }
+
+  .quick-view-dialog__header::before,
+  .facets-drawer__header::before,
+  .predictive-search__header::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: 36px;
+    block-size: 4px;
+    border-radius: var(--radius-full, 9999px);
+    background-color: var(--color-line-strong);
+  }
+}
+
 /* ── Reduced motion ────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   ironwood-dialog .dialog__panel,
-  ironwood-dialog dialog::backdrop {
+  ironwood-dialog dialog::backdrop,
+  ironwood-dialog .quick-view-dialog__panel,
+  ironwood-dialog .predictive-search__panel-wrap,
+  ironwood-drawer .facets-drawer__panel {
     transition: none;
   }
 }
