@@ -1,0 +1,149 @@
+{
+  "sections": {
+    "quick_order_list_def": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces"
+      }
+    },
+    "quick_order_list_heading_0": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading": "QA Probe Label"
+      }
+    },
+    "quick_order_list_show_image_1": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "show_image": false
+      }
+    },
+    "quick_order_list_show_sku_2": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "show_sku": false
+      }
+    },
+    "quick_order_list_padding_top_3": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "padding_top": 120
+      }
+    },
+    "quick_order_list_padding_top_4": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "padding_top": 0
+      }
+    },
+    "quick_order_list_padding_bottom_5": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "padding_bottom": 120
+      }
+    },
+    "quick_order_list_padding_bottom_6": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "padding_bottom": 0
+      }
+    },
+    "quick_order_list_mobile_spacing_7": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "mobile_spacing": "compact"
+      }
+    },
+    "quick_order_list_mobile_spacing_8": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "mobile_spacing": "none"
+      }
+    },
+    "quick_order_list_mobile_spacing_9": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "quick_order_list_section_width_10": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "section_width": "full"
+      }
+    },
+    "quick_order_list_color_scheme_11": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "soft"
+      }
+    },
+    "quick_order_list_color_scheme_12": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "dark"
+      }
+    },
+    "quick_order_list_color_scheme_13": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "ink"
+      }
+    },
+    "quick_order_list_heading_size_14": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading_size": "small"
+      }
+    },
+    "quick_order_list_heading_size_15": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading_size": "large"
+      }
+    },
+    "quick_order_list_heading_align_16": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading_align": "center"
+      }
+    }
+  },
+  "order": [
+    "quick_order_list_def",
+    "quick_order_list_heading_0",
+    "quick_order_list_show_image_1",
+    "quick_order_list_show_sku_2",
+    "quick_order_list_padding_top_3",
+    "quick_order_list_padding_top_4",
+    "quick_order_list_padding_bottom_5",
+    "quick_order_list_padding_bottom_6",
+    "quick_order_list_mobile_spacing_7",
+    "quick_order_list_mobile_spacing_8",
+    "quick_order_list_mobile_spacing_9",
+    "quick_order_list_section_width_10",
+    "quick_order_list_color_scheme_11",
+    "quick_order_list_color_scheme_12",
+    "quick_order_list_color_scheme_13",
+    "quick_order_list_heading_size_14",
+    "quick_order_list_heading_size_15",
+    "quick_order_list_heading_align_16"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "sections": {
+    "project_cards_def_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news"
+      }
+    },
+    "project_cards_columns_desktop_0_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "columns_desktop": "2"
+      }
+    },
+    "project_cards_columns_desktop_1_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "columns_desktop": "4"
+      }
+    },
+    "project_cards_mobile_layout_2_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "mobile_layout": "slideshow"
+      }
+    },
+    "project_cards_image_shape_3_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape": "original"
+      }
+    },
+    "project_cards_image_shape_4_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape": "square"
+      }
+    },
+    "project_cards_image_shape_5_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape": "portrait"
+      }
+    },
+    "project_cards_image_shape_6_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape": "wide"
+      }
+    },
+    "project_cards_image_shape_mobile_7_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape_mobile": "original"
+      }
+    },
+    "project_cards_image_shape_mobile_8_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape_mobile": "square"
+      }
+    },
+    "project_cards_image_shape_mobile_9_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape_mobile": "portrait"
+      }
+    },
+    "project_cards_image_shape_mobile_10_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape_mobile": "landscape"
+      }
+    },
+    "project_cards_image_shape_mobile_11_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "image_shape_mobile": "wide"
+      }
+    },
+    "project_cards_padding_top_12_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "padding_top": 120
+      }
+    },
+    "project_cards_padding_top_13_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "padding_top": 0
+      }
+    },
+    "project_cards_padding_bottom_14_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "padding_bottom": 120
+      }
+    },
+    "project_cards_padding_bottom_15_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "padding_bottom": 0
+      }
+    },
+    "project_cards_mobile_spacing_16_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "mobile_spacing": "compact"
+      }
+    },
+    "project_cards_mobile_spacing_17_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "mobile_spacing": "none"
+      }
+    },
+    "project_cards_mobile_spacing_18_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "project_cards_section_width_19_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "section_width": "full"
+      }
+    },
+    "project_cards_color_scheme_20_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "color_scheme": "soft"
+      }
+    },
+    "project_cards_color_scheme_21_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "color_scheme": "dark"
+      }
+    },
+    "project_cards_color_scheme_22_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "color_scheme": "ink"
+      }
+    },
+    "project_cards_heading_size_23_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "heading_size": "small"
+      }
+    }
+  },
+  "order": [
+    "project_cards_def_1",
+    "project_cards_columns_desktop_0_1",
+    "project_cards_columns_desktop_1_1",
+    "project_cards_mobile_layout_2_1",
+    "project_cards_image_shape_3_1",
+    "project_cards_image_shape_4_1",
+    "project_cards_image_shape_5_1",
+    "project_cards_image_shape_6_1",
+    "project_cards_image_shape_mobile_7_1",
+    "project_cards_image_shape_mobile_8_1",
+    "project_cards_image_shape_mobile_9_1",
+    "project_cards_image_shape_mobile_10_1",
+    "project_cards_image_shape_mobile_11_1",
+    "project_cards_padding_top_12_1",
+    "project_cards_padding_top_13_1",
+    "project_cards_padding_bottom_14_1",
+    "project_cards_padding_bottom_15_1",
+    "project_cards_mobile_spacing_16_1",
+    "project_cards_mobile_spacing_17_1",
+    "project_cards_mobile_spacing_18_1",
+    "project_cards_section_width_19_1",
+    "project_cards_color_scheme_20_1",
+    "project_cards_color_scheme_21_1",
+    "project_cards_color_scheme_22_1",
+    "project_cards_heading_size_23_1"
+  ]
+}

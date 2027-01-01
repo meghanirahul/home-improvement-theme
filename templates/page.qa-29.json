@@ -1,0 +1,436 @@
+{
+  "sections": {
+    "testimonials_def": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_heading_0": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_padding_top_1": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_padding_top_2": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_padding_bottom_3": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_padding_bottom_4": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_mobile_spacing_5": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_mobile_spacing_6": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_mobile_spacing_7": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_section_width_8": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_color_scheme_9": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "soft"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_color_scheme_10": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_color_scheme_11": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "ink"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_heading_size_12": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_heading_size_13": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    },
+    "testimonials_heading_align_14": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      },
+      "blocks": {
+        "b0_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b1_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "b2_testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_testimonial",
+        "b1_testimonial",
+        "b2_testimonial"
+      ]
+    }
+  },
+  "order": [
+    "testimonials_def",
+    "testimonials_heading_0",
+    "testimonials_padding_top_1",
+    "testimonials_padding_top_2",
+    "testimonials_padding_bottom_3",
+    "testimonials_padding_bottom_4",
+    "testimonials_mobile_spacing_5",
+    "testimonials_mobile_spacing_6",
+    "testimonials_mobile_spacing_7",
+    "testimonials_section_width_8",
+    "testimonials_color_scheme_9",
+    "testimonials_color_scheme_10",
+    "testimonials_color_scheme_11",
+    "testimonials_heading_size_12",
+    "testimonials_heading_size_13",
+    "testimonials_heading_align_14"
+  ]
+}

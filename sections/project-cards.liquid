@@ -25,7 +25,7 @@
       {%- if section.settings.heading != blank -%}
         <h2 class="project-cards__heading section-header-row__title">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
-      {%- if blog_obj != blank and section.settings.show_view_all -%}
+      {%- if blog_obj != blank and blog_obj.articles_count > 0 and section.settings.show_view_all -%}
         <a href="{{ blog_obj.url }}" class="project-cards__view-all">
           {{ 'sections.project_cards.view_all' | t }}
         </a>

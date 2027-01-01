@@ -1,0 +1,329 @@
+{
+  "sections": {
+    "scrolling_text_def": {
+      "type": "scrolling-text",
+      "settings": {},
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_speed_0": {
+      "type": "scrolling-text",
+      "settings": {
+        "speed": 60
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_padding_top_1": {
+      "type": "scrolling-text",
+      "settings": {
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_padding_top_2": {
+      "type": "scrolling-text",
+      "settings": {
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_padding_bottom_3": {
+      "type": "scrolling-text",
+      "settings": {
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_padding_bottom_4": {
+      "type": "scrolling-text",
+      "settings": {
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_mobile_spacing_5": {
+      "type": "scrolling-text",
+      "settings": {
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_mobile_spacing_6": {
+      "type": "scrolling-text",
+      "settings": {
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_mobile_spacing_7": {
+      "type": "scrolling-text",
+      "settings": {
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_section_width_8": {
+      "type": "scrolling-text",
+      "settings": {
+        "section_width": "page"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_color_scheme_9": {
+      "type": "scrolling-text",
+      "settings": {
+        "color_scheme": "default"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_color_scheme_10": {
+      "type": "scrolling-text",
+      "settings": {
+        "color_scheme": "soft"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    },
+    "scrolling_text_color_scheme_11": {
+      "type": "scrolling-text",
+      "settings": {
+        "color_scheme": "ink"
+      },
+      "blocks": {
+        "b0_item": {
+          "type": "item",
+          "settings": {
+            "text": "Workshop grade hardware"
+          }
+        },
+        "b1_item": {
+          "type": "item",
+          "settings": {
+            "text": "Measured for lasting fit"
+          }
+        }
+      },
+      "block_order": [
+        "b0_item",
+        "b1_item"
+      ]
+    }
+  },
+  "order": [
+    "scrolling_text_def",
+    "scrolling_text_speed_0",
+    "scrolling_text_padding_top_1",
+    "scrolling_text_padding_top_2",
+    "scrolling_text_padding_bottom_3",
+    "scrolling_text_padding_bottom_4",
+    "scrolling_text_mobile_spacing_5",
+    "scrolling_text_mobile_spacing_6",
+    "scrolling_text_mobile_spacing_7",
+    "scrolling_text_section_width_8",
+    "scrolling_text_color_scheme_9",
+    "scrolling_text_color_scheme_10",
+    "scrolling_text_color_scheme_11"
+  ]
+}

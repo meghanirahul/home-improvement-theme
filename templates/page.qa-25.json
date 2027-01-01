@@ -1,0 +1,123 @@
+{
+  "sections": {
+    "recently_viewed_def": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "recently_viewed_heading_0": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "recently_viewed_products_to_show_1": {
+      "type": "recently-viewed",
+      "settings": {
+        "products_to_show": 8
+      }
+    },
+    "recently_viewed_padding_top_2": {
+      "type": "recently-viewed",
+      "settings": {
+        "padding_top": 120
+      }
+    },
+    "recently_viewed_padding_top_3": {
+      "type": "recently-viewed",
+      "settings": {
+        "padding_top": 0
+      }
+    },
+    "recently_viewed_padding_bottom_4": {
+      "type": "recently-viewed",
+      "settings": {
+        "padding_bottom": 120
+      }
+    },
+    "recently_viewed_padding_bottom_5": {
+      "type": "recently-viewed",
+      "settings": {
+        "padding_bottom": 0
+      }
+    },
+    "recently_viewed_mobile_spacing_6": {
+      "type": "recently-viewed",
+      "settings": {
+        "mobile_spacing": "compact"
+      }
+    },
+    "recently_viewed_mobile_spacing_7": {
+      "type": "recently-viewed",
+      "settings": {
+        "mobile_spacing": "none"
+      }
+    },
+    "recently_viewed_mobile_spacing_8": {
+      "type": "recently-viewed",
+      "settings": {
+        "mobile_spacing": "desktop"
+      }
+    },
+    "recently_viewed_section_width_9": {
+      "type": "recently-viewed",
+      "settings": {
+        "section_width": "full"
+      }
+    },
+    "recently_viewed_color_scheme_10": {
+      "type": "recently-viewed",
+      "settings": {
+        "color_scheme": "soft"
+      }
+    },
+    "recently_viewed_color_scheme_11": {
+      "type": "recently-viewed",
+      "settings": {
+        "color_scheme": "dark"
+      }
+    },
+    "recently_viewed_color_scheme_12": {
+      "type": "recently-viewed",
+      "settings": {
+        "color_scheme": "ink"
+      }
+    },
+    "recently_viewed_heading_size_13": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading_size": "small"
+      }
+    },
+    "recently_viewed_heading_size_14": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading_size": "large"
+      }
+    },
+    "recently_viewed_heading_align_15": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading_align": "center"
+      }
+    }
+  },
+  "order": [
+    "recently_viewed_def",
+    "recently_viewed_heading_0",
+    "recently_viewed_products_to_show_1",
+    "recently_viewed_padding_top_2",
+    "recently_viewed_padding_top_3",
+    "recently_viewed_padding_bottom_4",
+    "recently_viewed_padding_bottom_5",
+    "recently_viewed_mobile_spacing_6",
+    "recently_viewed_mobile_spacing_7",
+    "recently_viewed_mobile_spacing_8",
+    "recently_viewed_section_width_9",
+    "recently_viewed_color_scheme_10",
+    "recently_viewed_color_scheme_11",
+    "recently_viewed_color_scheme_12",
+    "recently_viewed_heading_size_13",
+    "recently_viewed_heading_size_14",
+    "recently_viewed_heading_align_15"
+  ]
+}

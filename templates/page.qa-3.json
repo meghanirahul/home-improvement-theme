@@ -1,676 +1,779 @@
 {
   "sections": {
-    "collection_list_def_1": {
-      "type": "collection-list",
-      "settings": {},
+    "collage_def": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading"
+      },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_image_shape_mobile_0_1": {
-      "type": "collection-list",
+    "collage_heading_0": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_1": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "original"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_2": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "square"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_3": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "portrait"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_4": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "wide"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_mobile_5": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape_mobile": "original"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_mobile_6": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape_mobile": "square"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b2_collection": {
+          "type": "collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_image",
+        "b1_product",
+        "b2_collection"
+      ]
+    },
+    "collage_image_shape_mobile_7": {
+      "type": "collage",
+      "settings": {
+        "heading": "QA Section Heading",
         "image_shape_mobile": "portrait"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_image_shape_mobile_1_1": {
-      "type": "collection-list",
+    "collage_image_shape_mobile_8": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "image_shape_mobile": "landscape"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_image_shape_mobile_2_1": {
-      "type": "collection-list",
+    "collage_image_shape_mobile_9": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "image_shape_mobile": "wide"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_columns_desktop_3_1": {
-      "type": "collection-list",
+    "collage_padding_top_10": {
+      "type": "collage",
       "settings": {
-        "columns_desktop": "2"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_columns_desktop_4_1": {
-      "type": "collection-list",
-      "settings": {
-        "columns_desktop": "4"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_mobile_layout_5_1": {
-      "type": "collection-list",
-      "settings": {
-        "mobile_layout": "slideshow"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_padding_top_6_1": {
-      "type": "collection-list",
-      "settings": {
+        "heading": "QA Section Heading",
         "padding_top": 120
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_padding_top_7_1": {
-      "type": "collection-list",
+    "collage_padding_top_11": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "padding_top": 0
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_padding_bottom_8_1": {
-      "type": "collection-list",
+    "collage_padding_bottom_12": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "padding_bottom": 120
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_padding_bottom_9_1": {
-      "type": "collection-list",
+    "collage_padding_bottom_13": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "padding_bottom": 0
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_mobile_spacing_10_1": {
-      "type": "collection-list",
+    "collage_mobile_spacing_14": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "mobile_spacing": "compact"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_mobile_spacing_11_1": {
-      "type": "collection-list",
+    "collage_mobile_spacing_15": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "mobile_spacing": "none"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_mobile_spacing_12_1": {
-      "type": "collection-list",
+    "collage_mobile_spacing_16": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "mobile_spacing": "desktop"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_section_width_13_1": {
-      "type": "collection-list",
+    "collage_section_width_17": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "section_width": "full"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_color_scheme_14_1": {
-      "type": "collection-list",
+    "collage_color_scheme_18": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "color_scheme": "soft"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_color_scheme_15_1": {
-      "type": "collection-list",
+    "collage_color_scheme_19": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "color_scheme": "dark"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_color_scheme_16_1": {
-      "type": "collection-list",
+    "collage_color_scheme_20": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "color_scheme": "ink"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_heading_size_17_1": {
-      "type": "collection-list",
+    "collage_heading_size_21": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "heading_size": "small"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_heading_size_18_1": {
-      "type": "collection-list",
+    "collage_heading_size_22": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "heading_size": "large"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     },
-    "collection_list_heading_align_19_1": {
-      "type": "collection-list",
+    "collage_heading_align_23": {
+      "type": "collage",
       "settings": {
+        "heading": "QA Section Heading",
         "heading_align": "center"
       },
       "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
+        "b0_image": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1_product": {
+          "type": "product",
           "settings": {
-            "collection": "on-sale"
+            "product": "brass-tone-leaf-decorative-tray"
           }
         },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
+        "b2_collection": {
+          "type": "collection",
           "settings": {
             "collection": "on-sale"
           }
         }
       },
       "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
+        "b0_image",
+        "b1_product",
+        "b2_collection"
       ]
     }
   },
   "order": [
-    "collection_list_def_1",
-    "collection_list_image_shape_mobile_0_1",
-    "collection_list_image_shape_mobile_1_1",
-    "collection_list_image_shape_mobile_2_1",
-    "collection_list_columns_desktop_3_1",
-    "collection_list_columns_desktop_4_1",
-    "collection_list_mobile_layout_5_1",
-    "collection_list_padding_top_6_1",
-    "collection_list_padding_top_7_1",
-    "collection_list_padding_bottom_8_1",
-    "collection_list_padding_bottom_9_1",
-    "collection_list_mobile_spacing_10_1",
-    "collection_list_mobile_spacing_11_1",
-    "collection_list_mobile_spacing_12_1",
-    "collection_list_section_width_13_1",
-    "collection_list_color_scheme_14_1",
-    "collection_list_color_scheme_15_1",
-    "collection_list_color_scheme_16_1",
-    "collection_list_heading_size_17_1",
-    "collection_list_heading_size_18_1",
-    "collection_list_heading_align_19_1"
+    "collage_def",
+    "collage_heading_0",
+    "collage_image_shape_1",
+    "collage_image_shape_2",
+    "collage_image_shape_3",
+    "collage_image_shape_4",
+    "collage_image_shape_mobile_5",
+    "collage_image_shape_mobile_6",
+    "collage_image_shape_mobile_7",
+    "collage_image_shape_mobile_8",
+    "collage_image_shape_mobile_9",
+    "collage_padding_top_10",
+    "collage_padding_top_11",
+    "collage_padding_bottom_12",
+    "collage_padding_bottom_13",
+    "collage_mobile_spacing_14",
+    "collage_mobile_spacing_15",
+    "collage_mobile_spacing_16",
+    "collage_section_width_17",
+    "collage_color_scheme_18",
+    "collage_color_scheme_19",
+    "collage_color_scheme_20",
+    "collage_heading_size_21",
+    "collage_heading_size_22",
+    "collage_heading_align_23"
   ]
 }

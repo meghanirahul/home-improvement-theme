@@ -1,436 +1,354 @@
 {
   "sections": {
-    "testimonials_def": {
-      "type": "testimonials",
+    "newsletter_def": {
+      "type": "newsletter",
       "settings": {
         "heading": "QA Section Heading"
-      },
+      }
+    },
+    "newsletter_heading_0": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "newsletter_text_1": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "text": "<p>QA probe copy.</p>"
+      }
+    },
+    "newsletter_padding_top_2": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 120
+      }
+    },
+    "newsletter_padding_top_3": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 0
+      }
+    },
+    "newsletter_padding_bottom_4": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 120
+      }
+    },
+    "newsletter_padding_bottom_5": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 0
+      }
+    },
+    "newsletter_mobile_spacing_6": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      }
+    },
+    "newsletter_mobile_spacing_7": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      }
+    },
+    "newsletter_mobile_spacing_8": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "newsletter_section_width_9": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      }
+    },
+    "newsletter_color_scheme_10": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "soft"
+      }
+    },
+    "newsletter_color_scheme_11": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark"
+      }
+    },
+    "newsletter_color_scheme_12": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "ink"
+      }
+    },
+    "newsletter_heading_size_13": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      }
+    },
+    "newsletter_heading_size_14": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      }
+    },
+    "newsletter_heading_align_15": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      }
+    },
+    "product_tabs_def": {
+      "type": "product-tabs",
+      "settings": {},
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_heading_0": {
-      "type": "testimonials",
+    "product_tabs_heading_0": {
+      "type": "product-tabs",
       "settings": {
         "heading": "QA Probe Label"
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_padding_top_1": {
-      "type": "testimonials",
+    "product_tabs_products_to_show_1": {
+      "type": "product-tabs",
       "settings": {
-        "heading": "QA Section Heading",
-        "padding_top": 120
+        "products_to_show": 8
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_padding_top_2": {
-      "type": "testimonials",
+    "product_tabs_columns_desktop_2": {
+      "type": "product-tabs",
       "settings": {
-        "heading": "QA Section Heading",
-        "padding_top": 0
+        "columns_desktop": "2"
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_padding_bottom_3": {
-      "type": "testimonials",
+    "product_tabs_columns_desktop_3": {
+      "type": "product-tabs",
       "settings": {
-        "heading": "QA Section Heading",
-        "padding_bottom": 120
+        "columns_desktop": "3"
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_padding_bottom_4": {
-      "type": "testimonials",
+    "product_tabs_mobile_layout_4": {
+      "type": "product-tabs",
       "settings": {
-        "heading": "QA Section Heading",
-        "padding_bottom": 0
+        "mobile_layout": "slideshow"
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_mobile_spacing_5": {
-      "type": "testimonials",
+    "product_tabs_image_shape_5": {
+      "type": "product-tabs",
       "settings": {
-        "heading": "QA Section Heading",
-        "mobile_spacing": "compact"
+        "image_shape": "original"
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     },
-    "testimonials_mobile_spacing_6": {
-      "type": "testimonials",
+    "product_tabs_image_shape_6": {
+      "type": "product-tabs",
       "settings": {
-        "heading": "QA Section Heading",
-        "mobile_spacing": "none"
+        "image_shape": "portrait"
       },
       "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b0_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "on-sale",
+            "label": "On sale"
+          }
         },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
+        "b1_tab": {
+          "type": "tab",
+          "settings": {
+            "collection": "automated-collection",
+            "label": "Featured"
+          }
         }
       },
       "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_mobile_spacing_7": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "mobile_spacing": "desktop"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_section_width_8": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "section_width": "full"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_color_scheme_9": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "soft"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_color_scheme_10": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "dark"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_color_scheme_11": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "ink"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_heading_size_12": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "heading_size": "small"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_heading_size_13": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "heading_size": "large"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
-      ]
-    },
-    "testimonials_heading_align_14": {
-      "type": "testimonials",
-      "settings": {
-        "heading": "QA Section Heading",
-        "heading_align": "center"
-      },
-      "blocks": {
-        "b0_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b1_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        },
-        "b2_testimonial": {
-          "type": "testimonial",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_testimonial",
-        "b1_testimonial",
-        "b2_testimonial"
+        "b0_tab",
+        "b1_tab"
       ]
     }
   },
   "order": [
-    "testimonials_def",
-    "testimonials_heading_0",
-    "testimonials_padding_top_1",
-    "testimonials_padding_top_2",
-    "testimonials_padding_bottom_3",
-    "testimonials_padding_bottom_4",
-    "testimonials_mobile_spacing_5",
-    "testimonials_mobile_spacing_6",
-    "testimonials_mobile_spacing_7",
-    "testimonials_section_width_8",
-    "testimonials_color_scheme_9",
-    "testimonials_color_scheme_10",
-    "testimonials_color_scheme_11",
-    "testimonials_heading_size_12",
-    "testimonials_heading_size_13",
-    "testimonials_heading_align_14"
+    "newsletter_def",
+    "newsletter_heading_0",
+    "newsletter_text_1",
+    "newsletter_padding_top_2",
+    "newsletter_padding_top_3",
+    "newsletter_padding_bottom_4",
+    "newsletter_padding_bottom_5",
+    "newsletter_mobile_spacing_6",
+    "newsletter_mobile_spacing_7",
+    "newsletter_mobile_spacing_8",
+    "newsletter_section_width_9",
+    "newsletter_color_scheme_10",
+    "newsletter_color_scheme_11",
+    "newsletter_color_scheme_12",
+    "newsletter_heading_size_13",
+    "newsletter_heading_size_14",
+    "newsletter_heading_align_15",
+    "product_tabs_def",
+    "product_tabs_heading_0",
+    "product_tabs_products_to_show_1",
+    "product_tabs_columns_desktop_2",
+    "product_tabs_columns_desktop_3",
+    "product_tabs_mobile_layout_4",
+    "product_tabs_image_shape_5",
+    "product_tabs_image_shape_6"
   ]
 }

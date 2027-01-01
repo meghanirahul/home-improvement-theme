@@ -12,7 +12,7 @@
 .project-guide__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-2) var(--space-6);
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-small, 0.875rem);
   color: var(--color-ink-muted);
@@ -174,6 +174,28 @@
   border-block-end: var(--border-width-thin) solid var(--color-border);
 }
 
+@media (max-width: 749px) {
+  .project-guide__item {
+    grid-template-columns: auto 3.5rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .project-guide__item-info {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .project-guide__item > :nth-child(4) {
+    justify-self: end;
+    inline-size: 4.5rem;
+  }
+
+  .project-guide__qty {
+    inline-size: 4.5rem;
+    max-inline-size: 4.5rem;
+  }
+}
+
 .project-guide__checkbox {
   inline-size: 20px;
   block-size: 20px;
@@ -209,6 +231,11 @@
 .project-guide__qty {
   min-block-size: 44px;
   padding-inline: var(--space-2);
+}
+
+.project-guide__variant {
+  inline-size: 100%;
+  max-inline-size: 100%;
 }
 
 .project-guide__footer {

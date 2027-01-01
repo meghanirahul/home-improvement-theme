@@ -167,12 +167,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--color-mineral-1, var(--color-surface-muted, #f3f4f6));
   color: var(--color-text-muted, #9ca3af);
 }
 
 .media__placeholder svg {
-  inline-size: 40%;
-  block-size: 40%;
-  max-inline-size: 80px;
-  max-block-size: 80px;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }

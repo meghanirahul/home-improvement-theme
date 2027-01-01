@@ -1,607 +1,490 @@
 {
   "sections": {
-    "shop_the_room_def": {
-      "type": "shop-the-room",
+    "multicolumn_def": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_heading_0": {
-      "type": "shop-the-room",
+    "multicolumn_heading_0": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Probe Label"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_padding_top_1": {
-      "type": "shop-the-room",
+    "multicolumn_mobile_layout_1": {
+      "type": "multicolumn",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_layout": "slideshow"
+      },
+      "blocks": {
+        "b0_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_column",
+        "b1_column",
+        "b2_column"
+      ]
+    },
+    "multicolumn_columns_desktop_2": {
+      "type": "multicolumn",
+      "settings": {
+        "heading": "QA Section Heading",
+        "columns_desktop": 6
+      },
+      "blocks": {
+        "b0_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_column",
+        "b1_column",
+        "b2_column"
+      ]
+    },
+    "multicolumn_padding_top_3": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "padding_top": 120
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_padding_top_2": {
-      "type": "shop-the-room",
+    "multicolumn_padding_top_4": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "padding_top": 0
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_padding_bottom_3": {
-      "type": "shop-the-room",
+    "multicolumn_padding_bottom_5": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "padding_bottom": 120
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_padding_bottom_4": {
-      "type": "shop-the-room",
+    "multicolumn_padding_bottom_6": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "padding_bottom": 0
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_mobile_spacing_5": {
-      "type": "shop-the-room",
+    "multicolumn_mobile_spacing_7": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "mobile_spacing": "compact"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_mobile_spacing_6": {
-      "type": "shop-the-room",
+    "multicolumn_mobile_spacing_8": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "mobile_spacing": "none"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_mobile_spacing_7": {
-      "type": "shop-the-room",
+    "multicolumn_mobile_spacing_9": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "mobile_spacing": "desktop"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_section_width_8": {
-      "type": "shop-the-room",
+    "multicolumn_section_width_10": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "section_width": "full"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_color_scheme_9": {
-      "type": "shop-the-room",
+    "multicolumn_color_scheme_11": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "color_scheme": "soft"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_color_scheme_10": {
-      "type": "shop-the-room",
+    "multicolumn_color_scheme_12": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "color_scheme": "dark"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_color_scheme_11": {
-      "type": "shop-the-room",
+    "multicolumn_color_scheme_13": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "color_scheme": "ink"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_heading_size_12": {
-      "type": "shop-the-room",
+    "multicolumn_heading_size_14": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "heading_size": "small"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_heading_size_13": {
-      "type": "shop-the-room",
+    "multicolumn_heading_size_15": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "heading_size": "large"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b0_column": {
+          "type": "column",
+          "settings": {}
         },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     },
-    "shop_the_room_heading_align_14": {
-      "type": "shop-the-room",
+    "multicolumn_heading_align_16": {
+      "type": "multicolumn",
       "settings": {
         "heading": "QA Section Heading",
         "heading_align": "center"
       },
       "blocks": {
-        "b0_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        },
-        "b1_hotspot": {
-          "type": "hotspot",
-          "settings": {
-            "product": "brass-tone-leaf-decorative-tray"
-          }
-        }
-      },
-      "block_order": [
-        "b0_hotspot",
-        "b1_hotspot"
-      ]
-    },
-    "slideshow_def": {
-      "type": "slideshow",
-      "settings": {},
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
+        "b0_column": {
+          "type": "column",
           "settings": {}
         },
-        "b1_slide": {
-          "type": "slide",
+        "b1_column": {
+          "type": "column",
+          "settings": {}
+        },
+        "b2_column": {
+          "type": "column",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_autoplay_0": {
-      "type": "slideshow",
-      "settings": {
-        "autoplay": true
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_autoplay_speed_1": {
-      "type": "slideshow",
-      "settings": {
-        "autoplay_speed": 10
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_padding_top_2": {
-      "type": "slideshow",
-      "settings": {
-        "padding_top": 120
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_padding_bottom_3": {
-      "type": "slideshow",
-      "settings": {
-        "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_mobile_spacing_4": {
-      "type": "slideshow",
-      "settings": {
-        "mobile_spacing": "compact"
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_mobile_spacing_5": {
-      "type": "slideshow",
-      "settings": {
-        "mobile_spacing": "none"
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_mobile_spacing_6": {
-      "type": "slideshow",
-      "settings": {
-        "mobile_spacing": "desktop"
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
-      ]
-    },
-    "slideshow_section_width_7": {
-      "type": "slideshow",
-      "settings": {
-        "section_width": "full"
-      },
-      "blocks": {
-        "b0_slide": {
-          "type": "slide",
-          "settings": {}
-        },
-        "b1_slide": {
-          "type": "slide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_slide",
-        "b1_slide"
+        "b0_column",
+        "b1_column",
+        "b2_column"
       ]
     }
   },
   "order": [
-    "shop_the_room_def",
-    "shop_the_room_heading_0",
-    "shop_the_room_padding_top_1",
-    "shop_the_room_padding_top_2",
-    "shop_the_room_padding_bottom_3",
-    "shop_the_room_padding_bottom_4",
-    "shop_the_room_mobile_spacing_5",
-    "shop_the_room_mobile_spacing_6",
-    "shop_the_room_mobile_spacing_7",
-    "shop_the_room_section_width_8",
-    "shop_the_room_color_scheme_9",
-    "shop_the_room_color_scheme_10",
-    "shop_the_room_color_scheme_11",
-    "shop_the_room_heading_size_12",
-    "shop_the_room_heading_size_13",
-    "shop_the_room_heading_align_14",
-    "slideshow_def",
-    "slideshow_autoplay_0",
-    "slideshow_autoplay_speed_1",
-    "slideshow_padding_top_2",
-    "slideshow_padding_bottom_3",
-    "slideshow_mobile_spacing_4",
-    "slideshow_mobile_spacing_5",
-    "slideshow_mobile_spacing_6",
-    "slideshow_section_width_7"
+    "multicolumn_def",
+    "multicolumn_heading_0",
+    "multicolumn_mobile_layout_1",
+    "multicolumn_columns_desktop_2",
+    "multicolumn_padding_top_3",
+    "multicolumn_padding_top_4",
+    "multicolumn_padding_bottom_5",
+    "multicolumn_padding_bottom_6",
+    "multicolumn_mobile_spacing_7",
+    "multicolumn_mobile_spacing_8",
+    "multicolumn_mobile_spacing_9",
+    "multicolumn_section_width_10",
+    "multicolumn_color_scheme_11",
+    "multicolumn_color_scheme_12",
+    "multicolumn_color_scheme_13",
+    "multicolumn_heading_size_14",
+    "multicolumn_heading_size_15",
+    "multicolumn_heading_align_16"
   ]
 }

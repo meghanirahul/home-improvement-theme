@@ -16,6 +16,35 @@
   font-size: var(--font-size-small, 0.875rem);
 }
 
+.quick-order__meta--sku {
+  display: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .quick-order__table th,
+  .quick-order__table td {
+    padding: var(--space-2);
+  }
+
+  .quick-order__col-sku,
+  .quick-order__sku {
+    display: none;
+  }
+
+  .quick-order__meta--sku {
+    display: block;
+  }
+
+  .quick-order__media {
+    inline-size: 2.75rem;
+  }
+
+  .quick-order__qty {
+    inline-size: 3.75rem;
+  }
+}
+
 .quick-order__table th,
 .quick-order__table td {
   padding: var(--space-3);
@@ -46,6 +75,11 @@
   color: var(--color-ink-muted);
   font-weight: 400;
   font-size: var(--font-size-label, 0.75rem);
+}
+
+.quick-order__sku {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .quick-order__price {

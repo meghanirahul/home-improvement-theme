@@ -1,277 +1,257 @@
 {
   "sections": {
-    "rich_text_def": {
-      "type": "rich-text",
-      "settings": {},
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
-    },
-    "rich_text_text_alignment_0": {
-      "type": "rich-text",
+    "map_def_1": {
+      "type": "map",
       "settings": {
-        "text_alignment": "center"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
     },
-    "rich_text_padding_top_1": {
-      "type": "rich-text",
+    "map_image_shape_0_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "wide"
+      }
+    },
+    "map_image_shape_mobile_1_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "original"
+      }
+    },
+    "map_image_shape_mobile_2_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "square"
+      }
+    },
+    "map_image_shape_mobile_3_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "portrait"
+      }
+    },
+    "map_image_shape_mobile_4_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "landscape"
+      }
+    },
+    "map_image_shape_mobile_5_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "wide"
+      }
+    },
+    "map_padding_top_6_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_top": 120
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_padding_top_2": {
-      "type": "rich-text",
+    "map_padding_top_7_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_top": 0
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_padding_bottom_3": {
-      "type": "rich-text",
+    "map_padding_bottom_8_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_padding_bottom_4": {
-      "type": "rich-text",
+    "map_padding_bottom_9_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_bottom": 0
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_mobile_spacing_5": {
-      "type": "rich-text",
+    "map_mobile_spacing_10_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "mobile_spacing": "compact"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_mobile_spacing_6": {
-      "type": "rich-text",
+    "map_mobile_spacing_11_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "mobile_spacing": "none"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_mobile_spacing_7": {
-      "type": "rich-text",
+    "map_mobile_spacing_12_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "mobile_spacing": "desktop"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_section_width_8": {
-      "type": "rich-text",
+    "map_section_width_13_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "section_width": "full"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_color_scheme_9": {
-      "type": "rich-text",
+    "map_color_scheme_14_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "color_scheme": "soft"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_color_scheme_10": {
-      "type": "rich-text",
+    "map_color_scheme_15_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "color_scheme": "dark"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
     },
-    "rich_text_color_scheme_11": {
-      "type": "rich-text",
+    "map_color_scheme_16_1": {
+      "type": "map",
       "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "color_scheme": "ink"
-      },
-      "blocks": {
-        "b0_heading": {
-          "type": "heading",
-          "settings": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_heading",
-        "b1_text"
-      ]
+      }
+    },
+    "map_heading_size_17_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "heading_size": "small"
+      }
+    },
+    "map_heading_size_18_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "heading_size": "large"
+      }
+    },
+    "map_heading_align_19_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "heading_align": "center"
+      }
     }
   },
   "order": [
-    "rich_text_def",
-    "rich_text_text_alignment_0",
-    "rich_text_padding_top_1",
-    "rich_text_padding_top_2",
-    "rich_text_padding_bottom_3",
-    "rich_text_padding_bottom_4",
-    "rich_text_mobile_spacing_5",
-    "rich_text_mobile_spacing_6",
-    "rich_text_mobile_spacing_7",
-    "rich_text_section_width_8",
-    "rich_text_color_scheme_9",
-    "rich_text_color_scheme_10",
-    "rich_text_color_scheme_11"
+    "map_def_1",
+    "map_image_shape_0_1",
+    "map_image_shape_mobile_1_1",
+    "map_image_shape_mobile_2_1",
+    "map_image_shape_mobile_3_1",
+    "map_image_shape_mobile_4_1",
+    "map_image_shape_mobile_5_1",
+    "map_padding_top_6_1",
+    "map_padding_top_7_1",
+    "map_padding_bottom_8_1",
+    "map_padding_bottom_9_1",
+    "map_mobile_spacing_10_1",
+    "map_mobile_spacing_11_1",
+    "map_mobile_spacing_12_1",
+    "map_section_width_13_1",
+    "map_color_scheme_14_1",
+    "map_color_scheme_15_1",
+    "map_color_scheme_16_1",
+    "map_heading_size_17_1",
+    "map_heading_size_18_1",
+    "map_heading_align_19_1"
   ]
 }

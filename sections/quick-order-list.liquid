@@ -48,7 +48,7 @@
                   {%- endif -%}
                   <th scope="col">{{ 'sections.quick_order.col_variant' | t }}</th>
                   {%- if show_sku -%}
-                    <th scope="col">{{ 'product.general.sku' | t }}</th>
+                    <th scope="col" class="quick-order__col-sku">{{ 'product.general.sku' | t }}</th>
                   {%- endif -%}
                   <th scope="col">{{ 'sections.quick_order.col_price' | t }}</th>
                   <th scope="col">{{ 'product.quantity.label' | t }}</th>
@@ -86,6 +86,9 @@
                       {%- else -%}
                         {{ variant.title | escape }}
                       {%- endif -%}
+                      {%- if show_sku and variant.sku != blank -%}
+                        <span class="quick-order__meta quick-order__meta--sku">{{ variant.sku | escape }}</span>
+                      {%- endif -%}
                       {%- unless variant.available -%}
                         <span class="quick-order__meta">{{ 'product.buy_buttons.sold_out' | t }}</span>
                       {%- endunless -%}
@@ -96,7 +99,7 @@
                       {%- endif -%}
                     </td>
                     {%- if show_sku -%}
-                      <td>{{ variant.sku | default: '-' | escape }}</td>
+                      <td class="quick-order__sku">{{ variant.sku | default: '-' | escape }}</td>
                     {%- endif -%}
                     <td class="quick-order__price">{{ variant.price | money }}</td>
                     <td>

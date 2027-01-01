@@ -1,123 +1,618 @@
 {
   "sections": {
-    "recently_viewed_def": {
-      "type": "recently-viewed",
-      "settings": {}
+    "logo_list_def": {
+      "type": "logo-list",
+      "settings": {
+        "heading": "QA Section Heading"
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_heading_0": {
-      "type": "recently-viewed",
+    "logo_list_heading_0": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Probe Label"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_products_to_show_1": {
-      "type": "recently-viewed",
+    "logo_list_padding_top_1": {
+      "type": "logo-list",
       "settings": {
-        "products_to_show": 8
-      }
-    },
-    "recently_viewed_padding_top_2": {
-      "type": "recently-viewed",
-      "settings": {
+        "heading": "QA Section Heading",
         "padding_top": 120
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_padding_top_3": {
-      "type": "recently-viewed",
+    "logo_list_padding_top_2": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "padding_top": 0
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_padding_bottom_4": {
-      "type": "recently-viewed",
+    "logo_list_padding_bottom_3": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "padding_bottom": 120
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_padding_bottom_5": {
-      "type": "recently-viewed",
+    "logo_list_padding_bottom_4": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "padding_bottom": 0
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_mobile_spacing_6": {
-      "type": "recently-viewed",
+    "logo_list_mobile_spacing_5": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "mobile_spacing": "compact"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_mobile_spacing_7": {
-      "type": "recently-viewed",
+    "logo_list_mobile_spacing_6": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "mobile_spacing": "none"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_mobile_spacing_8": {
-      "type": "recently-viewed",
+    "logo_list_mobile_spacing_7": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "mobile_spacing": "desktop"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_section_width_9": {
-      "type": "recently-viewed",
+    "logo_list_section_width_8": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "section_width": "full"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_color_scheme_10": {
-      "type": "recently-viewed",
+    "logo_list_color_scheme_9": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "color_scheme": "soft"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_color_scheme_11": {
-      "type": "recently-viewed",
+    "logo_list_color_scheme_10": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "color_scheme": "dark"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_color_scheme_12": {
-      "type": "recently-viewed",
+    "logo_list_color_scheme_11": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "color_scheme": "ink"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_heading_size_13": {
-      "type": "recently-viewed",
+    "logo_list_heading_size_12": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "heading_size": "small"
-      }
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
     },
-    "recently_viewed_heading_size_14": {
-      "type": "recently-viewed",
+    "logo_list_heading_size_13": {
+      "type": "logo-list",
       "settings": {
+        "heading": "QA Section Heading",
         "heading_size": "large"
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
+    },
+    "logo_list_heading_align_14": {
+      "type": "logo-list",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
+    },
+    "map_def": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
       }
     },
-    "recently_viewed_heading_align_15": {
-      "type": "recently-viewed",
+    "map_heading_0": {
+      "type": "map",
       "settings": {
-        "heading_align": "center"
+        "heading": "QA Probe Label",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_address_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>QA probe copy.</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_hours_2": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>QA probe copy.</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_directions_label_3": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "QA Probe Label",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_directions_link_4": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/collections/all"
+      }
+    },
+    "map_image_shape_5": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "original"
+      }
+    },
+    "map_image_shape_6": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "square"
+      }
+    },
+    "map_image_shape_7": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "portrait"
       }
     }
   },
   "order": [
-    "recently_viewed_def",
-    "recently_viewed_heading_0",
-    "recently_viewed_products_to_show_1",
-    "recently_viewed_padding_top_2",
-    "recently_viewed_padding_top_3",
-    "recently_viewed_padding_bottom_4",
-    "recently_viewed_padding_bottom_5",
-    "recently_viewed_mobile_spacing_6",
-    "recently_viewed_mobile_spacing_7",
-    "recently_viewed_mobile_spacing_8",
-    "recently_viewed_section_width_9",
-    "recently_viewed_color_scheme_10",
-    "recently_viewed_color_scheme_11",
-    "recently_viewed_color_scheme_12",
-    "recently_viewed_heading_size_13",
-    "recently_viewed_heading_size_14",
-    "recently_viewed_heading_align_15"
+    "logo_list_def",
+    "logo_list_heading_0",
+    "logo_list_padding_top_1",
+    "logo_list_padding_top_2",
+    "logo_list_padding_bottom_3",
+    "logo_list_padding_bottom_4",
+    "logo_list_mobile_spacing_5",
+    "logo_list_mobile_spacing_6",
+    "logo_list_mobile_spacing_7",
+    "logo_list_section_width_8",
+    "logo_list_color_scheme_9",
+    "logo_list_color_scheme_10",
+    "logo_list_color_scheme_11",
+    "logo_list_heading_size_12",
+    "logo_list_heading_size_13",
+    "logo_list_heading_align_14",
+    "map_def",
+    "map_heading_0",
+    "map_address_1",
+    "map_hours_2",
+    "map_directions_label_3",
+    "map_directions_link_4",
+    "map_image_shape_5",
+    "map_image_shape_6",
+    "map_image_shape_7"
   ]
 }

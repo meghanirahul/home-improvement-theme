@@ -1,151 +1,360 @@
 {
   "sections": {
-    "image_banner_def": {
-      "type": "image-banner",
-      "settings": {}
-    },
-    "image_banner_heading_0": {
-      "type": "image-banner",
+    "featured_collection_def_1": {
+      "type": "featured-collection",
       "settings": {
-        "heading": "QA Probe Label"
+        "collection": "on-sale"
       }
     },
-    "image_banner_text_1": {
-      "type": "image-banner",
+    "featured_collection_image_shape_0_1": {
+      "type": "featured-collection",
       "settings": {
-        "text": "QA Probe Label"
+        "collection": "on-sale",
+        "image_shape": "wide"
       }
     },
-    "image_banner_button_label_2": {
-      "type": "image-banner",
+    "featured_collection_image_shape_mobile_1_1": {
+      "type": "featured-collection",
       "settings": {
-        "button_label": "QA Probe Label"
+        "collection": "on-sale",
+        "image_shape_mobile": "original"
       }
     },
-    "image_banner_button_link_3": {
-      "type": "image-banner",
+    "featured_collection_image_shape_mobile_2_1": {
+      "type": "featured-collection",
       "settings": {
-        "button_link": "/collections/all"
+        "collection": "on-sale",
+        "image_shape_mobile": "square"
       }
     },
-    "image_banner_secondary_label_4": {
-      "type": "image-banner",
+    "featured_collection_image_shape_mobile_3_1": {
+      "type": "featured-collection",
       "settings": {
-        "secondary_label": "QA Probe Label"
+        "collection": "on-sale",
+        "image_shape_mobile": "portrait"
       }
     },
-    "image_banner_secondary_link_5": {
-      "type": "image-banner",
+    "featured_collection_image_shape_mobile_4_1": {
+      "type": "featured-collection",
       "settings": {
-        "secondary_link": "/collections/all"
+        "collection": "on-sale",
+        "image_shape_mobile": "landscape"
       }
     },
-    "image_banner_overlay_strength_6": {
-      "type": "image-banner",
+    "featured_collection_image_shape_mobile_5_1": {
+      "type": "featured-collection",
       "settings": {
-        "overlay_strength": 90
+        "collection": "on-sale",
+        "image_shape_mobile": "wide"
       }
     },
-    "image_banner_content_position_7": {
-      "type": "image-banner",
+    "featured_collection_padding_top_6_1": {
+      "type": "featured-collection",
       "settings": {
-        "content_position": "top_left"
-      }
-    },
-    "image_banner_content_position_8": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "top_center"
-      }
-    },
-    "image_banner_content_position_9": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "center"
-      }
-    },
-    "image_banner_content_position_10": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "bottom_center"
-      }
-    },
-    "image_banner_padding_top_11": {
-      "type": "image-banner",
-      "settings": {
+        "collection": "on-sale",
         "padding_top": 120
       }
     },
-    "image_banner_padding_bottom_12": {
-      "type": "image-banner",
+    "featured_collection_padding_top_7_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
+        "padding_top": 0
+      }
+    },
+    "featured_collection_padding_bottom_8_1": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
         "padding_bottom": 120
       }
     },
-    "image_banner_mobile_spacing_13": {
-      "type": "image-banner",
+    "featured_collection_padding_bottom_9_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
+        "padding_bottom": 0
+      }
+    },
+    "featured_collection_mobile_spacing_10_1": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
         "mobile_spacing": "compact"
       }
     },
-    "image_banner_mobile_spacing_14": {
-      "type": "image-banner",
+    "featured_collection_mobile_spacing_11_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
         "mobile_spacing": "none"
       }
     },
-    "image_banner_mobile_spacing_15": {
-      "type": "image-banner",
+    "featured_collection_mobile_spacing_12_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
         "mobile_spacing": "desktop"
       }
     },
-    "image_banner_section_width_16": {
-      "type": "image-banner",
+    "featured_collection_section_width_13_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
         "section_width": "full"
       }
     },
-    "image_banner_heading_size_17": {
-      "type": "image-banner",
+    "featured_collection_color_scheme_14_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
+        "color_scheme": "soft"
+      }
+    },
+    "featured_collection_color_scheme_15_1": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "color_scheme": "dark"
+      }
+    },
+    "featured_collection_color_scheme_16_1": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
+        "color_scheme": "ink"
+      }
+    },
+    "featured_collection_heading_size_17_1": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "on-sale",
         "heading_size": "small"
       }
     },
-    "image_banner_heading_size_18": {
-      "type": "image-banner",
+    "featured_collection_heading_size_18_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
         "heading_size": "large"
       }
     },
-    "image_banner_heading_align_19": {
-      "type": "image-banner",
+    "featured_collection_heading_align_19_1": {
+      "type": "featured-collection",
       "settings": {
+        "collection": "on-sale",
         "heading_align": "center"
       }
+    },
+    "featured_product_def": {
+      "type": "featured-product",
+      "settings": {
+        "product": "brass-tone-leaf-decorative-tray"
+      },
+      "blocks": {
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "b1_title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
+      ]
+    },
+    "featured_product_gallery_layout_0": {
+      "type": "featured-product",
+      "settings": {
+        "product": "brass-tone-leaf-decorative-tray",
+        "gallery_layout": "grid"
+      },
+      "blocks": {
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "b1_title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
+      ]
+    },
+    "featured_product_gallery_layout_1": {
+      "type": "featured-product",
+      "settings": {
+        "product": "brass-tone-leaf-decorative-tray",
+        "gallery_layout": "stacked"
+      },
+      "blocks": {
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "b1_title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
+      ]
+    },
+    "featured_product_gallery_thumbnails_2": {
+      "type": "featured-product",
+      "settings": {
+        "product": "brass-tone-leaf-decorative-tray",
+        "gallery_thumbnails": "bottom"
+      },
+      "blocks": {
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "b1_title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
+      ]
     }
   },
   "order": [
-    "image_banner_def",
-    "image_banner_heading_0",
-    "image_banner_text_1",
-    "image_banner_button_label_2",
-    "image_banner_button_link_3",
-    "image_banner_secondary_label_4",
-    "image_banner_secondary_link_5",
-    "image_banner_overlay_strength_6",
-    "image_banner_content_position_7",
-    "image_banner_content_position_8",
-    "image_banner_content_position_9",
-    "image_banner_content_position_10",
-    "image_banner_padding_top_11",
-    "image_banner_padding_bottom_12",
-    "image_banner_mobile_spacing_13",
-    "image_banner_mobile_spacing_14",
-    "image_banner_mobile_spacing_15",
-    "image_banner_section_width_16",
-    "image_banner_heading_size_17",
-    "image_banner_heading_size_18",
-    "image_banner_heading_align_19"
+    "featured_collection_def_1",
+    "featured_collection_image_shape_0_1",
+    "featured_collection_image_shape_mobile_1_1",
+    "featured_collection_image_shape_mobile_2_1",
+    "featured_collection_image_shape_mobile_3_1",
+    "featured_collection_image_shape_mobile_4_1",
+    "featured_collection_image_shape_mobile_5_1",
+    "featured_collection_padding_top_6_1",
+    "featured_collection_padding_top_7_1",
+    "featured_collection_padding_bottom_8_1",
+    "featured_collection_padding_bottom_9_1",
+    "featured_collection_mobile_spacing_10_1",
+    "featured_collection_mobile_spacing_11_1",
+    "featured_collection_mobile_spacing_12_1",
+    "featured_collection_section_width_13_1",
+    "featured_collection_color_scheme_14_1",
+    "featured_collection_color_scheme_15_1",
+    "featured_collection_color_scheme_16_1",
+    "featured_collection_heading_size_17_1",
+    "featured_collection_heading_size_18_1",
+    "featured_collection_heading_align_19_1",
+    "featured_product_def",
+    "featured_product_gallery_layout_0",
+    "featured_product_gallery_layout_1",
+    "featured_product_gallery_thumbnails_2"
   ]
 }

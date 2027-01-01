@@ -1,0 +1,706 @@
+{
+  "sections": {
+    "project_kit_def": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_heading_0": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_padding_top_1": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_padding_top_2": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_padding_bottom_3": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_padding_bottom_4": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_mobile_spacing_5": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_mobile_spacing_6": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_mobile_spacing_7": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_section_width_8": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_color_scheme_9": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "soft"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_color_scheme_10": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_color_scheme_11": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "ink"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_heading_size_12": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_heading_size_13": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "project_kit_heading_align_14": {
+      "type": "project-kit",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      },
+      "blocks": {
+        "b0_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        },
+        "b1_product": {
+          "type": "product",
+          "settings": {
+            "product": "brass-tone-leaf-decorative-tray"
+          }
+        }
+      },
+      "block_order": [
+        "b0_product",
+        "b1_product"
+      ]
+    },
+    "promo_tiles_def": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_heading_0": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_columns_desktop_1": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "columns_desktop": "3"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_columns_desktop_2": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "columns_desktop": "4"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_mobile_layout_3": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_layout": "slideshow"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_image_shape_4": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "original"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_image_shape_5": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "square"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_image_shape_6": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "portrait"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    },
+    "promo_tiles_image_shape_7": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading",
+        "image_shape": "wide"
+      },
+      "blocks": {
+        "b0_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        },
+        "b1_tile": {
+          "type": "tile",
+          "settings": {
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_tile",
+        "b1_tile"
+      ]
+    }
+  },
+  "order": [
+    "project_kit_def",
+    "project_kit_heading_0",
+    "project_kit_padding_top_1",
+    "project_kit_padding_top_2",
+    "project_kit_padding_bottom_3",
+    "project_kit_padding_bottom_4",
+    "project_kit_mobile_spacing_5",
+    "project_kit_mobile_spacing_6",
+    "project_kit_mobile_spacing_7",
+    "project_kit_section_width_8",
+    "project_kit_color_scheme_9",
+    "project_kit_color_scheme_10",
+    "project_kit_color_scheme_11",
+    "project_kit_heading_size_12",
+    "project_kit_heading_size_13",
+    "project_kit_heading_align_14",
+    "promo_tiles_def",
+    "promo_tiles_heading_0",
+    "promo_tiles_columns_desktop_1",
+    "promo_tiles_columns_desktop_2",
+    "promo_tiles_mobile_layout_3",
+    "promo_tiles_image_shape_4",
+    "promo_tiles_image_shape_5",
+    "promo_tiles_image_shape_6",
+    "promo_tiles_image_shape_7"
+  ]
+}
