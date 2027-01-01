@@ -738,6 +738,34 @@ ironwood-drawer .facets-drawer__panel {
 }
 
 @media (max-width: 749px) {
+  .main-collection,
+  .main-search {
+    padding-block: var(--space-4) var(--spacing-section, 40px);
+  }
+
+  .main-collection__header {
+    gap: var(--space-3);
+    margin-block-end: var(--space-3);
+  }
+
+  .main-collection__media,
+  .main-collection__media img {
+    max-block-size: 180px;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  .facets__toolbar {
+    inset-block-start: 56px;
+    margin-block-end: var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .facets__label {
+    min-block-size: 44px;
+    align-items: center;
+  }
+
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;

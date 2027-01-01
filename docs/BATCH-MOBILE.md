@@ -62,7 +62,7 @@
 - [x] M09 Cards and grid: 2 columns, 12 column gap, 24 row gap, equal image boxes, clamped titles. Quick
       add on phones is a 44px icon button on the image (setting: icon, button, none; default icon).
       Badges stay Visible and never collide with the button.
-- [ ] M10 Collection: compact header, one-line breadcrumbs, banner max 180, sticky Filter and Sort bar,
+- [x] M10 Collection: compact header, one-line breadcrumbs, banner max 180, sticky Filter and Sort bar,
       first product row visible at 390x844 without scrolling.
 - [ ] M11 Product gallery: edge to edge, no side gutter, counter pill bottom right, thumbnails hidden by
       default, zoom button 44, swipe does not block page scroll.

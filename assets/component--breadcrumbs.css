@@ -36,3 +36,30 @@
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
+
+@media (max-width: 749px) {
+  .breadcrumbs {
+    margin-block-end: var(--space-2);
+  }
+
+  .breadcrumbs__list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .breadcrumbs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .breadcrumbs__item {
+    flex: 0 0 auto;
+  }
+
+  .breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+  }
+}
