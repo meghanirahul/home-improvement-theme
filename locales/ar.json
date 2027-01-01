@@ -15,6 +15,7 @@
     "comment_moderated": "تم إرسال تعليقك وسيظهر بعد الموافقة عليه.",
     "comments_disabled": "التعليقات معطلة لهذا المقال.",
     "all_tags": "الكل",
+    "back_to_blog": "العودة إلى {{ title }}",
     "filter_by_tag": "تصفية حسب الوسم",
     "general": {
       "no_articles": "لم يتم العثور على مقالات."
@@ -186,7 +187,8 @@
     "title": "هذا المتجر خاص",
     "password": "كلمة المرور",
     "placeholder": "أدخل كلمة مرور المتجر",
-    "enter": "دخول"
+    "enter": "دخول",
+    "admin_link_html": "مالك المتجر؟ <a href=\"{{ link }}\">سجل الدخول هنا</a>"
   },
   "product": {
     "quantity": {

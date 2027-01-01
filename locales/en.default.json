@@ -15,6 +15,7 @@
     "comment_moderated": "Your comment was submitted and will appear once approved.",
     "comments_disabled": "Comments are disabled for this article.",
     "all_tags": "All",
+    "back_to_blog": "Back to {{ title }}",
     "filter_by_tag": "Filter by tag",
     "general": {
       "no_articles": "No articles found."
@@ -175,7 +176,8 @@
     "title": "Storefront protected",
     "password": "Password",
     "placeholder": "Enter store password",
-    "enter": "Enter"
+    "enter": "Enter",
+    "admin_link_html": "Store owner? <a href=\"{{ link }}\">Log in here</a>"
   },
   "product": {
     "quantity": {

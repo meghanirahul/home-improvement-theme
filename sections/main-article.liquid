@@ -41,6 +41,22 @@
       {{ article.content }}
     </div>
 
+    {%- if article.tags.size > 0 -%}
+      <ul class="main-blog__tag-list" role="list" aria-label="{{ 'blog.filter_by_tag' | t }}">
+        {%- for tag in article.tags -%}
+          <li>
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="main-blog__tag">{{ tag | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if blog.url != blank -%}
+      <p class="main-article__back">
+        <a href="{{ blog.url }}" class="link">{{ 'blog.back_to_blog' | t: title: blog.title }}</a>
+      </p>
+    {%- endif -%}
+
     <section class="main-article__comments" id="comments" aria-labelledby="comments-heading-{{ section.id }}">
       {%- if blog.comments_enabled? -%}
         <h2 id="comments-heading-{{ section.id }}" class="main-article__comments-title">

@@ -32,7 +32,7 @@
       run every suite at both widths.
 
 ## Stage 1 - Compliance (Shopify Theme Store requirements)
-- [ ] C01 docs/qa-evidence/COMPLIANCE.md: one row per check, PASS, FAIL or OWNER, with evidence. Cover:
+- [x] C01 docs/qa-evidence/COMPLIANCE.md: one row per check, PASS, FAIL or OWNER, with evidence. Cover:
       no designer or affiliate links; every product, collection, collection list, cart, blog, article,
       search, 404, gift card and password page data point; required templates; Custom Liquid section and
       blocks; app blocks; social icons with empty placeholders; Open Graph and Twitter tags; favicon,

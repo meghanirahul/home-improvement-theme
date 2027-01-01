@@ -15,6 +15,7 @@
     "comment_moderated": "आपकी टिप्पणी भेज दी गई है और स्वीकृति के बाद दिखाई देगी।",
     "comments_disabled": "इस लेख के लिए टिप्पणियां बंद हैं।",
     "all_tags": "सभी",
+    "back_to_blog": "{{ title }} पर वापस जाएं",
     "filter_by_tag": "टैग के अनुसार फ़िल्टर करें",
     "general": {
       "no_articles": "कोई लेख नहीं मिला।"
@@ -175,7 +176,8 @@
     "title": "यह दुकान निजी है",
     "password": "पासवर्ड",
     "placeholder": "स्टोर पासवर्ड दर्ज करें",
-    "enter": "प्रवेश करें"
+    "enter": "प्रवेश करें",
+    "admin_link_html": "स्टोर स्वामी? <a href=\"{{ link }}\">यहां लॉग इन करें</a>"
   },
   "product": {
     "quantity": {
