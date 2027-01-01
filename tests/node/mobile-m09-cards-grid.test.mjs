@@ -15,10 +15,10 @@ test('M09: settings_schema.json defines product_card_quick_add_mobile (icon, but
   assert.deepEqual(setting.options.map((o) => o.value), ['icon', 'button', 'none']);
 });
 
-test('M09: product-card.css clamps title to 2 lines, sets 14px title / 16px price / 16px swatch dot in 24px hit area', () => {
+test('M09: product-card.css does not clamp titles, sets 14px title / 16px price / 16px swatch dot in 24px hit area', () => {
   const css = read('assets/component--product-card.css');
   assert.match(css, /@media\s*\(\s*max-width:\s*749px\s*\)/);
-  assert.match(css, /line-clamp:\s*2/);
+  assert.doesNotMatch(css, /line-clamp/);
   assert.match(css, /--font-size-card-title/);
   assert.match(css, /--font-size-card-price/);
   assert.match(css, /product-card__quick-add-mobile-btn[\s\S]*?inline-size:\s*44px/);

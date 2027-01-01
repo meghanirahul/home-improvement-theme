@@ -12,6 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  block-size: 100%;
   color: var(--color-ink);
 }
 
@@ -125,6 +126,7 @@
 
 .product-card__info {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: var(--space-1);
 }
@@ -147,7 +149,7 @@
   font-weight: var(--font-body-weight, 400);
   line-height: var(--font-body-line-height, 1.5);
   color: var(--color-ink);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .product-card__link {
@@ -346,11 +348,6 @@
   .product-card__title {
     font-size: var(--font-size-card-title, 0.875rem);
     line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .product-card__price .price__current {
@@ -410,5 +407,121 @@
   .product-card--qa-mobile-none .product-card__quick-add,
   .product-card--qa-mobile-none .product-card__quick-add-mobile-btn {
     display: none;
+  }
+}
+
+/* ── Subgrid row alignment across sibling product cards (L02) ─────────────── */
+@supports (grid-template-rows: subgrid) {
+  .product-grid,
+  .featured-collection__grid,
+  .product-recommendations__grid,
+  .complementary-products__grid {
+    row-gap: 0;
+  }
+
+  .product-grid > .product-grid__item,
+  .featured-collection__grid > li,
+  .product-recommendations__grid > li,
+  .complementary-products__grid > li {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    margin-block-end: var(--space-5);
+  }
+
+  .product-grid > .product-grid__item > .product-card,
+  .featured-collection__grid > li > .product-card,
+  .product-recommendations__grid > li > .product-card,
+  .complementary-products__grid > li > .product-card {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    gap: 0;
+  }
+
+  .product-grid > .product-grid__item > .collection-promo,
+  .product-grid > .product-grid__item > .search-result {
+    grid-row: 1 / -1;
+  }
+
+  .product-grid .product-card__info,
+  .featured-collection__grid .product-card__info,
+  .product-recommendations__grid .product-card__info,
+  .complementary-products__grid .product-card__info {
+    display: contents;
+  }
+
+  .product-grid .product-card__media,
+  .featured-collection__grid .product-card__media,
+  .product-recommendations__grid .product-card__media,
+  .complementary-products__grid .product-card__media {
+    grid-row: 1;
+    margin-block-end: var(--space-3);
+  }
+
+  .product-grid .product-card__vendor,
+  .featured-collection__grid .product-card__vendor,
+  .product-recommendations__grid .product-card__vendor,
+  .complementary-products__grid .product-card__vendor {
+    grid-row: 2;
+    margin-block-end: var(--space-1);
+  }
+
+  .product-grid .product-card__title,
+  .featured-collection__grid .product-card__title,
+  .product-recommendations__grid .product-card__title,
+  .complementary-products__grid .product-card__title {
+    grid-row: 3;
+    margin-block-end: var(--space-1);
+  }
+
+  .product-grid .product-card__price,
+  .featured-collection__grid .product-card__price,
+  .product-recommendations__grid .product-card__price,
+  .complementary-products__grid .product-card__price {
+    grid-row: 4;
+    align-self: start;
+    margin-block: var(--space-1) var(--space-2);
+  }
+
+  .product-grid .product-card__swatches,
+  .featured-collection__grid .product-card__swatches,
+  .product-recommendations__grid .product-card__swatches,
+  .complementary-products__grid .product-card__swatches {
+    grid-row: 5;
+    align-self: start;
+    margin-block: 0 var(--space-3);
+  }
+
+  .product-grid .product-card__quick-add,
+  .featured-collection__grid .product-card__quick-add,
+  .product-recommendations__grid .product-card__quick-add,
+  .complementary-products__grid .product-card__quick-add {
+    grid-row: 6;
+    align-self: end;
+    margin-block-start: 0;
+  }
+
+  @media (max-width: 749px) {
+    .product-grid > .product-grid__item,
+    .featured-collection__grid > li,
+    .product-recommendations__grid > li,
+    .complementary-products__grid > li {
+      margin-block-end: 24px;
+    }
+
+    .product-grid .product-card__media,
+    .featured-collection__grid .product-card__media,
+    .product-recommendations__grid .product-card__media,
+    .complementary-products__grid .product-card__media {
+      margin-block-end: var(--space-2);
+    }
+
+    .featured-collection__grid[data-mobile-layout="slideshow"] > li {
+      grid-row: auto;
+      grid-template-rows: auto auto auto auto auto auto;
+      margin-block-end: 0;
+    }
   }
 }
