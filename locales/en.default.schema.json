@@ -1304,6 +1304,13 @@
             "three": "3",
             "four": "4"
           }
+        },
+        "mobile_layout": {
+          "label": "Phone layout",
+          "options": {
+            "grid": "Grid",
+            "slideshow": "Slideshow"
+          }
         }
       },
       "blocks": {
@@ -1323,6 +1330,13 @@
         "heading": {
           "label": "Heading",
           "default": "Featured collection"
+        },
+        "mobile_layout": {
+          "label": "Phone layout",
+          "options": {
+            "grid": "Grid",
+            "slideshow": "Slideshow"
+          }
         },
         "collection": {
           "label": "Collection"

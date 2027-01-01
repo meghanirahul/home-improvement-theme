@@ -21,7 +21,7 @@
     {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
-      <ul class="collection-list__grid" data-columns="{{ cols }}" role="list">
+      <ul class="collection-list__grid" data-columns="{{ cols }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}" role="list">
         {%- for block in section.blocks -%}
           {%- assign col = block.settings.collection -%}
           <li {{ block.shopify_attributes }}>
@@ -54,7 +54,7 @@
         {%- endfor -%}
       </ul>
     {%- else -%}
-      <ul class="collection-list__grid" data-columns="{{ cols }}" role="list">
+      <ul class="collection-list__grid" data-columns="{{ cols }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}" role="list">
         {%- for i in (1..3) -%}
           <li>
             <div class="placeholder-card">
@@ -91,6 +91,16 @@
         { "value": "2", "label": "t:sections.collection_list.settings.columns_desktop.options.two" },
         { "value": "3", "label": "t:sections.collection_list.settings.columns_desktop.options.three" },
         { "value": "4", "label": "t:sections.collection_list.settings.columns_desktop.options.four" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "default": "grid",
+      "label": "t:sections.collection_list.settings.mobile_layout.label",
+      "options": [
+        { "value": "grid", "label": "t:sections.collection_list.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.collection_list.settings.mobile_layout.options.slideshow" }
       ]
     },
     {

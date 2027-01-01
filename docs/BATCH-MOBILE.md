@@ -80,7 +80,7 @@
 ## Stage 4 - Home page and other sections
 - [x] M16 Image banner: optional phone image picker, height 70svh max, content bottom aligned, buttons
       stacked full width, overlay keeps text contrast 4.5:1.
-- [ ] M17 Featured collection and collection list: setting "Phone layout": grid or slideshow (peek of the
+- [x] M17 Featured collection and collection list: setting "Phone layout": grid or slideshow (peek of the
       next card, no script needed, CSS scroll snap).
 - [ ] M18 Sweep every other section (image with text, rich text, columns, collage, video, testimonials,
       logo list, FAQ, blog, newsletter, project kit, hotspots, calculator) against section 1.

@@ -53,7 +53,7 @@
     {%- endif -%}
 
     {%- if feat_col != blank and feat_col.products_count > 0 -%}
-      <ul class="featured-collection__grid" data-columns="{{ cols }}" role="list">
+      <ul class="featured-collection__grid" data-columns="{{ cols }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}" role="list">
         {%- for product in feat_col.products limit: limit -%}
           <li>
             {%- render 'product-card',
@@ -66,7 +66,7 @@
         {%- endfor -%}
       </ul>
     {%- else -%}
-      <ul class="featured-collection__grid" data-columns="{{ cols }}" role="list">
+      <ul class="featured-collection__grid" data-columns="{{ cols }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}" role="list">
         {%- for i in (1..limit) -%}
           <li>
             <div class="placeholder-card">
@@ -118,6 +118,16 @@
         { "value": "2", "label": "t:sections.featured_collection.settings.columns_desktop.options.two" },
         { "value": "3", "label": "t:sections.featured_collection.settings.columns_desktop.options.three" },
         { "value": "4", "label": "t:sections.featured_collection.settings.columns_desktop.options.four" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "default": "grid",
+      "label": "t:sections.featured_collection.settings.mobile_layout.label",
+      "options": [
+        { "value": "grid", "label": "t:sections.featured_collection.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.featured_collection.settings.mobile_layout.options.slideshow" }
       ]
     },
     {
