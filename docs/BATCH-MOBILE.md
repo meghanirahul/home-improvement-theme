@@ -74,7 +74,7 @@
       covers the focused element or the footer's last link.
 - [x] M14 Cart drawer and cart page: 80px thumbnails, 44px quantity controls, remove as a clear button,
       sticky subtotal and checkout footer, notes collapsed, long titles and 5+ lines tested.
-- [ ] M15 Footer: menu columns as accordions, full-width newsletter, selectors side by side, payment icons
+- [x] M15 Footer: menu columns as accordions, full-width newsletter, selectors side by side, payment icons
       wrapped and centered, no duplicate spacing.
 
 ## Stage 4 - Home page and other sections

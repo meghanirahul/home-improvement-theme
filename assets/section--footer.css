@@ -235,10 +235,112 @@
   }
 }
 
+.footer__accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  list-style: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.footer__accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer__accordion-icon {
+  display: none;
+}
+
+.footer__accordion > nav {
+  margin-block-start: var(--space-3, 0.75rem);
+}
+
+@media (max-width: 749px) {
+  .footer__inner {
+    gap: var(--space-6, 24px);
+    padding-block: var(--spacing-section, 32px) calc(var(--spacing-section, 32px) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .footer__block {
+    padding-block: var(--space-3, 12px);
+  }
+
+  .footer__accordion {
+    border-block-end: var(--border-width-thin, 1px) solid var(--color-structure-line);
+  }
+
+  .footer__accordion-summary {
+    min-block-size: 48px;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .footer__accordion-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--color-structure-muted);
+    transition: transform var(--motion-duration-short, 200ms) var(--motion-easing-default, ease);
+  }
+
+  .footer__accordion[open] > .footer__accordion-summary .footer__accordion-icon {
+    transform: rotate(180deg);
+  }
+
+  .footer__accordion > nav {
+    margin-block: 0 var(--space-3, 12px);
+  }
+
+  .footer__link,
+  .footer__nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+  }
+
+  .footer__newsletter-row {
+    flex-direction: column;
+  }
+
+  .footer .footer__newsletter-input,
+  .footer__newsletter-submit {
+    inline-size: 100%;
+    flex: none;
+  }
+
+  .footer__meta .localization {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-2, 8px);
+    inline-size: 100%;
+  }
+
+  .footer__meta .localization > * {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .footer__payment {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .footer__copyright {
+    text-align: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .footer__link,
   .footer__nav-link,
-  .footer__copyright a {
+  .footer__copyright a,
+  .footer__accordion-icon {
     transition: none;
   }
 }
