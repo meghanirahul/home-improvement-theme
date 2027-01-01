@@ -8,6 +8,8 @@
   @param {boolean} [show_quick_add] - Optional. Show quick add or Choose options button. Default: false.
   @param {string} [section_id] - Optional. Owning section ID for unique form IDs.
   @param {string} [heading_tag] - Optional. Heading element for product title ('h2' or 'h3'). Default: 'h3'.
+  @param {string} [loading] - Optional. Image loading ('lazy' | 'eager'). Default: 'lazy'.
+  @param {string} [fetchpriority] - Optional. Image fetchpriority ('auto' | 'high' | 'low'). Default: 'auto'.
 
   @example
   {%- render 'product-card', product: product, sizes: '(min-width: 1024px) 25vw, 50vw' -%}
@@ -35,6 +37,8 @@
   assign card_ratio = settings.product_card_image_ratio | default: '1/1'
   assign card_sizes = sizes | default: '(min-width: 1024px) 25vw, (min-width: 750px) 33vw, 50vw'
   assign card_alt = product.featured_image.alt | default: product.title
+  assign card_loading = loading | default: 'lazy'
+  assign card_fetchpriority = fetchpriority | default: 'auto'
   assign secondary_image = nil
   if card_show_secondary and product.images.size > 1
     assign secondary_image = product.images[1]
@@ -118,6 +122,8 @@
       fit: 'contain',
       sizes: card_sizes,
       widths: '240,360,540,720,900',
+      loading: card_loading,
+      fetchpriority: card_fetchpriority,
       alt: card_alt,
       class: 'product-card__media-inner product-card__media-primary'
     -%}

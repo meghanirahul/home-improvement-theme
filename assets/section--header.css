@@ -303,28 +303,39 @@
     min-block-size: 56px;
   }
 
+  html.js .header__inner,
   .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__inner {
     display: grid;
     grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
     align-items: center;
+    flex-wrap: nowrap;
     gap: var(--space-2, 0.5rem);
     min-block-size: 56px;
   }
 
+  html.js .header__menu-toggle,
   .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__menu-toggle {
+    display: inline-flex;
     grid-column: 1;
     justify-self: start;
   }
 
+  html.js .header__logo,
   .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__logo {
     grid-column: 2;
     justify-self: center;
     margin-inline-end: 0;
   }
 
+  html.js .header__icons,
   .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__icons {
     grid-column: 3;
     justify-self: end;
+  }
+
+  html.js .header__nav,
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__nav {
+    display: none;
   }
 
   .header__account {

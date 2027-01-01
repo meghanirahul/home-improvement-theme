@@ -223,13 +223,25 @@
                     {%- endfor -%}
                   {%- endif -%}
 
+                  {%- liquid
+                    assign card_loading = 'lazy'
+                    assign card_fp = 'auto'
+                    if forloop.index <= 2 and show_banner_image == false
+                      assign card_loading = 'eager'
+                      if forloop.first
+                        assign card_fp = 'high'
+                      endif
+                    endif
+                  -%}
                   <div class="product-grid__item">
                     {%- render 'product-card',
                       product: product,
                       sizes: '(min-width: 1024px) 25vw, (min-width: 750px) 33vw, 50vw',
                       show_quick_add: section.settings.show_quick_add,
                       section_id: section.id,
-                      heading_tag: 'h2'
+                      heading_tag: 'h2',
+                      loading: card_loading,
+                      fetchpriority: card_fp
                     -%}
                   </div>
                 {%- endfor -%}
