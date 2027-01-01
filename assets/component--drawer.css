@@ -67,6 +67,8 @@ ironwood-drawer .drawer__panel {
   background-color: var(--color-paper);
   color: var(--color-ink);
   padding: var(--spacing-6, 1.5rem);
+  padding-block-start: calc(var(--spacing-6, 1.5rem) + env(safe-area-inset-top, 0px));
+  padding-block-end: calc(var(--spacing-6, 1.5rem) + env(safe-area-inset-bottom, 0px));
 
   /* Will be overridden per-side for slide direction */
   opacity: 1; /* drawer uses translate-only; dialog panel opacity applies too */
