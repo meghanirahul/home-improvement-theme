@@ -38,6 +38,14 @@
   overflow: hidden;
 }
 
+.slideshow__picture-wrap {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+}
+
 .slideshow__empty {
   position: relative;
   min-block-size: clamp(18rem, 42vw, 30rem);

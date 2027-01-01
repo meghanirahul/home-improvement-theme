@@ -9,7 +9,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 test('M16: image-banner has optional mobile image picker setting', () => {
   const src = read('sections/image-banner.liquid');
   assert.match(src, /"id":\s*"image_mobile"/);
-  assert.match(src, /image-banner__img--mobile/);
+  assert.match(src, /render 'responsive-image'[\s\S]*image_mobile:\s*section\.settings\.image_mobile/);
 });
 
 test('M16: mobile image-banner caps height at 70svh, bottom aligns content, stacks full-width buttons, ensures >=4.5:1 scrim', () => {

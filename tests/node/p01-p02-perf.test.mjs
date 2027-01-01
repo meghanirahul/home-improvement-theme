@@ -24,11 +24,12 @@ test('P01: loop-rendered snippets do not emit stylesheet_tag or script tags', ()
 
 test('P02: responsive-image defaults to lazy loading and supports eager+high for LCP', () => {
   const img = fs.readFileSync(path.join(ROOT, 'snippets/responsive-image.liquid'), 'utf8');
-  assert.match(img, /loading\s*\|\s*default:\s*'lazy'/);
+  assert.match(img, /_loading = 'lazy'/);
+  assert.match(img, /section_index == 1[\s\S]*_loading = 'eager'/);
   assert.match(img, /fetchpriority:\s*_fetchpriority/);
   assert.match(img, /sizes:\s*_sizes/);
   assert.match(img, /widths:\s*_filtered_widths/);
   const banner = fs.readFileSync(path.join(ROOT, 'sections/image-banner.liquid'), 'utf8');
-  assert.match(banner, /section\.index == 1/);
-  assert.match(banner, /fetchpriority/);
+  assert.match(banner, /section_index:\s*section\.index/);
+  assert.match(banner, /render 'responsive-image'/);
 });

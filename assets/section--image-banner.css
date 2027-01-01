@@ -20,6 +20,14 @@
   z-index: 0;
 }
 
+.image-banner__picture-wrap {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+}
+
 .image-banner__img,
 .image-banner__placeholder {
   display: block;

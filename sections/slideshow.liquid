@@ -50,35 +50,27 @@
             data-slideshow-slide
             {{ block.shopify_attributes }}
           >
-            <div class="slideshow__media"{% if block.settings.image != blank and block.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ block.settings.image.presentation.focal_point }}"{% endif %}>
-              {%- if block.settings.image != blank -%}
-                {%- if is_lcp -%}
-                  {{
-                    block.settings.image
-                    | image_url: width: 2000
-                    | image_tag:
-                      class: 'slideshow__img',
-                      sizes: '100vw',
-                      widths: '640,960,1280,1600,2000',
-                      loading: 'eager',
-                      fetchpriority: 'high',
-                      alt: slide_alt
-                  }}
-                {%- else -%}
-                  {{
-                    block.settings.image
-                    | image_url: width: 2000
-                    | image_tag:
-                      class: 'slideshow__img',
-                      sizes: '100vw',
-                      widths: '640,960,1280,1600,2000',
-                      loading: 'lazy',
-                      alt: slide_alt
-                  }}
-                {%- endif -%}
-              {%- else -%}
-                {{ 'lifestyle-1' | placeholder_svg_tag: 'slideshow__placeholder' }}
-              {%- endif -%}
+            <div class="slideshow__media">
+              {%- liquid
+                assign slide_sec_idx = 2
+                if is_lcp
+                  assign slide_sec_idx = 1
+                endif
+              -%}
+              {%- render 'responsive-image',
+                image: block.settings.image,
+                image_mobile: block.settings.image_mobile,
+                ratio: 'adaptive',
+                fit: 'cover',
+                sizes: '100vw',
+                sizes_mobile: '100vw',
+                widths: '640,960,1280,1600,2000',
+                section_index: slide_sec_idx,
+                class: 'slideshow__picture-wrap',
+                img_class: 'slideshow__img',
+                alt: slide_alt,
+                placeholder: 'lifestyle-1'
+              -%}
             </div>
 
             {%- if block.settings.heading != blank or block.settings.text != blank or block.settings.link_label != blank -%}
@@ -255,6 +247,11 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "t:sections.shared.settings.image_mobile.label"
         },
         {
           "type": "text",

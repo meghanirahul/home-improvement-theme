@@ -6,6 +6,10 @@
 {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
 {{ 'section--collage.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign _cl_shape = section.settings.image_shape | default: 'landscape'
+  assign _cl_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+-%}
 <section
   class="collage section-pad-y"
   id="{{ section.id }}-root"
@@ -25,11 +29,13 @@
                 {%- assign img_alt = block.settings.image.alt | default: '' -%}
                 {%- render 'responsive-image',
                   image: block.settings.image,
-                  ratio: '4/3',
+                  ratio: _cl_shape,
+                  ratio_mobile: _cl_shape_mobile,
                   fit: 'cover',
                   sizes: '(min-width: 62rem) 50vw, 100vw',
                   widths: '480,720,960,1280',
-                  alt: img_alt
+                  alt: img_alt,
+                  placeholder: 'image'
                 -%}
 
               {%- when 'product' -%}
@@ -53,11 +59,13 @@
                     {%- assign col_alt = col.featured_image.alt | default: col.title -%}
                     {%- render 'responsive-image',
                       image: col.featured_image,
-                      ratio: '4/3',
+                      ratio: _cl_shape,
+                      ratio_mobile: _cl_shape_mobile,
                       fit: 'cover',
                       sizes: '(min-width: 62rem) 33vw, 100vw',
                       widths: '480,720,960',
-                      alt: col_alt
+                      alt: col_alt,
+                      placeholder: 'collection-1'
                     -%}
                   {%- else -%}
                     <div class="collage__placeholder">
@@ -110,6 +118,33 @@
       "type": "text",
       "id": "heading",
       "label": "t:sections.collage.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
     },
     {
       "type": "header",

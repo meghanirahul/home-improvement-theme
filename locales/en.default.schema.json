@@ -980,6 +980,12 @@
         },
         "logo_width": {
           "label": "Logo width"
+        },
+        "background_image": {
+          "label": "Background image"
+        },
+        "background_image_mobile": {
+          "label": "Phone background image"
         }
       }
     },
@@ -1590,6 +1596,30 @@
           "options": {
             "left": "Left",
             "center": "Center"
+          }
+        },
+        "image_mobile": {
+          "label": "Phone image"
+        },
+        "image_shape": {
+          "label": "Image shape",
+          "options": {
+            "original": "Original",
+            "square": "Square",
+            "portrait": "Portrait 4:5",
+            "landscape": "Landscape 4:3",
+            "wide": "Wide 16:9"
+          }
+        },
+        "image_shape_mobile": {
+          "label": "Phone image shape",
+          "options": {
+            "same": "Same as desktop",
+            "original": "Original",
+            "square": "Square",
+            "portrait": "Portrait 4:5",
+            "landscape": "Landscape 4:3",
+            "wide": "Wide 16:9"
           }
         }
       }

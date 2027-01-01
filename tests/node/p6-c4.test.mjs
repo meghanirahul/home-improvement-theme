@@ -18,7 +18,9 @@ test('C4: image-with-text and rich-text define heading, text, button blocks and 
   assert.match(iwt, /"type": "heading"/);
   assert.match(iwt, /"type": "text"/);
   assert.match(iwt, /"type": "button"/);
-  assert.match(iwt, /placeholder_svg_tag/);
+  assert.match(iwt, /render 'responsive-image'/);
+  assert.match(iwt, /placeholder:\s*'image'/);
+  assert.match(read('snippets/responsive-image.liquid'), /placeholder_svg_tag/);
   assert.match(iwt, /"presets"/);
 
   assert.match(rt, /"type": "heading"/);

@@ -17,27 +17,23 @@
   <div class="page-width">
     <div class="image-with-text__grid{% if side == 'end' %} image-with-text__grid--media-end{% endif %}">
       <div class="image-with-text__media">
-        {%- if section.settings.image != blank -%}
-          {%- if section.index == 1 -%}
-            {%- assign _iwt_loading = 'eager' -%}
-            {%- assign _iwt_priority = 'high' -%}
-          {%- else -%}
-            {%- assign _iwt_loading = 'lazy' -%}
-            {%- assign _iwt_priority = 'auto' -%}
-          {%- endif -%}
-          {%- render 'responsive-image',
-            image: section.settings.image,
-            ratio: '4/3',
-            fit: 'cover',
-            sizes: '(min-width: 62rem) 48vw, 100vw',
-            widths: '480,720,960,1280',
-            loading: _iwt_loading,
-            fetchpriority: _iwt_priority,
-            alt: img_alt
-          -%}
-        {%- else -%}
-          {{ 'image' | placeholder_svg_tag: 'image-with-text__placeholder' }}
-        {%- endif -%}
+        {%- liquid
+          assign _iwt_shape = section.settings.image_shape | default: 'landscape'
+          assign _iwt_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+        -%}
+        {%- render 'responsive-image',
+          image: section.settings.image,
+          image_mobile: section.settings.image_mobile,
+          ratio: _iwt_shape,
+          ratio_mobile: _iwt_shape_mobile,
+          fit: 'cover',
+          sizes: '(min-width: 62rem) 48vw, 100vw',
+          sizes_mobile: '100vw',
+          widths: '480,720,960,1280',
+          section_index: section.index,
+          alt: img_alt,
+          placeholder: 'image'
+        -%}
       </div>
 
       <div class="image-with-text__content">
@@ -82,6 +78,38 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:sections.image_with_text.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.shared.settings.image_mobile.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "landscape",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
     },
     {
       "type": "select",

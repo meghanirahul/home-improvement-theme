@@ -8,12 +8,6 @@
 {{ 'section--image-banner.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign banner_loading = 'lazy'
-  assign banner_fetchpriority = 'auto'
-  if section.index == 1
-    assign banner_loading = 'eager'
-    assign banner_fetchpriority = 'high'
-  endif
   assign img_alt = section.settings.image.alt | default: section.settings.heading | default: ''
   assign overlay_strength = section.settings.overlay_strength | default: 30
   assign content_position = section.settings.content_position | default: 'bottom_left'
@@ -25,67 +19,21 @@
   id="{{ section.id }}-root"
   {% render 'section-attrs', section: section, use_margin: true, extra_style: _banner_extra %} {{ section.shopify_attributes }}
 >
-  <div class="image-banner__media"{% if section.settings.image != blank and section.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
-    {%- if section.settings.image != blank -%}
-      {%- assign desktop_img_class = 'image-banner__img' -%}
-      {%- if section.settings.image_mobile != blank -%}
-        {%- assign desktop_img_class = 'image-banner__img image-banner__img--desktop' -%}
-      {%- endif -%}
-      {%- if section.index == 1 -%}
-        {{
-          section.settings.image
-          | image_url: width: 2000
-          | image_tag:
-            class: desktop_img_class,
-            sizes: '100vw',
-            widths: '640,960,1280,1600,2000',
-            loading: banner_loading,
-            fetchpriority: banner_fetchpriority,
-            alt: img_alt
-        }}
-      {%- else -%}
-        {{
-          section.settings.image
-          | image_url: width: 2000
-          | image_tag:
-            class: desktop_img_class,
-            sizes: '100vw',
-            widths: '640,960,1280,1600,2000',
-            loading: banner_loading,
-            alt: img_alt
-        }}
-      {%- endif -%}
-    {%- endif -%}
-    {%- if section.settings.image_mobile != blank -%}
-      {%- assign mobile_img_alt = section.settings.image_mobile.alt | default: img_alt -%}
-      {%- if section.index == 1 -%}
-        {{
-          section.settings.image_mobile
-          | image_url: width: 1200
-          | image_tag:
-            class: 'image-banner__img image-banner__img--mobile',
-            sizes: '100vw',
-            widths: '360,540,750,960,1200',
-            loading: banner_loading,
-            fetchpriority: banner_fetchpriority,
-            alt: mobile_img_alt
-        }}
-      {%- else -%}
-        {{
-          section.settings.image_mobile
-          | image_url: width: 1200
-          | image_tag:
-            class: 'image-banner__img image-banner__img--mobile',
-            sizes: '100vw',
-            widths: '360,540,750,960,1200',
-            loading: banner_loading,
-            alt: mobile_img_alt
-        }}
-      {%- endif -%}
-    {%- endif -%}
-    {%- if section.settings.image == blank and section.settings.image_mobile == blank -%}
-      {{ 'lifestyle-1' | placeholder_svg_tag: 'image-banner__placeholder' }}
-    {%- endif -%}
+  <div class="image-banner__media">
+    {%- render 'responsive-image',
+      image: section.settings.image,
+      image_mobile: section.settings.image_mobile,
+      ratio: 'adaptive',
+      fit: 'cover',
+      sizes: '100vw',
+      sizes_mobile: '100vw',
+      widths: '640,960,1280,1600,2000',
+      section_index: section.index,
+      class: 'image-banner__picture-wrap',
+      img_class: 'image-banner__img',
+      alt: img_alt,
+      placeholder: 'lifestyle-1'
+    -%}
   </div>
 
   <div class="image-banner__scrim" aria-hidden="true"></div>

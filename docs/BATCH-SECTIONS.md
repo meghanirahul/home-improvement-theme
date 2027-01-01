@@ -48,7 +48,7 @@ Add only options that visibly do something in that section.
 - [x] T04 Width, heading size and alignment.
 - [x] I01 One image snippet: picture element with a phone source, shapes, focal point, srcset and sizes,
       eager only for the first section. Placeholder when empty.
-- [ ] I02 Use it in banner, slideshow (per slide), image with text, collage, columns, collection list,
+- [x] I02 Use it in banner, slideshow (per slide), image with text, collage, columns, collection list,
       video poster, collection banner, password background, mega menu promos. Shop the room keeps one
       image so hotspots do not drift.
 - [ ] I03 Product, collection and article cards: desktop and phone image shape, grids get phone layout.
