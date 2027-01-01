@@ -40,7 +40,7 @@ Add only options that visibly do something in that section.
       section x option = PASS, FAIL or NOT APPLICABLE. The release zip excludes qa templates.
 
 ## Stage 1 - Standard options everywhere
-- [ ] T01 One shared spacing and color contract (CSS variables plus snippet); node test that every
+- [x] T01 One shared spacing and color contract (CSS variables plus snippet); node test that every
       section declares the standard settings identically.
 - [ ] T02 Spacing on every section, header and footer groups included where meaningful. AFTER
       screenshots equal BEFORE.

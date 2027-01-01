@@ -105,7 +105,10 @@
   --color-accent: #B87333;
   --color-copper-hover: #C98446;
   --color-accent-on-dark: #D79A5B;
+  --color-accent-on-soft: #885526;
   --color-accent-contrast: #17191A;
+  --section-bg-ink: #17191A;
+  --section-fg-ink: #F4F1EB;
   --header-bg: #F4F1EB;
   --header-fg: #17191A;
   --header-accent: #B87333;

@@ -1,0 +1,51 @@
+{% doc %}
+  Renders standardized layout, spacing, color scheme, width, and heading
+  attributes for a section root element.
+
+  Defaults keep existing visuals unchanged: non-default data-* attributes are
+  emitted only when the merchant selects a non-default option value.
+
+  @param {section} section - Required. The Shopify section object.
+  @param {string} [extra_style] - Optional additional inline CSS declarations.
+  @param {boolean} [include_padding] - Set false to omit --section-pt/--section-pb. Default: true.
+
+  @example
+  <section class="my-section section-pad-y" data-section-id="{{ section.id }}" {% render 'section-attrs', section: section %}>
+{% enddoc %}
+{%- liquid
+  assign _include_padding = true
+  if include_padding == false
+    assign _include_padding = false
+  endif
+
+  assign _style = ''
+  if _include_padding
+    if section.settings.padding_top != blank
+      assign _style = _style | append: '--section-pt: ' | append: section.settings.padding_top | append: 'px;'
+    endif
+    if section.settings.padding_bottom != blank
+      if _style != ''
+        assign _style = _style | append: ' '
+      endif
+      assign _style = _style | append: '--section-pb: ' | append: section.settings.padding_bottom | append: 'px;'
+    endif
+  endif
+  if extra_style != blank
+    if _style != ''
+      assign _style = _style | append: ' '
+    endif
+    assign _style = _style | append: extra_style
+  endif
+
+  assign _mobile_spacing = section.settings.mobile_spacing
+  assign _section_width = section.settings.section_width
+  assign _color_scheme = section.settings.color_scheme
+  assign _heading_size = section.settings.heading_size
+  assign _heading_align = section.settings.heading_align
+-%}
+{%- if _style != '' %} style="{{ _style }}"{% endif -%}
+{%- if _mobile_spacing != blank and _mobile_spacing != 'auto' %} data-mobile-spacing="{{ _mobile_spacing }}"{% endif -%}
+{%- if _section_width == 'full' %} data-section-width="full"{% endif -%}
+{%- if _color_scheme != blank and _color_scheme != 'default' %} data-color-scheme="{{ _color_scheme }}"{% endif -%}
+{%- if _heading_size != blank and _heading_size != 'medium' %} data-heading-size="{{ _heading_size }}"{% endif -%}
+{%- if _heading_align != blank and _heading_align != 'left' %} data-heading-align="{{ _heading_align }}"{% endif -%}

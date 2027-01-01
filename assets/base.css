@@ -432,3 +432,97 @@ html[data-scroll-locked] {
     transition: none;
   }
 }
+
+/* ─── Standard section contract (T01) ────────────────────────────────────── */
+/* Phone spacing overrides (default "auto" keeps .section-pad-y behaviour)    */
+@media (max-width: 749px) {
+  .section-pad-y[data-mobile-spacing="compact"],
+  section.section-pad-y[data-mobile-spacing="compact"] {
+    padding-block:
+      clamp(16px, calc(var(--section-pt, 60px) * 0.35), 24px)
+      clamp(16px, calc(var(--section-pb, 60px) * 0.35), 24px);
+  }
+
+  .section-pad-y[data-mobile-spacing="none"],
+  section.section-pad-y[data-mobile-spacing="none"] {
+    padding-block: 0;
+  }
+
+  .section-pad-y[data-mobile-spacing="desktop"],
+  section.section-pad-y[data-mobile-spacing="desktop"] {
+    padding-block:
+      var(--section-pt, var(--spacing-section-desktop, 60px))
+      var(--section-pb, var(--spacing-section-desktop, 60px));
+  }
+}
+
+/* Section width */
+[data-section-width="full"] > .page-width,
+[data-section-width="full"] .page-width {
+  max-inline-size: none;
+  inline-size: 100%;
+}
+
+/* Color schemes built from existing palette tokens (4.5:1 text verified) */
+[data-color-scheme="soft"] {
+  --color-paper: var(--color-surface);
+  --color-background: var(--color-surface);
+  --color-border: var(--color-surface-alt);
+  --color-accent: var(--color-accent-on-soft, #885526);
+  --color-copper: var(--color-accent-on-soft, #885526);
+  background-color: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+[data-color-scheme="dark"] {
+  --color-paper: var(--color-dark-background);
+  --color-background: var(--color-dark-background);
+  --color-ink: var(--color-dark-foreground);
+  --color-foreground: var(--color-dark-foreground);
+  --color-ink-muted: var(--color-structure-muted);
+  --color-border: var(--color-structure-line);
+  --color-line-strong: var(--color-structure-line);
+  --color-accent: var(--color-accent-on-dark);
+  --color-copper: var(--color-accent-on-dark);
+  --color-primary: var(--color-dark-foreground);
+  --color-primary-contrast: var(--color-dark-background);
+  background-color: var(--color-dark-background);
+  color: var(--color-dark-foreground);
+}
+
+[data-color-scheme="ink"] {
+  --color-paper: var(--section-bg-ink, #17191A);
+  --color-background: var(--section-bg-ink, #17191A);
+  --color-ink: var(--section-fg-ink, #F4F1EB);
+  --color-foreground: var(--section-fg-ink, #F4F1EB);
+  --color-ink-muted: var(--color-structure-muted);
+  --color-border: var(--color-structure-line);
+  --color-line-strong: var(--color-structure-line);
+  --color-accent: var(--color-accent-on-dark);
+  --color-copper: var(--color-accent-on-dark);
+  --color-primary: var(--section-fg-ink, #F4F1EB);
+  --color-primary-contrast: var(--section-bg-ink, #17191A);
+  background-color: var(--section-bg-ink, #17191A);
+  color: var(--section-fg-ink, #F4F1EB);
+}
+
+[data-color-scheme="dark"] a,
+[data-color-scheme="ink"] a {
+  color: inherit;
+}
+
+/* Heading size */
+[data-heading-size="small"] :is(.section-heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
+  font-size: calc(var(--font-size-h3) * var(--font-heading-scale, 1));
+}
+
+[data-heading-size="large"] :is(.section-heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
+  font-size: calc(var(--font-size-h1) * var(--font-heading-scale, 1));
+}
+
+/* Heading alignment */
+[data-heading-align="center"] :is(.section-header, [class$="__header"], .section-heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
+  text-align: center;
+  justify-content: center;
+  margin-inline: auto;
+}

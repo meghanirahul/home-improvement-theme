@@ -1244,12 +1244,6 @@
       "settings": {
         "text_alignment": {
           "label": "Text alignment"
-        },
-        "padding_top": {
-          "label": "Top spacing"
-        },
-        "padding_bottom": {
-          "label": "Bottom spacing"
         }
       },
       "options": {
@@ -1543,6 +1537,16 @@
     },
     "main-customers-activate-account": {
       "name": "Activate account"
+    },
+    "shared": {
+      "settings": {
+        "padding_top": {
+          "label": "Top spacing"
+        },
+        "padding_bottom": {
+          "label": "Bottom spacing"
+        }
+      }
     }
   }
 }

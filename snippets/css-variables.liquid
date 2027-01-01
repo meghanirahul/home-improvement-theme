@@ -61,6 +61,9 @@
     --color-structure-muted: {{ settings.color_structure_muted }};
     --color-structure-line: {{ settings.color_structure_line }};
     --color-dark-surface: {{ settings.color_dark_surface }};
+    --section-bg-ink: {{ settings.color_foreground }};
+    --section-fg-ink: {{ settings.color_background }};
+    --color-accent-on-soft: {{ settings.color_accent | color_darken: 12 }};
 
     {% comment %} Role aliases (do not remove legacy tokens above) {% endcomment %}
     --color-paper: var(--color-background);
