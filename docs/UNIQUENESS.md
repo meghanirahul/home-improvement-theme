@@ -1,0 +1,57 @@
+# Design Uniqueness and Review Risk Assessment (R05)
+
+Date: 2027-01-01
+Theme: Ironwood v1.0.0 (`Ironwood` launch preset)
+
+## Distinct Design Characteristics
+
+### 1. Header and Navigation
+- Symmetric 3-track desktop grid (`1fr auto 1fr`) anchors the primary menu strictly centered relative to `.page-width` regardless of logo or utility icon widths.
+- Copper underline hover/active indicator (`scaleX` transform from logical `--start` origin) works identically in LTR and RTL.
+- Optional transparent home page header fades cleanly to solid paper on scroll, hover, or focus-within using a top scrim gradient for contrast safety.
+- Phone header (`<750px`) fits menu left, centered logo, and all three utility actions (search, `<shopify-account>`, cart) down to `320px` with 44x44px hit targets and zero overflow (`auto minmax(0, 1fr) auto` below `480px`).
+- Multi-layout mega menu (`Columns`, `Cards`, `Sidebar`) supports keyboard arrow navigation with RTL key reversal and promotional image tiles.
+
+Screenshots:
+- `docs/qa-evidence/uniqueness/header-home-1440.png`
+- `docs/qa-evidence/uniqueness/header-home-390.png`
+
+### 2. Product Cards
+- Editorial **shelf-tag** pricing: condensed bold heading-family current price (`tabular-nums`), muted strikethrough compare-at price, and unit price row designed for hardware and trade SKUs.
+- Sharp rectangular geometry (zero card shadows, zero lift/hover zoom) with single top-start corner badge where `Sold out` always overrides `Sale` percentage.
+- Full, untruncated product titles across collection, search, homepage grids, and recommendations.
+- CSS `subgrid` row alignment locks media, vendor, title, price, swatch, and quick-add button tracks horizontally across sibling cards even when one card wraps to 4+ lines.
+- Product image `object-fit: contain` on warm mineral plate (`--color-mineral-1`) preserves full silhouette of hardware, brackets, and tools without cropping.
+
+Screenshot:
+- `docs/qa-evidence/uniqueness/collection-cards-1440.png`
+
+### 3. Media and Product Presentation
+- Architectural gallery pairing sticky thumbnails/stage on desktop with CSS scroll-snap swipe and PhotoSwipe lightbox zoom (no custom modal image viewer).
+- Deferred 3D model viewer stylesheet loaded via protocol-relative URL only when `has_model` is true.
+- Specification-first merchandising: native rich-text HTML tables styled with hairline rules, volume pricing breaks inside the live price update slot, pickup availability, and optional `shop-the-room` hotspots with an equivalent keyboard list.
+
+Screenshot:
+- `docs/qa-evidence/uniqueness/product-media-1440.png`
+
+### 4. Page Structure and Color System
+- High-contrast **Modern Industrial Editorial** palette: warm paper (`#F4F1EB`, 15.65:1 ink contrast), deep forest structural surfaces (`#1F3A33`, 10.89:1 contrast), and restrained copper functional accent (`#B87333`, 4.65:1 contrast with dark ink).
+- Barlow Condensed headings paired with IBM Plex Sans body copy across a clear `h1`-`h6` scale (`44px` down to `14px` desktop) with bold, italic, and bold-italic `@font-face` variants.
+- Hairline structural borders, `tabular-nums` alignment across every commerce figure, and full RTL mirroring via logical CSS properties.
+
+## Honest Assessment: Areas That Look Generic
+
+To keep expectations realistic for Theme Store review, these areas currently follow conventional OS 2.0 patterns rather than introducing a strong signature layout:
+- **Standard page templates**: `main-cart`, `main-blog`, `main-article`, `main-404`, `main-contact`, and customer account templates use familiar single-column or 2-column stacked utility layouts.
+- **Secondary homepage sections**: `multicolumn`, `logo-list`, `testimonials`, `newsletter`, and `collapsible-content` follow standard centered heading + grid/list compositions common across modern Shopify themes.
+- **Facets sidebar and drawer**: Collection filtering uses standard stacked `<details>` groups with checkboxes and price-range inputs. Distinctness comes mostly from palette/hairline styling rather than novel filter interaction.
+- **Icon-only chrome**: Utility header icons (menu, search, cart) and chevrons use familiar minimal line SVGs.
+- **Placeholder photography dependence**: Without cohesive, high-contrast architectural hardware photography in the demo store, the flat card plates can read plain compared to photography-heavy editorial themes.
+
+## Review Risk: Coverage Calculator Block
+
+> **HIGH REVIEW RISK:** Shopify Theme Store guidelines prohibit "app-like" functionality inside themes (features better served by dedicated apps that perform calculations or store-specific logic).
+
+- The optional `coverage_calculator` block in `sections/main-product.liquid` accepts a metafield-backed `coverage_per_unit`, unit (`m2` / `ft2`), and waste percentage to compute required units and fill the quantity input.
+- It stays hidden cleanly whenever the metafield is blank, so merchants without coverage data never see it.
+- **Mitigation before/during review:** Reviewers may still flag any interactive calculator block as app-like. Keep a clean removal decision ready — if a reviewer requests removal during QA, remove the `coverage_calculator` block type from `sections/main-product.liquid` and its helper logic without impacting any core template.
