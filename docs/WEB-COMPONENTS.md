@@ -1076,6 +1076,22 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-product-tabs
+
+**File:** `assets/component--product-tabs.js`  
+**CSS:** `assets/section--product-tabs.css` (`sections/product-tabs.liquid`)  
+**No-JS fallback:** Tab links point to real collection URLs; first tab renders server-side.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-tab-trigger` | `<a role="tab">` | Tab trigger index |
+| `data-tab-panel` | `<div role="tabpanel">` | Panel index |
+| `data-tab-template` | `<template>` | Deferred panel markup cloned on first activation |
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

@@ -1547,6 +1547,28 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "product_tabs": {
+      "name": "Product tabs",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Shop by category"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Collection tab",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "label": {
+              "label": "Tab label"
+            }
+          }
+        }
+      }
+    },
     "quick_order": {
       "name": "Quick order list",
       "settings": {

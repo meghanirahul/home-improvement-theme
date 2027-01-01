@@ -409,6 +409,10 @@
       "empty_hint": "Select a product to show its variant order list.",
       "rule_hint": "Min {{ min }}, step {{ step }}"
     },
+    "product_tabs": {
+      "label": "Product collections",
+      "tab_placeholder": "Tab {{ index }}"
+    },
     "shop_the_room": {
       "pin_label": "Product hotspot",
       "product_placeholder": "Choose a product",

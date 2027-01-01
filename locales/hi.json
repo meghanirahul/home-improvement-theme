@@ -409,6 +409,10 @@
       "empty_hint": "वेरिएंट ऑर्डर सूची दिखाने के लिए एक उत्पाद चुनें।",
       "rule_hint": "न्यूनतम {{ min }}, चरण {{ step }}"
     },
+    "product_tabs": {
+      "label": "उत्पाद संग्रह",
+      "tab_placeholder": "टैब {{ index }}"
+    },
     "shop_the_room": {
       "pin_label": "उत्पाद हॉटस्पॉट",
       "product_placeholder": "उत्पाद चुनें",

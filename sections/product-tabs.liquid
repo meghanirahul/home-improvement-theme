@@ -1,0 +1,295 @@
+{%- comment -%}
+  Section: Product Tabs (N03)
+  Collection tabs loaded on demand with real collection links when JS is off.
+{%- endcomment -%}
+
+{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section--product-tabs.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--product-tabs.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign limit = section.settings.products_to_show | default: 4
+  assign cols = section.settings.columns_desktop | default: '4'
+  assign card_shape = section.settings.image_shape | default: 'square'
+  assign card_shape_mobile = section.settings.image_shape_mobile | default: 'same'
+  assign mobile_layout = section.settings.mobile_layout | default: 'grid'
+-%}
+
+<section
+  class="product-tabs section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="product-tabs__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ironwood-product-tabs>
+        <div class="product-tabs__bar" role="tablist" aria-label="{{ section.settings.heading | default: 'sections.product_tabs.label' | t | escape_once }}">
+          {%- for block in section.blocks -%}
+            {%- assign col = block.settings.collection -%}
+            {%- assign tab_label = block.settings.label | default: col.title -%}
+            {%- if tab_label == blank -%}
+              {%- assign tab_label = 'sections.product_tabs.tab_placeholder' | t: index: forloop.index -%}
+            {%- endif -%}
+            <a
+              id="tab-{{ section.id }}-{{ forloop.index0 }}"
+              href="{{ col.url | default: routes.all_products_collection_url }}"
+              class="product-tabs__tab"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="panel-{{ section.id }}-{{ forloop.index0 }}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-tab-trigger="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ tab_label | escape }}
+            </a>
+          {%- endfor -%}
+        </div>
+
+        {%- for block in section.blocks -%}
+          {%- assign col = block.settings.collection -%}
+          <div
+            id="panel-{{ section.id }}-{{ forloop.index0 }}"
+            role="tabpanel"
+            aria-labelledby="tab-{{ section.id }}-{{ forloop.index0 }}"
+            data-tab-panel="{{ forloop.index0 }}"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            {%- capture panel_markup -%}
+              {%- if col != blank and col.products_count > 0 -%}
+                <ul class="product-tabs__grid" data-columns="{{ cols }}" data-mobile-layout="{{ mobile_layout }}" role="list">
+                  {%- for product in col.products limit: limit -%}
+                    <li>
+                      {%- render 'product-card',
+                        product: product,
+                        sizes: '(min-width: 1024px) 25vw, 50vw',
+                        show_quick_add: false,
+                        section_id: section.id,
+                        ratio: card_shape,
+                        ratio_mobile: card_shape_mobile
+                      -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                <p class="product-tabs__more">
+                  <a href="{{ col.url }}" class="btn btn--secondary">
+                    {{ 'sections.featured_collection.view_all' | t }}
+                  </a>
+                </p>
+              {%- else -%}
+                <ul class="product-tabs__grid" data-columns="{{ cols }}" data-mobile-layout="{{ mobile_layout }}" role="list">
+                  {%- for i in (1..limit) -%}
+                    <li>
+                      <div class="placeholder-card">
+                        <div class="placeholder-card__media">
+                          {%- assign idx = forloop.index | modulo: 4 | plus: 1 -%}
+                          {{ 'product-' | append: idx | placeholder_svg_tag: 'placeholder-card__svg' }}
+                        </div>
+                        <p class="placeholder-card__label">{{ 'sections.featured_collection.placeholder_title' | t }}</p>
+                      </div>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if forloop.first -%}
+              {{ panel_markup }}
+            {%- else -%}
+              <template data-tab-template="{{ forloop.index0 }}">
+                {{ panel_markup }}
+              </template>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </ironwood-product-tabs>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.product_tabs.name",
+  "tag": "section",
+  "class": "section-product-tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.product_tabs.settings.heading.default",
+      "label": "t:sections.product_tabs.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.featured_collection.settings.products_to_show.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "default": "4",
+      "label": "t:sections.featured_collection.settings.columns_desktop.label",
+      "options": [
+        { "value": "2", "label": "t:sections.featured_collection.settings.columns_desktop.options.two" },
+        { "value": "3", "label": "t:sections.featured_collection.settings.columns_desktop.options.three" },
+        { "value": "4", "label": "t:sections.featured_collection.settings.columns_desktop.options.four" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:sections.shared.settings.mobile_layout.label",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "t:sections.shared.settings.mobile_layout.options.grid" },
+        { "value": "slideshow", "label": "t:sections.shared.settings.mobile_layout.options.slideshow" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.shared.settings.image_shape.label",
+      "default": "square",
+      "options": [
+        { "value": "original", "label": "t:sections.shared.settings.image_shape.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape.options.wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_shape_mobile",
+      "label": "t:sections.shared.settings.image_shape_mobile.label",
+      "default": "same",
+      "options": [
+        { "value": "same", "label": "t:sections.shared.settings.image_shape_mobile.options.same" },
+        { "value": "original", "label": "t:sections.shared.settings.image_shape_mobile.options.original" },
+        { "value": "square", "label": "t:sections.shared.settings.image_shape_mobile.options.square" },
+        { "value": "portrait", "label": "t:sections.shared.settings.image_shape_mobile.options.portrait" },
+        { "value": "landscape", "label": "t:sections.shared.settings.image_shape_mobile.options.landscape" },
+        { "value": "wide", "label": "t:sections.shared.settings.image_shape_mobile.options.wide" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.heading_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shared.settings.heading_size.label",
+      "default": "medium",
+      "options": [
+        { "value": "small", "label": "t:sections.shared.settings.heading_size.options.small" },
+        { "value": "medium", "label": "t:sections.shared.settings.heading_size.options.medium" },
+        { "value": "large", "label": "t:sections.shared.settings.heading_size.options.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.shared.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "t:sections.shared.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.shared.settings.heading_align.options.center" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "t:sections.product_tabs.blocks.tab.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.product_tabs.blocks.tab.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.product_tabs.blocks.tab.settings.label.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_tabs.name",
+      "blocks": [
+        { "type": "tab" },
+        { "type": "tab" }
+      ]
+    }
+  ]
+}
+{% endschema %}

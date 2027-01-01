@@ -428,6 +428,10 @@
       "empty_hint": "اختر منتجًا لعرض جدول طلب الخيارات.",
       "rule_hint": "الحد الأدنى {{ min }}، الخطوة {{ step }}"
     },
+    "product_tabs": {
+      "label": "مجموعات المنتجات",
+      "tab_placeholder": "تبويب {{ index }}"
+    },
     "shop_the_room": {
       "pin_label": "نقطة منتج",
       "product_placeholder": "اختر منتجًا",
