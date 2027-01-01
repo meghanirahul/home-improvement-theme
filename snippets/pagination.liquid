@@ -39,8 +39,7 @@
               <span
                 class="pagination__link pagination__link--active"
                 aria-current="page"
-                aria-label="{{ 'pagination.current_page' | t: page: part.title | escape_once }}"
-              >{{ part.title }}</span>
+              ><span class="visually-hidden">{{ 'pagination.current_page' | t: page: part.title | escape_once }} </span>{{ part.title }}</span>
             </li>
           {%- else -%}
             <li class="pagination__item pagination__item--ellipsis">

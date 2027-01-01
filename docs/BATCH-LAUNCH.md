@@ -39,7 +39,7 @@
       theme_info, link_list defaults; lang attribute; routes object; payment icons; no minified
       first-party files; SEO tags and structured data; no robots.txt.liquid; no config/markets.json.
       Fix every FAIL in this item.
-- [ ] C02 Valid HTML: run html-validate on every template rendered by the dev server. Fix errors,
+- [x] C02 Valid HTML: run html-validate on every template rendered by the dev server. Fix errors,
       duplicate ids and labels without matching ids. Focus order matches DOM order.
 - [ ] C03 Editor wording: sentence case, American English, no "&", no questions; "heading" not "title",
       "button label", "slideshow", "home page", "signup", "social media", "main menu", "footer menu".

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 {%- capture text_dir -%}{%- render 'text-direction' -%}{%- endcapture -%}
 <html lang="{{ request.locale.iso_code }}" dir="{{ text_dir | strip }}"{% if settings.enable_scroll_reveal %} data-scroll-reveal="enabled"{% endif %}>
   <head>

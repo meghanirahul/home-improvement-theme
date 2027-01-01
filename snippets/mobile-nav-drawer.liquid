@@ -51,7 +51,7 @@
           </button>
         </form>
 
-        <nav class="mobile-nav__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
+        <nav class="mobile-nav__nav" aria-labelledby="mobile-nav-drawer-title">
           <ironwood-accordion class="mobile-nav__list" data-single-open>
             {%- for link in menu.links -%}
               {%- if link.links.size > 0 -%}
