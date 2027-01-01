@@ -28,6 +28,29 @@
           </button>
         </div>
 
+        <form action="{{ routes.search_url }}" method="get" role="search" class="mobile-nav__search">
+          <label for="mobile-nav-search-input" class="visually-hidden">
+            {{ 'search.placeholder' | t }}
+          </label>
+          <input
+            type="search"
+            id="mobile-nav-search-input"
+            name="q"
+            class="mobile-nav__search-input"
+            placeholder="{{ 'search.placeholder' | t }}"
+            autocomplete="off"
+            inputmode="search"
+            enterkeyhint="search"
+          >
+          <button
+            type="submit"
+            class="mobile-nav__search-submit"
+            aria-label="{{ 'search.submit' | t }}"
+          >
+            {%- render 'icon', name: 'search' -%}
+          </button>
+        </form>
+
         <nav class="mobile-nav__nav" aria-label="{{ 'general.accessibility.nav_primary' | t }}">
           <ironwood-accordion class="mobile-nav__list" data-single-open>
             {%- for link in menu.links -%}
@@ -45,7 +68,8 @@
                       class="mobile-nav__sublink mobile-nav__sublink--parent{% if link.active %} mobile-nav__link--active{% endif %}"
                       {% if link.active %}aria-current="page"{% endif %}
                     >
-                      {{ link.title | escape }}
+                      <span class="mobile-nav__back-icon" aria-hidden="true">{%- render 'icon', name: 'chevron-left' -%}</span>
+                      <span>{{ link.title | escape }}</span>
                     </a>
                     {%- for child_link in link.links -%}
                       {%- if child_link.links.size > 0 -%}
@@ -62,7 +86,8 @@
                               class="mobile-nav__grandlink mobile-nav__sublink--parent{% if child_link.active %} mobile-nav__link--active{% endif %}"
                               {% if child_link.active %}aria-current="page"{% endif %}
                             >
-                              {{ child_link.title | escape }}
+                              <span class="mobile-nav__back-icon" aria-hidden="true">{%- render 'icon', name: 'chevron-left' -%}</span>
+                              <span>{{ child_link.title | escape }}</span>
                             </a>
                             {%- for grandchild_link in child_link.links -%}
                               <a
@@ -107,10 +132,15 @@
               <span>{{ 'customers.account.title' | t }}</span>
             </a>
           {%- endif -%}
-          <a href="{{ routes.search_url }}" class="mobile-nav__utility-link">
-            {%- render 'icon', name: 'search' -%}
-            <span>{{ 'general.accessibility.search' | t }}</span>
-          </a>
+          <div class="mobile-nav__localization">
+            {%- render 'localization-form',
+              enable_country_selector: true,
+              enable_language_selector: true,
+              id_prefix: 'MobileNav',
+              placement: 'top',
+              context: 'light'
+            -%}
+          </div>
         </div>
       </div>
     </dialog>

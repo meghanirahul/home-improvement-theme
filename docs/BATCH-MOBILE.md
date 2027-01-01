@@ -51,7 +51,7 @@
       Announcement bar one line, 12px, 32 high, long text wraps to two lines without clipping.
 
 ## Stage 2 - Navigation and overlays
-- [ ] M06 Menu drawer: search field on top, 48px rows, drill-down or accordion for levels 2 and 3 with
+- [x] M06 Menu drawer: search field on top, 48px rows, drill-down or accordion for levels 2 and 3 with
       back control, account, country and language at the bottom, scroll lock.
 - [ ] M07 One shared sheet style for quick view, filters and sort. Handle, sticky footer, focus trap,
       Escape, backdrop tap. Swipe down on the header closes; never steal scroll from the content.
