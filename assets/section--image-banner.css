@@ -8,7 +8,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-block-size: clamp(22rem, 58vh, 38rem);
+  min-block-size: clamp(22rem, 58svh, 38rem);
   background-color: var(--color-structure, var(--color-ink));
   color: var(--color-paper);
   overflow: hidden;
@@ -126,4 +126,46 @@
 .image-banner__btn--secondary:focus-visible {
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+
+.image-banner__img--mobile {
+  display: none;
+}
+
+@media (max-width: 749px) {
+  .image-banner {
+    min-block-size: min(22rem, 70svh);
+    max-block-size: 70svh;
+  }
+
+  .image-banner__img--desktop {
+    display: none;
+  }
+
+  .image-banner__img--mobile {
+    display: block;
+  }
+
+  .image-banner__scrim {
+    background-color: color-mix(in srgb, var(--color-structure, var(--color-ink)) max(var(--banner-overlay-opacity, 30%), 55%), transparent);
+  }
+
+  .image-banner .image-banner__content {
+    justify-content: flex-end;
+    padding-block: var(--space-6);
+  }
+
+  .image-banner__inner {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  .image-banner__actions {
+    flex-direction: column;
+    inline-size: 100%;
+  }
+
+  .image-banner__actions .btn {
+    inline-size: 100%;
+  }
 }

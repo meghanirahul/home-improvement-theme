@@ -1352,6 +1352,9 @@
         "image": {
           "label": "Background image"
         },
+        "image_mobile": {
+          "label": "Phone image (optional)"
+        },
         "heading": {
           "label": "Heading",
           "default": "Built for the work ahead"

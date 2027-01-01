@@ -27,12 +27,16 @@
 >
   <div class="image-banner__media"{% if section.settings.image != blank and section.settings.image.presentation.focal_point != blank %} style="--media-focal-point: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
     {%- if section.settings.image != blank -%}
+      {%- assign desktop_img_class = 'image-banner__img' -%}
+      {%- if section.settings.image_mobile != blank -%}
+        {%- assign desktop_img_class = 'image-banner__img image-banner__img--desktop' -%}
+      {%- endif -%}
       {%- if section.index == 1 -%}
         {{
           section.settings.image
           | image_url: width: 2000
           | image_tag:
-            class: 'image-banner__img',
+            class: desktop_img_class,
             sizes: '100vw',
             widths: '640,960,1280,1600,2000',
             loading: banner_loading,
@@ -44,14 +48,42 @@
           section.settings.image
           | image_url: width: 2000
           | image_tag:
-            class: 'image-banner__img',
+            class: desktop_img_class,
             sizes: '100vw',
             widths: '640,960,1280,1600,2000',
             loading: banner_loading,
             alt: img_alt
         }}
       {%- endif -%}
-    {%- else -%}
+    {%- endif -%}
+    {%- if section.settings.image_mobile != blank -%}
+      {%- assign mobile_img_alt = section.settings.image_mobile.alt | default: img_alt -%}
+      {%- if section.index == 1 -%}
+        {{
+          section.settings.image_mobile
+          | image_url: width: 1200
+          | image_tag:
+            class: 'image-banner__img image-banner__img--mobile',
+            sizes: '100vw',
+            widths: '360,540,750,960,1200',
+            loading: banner_loading,
+            fetchpriority: banner_fetchpriority,
+            alt: mobile_img_alt
+        }}
+      {%- else -%}
+        {{
+          section.settings.image_mobile
+          | image_url: width: 1200
+          | image_tag:
+            class: 'image-banner__img image-banner__img--mobile',
+            sizes: '100vw',
+            widths: '360,540,750,960,1200',
+            loading: banner_loading,
+            alt: mobile_img_alt
+        }}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.image == blank and section.settings.image_mobile == blank -%}
       {{ 'lifestyle-1' | placeholder_svg_tag: 'image-banner__placeholder' }}
     {%- endif -%}
   </div>
@@ -102,6 +134,11 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:sections.image_banner.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.image_banner.settings.image_mobile.label"
     },
     {
       "type": "text",
