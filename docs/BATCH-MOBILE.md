@@ -55,7 +55,7 @@
       back control, account, country and language at the bottom, scroll lock.
 - [x] M07 One shared sheet style for quick view, filters and sort. Handle, sticky footer, focus trap,
       Escape, backdrop tap. Swipe down on the header closes; never steal scroll from the content.
-- [ ] M08 Search as a full-height sheet: input focused, results with 56px thumbnails, clear button,
+- [x] M08 Search as a full-height sheet: input focused, results with 56px thumbnails, clear button,
       keyboard does not cover "View all results".
 
 ## Stage 3 - Shopping pages

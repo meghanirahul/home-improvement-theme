@@ -214,21 +214,32 @@
             <label for="predictive-search-input-{{ section.id }}" class="visually-hidden">
               {{ 'search.predictive.placeholder' | t }}
             </label>
-            <input
-              type="search"
-              id="predictive-search-input-{{ section.id }}"
-              name="q"
-              class="predictive-search__input"
-              placeholder="{{ 'search.predictive.placeholder' | t }}"
-              role="combobox"
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-controls="predictive-search-listbox"
-              autocomplete="off"
-              inputmode="search"
-              enterkeyhint="search"
-              data-predictive-input
-            >
+            <div class="predictive-search__input-wrap">
+              <input
+                type="search"
+                id="predictive-search-input-{{ section.id }}"
+                name="q"
+                class="predictive-search__input"
+                placeholder="{{ 'search.predictive.placeholder' | t }}"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="predictive-search-listbox"
+                autocomplete="off"
+                inputmode="search"
+                enterkeyhint="search"
+                data-predictive-input
+              >
+              <button
+                type="button"
+                class="predictive-search__clear"
+                data-predictive-clear
+                aria-label="{{ 'search.predictive.clear_recent' | t | escape_once }}"
+                hidden
+              >
+                {%- render 'icon', name: 'close' -%}
+              </button>
+            </div>
             <button type="submit" class="btn btn--primary">
               {{ 'search.submit' | t }}
             </button>

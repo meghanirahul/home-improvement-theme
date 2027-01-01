@@ -56,7 +56,9 @@ export class IronwoodPredictiveSearch extends BaseElement {
     this._labelOne = this.getAttribute('data-results-label-one') || '';
     this._labelOther = this.getAttribute('data-results-label-other') || '';
     this._input = this.qs('[data-predictive-input]');
+    this._clearBtn = this.qs('[data-predictive-clear]');
     this._results = this.qs('[data-predictive-results]');
+    this._panel = this.closest('.predictive-search__panel-wrap');
     this._live = this.qs('[data-predictive-live]');
     this._form = this.qs('form');
     this._dialog = this.closest('ironwood-dialog');
@@ -103,8 +105,34 @@ export class IronwoodPredictiveSearch extends BaseElement {
     });
 
     this.on(this._input, 'input', () => {
+      this._syncClear();
       this._scheduleFetch();
     });
+
+    if (this._clearBtn) {
+      this._syncClear();
+      this.on(this._clearBtn, 'click', () => {
+        this._input.value = '';
+        this._syncClear();
+        this._renderEmptySuggestions();
+        this._input.focus({ preventScroll: true });
+      });
+    }
+
+    if (window.visualViewport && this._panel) {
+      const syncViewport = () => {
+        if (!this._dialog?.isOpen) return;
+        if (!window.matchMedia('(max-width: 749px)').matches) {
+          this._panel.style.maxBlockSize = '';
+          this._panel.style.blockSize = '';
+          return;
+        }
+        const h = Math.round(window.visualViewport.height * 0.96);
+        this._panel.style.maxBlockSize = `${h}px`;
+        this._panel.style.blockSize = `${h}px`;
+      };
+      this.on(window.visualViewport, 'resize', syncViewport);
+    }
 
     this.on(this._input, 'focus', () => {
       if (!this._input.value.trim()) {
@@ -115,6 +143,11 @@ export class IronwoodPredictiveSearch extends BaseElement {
     this.on(this._input, 'keydown', (e) => {
       this._handleKeydown(e);
     });
+  }
+
+  _syncClear() {
+    if (!this._clearBtn || !this._input) return;
+    this._clearBtn.hidden = !this._input.value;
   }
 
   _readRecent() {
