@@ -563,17 +563,21 @@ html[data-scroll-locked] {
 }
 
 /* Heading size */
-[data-heading-size="small"] :is(.section-heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
+[data-heading-size="small"] :is(.section-heading, .section-header-row__title, .image-banner__heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
   font-size: calc(var(--font-size-h3) * var(--font-heading-scale, 1));
 }
 
-[data-heading-size="large"] :is(.section-heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
+[data-heading-size="large"] :is(.section-heading, .section-header-row__title, .image-banner__heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
   font-size: calc(var(--font-size-h1) * var(--font-heading-scale, 1));
 }
 
 /* Heading alignment */
-[data-heading-align="center"] :is(.section-header, [class$="__header"], .section-heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
+[data-heading-align="center"] :is(.section-header, .section-header-row, [class$="__header"], .section-heading, .section-header-row__title, .image-banner__heading, [class$="__heading"]:not([class*="card"] *):not([class*="item"] *):not([class*="slide"] *):not([class*="column"] *):not([class*="footer"] *)) {
   text-align: center;
   justify-content: center;
   margin-inline: auto;
+}
+
+[data-heading-align="center"] .section-header-row {
+  flex-wrap: wrap;
 }

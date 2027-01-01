@@ -45,7 +45,7 @@ Add only options that visibly do something in that section.
 - [x] T02 Spacing on every section, header and footer groups included where meaningful. AFTER
       screenshots equal BEFORE.
 - [x] T03 Color options on every section; each passes 4.5:1 text contrast in Foundry, Workshop, Slate.
-- [ ] T04 Width, heading size and alignment.
+- [x] T04 Width, heading size and alignment.
 - [ ] I01 One image snippet: picture element with a phone source, shapes, focal point, srcset and sizes,
       eager only for the first section. Placeholder when empty.
 - [ ] I02 Use it in banner, slideshow (per slide), image with text, collage, columns, collection list,

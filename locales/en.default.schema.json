@@ -1558,6 +1558,13 @@
             "desktop": "Same as desktop"
           }
         },
+        "section_width": {
+          "label": "Width",
+          "options": {
+            "page": "Page",
+            "full": "Full"
+          }
+        },
         "color_scheme": {
           "label": "Color",
           "options": {
@@ -1565,6 +1572,24 @@
             "soft": "Soft",
             "dark": "Dark",
             "ink": "Ink"
+          }
+        },
+        "heading_header": {
+          "content": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large"
+          }
+        },
+        "heading_align": {
+          "label": "Heading alignment",
+          "options": {
+            "left": "Left",
+            "center": "Center"
           }
         }
       }

@@ -110,8 +110,24 @@ const REQUIRED_COLOR = [
   'main-404', 'main-article', 'main-blog', 'main-cart',
   'main-collection', 'main-list-collections', 'main-page', 'main-product', 'main-search'
 ];
-const REQUIRED_WIDTH = [];
-const REQUIRED_HEADING = [];
+const REQUIRED_WIDTH = [
+  'announcement-bar', 'utility-bar', 'header', 'footer',
+  'collage', 'collapsible-content', 'collection-list', 'contact-form',
+  'featured-blog', 'featured-collection', 'featured-product',
+  'image-banner', 'image-with-text', 'logo-list', 'multicolumn',
+  'newsletter', 'project-kit', 'recently-viewed', 'rich-text',
+  'shop-the-room', 'slideshow', 'testimonials', 'video',
+  'product-downloads', 'product-recommendations', 'product-specifications',
+  'main-404', 'main-article', 'main-blog', 'main-cart',
+  'main-collection', 'main-list-collections', 'main-page', 'main-product', 'main-search'
+];
+const REQUIRED_HEADING = [
+  'collage', 'collapsible-content', 'collection-list', 'contact-form',
+  'featured-blog', 'featured-collection', 'image-banner', 'logo-list',
+  'multicolumn', 'newsletter', 'project-kit', 'recently-viewed',
+  'shop-the-room', 'testimonials', 'video',
+  'product-downloads', 'product-recommendations', 'product-specifications'
+];
 
 function relativeLuminance(hex) {
   const value = parseInt(hex.slice(1), 16);
