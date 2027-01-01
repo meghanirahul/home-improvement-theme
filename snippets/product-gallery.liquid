@@ -67,12 +67,14 @@
 -%}
 
 {%- if has_model -%}
+  {% # theme-check-disable RemoteAsset %}
   <link
     rel="stylesheet"
-    href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+    href="//cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
     media="print"
     onload="this.media='all'"
   >
+  {% # theme-check-enable RemoteAsset %}
 {%- endif -%}
 
 {%- if media_count > 0 -%}
