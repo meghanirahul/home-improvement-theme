@@ -483,17 +483,23 @@ html[data-scroll-locked] {
 }
 
 /* Color schemes built from existing palette tokens (4.5:1 text verified) */
-[data-color-scheme="soft"] {
+[data-color-scheme="soft"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="soft"] {
   --color-paper: var(--color-surface);
   --color-background: var(--color-surface);
   --color-border: var(--color-surface-alt);
   --color-accent: var(--color-accent-on-soft, #885526);
   --color-copper: var(--color-accent-on-soft, #885526);
+  --header-bg: var(--color-surface);
+  --header-fg: var(--color-foreground);
+  --utility-bg: var(--color-surface);
+  --utility-text: var(--color-foreground);
   background-color: var(--color-surface);
   color: var(--color-foreground);
 }
 
-[data-color-scheme="dark"] {
+[data-color-scheme="dark"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="dark"] {
   --color-paper: var(--color-dark-background);
   --color-background: var(--color-dark-background);
   --color-ink: var(--color-dark-foreground);
@@ -505,11 +511,16 @@ html[data-scroll-locked] {
   --color-copper: var(--color-accent-on-dark);
   --color-primary: var(--color-dark-foreground);
   --color-primary-contrast: var(--color-dark-background);
+  --header-bg: var(--color-dark-background);
+  --header-fg: var(--color-dark-foreground);
+  --utility-bg: var(--color-dark-background);
+  --utility-text: var(--color-dark-foreground);
   background-color: var(--color-dark-background);
   color: var(--color-dark-foreground);
 }
 
-[data-color-scheme="ink"] {
+[data-color-scheme="ink"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="ink"] {
   --color-paper: var(--section-bg-ink, #17191A);
   --color-background: var(--section-bg-ink, #17191A);
   --color-ink: var(--section-fg-ink, #F4F1EB);
@@ -521,6 +532,10 @@ html[data-scroll-locked] {
   --color-copper: var(--color-accent-on-dark);
   --color-primary: var(--section-fg-ink, #F4F1EB);
   --color-primary-contrast: var(--section-bg-ink, #17191A);
+  --header-bg: var(--section-bg-ink, #17191A);
+  --header-fg: var(--section-fg-ink, #F4F1EB);
+  --utility-bg: var(--section-bg-ink, #17191A);
+  --utility-text: var(--section-fg-ink, #F4F1EB);
   background-color: var(--section-bg-ink, #17191A);
   color: var(--section-fg-ink, #F4F1EB);
 }
@@ -528,6 +543,23 @@ html[data-scroll-locked] {
 [data-color-scheme="dark"] a,
 [data-color-scheme="ink"] a {
   color: inherit;
+}
+
+:is([data-color-scheme="dark"], [data-color-scheme="ink"]) :is(input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="tel"], input[type="number"], input[type="url"], textarea, select) {
+  background-color: transparent;
+  color: var(--color-foreground);
+  border-color: var(--color-structure-line);
+}
+
+:is([data-color-scheme="dark"], [data-color-scheme="ink"]) .btn--secondary,
+:is([data-color-scheme="dark"], [data-color-scheme="ink"]) .button--secondary {
+  color: var(--color-foreground);
+  border-color: var(--color-foreground);
+}
+
+:is([data-color-scheme="soft"], [data-color-scheme="dark"], [data-color-scheme="ink"]) :is(.testimonials__item, .project-kit__qty, .collection-card, .product-card) {
+  background-color: var(--color-paper);
+  color: var(--color-foreground);
 }
 
 /* Heading size */

@@ -99,7 +99,17 @@ const REQUIRED_SPACING = [
   'main-404', 'main-article', 'main-blog', 'main-cart',
   'main-collection', 'main-list-collections', 'main-page', 'main-product', 'main-search'
 ];
-const REQUIRED_COLOR = [];
+const REQUIRED_COLOR = [
+  'announcement-bar', 'utility-bar', 'header', 'footer',
+  'collage', 'collapsible-content', 'collection-list', 'contact-form',
+  'custom-liquid', 'featured-blog', 'featured-collection', 'featured-product',
+  'image-with-text', 'logo-list', 'multicolumn',
+  'newsletter', 'project-kit', 'recently-viewed', 'rich-text',
+  'shop-the-room', 'testimonials', 'video',
+  'product-downloads', 'product-recommendations', 'product-specifications',
+  'main-404', 'main-article', 'main-blog', 'main-cart',
+  'main-collection', 'main-list-collections', 'main-page', 'main-product', 'main-search'
+];
 const REQUIRED_WIDTH = [];
 const REQUIRED_HEADING = [];
 

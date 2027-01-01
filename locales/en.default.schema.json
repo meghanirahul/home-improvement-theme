@@ -1557,6 +1557,15 @@
             "none": "None",
             "desktop": "Same as desktop"
           }
+        },
+        "color_scheme": {
+          "label": "Color",
+          "options": {
+            "default": "Default",
+            "soft": "Soft",
+            "dark": "Dark",
+            "ink": "Ink"
+          }
         }
       }
     }
