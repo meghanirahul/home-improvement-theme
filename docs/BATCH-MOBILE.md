@@ -36,7 +36,7 @@
 - [x] M00 gallery-g01-vendor fails on an LF checkout: npm's photoswipe.css uses CRLF, Git stored LF, the
       test pins the CRLF hash. Add ".gitattributes: assets/vendor--* -text", commit the published bytes,
       verify with a fresh clone into a temp folder.
-- [ ] M01 E2E mobile audit for home, collection, product, cart (empty and filled), search, menu, filters,
+- [x] M01 E2E mobile audit for home, collection, product, cart (empty and filled), search, menu, filters,
       quick view, footer. Measure and report: horizontal overflow, targets under 44, text under 12,
       inputs under 16px, section padding over 40, header height, first product visible without scroll on
       collection. Save BEFORE screenshots at 390 and 1440 (do not overwrite later).

@@ -1,0 +1,2439 @@
+{
+  "mode": "before",
+  "generatedAt": "2027-01-01T04:24:18.632Z",
+  "base": "http://127.0.0.1:9292",
+  "results": [
+    {
+      "browser": "chromium",
+      "channel": "msedge",
+      "viewports": {
+        "390x844": {
+          "home": {
+            "surface": "home",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "footer": {
+            "surface": "footer",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "menu": {
+            "surface": "menu",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "searchOverlay": {
+            "surface": "search-overlay",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "search": {
+            "surface": "search",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 33,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Navy Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Oatmeal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Sage Green\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Dusty Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "collection": {
+            "surface": "collection",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 28,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Mustard\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Teal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": {
+              "top": 374,
+              "bottom": 676,
+              "height": 302,
+              "vw": 390,
+              "vh": 844,
+              "topVisibleNoScroll": true,
+              "fullCardVisibleNoScroll": true,
+              "pctVisible": 100
+            }
+          },
+          "filters": {
+            "surface": "filters",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 47,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-1.facets__checkbox[\"1\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-2.facets__checkbox[\"0\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-1.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-2.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-3.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-4.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-5.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-6.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "quick-view": {
+            "surface": "quick-view",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 2,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#Recipient-toggle-quick-view.gift-card-recipient__checkbox[\"on\"]",
+                "w": 20,
+                "h": 20
+              },
+              {
+                "el": "a.quick-view__details-link[\"View full details\"]",
+                "w": 106,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "product": {
+            "surface": "product",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 12,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 1\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 2\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 3\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 4\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 5\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-empty": {
+            "surface": "cart-empty",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 6,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-filled": {
+            "surface": "cart-filled",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 7,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.cart-line__title[\"A Little Joy Gift Card\"]",
+                "w": 246,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 2,
+            "textUnder12Sample": [
+              {
+                "el": "span.header__cart-count[\"1\"]",
+                "fontSize": 11,
+                "text": "1"
+              },
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-drawer-filled": {
+            "surface": "cart-drawer-filled",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 1,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.cart-line__title[\"A Little Joy Gift Card\"]",
+                "w": 265,
+                "h": 18
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          }
+        },
+        "360x740": {
+          "home": {
+            "surface": "home",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "footer": {
+            "surface": "footer",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "menu": {
+            "surface": "menu",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "searchOverlay": {
+            "surface": "search-overlay",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "search": {
+            "surface": "search",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 33,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Navy Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Oatmeal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Sage Green\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Dusty Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "collection": {
+            "surface": "collection",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 28,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Mustard\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Teal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": {
+              "top": 374,
+              "bottom": 661,
+              "height": 287,
+              "vw": 360,
+              "vh": 740,
+              "topVisibleNoScroll": true,
+              "fullCardVisibleNoScroll": true,
+              "pctVisible": 100
+            }
+          },
+          "filters": {
+            "surface": "filters",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 47,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-1.facets__checkbox[\"1\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-2.facets__checkbox[\"0\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-1.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-2.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-3.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-4.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-5.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-6.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "quick-view": {
+            "surface": "quick-view",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 2,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#Recipient-toggle-quick-view.gift-card-recipient__checkbox[\"on\"]",
+                "w": 20,
+                "h": 20
+              },
+              {
+                "el": "a.quick-view__details-link[\"View full details\"]",
+                "w": 106,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "product": {
+            "surface": "product",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 12,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 1\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 2\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 3\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 4\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 5\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-empty": {
+            "surface": "cart-empty",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 6,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-filled": {
+            "surface": "cart-filled",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 7,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.cart-line__title[\"A Little Joy Gift Card\"]",
+                "w": 216,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 2,
+            "textUnder12Sample": [
+              {
+                "el": "span.header__cart-count[\"1\"]",
+                "fontSize": 11,
+                "text": "1"
+              },
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-drawer-filled": {
+            "surface": "cart-drawer-filled",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 1,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.cart-line__title[\"A Little Joy Gift Card\"]",
+                "w": 235,
+                "h": 18
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          }
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "channel": "webkit",
+      "viewports": {
+        "390x844": {
+          "home": {
+            "surface": "home",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "footer": {
+            "surface": "footer",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "menu": {
+            "surface": "menu",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "searchOverlay": {
+            "surface": "search-overlay",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "search": {
+            "surface": "search",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 33,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Navy Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Oatmeal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Sage Green\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Dusty Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "collection": {
+            "surface": "collection",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 28,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Mustard\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Teal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": {
+              "top": 374,
+              "bottom": 676,
+              "height": 302,
+              "vw": 390,
+              "vh": 844,
+              "topVisibleNoScroll": true,
+              "fullCardVisibleNoScroll": true,
+              "pctVisible": 100
+            }
+          },
+          "filters": {
+            "surface": "filters",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 47,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-1.facets__checkbox[\"1\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-2.facets__checkbox[\"0\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-1.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-2.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-3.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-4.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-5.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-6.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "quick-view": {
+            "surface": "quick-view",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 28,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Mustard\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Teal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "product": {
+            "surface": "product",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 12,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 1\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 2\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 3\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 4\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 5\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-empty": {
+            "surface": "cart-empty",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 6,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-filled": {
+            "surface": "cart-filled",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 6,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-drawer-filled": {
+            "surface": "cart-drawer-filled",
+            "vw": 390,
+            "vh": 844,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          }
+        },
+        "360x740": {
+          "home": {
+            "surface": "home",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "footer": {
+            "surface": "footer",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 13,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.section-header-row__link[\"View all\"]",
+                "w": 63,
+                "h": 19
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Ivory\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Bronze\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "menu": {
+            "surface": "menu",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "searchOverlay": {
+            "surface": "search-overlay",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "search": {
+            "surface": "search",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 33,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Navy Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Black\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Oatmeal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Sage Green\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Dusty Blue\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "collection": {
+            "surface": "collection",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 28,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Natural\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Mustard\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Teal\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"White\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Terracotta\"]",
+                "w": 24,
+                "h": 24
+              },
+              {
+                "el": "button.product-card__swatch.product-card__swatch-btn[\"Forest Green\"]",
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 4,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": {
+              "top": 374,
+              "bottom": 661,
+              "height": 287,
+              "vw": 360,
+              "vh": 740,
+              "topVisibleNoScroll": true,
+              "fullCardVisibleNoScroll": true,
+              "pctVisible": 100
+            }
+          },
+          "filters": {
+            "surface": "filters",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 47,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-1.facets__checkbox[\"1\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-availability-2.facets__checkbox[\"0\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-1.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-2.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-3.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-4.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-5.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              },
+              {
+                "el": "input#filter-mobile-template--26379836489921__main-filter-v-t-shopify-color-pattern-6.facets__checkbox.facets__checkbox--swatch[\"gid://shopify/TaxonomyValue/\"]",
+                "w": 16,
+                "h": 16
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "quick-view": {
+            "surface": "quick-view",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 2,
+            "targetsUnder44Sample": [
+              {
+                "el": "input#Recipient-toggle-quick-view.gift-card-recipient__checkbox[\"on\"]",
+                "w": 20,
+                "h": 20
+              },
+              {
+                "el": "a.quick-view__details-link[\"View full details\"]",
+                "w": 106,
+                "h": 24
+              }
+            ],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "product": {
+            "surface": "product",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 12,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.breadcrumbs__link[\"Home\"]",
+                "w": 38,
+                "h": 22
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 1\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 2\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 3\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 4\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "button.product-gallery__dot[\"Go to slide 5\"]",
+                "w": 28,
+                "h": 28
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-empty": {
+            "surface": "cart-empty",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 6,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-filled": {
+            "surface": "cart-filled",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 6,
+            "targetsUnder44Sample": [
+              {
+                "el": "a.header__shop-name[\"theme dev\"]",
+                "w": 83,
+                "h": 32
+              },
+              {
+                "el": "a.footer__link[\"Home\"]",
+                "w": 38,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Catalog\"]",
+                "w": 48,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Contact\"]",
+                "w": 49,
+                "h": 18
+              },
+              {
+                "el": "a.footer__link[\"Search\"]",
+                "w": 43,
+                "h": 18
+              },
+              {
+                "el": "a.footer__nav-link[\"Search\"]",
+                "w": 43,
+                "h": 22
+              }
+            ],
+            "inlineLinksUnder24Count": 2,
+            "textUnder12Count": 1,
+            "textUnder12Sample": [
+              {
+                "el": "small[\"© 2026 theme dev — Powered b\"]",
+                "fontSize": 10.8,
+                "text": "© 2026"
+              }
+            ],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          },
+          "cart-drawer-filled": {
+            "surface": "cart-drawer-filled",
+            "vw": 360,
+            "vh": 740,
+            "overflowX": 0,
+            "targetsUnder44Count": 0,
+            "targetsUnder44Sample": [],
+            "inlineLinksUnder24Count": 0,
+            "textUnder12Count": 0,
+            "textUnder12Sample": [],
+            "inputsUnder16Count": 0,
+            "inputsUnder16Sample": [],
+            "sectionPaddingOver40Count": 0,
+            "sectionPaddingOver40Sample": [],
+            "headerHeight": 57,
+            "announcementHeight": 36,
+            "firstProduct": null
+          }
+        }
+      }
+    }
+  ]
+}
