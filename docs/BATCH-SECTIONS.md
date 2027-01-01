@@ -58,7 +58,7 @@ Add only options that visibly do something in that section.
 - [x] P01 Section "Project guide": numbered steps (image, text) and a tools and materials list from
       real products with quantities, add all to cart, coverage calculator filling quantities. Handles
       sold out, variants, partial stock and no JavaScript.
-- [ ] P02 Article template article.project-guide.json using the guide; skill level and time are plain
+- [x] P02 Article template article.project-guide.json using the guide; skill level and time are plain
       merchant fields, hidden when empty.
 - [ ] P03 Project cards: a home section listing guides from a blog, and a mega menu card for a guide.
 

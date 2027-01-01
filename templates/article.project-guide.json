@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 32,
+        "mobile_spacing": "auto",
+        "section_width": "page",
+        "color_scheme": "default"
+      }
+    },
+    "project_guide": {
+      "type": "project-guide",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
+        },
+        "material_1": {
+          "type": "material",
+          "settings": {
+            "quantity": 1,
+            "note": "",
+            "uses_coverage": false,
+            "coverage_per_unit": ""
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "material_1"],
+      "settings": {
+        "heading": "Project guide",
+        "intro": "",
+        "skill_level": "",
+        "estimated_time": "",
+        "enable_calculator": false,
+        "image_shape": "landscape",
+        "image_shape_mobile": "same",
+        "padding_top": 32,
+        "padding_bottom": 60,
+        "mobile_spacing": "auto",
+        "section_width": "page",
+        "color_scheme": "soft",
+        "heading_size": "medium",
+        "heading_align": "left"
+      }
+    }
+  },
+  "order": ["main", "project_guide"]
+}
