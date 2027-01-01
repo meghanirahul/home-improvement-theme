@@ -54,7 +54,7 @@
       accessibility 95. Dev server numbers are indicative only; say so.
 - [x] P02 Security: list every innerHTML and insertAdjacentHTML use with its source; only same-origin
       section HTML or escaped text. No eval, no secrets, no customer data in storage.
-- [ ] P03 Failure mode: block the vendor files and then all theme JS in e2e. Customers can still browse,
+- [x] P03 Failure mode: block the vendor files and then all theme JS in e2e. Customers can still browse,
       choose a variant, add to cart and reach checkout.
 
 ## Stage 3 - Release pack
