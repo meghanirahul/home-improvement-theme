@@ -148,7 +148,7 @@ export default async function run({ browser, base, products, helpers }) {
     // Quick view opened twice on collection page
     await page.goto(`${base}/collections/all`, { waitUntil: 'load' });
     await page.waitForTimeout(300);
-    const qvTrigger = page.locator('a[data-quick-view-trigger]').first();
+    const qvTrigger = page.locator('a[data-quick-view-trigger]:visible').first();
     if ((await qvTrigger.count()) > 0) {
       for (let attempt = 1; attempt <= 2; attempt++) {
         await qvTrigger.click();

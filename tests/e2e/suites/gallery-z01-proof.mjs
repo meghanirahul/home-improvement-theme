@@ -68,7 +68,7 @@ export default async function run({ browser, base, products, helpers }) {
       check(`collection CLS < 0.1 @${vp.tag}`, colCls < 0.1, `cls=${colCls}`);
 
       // Quick view screenshot
-      const qvTrigger = page.locator('a[data-quick-view-trigger]').first();
+      const qvTrigger = page.locator('a[data-quick-view-trigger]:visible').first();
       if ((await qvTrigger.count()) > 0) {
         await qvTrigger.click();
         await page.waitForSelector('#quick-view-dialog dialog[open]', { timeout: 5000 }).catch(() => {});

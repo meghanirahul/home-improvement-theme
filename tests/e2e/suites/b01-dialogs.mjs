@@ -62,10 +62,7 @@ async function testDialogLifecycle(page, helpers, { name, triggerSel, dialogHost
     );
 
     // Focus should return to trigger (unless trigger was detached)
-    const focusReturned = await page.evaluate((sel) => {
-      const t = document.querySelector(sel);
-      return Boolean(t && document.activeElement === t);
-    }, triggerSel);
+    const focusReturned = await trigger.evaluate((t) => Boolean(t && document.activeElement === t));
     if (!focusReturned) {
       return { status: 'fail', reason: `${name} focus did not return to trigger after ${closeMethod} close` };
     }
@@ -142,7 +139,7 @@ export default async function runB01({ browser, base, products, helpers }) {
     await runCheck('quick-view (Escape)', () =>
       testDialogLifecycle(page, helpers, {
         name: 'quick-view',
-        triggerSel: '[data-quick-view-trigger]',
+        triggerSel: '[data-quick-view-trigger]:visible',
         dialogHostSel: '#quick-view-dialog',
         panelSel: '.quick-view-dialog__panel',
         closeMethod: 'escape'
@@ -151,7 +148,7 @@ export default async function runB01({ browser, base, products, helpers }) {
     await runCheck('quick-view (Backdrop)', () =>
       testDialogLifecycle(page, helpers, {
         name: 'quick-view',
-        triggerSel: '[data-quick-view-trigger]',
+        triggerSel: '[data-quick-view-trigger]:visible',
         dialogHostSel: '#quick-view-dialog',
         panelSel: '.quick-view-dialog__panel',
         closeMethod: 'backdrop'

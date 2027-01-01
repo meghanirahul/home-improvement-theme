@@ -80,9 +80,9 @@ export default async function runB09({ browser, base, products, helpers }) {
 
       // Prefer gift card or multi-option trigger if available
       const qvTrigger = products.giftCard
-        ? page.locator(`[data-quick-view-trigger][data-quick-view-url*="${products.giftCard.handle}"]`).first()
-        : page.locator('[data-quick-view-trigger]').first();
-      const activeQvTrigger = (await qvTrigger.count()) > 0 ? qvTrigger : page.locator('[data-quick-view-trigger]').first();
+        ? page.locator(`[data-quick-view-trigger][data-quick-view-url*="${products.giftCard.handle}"]:visible`).first()
+        : page.locator('[data-quick-view-trigger]:visible').first();
+      const activeQvTrigger = (await qvTrigger.count()) > 0 ? qvTrigger : page.locator('[data-quick-view-trigger]:visible').first();
 
       if ((await activeQvTrigger.count()) > 0) {
         await activeQvTrigger.scrollIntoViewIfNeeded();
@@ -168,7 +168,7 @@ export default async function runB09({ browser, base, products, helpers }) {
         await page.route('**/*section_id=quick-view*', (route) =>
           route.fulfill({ status: 500, contentType: 'text/plain', body: 'boom' })
         );
-        const firstQv = page.locator('[data-quick-view-trigger]').first();
+        const firstQv = page.locator('[data-quick-view-trigger]:visible').first();
         if ((await firstQv.count()) > 0) {
           const targetUrl = await firstQv.getAttribute('data-quick-view-url');
           await Promise.all([

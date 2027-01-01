@@ -54,7 +54,7 @@ export default async function runA02({ browser, base, products }) {
       check('keyboard opens filter group', isOpen, 'group stayed closed');
     }
 
-    const qv = page.locator('[data-quick-view-trigger]').first();
+    const qv = page.locator('[data-quick-view-trigger]:visible').first();
     if ((await qv.count()) > 0) {
       await qv.focus();
       await page.keyboard.press('Enter');

@@ -262,7 +262,7 @@ export default async function runV01Screenshots({ browser, base, products }) {
       await page.goto(`${base}/collections/all`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(400);
       await waitForImages(page);
-      const qvBtn = page.locator('[data-quick-view-trigger]').first();
+      const qvBtn = page.locator('[data-quick-view-trigger]:visible').first();
       if (await qvBtn.count()) {
         await qvBtn.scrollIntoViewIfNeeded();
         await qvBtn.click();
