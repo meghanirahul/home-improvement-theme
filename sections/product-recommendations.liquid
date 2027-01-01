@@ -9,8 +9,11 @@
 <script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
 {%- if section.settings.show_quick_add -%}
-  {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
-  {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'component--quick-view.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>
+    {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
+    {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
+  </noscript>
   <script src="{{ 'component--quick-view.js' | asset_url }}" type="module"></script>
   <script src="{{ 'component--card-swatches.js' | asset_url }}" type="module"></script>
 {%- endif -%}

@@ -6,11 +6,18 @@
   No express checkout buttons inside the drawer.
 {%- endcomment -%}
 
-{{ 'component--dialog.css' | asset_url | stylesheet_tag }}
-{{ 'component--drawer.css' | asset_url | stylesheet_tag }}
-{{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
-{{ 'section--main-cart.css' | asset_url | stylesheet_tag }}
-{{ 'section--cart-drawer.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'component--dialog.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component--drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component--quantity-selector.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'section--main-cart.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'section--cart-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>
+  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+  {{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+  {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+  {{ 'section--main-cart.css' | asset_url | stylesheet_tag }}
+  {{ 'section--cart-drawer.css' | asset_url | stylesheet_tag }}
+</noscript>
 <script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--cart-items.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--cart-drawer.js' | asset_url }}" type="module"></script>

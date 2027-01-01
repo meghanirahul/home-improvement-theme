@@ -49,7 +49,7 @@
       bold italic with font_modify.
 
 ## Stage 2 - Quality
-- [ ] P01 Lighthouse (Edge) on home, collection and product, mobile and desktop, three runs each, median
+- [x] P01 Lighthouse (Edge) on home, collection and product, mobile and desktop, three runs each, median
       reported. Fix the largest costs (JS and CSS loaded per page, LCP, fonts). Targets: performance 80,
       accessibility 95. Dev server numbers are indicative only; say so.
 - [x] P02 Security: list every innerHTML and insertAdjacentHTML use with its source; only same-origin

@@ -7,12 +7,18 @@
 {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
 {{ 'section--homepage-grids.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.show_quick_add -%}
-  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
-  {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
-  {{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
-  {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
-  {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
-  {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'component--dialog.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component--quantity-selector.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component--selling-plans.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'section--main-product.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component--quick-view.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>
+    {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+    {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
+    {{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
+    {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
+    {{ 'component--quick-view.css' | asset_url | stylesheet_tag }}
+  </noscript>
   <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
   <script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
   <script src="{{ 'component--selling-plans.js' | asset_url }}" type="module"></script>
