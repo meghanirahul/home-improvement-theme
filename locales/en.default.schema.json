@@ -1168,7 +1168,19 @@
           }
         },
         "sticky_atc": {
-          "name": "Sticky add to cart"
+          "name": "Sticky add to cart",
+          "settings": {
+            "show_on": {
+              "label": "Show on"
+            }
+          },
+          "options": {
+            "show_on": {
+              "phone": "Phones only",
+              "all": "All devices",
+              "off": "Off"
+            }
+          }
         }
       }
     },

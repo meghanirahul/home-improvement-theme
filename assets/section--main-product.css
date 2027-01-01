@@ -1143,6 +1143,40 @@
   flex-shrink: 0;
 }
 
+.sticky-atc__thumb {
+  inline-size: 48px;
+  block-size: 48px;
+  flex: 0 0 48px;
+  object-fit: cover;
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-mineral-1);
+}
+
+.sticky-atc__variant {
+  margin: 0;
+  font-size: var(--font-size-label, 0.75rem);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sticky-atc__meta {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 750px) {
+  .sticky-atc[data-show-on="phone"] {
+    display: none;
+  }
+}
+
+@media (max-width: 749px) {
+  .sticky-atc__title {
+    display: none;
+  }
+}
+
 /* ── Phone product gallery (M11: < 750px) ──────────────────────────────────── */
 @media (max-width: 749px) {
   .main-product__media {

@@ -370,7 +370,19 @@
       "type": "sticky_atc",
       "name": "t:sections.main_product.blocks.sticky_atc.name",
       "limit": 1,
-      "settings": []
+      "settings": [
+        {
+          "type": "select",
+          "id": "show_on",
+          "label": "t:sections.main_product.blocks.sticky_atc.settings.show_on.label",
+          "default": "phone",
+          "options": [
+            { "value": "phone", "label": "t:sections.main_product.blocks.sticky_atc.options.show_on.phone" },
+            { "value": "all", "label": "t:sections.main_product.blocks.sticky_atc.options.show_on.all" },
+            { "value": "off", "label": "t:sections.main_product.blocks.sticky_atc.options.show_on.off" }
+          ]
+        }
+      ]
     },
     {
       "type": "sku_weight",

@@ -27,9 +27,11 @@ export class IronwoodStickyAtc extends BaseElement {
     this._mainPrice = this._mainRoot ? this._mainRoot.querySelector('[data-product-price]') : null;
     this._lastEntry = null;
     this._openOverlays = 0;
+    this._footerVisible = false;
     this._savedScrollPadding = null;
     this._isVisible = false;
     this._observer = null;
+    this._footerObserver = null;
     this._mutationObserver = null;
 
     this._setVisible(false);
@@ -87,6 +89,20 @@ export class IronwoodStickyAtc extends BaseElement {
       this._observer.observe(this._mainBtn);
     }
 
+    const footerEl = document.querySelector('footer, .footer');
+    if (footerEl && typeof IntersectionObserver === 'function') {
+      this._footerObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          this._footerVisible = Boolean(entry.isIntersecting);
+          this._updateVisibility();
+        },
+        { threshold: 0 }
+      );
+      this._footerObserver.observe(footerEl);
+    }
+
     if (typeof MutationObserver === 'function') {
       this._mutationObserver = new MutationObserver(() => this._syncFromMain());
       this._mutationObserver.observe(this._mainBtn, {
@@ -137,7 +153,7 @@ export class IronwoodStickyAtc extends BaseElement {
     const show = shouldShowStickyAtc({
       targetBottom: this._lastEntry ? this._lastEntry.targetBottom : NaN,
       isIntersecting: this._lastEntry ? this._lastEntry.isIntersecting : true,
-      overlayOpen: this._isOverlayOpen(),
+      overlayOpen: this._isOverlayOpen() || this._footerVisible,
     });
     this._setVisible(show);
   }
@@ -180,6 +196,10 @@ export class IronwoodStickyAtc extends BaseElement {
     if (this._observer) {
       this._observer.disconnect();
       this._observer = null;
+    }
+    if (this._footerObserver) {
+      this._footerObserver.disconnect();
+      this._footerObserver = null;
     }
     if (this._mutationObserver) {
       this._mutationObserver.disconnect();

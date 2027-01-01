@@ -45,6 +45,12 @@
         "description": {
           "type": "description",
           "settings": {}
+        },
+        "sticky_atc": {
+          "type": "sticky_atc",
+          "settings": {
+            "show_on": "phone"
+          }
         }
       },
       "block_order": [
@@ -57,7 +63,8 @@
         "buy_buttons",
         "pickup_availability",
         "sku_weight",
-        "description"
+        "description",
+        "sticky_atc"
       ],
       "settings": {}
     },

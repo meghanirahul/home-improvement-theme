@@ -69,7 +69,7 @@
 - [x] M12 Product information order: vendor, title, price, tax note, options, quantity with Add to cart,
       Buy it now, pickup, short description; description, specifications, downloads and shipping in
       accordions (first open).
-- [ ] M13 Sticky add-to-cart bar on by default on phones (add to product.json; show on setting: phone,
+- [x] M13 Sticky add-to-cart bar on by default on phones (add to product.json; show on setting: phone,
       all, off): thumbnail, price, variant name, button. Hidden while a sheet or drawer is open, never
       covers the focused element or the footer's last link.
 - [ ] M14 Cart drawer and cart page: 80px thumbnails, 44px quantity controls, remove as a clear button,
