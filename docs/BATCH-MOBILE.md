@@ -82,7 +82,7 @@
       stacked full width, overlay keeps text contrast 4.5:1.
 - [x] M17 Featured collection and collection list: setting "Phone layout": grid or slideshow (peek of the
       next card, no script needed, CSS scroll snap).
-- [ ] M18 Sweep every other section (image with text, rich text, columns, collage, video, testimonials,
+- [x] M18 Sweep every other section (image with text, rich text, columns, collage, video, testimonials,
       logo list, FAQ, blog, newsletter, project kit, hotspots, calculator) against section 1.
 
 ## Stage 5 - Proof

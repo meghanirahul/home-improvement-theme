@@ -44,6 +44,12 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 749px) {
+  .logo-list__grid {
+    gap: var(--space-4, 16px);
+  }
+}
+
 .logo-list__img,
 .logo-list__placeholder {
   max-inline-size: 100%;

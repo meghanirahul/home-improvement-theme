@@ -104,3 +104,16 @@
   color: var(--color-ink-muted);
   font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 749px) {
+  .shop-the-room__pin {
+    inline-size: 44px;
+    block-size: 44px;
+    margin-inline-start: -22px;
+    margin-block-start: -22px;
+  }
+
+  .shop-the-room__heading {
+    margin-block-end: var(--spacing-heading-content, 16px);
+  }
+}

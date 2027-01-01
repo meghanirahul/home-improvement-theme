@@ -47,3 +47,11 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 749px) {
+  .coverage-calc__input,
+  .coverage-calc__select {
+    min-block-size: 48px;
+    font-size: 1rem;
+  }
+}
