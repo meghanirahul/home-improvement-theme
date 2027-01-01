@@ -7,8 +7,12 @@
 {%- endcomment -%}
 
 {{ 'component--breadcrumbs.css' | asset_url | stylesheet_tag }}
-{{ 'component--dialog.css' | asset_url | stylesheet_tag }}
-{{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'component--dialog.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component--drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>
+  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+  {{ 'component--drawer.css' | asset_url | stylesheet_tag }}
+</noscript>
 {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
 {{ 'section--facets.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>

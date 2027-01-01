@@ -5,8 +5,12 @@
   drops failures, stays hidden when empty, and provides a Clear button.
 {%- endcomment -%}
 
-{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
-{{ 'section--recently-viewed.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'component--product-card.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'section--recently-viewed.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>
+  {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+  {{ 'section--recently-viewed.css' | asset_url | stylesheet_tag }}
+</noscript>
 <script src="{{ 'component--recently-viewed.js' | asset_url }}" type="module"></script>
 
 <ironwood-recently-viewed

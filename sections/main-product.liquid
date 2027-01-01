@@ -5,24 +5,64 @@
   (meta-tags.liquid already outputs Product JSON-LD).
 {%- endcomment -%}
 
-{{ 'component--dialog.css' | asset_url | stylesheet_tag }}
-{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign has_calc_block = false
+  assign has_pickup_block = false
+  assign has_sticky_atc_block = false
+  assign has_complementary_block = false
+  for b in section.blocks
+    case b.type
+      when 'coverage_calculator'
+        assign has_calc_block = true
+      when 'pickup_availability'
+        assign has_pickup_block = true
+      when 'sticky_atc'
+        assign has_sticky_atc_block = true
+      when 'complementary'
+        assign has_complementary_block = true
+    endcase
+  endfor
+  assign has_selling_plans = false
+  if product.selling_plan_groups.size > 0
+    assign has_selling_plans = true
+  endif
+-%}
+<link rel="stylesheet" href="{{ 'component--dialog.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component--product-card.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>
+  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+  {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+</noscript>
 {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
-{{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
+{%- if has_selling_plans -%}
+  {{ 'component--selling-plans.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 {{ 'component--breadcrumbs.css' | asset_url | stylesheet_tag }}
-{{ 'component--product-card.css' | asset_url | stylesheet_tag }}
-{{ 'section--coverage-calculator.css' | asset_url | stylesheet_tag }}
+{%- if has_calc_block -%}
+  {{ 'section--coverage-calculator.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 {{ 'section--main-product.css' | asset_url | stylesheet_tag }}
-{{ 'section--product-recommendations.css' | asset_url | stylesheet_tag }}
+{%- if has_complementary_block -%}
+  <link rel="stylesheet" href="{{ 'section--product-recommendations.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>{{ 'section--product-recommendations.css' | asset_url | stylesheet_tag }}</noscript>
+{%- endif -%}
 <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--product-form.js' | asset_url }}" type="module"></script>
-<script src="{{ 'component--selling-plans.js' | asset_url }}" type="module"></script>
+{%- if has_selling_plans -%}
+  <script src="{{ 'component--selling-plans.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 <script src="{{ 'component--variant-picker.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--product-gallery.js' | asset_url }}" type="module"></script>
-<script src="{{ 'component--pickup-availability.js' | asset_url }}" type="module"></script>
-<script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
-<script src="{{ 'component--sticky-atc.js' | asset_url }}" type="module"></script>
+{%- if has_pickup_block -%}
+  <script src="{{ 'component--pickup-availability.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+{%- if has_complementary_block -%}
+  <script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+{%- if has_sticky_atc_block -%}
+  <script src="{{ 'component--sticky-atc.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant

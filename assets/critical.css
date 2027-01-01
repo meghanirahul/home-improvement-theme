@@ -50,6 +50,47 @@ p:empty {
   display: none;
 }
 
+/* Prevent mobile header wrap/CLS before deferred component CSS arrives. */
+ironwood-mega-menu {
+  display: contents;
+}
+
+@media (max-width: 749px) {
+  html.js .header__inner {
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+    align-items: center;
+    flex-wrap: nowrap;
+    min-block-size: 56px;
+  }
+
+  html.js .header__menu-toggle {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  html.js .header__logo {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  html.js .header__icons {
+    display: flex;
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  html.js .header__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  html.js .header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -22,13 +22,18 @@
 -%}
 
 {%- if has_mega_menu -%}
-  {{ 'component--mega-menu.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'component--mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>{{ 'component--mega-menu.css' | asset_url | stylesheet_tag }}</noscript>
   <script src="{{ 'component--mega-menu.js' | asset_url }}" type="module"></script>
 {%- endif -%}
 
 {%- if section.settings.predictive_search_enabled -%}
-  {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
-  {{ 'component--predictive-search.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'component--dialog.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component--predictive-search.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>
+    {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
+    {{ 'component--predictive-search.css' | asset_url | stylesheet_tag }}
+  </noscript>
   <script src="{{ 'component--dialog.js' | asset_url }}" type="module"></script>
   <script src="{{ 'component--predictive-search.js' | asset_url }}" type="module"></script>
 {%- endif -%}

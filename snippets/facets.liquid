@@ -270,38 +270,7 @@
                     {%- if value.count == 0 and value.active == false -%}
                       {%- assign is_disabled = true -%}
                     {%- endif -%}
-                    <li
-                      class="facets__item"
-                      data-facet-item
-                      {% if value.active %}data-facet-active="true"{% endif %}
-                    >
-                      <label
-                        for="{{ input_id }}"
-                        class="facets__label{% if is_disabled %} facets__label--disabled{% endif %}"
-                      >
-                        <input
-                          type="checkbox"
-                          id="{{ input_id }}"
-                          name="{{ value.param_name }}"
-                          value="{{ value.value | escape }}"
-                          class="facets__checkbox{% if is_swatch %} facets__checkbox--swatch{% endif %}"
-                          data-facet-input
-                          {% if value.active %}checked{% endif %}
-                          {% if is_disabled %}disabled{% endif %}
-                        >
-                        {%- if is_swatch -%}
-                          <span class="facets__swatch" aria-hidden="true">
-                            {%- if value.swatch.image -%}
-                              {{ value.swatch.image | image_url: width: 48 | image_tag: class: 'facets__swatch-img', alt: '' }}
-                            {%- elsif value.swatch.color -%}
-                              <span class="facets__swatch-color" style="--swatch-bg: {{ value.swatch.color }};"></span>
-                            {%- endif -%}
-                          </span>
-                        {%- endif -%}
-                        <span class="facets__value-label">{{ value.label | escape }}</span>
-                        <span class="facets__value-count" aria-hidden="true">{{ value.count }}</span>
-                      </label>
-                    </li>
+                    <li class="facets__item" data-facet-item{% if value.active %} data-facet-active="true"{% endif %}><label for="{{ input_id }}" class="facets__label{% if is_disabled %} facets__label--disabled{% endif %}"><input type="checkbox" id="{{ input_id }}" name="{{ value.param_name }}" value="{{ value.value | escape }}" class="facets__checkbox{% if is_swatch %} facets__checkbox--swatch{% endif %}" data-facet-input{% if value.active %} checked{% endif %}{% if is_disabled %} disabled{% endif %}>{%- if is_swatch -%}<span class="facets__swatch" aria-hidden="true">{%- if value.swatch.image -%}{{ value.swatch.image | image_url: width: 48 | image_tag: class: 'facets__swatch-img', alt: '' }}{%- elsif value.swatch.color -%}<span class="facets__swatch-color" style="--swatch-bg: {{ value.swatch.color }};"></span>{%- endif -%}</span>{%- endif -%}<span class="facets__value-label">{{ value.label | escape }}</span><span class="facets__value-count" aria-hidden="true">{{ value.count }}</span></label></li>
                   {%- endfor -%}
                 </ul>
                 {%- if filter.values.size > 8 -%}

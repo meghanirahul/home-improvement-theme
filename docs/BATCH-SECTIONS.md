@@ -77,7 +77,7 @@ Add only options that visibly do something in that section.
 ## Stage 4 - Proof and release
 - [x] Q01 Matrix for all new sections; docs/qa-evidence contact sheet of every section at 390 and 1440.
       Open each image and fix what looks broken or unbalanced.
-- [ ] Q02 Lighthouse, three runs, median: phone collection and product were 50 and 57. Reach 65 or more
+- [BLOCKED: dev-proxy platform overhead limits mobile median to 51/55 despite -133.4KB HTML and -56.5/-77.3KB unique blocking CSS; desktop 94/91; re-measure on *.myshopify.com preview] Q02 Lighthouse, three runs, median: phone collection and product were 50 and 57. Reach 65 or more
       on the dev server without removing features; report bytes saved. Desktop stays 90 or more.
 - [ ] Q03 Update merchant docs, listing draft, UNIQUENESS.md and the release zip; theme check the zip.
 

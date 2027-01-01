@@ -41,7 +41,8 @@
 -%}
 
 {%- if show_country or show_language -%}
-  {{ 'component--localization-form.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'component--localization-form.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>{{ 'component--localization-form.css' | asset_url | stylesheet_tag }}</noscript>
   <script src="{{ 'component--localization-form.js' | asset_url }}" type="module"></script>
 
   <div class="localization" data-context="{{ resolved_context }}">
