@@ -27,11 +27,11 @@
 -%}
 
 <ironwood-product-recommendations
-  class="product-recommendations"
+  class="product-recommendations section-pad-y"
   data-section-id="{{ section.id }}"
   data-url="{{ rec_url }}"
   {% if has_recs %}data-loaded="true"{% endif %}
-  {{ section.shopify_attributes }}
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
 >
   <div class="page-width" data-recommendations-content>
     {%- if has_recs -%}
@@ -85,6 +85,54 @@
       "id": "show_quick_add",
       "default": true,
       "label": "t:sections.product_recommendations.settings.show_quick_add.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "presets": [

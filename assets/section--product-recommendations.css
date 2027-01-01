@@ -14,8 +14,12 @@
   display: none;
 }
 
+.product-recommendations:not([data-loaded="true"]) {
+  padding-block: 0;
+}
+
 .product-recommendations[data-loaded="true"] {
-  padding-block: var(--spacing-section, 60px);
+  padding-block: var(--section-pt, var(--spacing-section, 60px)) var(--section-pb, var(--spacing-section, 60px));
 }
 
 .product-recommendations__heading,

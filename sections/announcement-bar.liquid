@@ -25,7 +25,7 @@
   {{ 'section--announcement-bar.css' | asset_url | stylesheet_tag }}
   <div
     class="announcement-bar{% if section.settings.show_divider %} announcement-bar--divider{% endif %}"
-    {{ section.shopify_attributes }}
+    {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
     role="region"
     aria-label="{{ 'sections.announcement_bar.name' | t }}"
   >
@@ -85,6 +85,54 @@
       "id": "show_localization",
       "default": false,
       "label": "t:sections.announcement_bar.settings.show_localization.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 8,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 8,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "presets": [

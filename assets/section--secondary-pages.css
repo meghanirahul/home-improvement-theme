@@ -183,10 +183,6 @@
 
 /* ── Generic Page ────────────────────────────────────────────────────────── */
 
-.main-page {
-  padding-block-end: var(--space-4, 1rem);
-}
-
 .main-page__content:empty {
   display: none;
 }

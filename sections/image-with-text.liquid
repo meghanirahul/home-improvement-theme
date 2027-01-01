@@ -12,8 +12,7 @@
 <section
   class="image-with-text section-pad-y"
   id="{{ section.id }}-root"
-  style="--section-pt: {{ section.settings.padding_top | default: 60 }}px; --section-pb: {{ section.settings.padding_bottom | default: 60 }}px;"
-  {{ section.shopify_attributes }}
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
 >
   <div class="page-width">
     <div class="image-with-text__grid{% if side == 'end' %} image-with-text__grid--media-end{% endif %}">
@@ -90,9 +89,19 @@
       "default": "start",
       "label": "t:sections.image_with_text.settings.image_side.label",
       "options": [
-        { "value": "start", "label": "t:sections.image_with_text.settings.image_side.options.start" },
-        { "value": "end", "label": "t:sections.image_with_text.settings.image_side.options.end" }
+        {
+          "value": "start",
+          "label": "t:sections.image_with_text.settings.image_side.options.start"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.image_with_text.settings.image_side.options.end"
+        }
       ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
     },
     {
       "type": "range",
@@ -113,6 +122,30 @@
       "unit": "px",
       "default": 60,
       "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "blocks": [
@@ -164,9 +197,15 @@
     {
       "name": "t:sections.image_with_text.name",
       "blocks": [
-        { "type": "heading" },
-        { "type": "text" },
-        { "type": "button" }
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "button"
+        }
       ]
     }
   ]

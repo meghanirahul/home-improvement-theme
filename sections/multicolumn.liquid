@@ -5,11 +5,11 @@
 
 {{ 'section--multicolumn.css' | asset_url | stylesheet_tag }}
 
+{%- assign _mc_extra = '--mc-cols: ' | append: section.settings.columns_desktop | append: ';' -%}
 <section
-  class="multicolumn"
+  class="multicolumn section-pad-y"
   id="{{ section.id }}-root"
-  style="--mc-cols: {{ section.settings.columns_desktop | default: 3 }};"
-  {{ section.shopify_attributes }}
+  {% render 'section-attrs', section: section, extra_style: _mc_extra %} {{ section.shopify_attributes }}
 >
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
@@ -79,6 +79,54 @@
       "step": 1,
       "default": 3,
       "label": "t:sections.multicolumn.settings.columns_desktop.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "blocks": [
@@ -97,10 +145,22 @@
           "default": "none",
           "label": "t:sections.multicolumn.blocks.column.settings.icon.label",
           "options": [
-            { "value": "none", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.none" },
-            { "value": "check", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.check" },
-            { "value": "search", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.search" },
-            { "value": "cart", "label": "t:sections.multicolumn.blocks.column.settings.icon.options.cart" }
+            {
+              "value": "none",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options.none"
+            },
+            {
+              "value": "check",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options.check"
+            },
+            {
+              "value": "search",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options.search"
+            },
+            {
+              "value": "cart",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options.cart"
+            }
           ]
         },
         {
@@ -130,9 +190,15 @@
     {
       "name": "t:sections.multicolumn.name",
       "blocks": [
-        { "type": "column" },
-        { "type": "column" },
-        { "type": "column" }
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
       ]
     }
   ]

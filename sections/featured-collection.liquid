@@ -41,8 +41,7 @@
 <section
   class="featured-collection section-pad-y"
   id="{{ section.id }}-root"
-  style="--section-pt: {{ section.settings.padding_top | default: 60 }}px; --section-pb: {{ section.settings.padding_bottom | default: 60 }}px;"
-  {{ section.shopify_attributes }}
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
 >
   <div class="page-width">
     {%- if show_heading != blank or section.settings.show_view_all and feat_col != blank -%}
@@ -121,9 +120,18 @@
       "default": "4",
       "label": "t:sections.featured_collection.settings.columns_desktop.label",
       "options": [
-        { "value": "2", "label": "t:sections.featured_collection.settings.columns_desktop.options.two" },
-        { "value": "3", "label": "t:sections.featured_collection.settings.columns_desktop.options.three" },
-        { "value": "4", "label": "t:sections.featured_collection.settings.columns_desktop.options.four" }
+        {
+          "value": "2",
+          "label": "t:sections.featured_collection.settings.columns_desktop.options.two"
+        },
+        {
+          "value": "3",
+          "label": "t:sections.featured_collection.settings.columns_desktop.options.three"
+        },
+        {
+          "value": "4",
+          "label": "t:sections.featured_collection.settings.columns_desktop.options.four"
+        }
       ]
     },
     {
@@ -132,8 +140,14 @@
       "default": "grid",
       "label": "t:sections.featured_collection.settings.mobile_layout.label",
       "options": [
-        { "value": "grid", "label": "t:sections.featured_collection.settings.mobile_layout.options.grid" },
-        { "value": "slideshow", "label": "t:sections.featured_collection.settings.mobile_layout.options.slideshow" }
+        {
+          "value": "grid",
+          "label": "t:sections.featured_collection.settings.mobile_layout.options.grid"
+        },
+        {
+          "value": "slideshow",
+          "label": "t:sections.featured_collection.settings.mobile_layout.options.slideshow"
+        }
       ]
     },
     {
@@ -147,6 +161,10 @@
       "id": "show_quick_add",
       "default": true,
       "label": "t:sections.featured_collection.settings.show_quick_add.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
     },
     {
       "type": "range",
@@ -167,6 +185,30 @@
       "unit": "px",
       "default": 60,
       "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "presets": [

@@ -1540,11 +1540,23 @@
     },
     "shared": {
       "settings": {
+        "layout_header": {
+          "content": "Layout"
+        },
         "padding_top": {
           "label": "Top spacing"
         },
         "padding_bottom": {
           "label": "Bottom spacing"
+        },
+        "mobile_spacing": {
+          "label": "Phone spacing",
+          "options": {
+            "auto": "Automatic",
+            "compact": "Compact",
+            "none": "None",
+            "desktop": "Same as desktop"
+          }
         }
       }
     }

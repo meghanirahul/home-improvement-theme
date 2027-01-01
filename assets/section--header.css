@@ -44,7 +44,21 @@
   background-color: var(--header-bg, var(--color-background));
   color: var(--header-fg, var(--color-foreground));
   border-block-end: var(--border-width-thin, 1px) solid var(--color-border-alpha);
-  padding-block-start: env(safe-area-inset-top, 0px);
+  padding-block: calc(var(--section-pt, 0px) + env(safe-area-inset-top, 0px)) var(--section-pb, 0px);
+}
+
+@media (max-width: 749px) {
+  .header[data-mobile-spacing="compact"] {
+    padding-block: calc(min(var(--section-pt, 0px), clamp(0px, calc(var(--section-pt, 0px) * 0.35), 24px)) + env(safe-area-inset-top, 0px)) min(var(--section-pb, 0px), clamp(0px, calc(var(--section-pb, 0px) * 0.35), 24px));
+  }
+
+  .header[data-mobile-spacing="none"] {
+    padding-block: env(safe-area-inset-top, 0px) 0;
+  }
+
+  .header[data-mobile-spacing="desktop"] {
+    padding-block: calc(var(--section-pt, 0px) + env(safe-area-inset-top, 0px)) var(--section-pb, 0px);
+  }
 }
 
 :where([dir="rtl"]) .header {

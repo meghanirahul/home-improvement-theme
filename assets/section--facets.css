@@ -738,9 +738,11 @@ ironwood-drawer .facets-drawer__panel {
 }
 
 @media (max-width: 749px) {
-  .main-collection,
-  .main-search {
-    padding-block: var(--space-4) var(--spacing-section, 40px);
+  .main-collection.section-pad-y:not([data-mobile-spacing]),
+  .main-search.section-pad-y:not([data-mobile-spacing]) {
+    padding-block:
+      min(var(--section-pt, 60px), var(--space-4))
+      min(var(--section-pb, 60px), clamp(24px, calc(var(--section-pb, 60px) * 0.55), 40px));
   }
 
   .main-collection__header {

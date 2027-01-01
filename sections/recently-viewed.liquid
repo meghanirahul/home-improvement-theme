@@ -10,13 +10,13 @@
 <script src="{{ 'component--recently-viewed.js' | asset_url }}" type="module"></script>
 
 <ironwood-recently-viewed
-  class="recently-viewed"
+  class="recently-viewed section-pad-y"
   id="{{ section.id }}-root"
   data-root-url="{{ routes.root_url }}"
   data-current-handle="{{ product.handle | escape_once }}"
   data-limit="{{ section.settings.products_to_show }}"
   hidden
-  {{ section.shopify_attributes }}
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
 >
   <div class="page-width">
     <div class="recently-viewed__header">
@@ -51,6 +51,54 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.recently_viewed.settings.products_to_show.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "presets": [

@@ -33,10 +33,11 @@
   <script src="{{ 'component--predictive-search.js' | asset_url }}" type="module"></script>
 {%- endif -%}
 
+{%- assign _header_extra = '' -%}{% if is_transparent_home %}{%- assign _hdr_fg = section.settings.transparent_text_color | default: '#ffffff' -%}{%- assign _header_extra = '--header-transparent-fg: ' | append: _hdr_fg | append: ';' -%}{% endif %}
 <header
   class="header{% if section.settings.sticky_header %} header--sticky{% endif %}{% if is_transparent_home %} header--transparent{% endif %}"
-  {% if is_transparent_home %}data-header-transparent style="--header-transparent-fg: {{ section.settings.transparent_text_color | default: '#ffffff' }};"{% endif %}
-  {{ section.shopify_attributes }}
+  {% if is_transparent_home %}data-header-transparent{% endif %}
+  {% render 'section-attrs', section: section, extra_style: _header_extra %} {{ section.shopify_attributes }}
 >
   <div class="page-width header__inner">
     {%- comment -%} Mobile menu trigger (shown below 1024px once ironwood-drawer upgrades) {%- endcomment -%}
@@ -371,6 +372,54 @@
       "label": "t:sections.header.settings.popular_searches.label",
       "info": "t:sections.header.settings.popular_searches.info",
       "visible_if": "{{ section.settings.predictive_search_enabled == true }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "blocks": [

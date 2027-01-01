@@ -7,28 +7,28 @@
 
   @param {section} section - Required. The Shopify section object.
   @param {string} [extra_style] - Optional additional inline CSS declarations.
-  @param {boolean} [include_padding] - Set false to omit --section-pt/--section-pb. Default: true.
+  @param {boolean} [use_margin] - Set true to emit --section-mt/--section-mb instead of padding vars.
 
   @example
   <section class="my-section section-pad-y" data-section-id="{{ section.id }}" {% render 'section-attrs', section: section %}>
 {% enddoc %}
 {%- liquid
-  assign _include_padding = true
-  if include_padding == false
-    assign _include_padding = false
+  assign _pt_var = '--section-pt'
+  assign _pb_var = '--section-pb'
+  if use_margin == true
+    assign _pt_var = '--section-mt'
+    assign _pb_var = '--section-mb'
   endif
 
   assign _style = ''
-  if _include_padding
-    if section.settings.padding_top != blank
-      assign _style = _style | append: '--section-pt: ' | append: section.settings.padding_top | append: 'px;'
+  if section.settings.padding_top != blank
+    assign _style = _style | append: _pt_var | append: ': ' | append: section.settings.padding_top | append: 'px;'
+  endif
+  if section.settings.padding_bottom != blank
+    if _style != ''
+      assign _style = _style | append: ' '
     endif
-    if section.settings.padding_bottom != blank
-      if _style != ''
-        assign _style = _style | append: ' '
-      endif
-      assign _style = _style | append: '--section-pb: ' | append: section.settings.padding_bottom | append: 'px;'
-    endif
+    assign _style = _style | append: _pb_var | append: ': ' | append: section.settings.padding_bottom | append: 'px;'
   endif
   if extra_style != blank
     if _style != ''

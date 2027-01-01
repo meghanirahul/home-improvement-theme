@@ -42,7 +42,7 @@ Add only options that visibly do something in that section.
 ## Stage 1 - Standard options everywhere
 - [x] T01 One shared spacing and color contract (CSS variables plus snippet); node test that every
       section declares the standard settings identically.
-- [ ] T02 Spacing on every section, header and footer groups included where meaningful. AFTER
+- [x] T02 Spacing on every section, header and footer groups included where meaningful. AFTER
       screenshots equal BEFORE.
 - [ ] T03 Color options on every section; each passes 4.5:1 text contrast in Foundry, Workshop, Slate.
 - [ ] T04 Width, heading size and alignment.

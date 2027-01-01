@@ -88,7 +88,17 @@ export const STANDARD_ORDER = [
 ];
 
 // Sections required to declare each standard group. Expanded in T02/T03/T04.
-const REQUIRED_SPACING = [];
+const REQUIRED_SPACING = [
+  'announcement-bar', 'utility-bar', 'header', 'footer',
+  'collage', 'collapsible-content', 'collection-list', 'contact-form',
+  'custom-liquid', 'featured-blog', 'featured-collection', 'featured-product',
+  'image-banner', 'image-with-text', 'logo-list', 'multicolumn',
+  'newsletter', 'project-kit', 'recently-viewed', 'rich-text',
+  'shop-the-room', 'slideshow', 'testimonials', 'video',
+  'product-downloads', 'product-recommendations', 'product-specifications',
+  'main-404', 'main-article', 'main-blog', 'main-cart',
+  'main-collection', 'main-list-collections', 'main-page', 'main-product', 'main-search'
+];
 const REQUIRED_COLOR = [];
 const REQUIRED_WIDTH = [];
 const REQUIRED_HEADING = [];

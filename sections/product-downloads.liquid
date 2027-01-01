@@ -16,9 +16,9 @@
 {%- if valid_links > 0 or request.design_mode -%}
   {{ 'section--product-details.css' | asset_url | stylesheet_tag }}
   <section
-    class="product-downloads"
+    class="product-downloads section-pad-y"
     id="{{ section.id }}-root"
-    {{ section.shopify_attributes }}
+    {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
   >
     <div class="page-width">
       {%- if valid_links > 0 -%}
@@ -55,7 +55,9 @@
   "tag": "section",
   "class": "section-product-downloads",
   "enabled_on": {
-    "templates": ["product"]
+    "templates": [
+      "product"
+    ]
   },
   "settings": [
     {
@@ -63,6 +65,54 @@
       "id": "heading",
       "default": "t:sections.product_downloads.settings.heading.default",
       "label": "t:sections.product_downloads.settings.heading.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.shared.settings.mobile_spacing.options.auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.shared.settings.mobile_spacing.options.compact"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.shared.settings.mobile_spacing.options.none"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.shared.settings.mobile_spacing.options.desktop"
+        }
+      ]
     }
   ],
   "blocks": [
