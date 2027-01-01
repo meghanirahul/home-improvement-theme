@@ -1,0 +1,84 @@
+/* section--quick-order-list.css -- Trade buyer variant order table (N02) */
+.quick-order__heading {
+  margin: 0 0 var(--spacing-heading-content, var(--space-5));
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h2);
+}
+
+.quick-order__wrap {
+  overflow-x: auto;
+  border: var(--border-width-thin) solid var(--color-border);
+}
+
+.quick-order__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small, 0.875rem);
+}
+
+.quick-order__table th,
+.quick-order__table td {
+  padding: var(--space-3);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.quick-order__table thead th {
+  font-size: var(--font-size-label, 0.75rem);
+  font-weight: 600;
+  letter-spacing: var(--label-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.quick-order__media {
+  inline-size: 3.5rem;
+}
+
+.quick-order__variant {
+  font-weight: 600;
+}
+
+.quick-order__meta {
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--color-ink-muted);
+  font-weight: 400;
+  font-size: var(--font-size-label, 0.75rem);
+}
+
+.quick-order__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.quick-order__qty {
+  inline-size: 5rem;
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.quick-order__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+}
+
+.quick-order__total {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h4);
+  font-variant-numeric: tabular-nums;
+}
+
+.quick-order__status {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border);
+  font-size: var(--font-size-small, 0.875rem);
+}

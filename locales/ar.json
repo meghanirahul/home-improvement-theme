@@ -419,6 +419,15 @@
     "before_after": {
       "slider_label": "مقارنة صورتَي قبل وبعد"
     },
+    "quick_order": {
+      "col_image": "صورة",
+      "col_variant": "الخيار",
+      "col_price": "السعر",
+      "add_all": "أضف الكميات إلى السلة",
+      "empty_selection": "أدخل كمية لخيار متاح واحد على الأقل.",
+      "empty_hint": "اختر منتجًا لعرض جدول طلب الخيارات.",
+      "rule_hint": "الحد الأدنى {{ min }}، الخطوة {{ step }}"
+    },
     "shop_the_room": {
       "pin_label": "نقطة منتج",
       "product_placeholder": "اختر منتجًا",

@@ -1054,6 +1054,28 @@ Pure Liquid/HTML — works without JS.
 
 ---
 
+## ironwood-quick-order-list
+
+**File:** `assets/component--quick-order-list.js`  
+**CSS:** `assets/section--quick-order-list.css` (`sections/quick-order-list.liquid`)  
+**No-JS fallback:** Native `<form action="/cart/add" method="post">` submits all rows directly.
+
+### Attributes
+
+| Attribute | Target | Notes |
+|---|---|---|
+| `data-qo-form` | `<form>` | Native cart add form intercepted for single batched POST |
+| `data-qo-qty` | `<input type="number">` | Variant quantity input |
+| `data-qo-variant-id` | `<input>` | Variant ID |
+| `data-qo-price-cents` | `<input>` | Price in minor units |
+| `data-qo-step` | `<input>` | Shopify `quantity_rule.increment` |
+| `data-qo-max` | `<input>` | Max allowed quantity from rule or tracked inventory |
+| `data-qo-total` | `<span>` | Live total output |
+| `data-qo-submit` | `<button>` | Single batched add button |
+| `data-qo-status` | `<p>` | Status or alert message |
+
+---
+
 ## core--events.js — Extended Event Table
 
 | Constant | Event name | Phase | Detail payload |

@@ -400,6 +400,15 @@
     "before_after": {
       "slider_label": "Compare before and after images"
     },
+    "quick_order": {
+      "col_image": "Image",
+      "col_variant": "Variant",
+      "col_price": "Price",
+      "add_all": "Add quantities to cart",
+      "empty_selection": "Enter a quantity for at least one available variant.",
+      "empty_hint": "Select a product to show its variant order list.",
+      "rule_hint": "Min {{ min }}, step {{ step }}"
+    },
     "shop_the_room": {
       "pin_label": "Product hotspot",
       "product_placeholder": "Choose a product",

@@ -1,0 +1,266 @@
+{%- comment -%}
+  Section: Quick Order List (N02)
+  Trade-buyer variant order table showing image, SKU, price, quantity rules,
+  and one-request add all to cart with native /cart/add fallback.
+{%- endcomment -%}
+
+{{ 'section--quick-order-list.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component--quick-order-list.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign target_product = section.settings.product | default: product
+  assign show_sku = section.settings.show_sku
+  if show_sku == nil
+    assign show_sku = true
+  endif
+  assign show_image = section.settings.show_image
+  if show_image == nil
+    assign show_image = true
+  endif
+-%}
+
+<section
+  class="quick-order section-pad-y"
+  id="{{ section.id }}-root"
+  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="quick-order__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if target_product != blank and target_product.variants.size > 0 -%}
+      <ironwood-quick-order-list
+        data-add-url="{{ routes.cart_add_url }}.js"
+        data-currency-code="{{ cart.currency.iso_code }}"
+        data-msg-empty="{{ 'sections.quick_order.empty_selection' | t | escape_once }}"
+        data-msg-added="{{ 'sections.project_kit.added' | t | escape_once }}"
+        data-msg-network="{{ 'sections.project_kit.uncertain_result' | t | escape_once }}"
+        data-msg-error="{{ 'sections.project_kit.error_generic' | t | escape_once }}"
+      >
+        <form action="{{ routes.cart_add_url }}" method="post" data-qo-form>
+          <div class="quick-order__wrap">
+            <table class="quick-order__table">
+              <thead>
+                <tr>
+                  {%- if show_image -%}
+                    <th scope="col"><span class="visually-hidden">{{ 'sections.quick_order.col_image' | t }}</span></th>
+                  {%- endif -%}
+                  <th scope="col">{{ 'sections.quick_order.col_variant' | t }}</th>
+                  {%- if show_sku -%}
+                    <th scope="col">{{ 'product.general.sku' | t }}</th>
+                  {%- endif -%}
+                  <th scope="col">{{ 'sections.quick_order.col_price' | t }}</th>
+                  <th scope="col">{{ 'product.quantity.label' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for variant in target_product.variants -%}
+                  {%- liquid
+                    assign v_img = variant.featured_image | default: target_product.featured_image
+                    assign q_step = variant.quantity_rule.increment | default: 1
+                    assign q_max = variant.quantity_rule.max | default: 0
+                    if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0
+                      if q_max == 0 or variant.inventory_quantity < q_max
+                        assign q_max = variant.inventory_quantity
+                      endif
+                    endif
+                    assign row_idx = forloop.index0
+                  -%}
+                  <tr>
+                    {%- if show_image -%}
+                      <td class="quick-order__media">
+                        {%- render 'responsive-image',
+                          image: v_img,
+                          ratio: '1/1',
+                          fit: 'contain',
+                          sizes: '56px',
+                          widths: '56,112',
+                          alt: variant.title
+                        -%}
+                      </td>
+                    {%- endif -%}
+                    <td class="quick-order__variant">
+                      {%- if target_product.has_only_default_variant -%}
+                        {{ target_product.title | escape }}
+                      {%- else -%}
+                        {{ variant.title | escape }}
+                      {%- endif -%}
+                      {%- unless variant.available -%}
+                        <span class="quick-order__meta">{{ 'product.buy_buttons.sold_out' | t }}</span>
+                      {%- endunless -%}
+                      {%- if q_step > 1 or variant.quantity_rule.min > 1 -%}
+                        <span class="quick-order__meta">
+                          {{ 'sections.quick_order.rule_hint' | t: min: variant.quantity_rule.min, step: q_step }}
+                        </span>
+                      {%- endif -%}
+                    </td>
+                    {%- if show_sku -%}
+                      <td>{{ variant.sku | default: '-' | escape }}</td>
+                    {%- endif -%}
+                    <td class="quick-order__price">{{ variant.price | money }}</td>
+                    <td>
+                      <input type="hidden" name="items[{{ row_idx }}][id]" value="{{ variant.id }}">
+                      <label class="visually-hidden" for="qo-qty-{{ section.id }}-{{ variant.id }}">
+                        {{ 'sections.project_kit.quantity_for' | t: title: variant.title }}
+                      </label>
+                      <input
+                        id="qo-qty-{{ section.id }}-{{ variant.id }}"
+                        type="number"
+                        name="items[{{ row_idx }}][quantity]"
+                        class="quick-order__qty"
+                        min="0"
+                        step="{{ q_step }}"
+                        {% if q_max > 0 %}max="{{ q_max }}"{% endif %}
+                        value="0"
+                        data-qo-qty
+                        data-qo-variant-id="{{ variant.id }}"
+                        data-qo-price-cents="{{ variant.price }}"
+                        data-qo-step="{{ q_step }}"
+                        {% if q_max > 0 %}data-qo-max="{{ q_max }}"{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="quick-order__footer">
+            <p class="quick-order__total">
+              {{ 'sections.project_kit.total' | t }}: <span data-qo-total>{{ 0 | money }}</span>
+            </p>
+            <button type="submit" class="btn btn--primary" data-qo-submit>
+              {{ 'sections.quick_order.add_all' | t }}
+            </button>
+          </div>
+          <p class="quick-order__status" data-qo-status role="status" hidden></p>
+        </form>
+      </ironwood-quick-order-list>
+    {%- else -%}
+      <p>{{ 'sections.quick_order.empty_hint' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.quick_order.name",
+  "tag": "section",
+  "class": "section-quick-order",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.quick_order.settings.heading.default",
+      "label": "t:sections.quick_order.settings.heading.label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.quick_order.settings.product.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "default": true,
+      "label": "t:sections.quick_order.settings.show_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "default": true,
+      "label": "t:sections.quick_order.settings.show_sku.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.layout_header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60,
+      "label": "t:sections.shared.settings.padding_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_spacing",
+      "label": "t:sections.shared.settings.mobile_spacing.label",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "t:sections.shared.settings.mobile_spacing.options.auto" },
+        { "value": "compact", "label": "t:sections.shared.settings.mobile_spacing.options.compact" },
+        { "value": "none", "label": "t:sections.shared.settings.mobile_spacing.options.none" },
+        { "value": "desktop", "label": "t:sections.shared.settings.mobile_spacing.options.desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.shared.settings.section_width.label",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.shared.settings.section_width.options.page" },
+        { "value": "full", "label": "t:sections.shared.settings.section_width.options.full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.shared.settings.color_scheme.label",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "t:sections.shared.settings.color_scheme.options.default" },
+        { "value": "soft", "label": "t:sections.shared.settings.color_scheme.options.soft" },
+        { "value": "dark", "label": "t:sections.shared.settings.color_scheme.options.dark" },
+        { "value": "ink", "label": "t:sections.shared.settings.color_scheme.options.ink" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.shared.settings.heading_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shared.settings.heading_size.label",
+      "default": "medium",
+      "options": [
+        { "value": "small", "label": "t:sections.shared.settings.heading_size.options.small" },
+        { "value": "medium", "label": "t:sections.shared.settings.heading_size.options.medium" },
+        { "value": "large", "label": "t:sections.shared.settings.heading_size.options.large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.shared.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "t:sections.shared.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.shared.settings.heading_align.options.center" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.quick_order.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1547,6 +1547,24 @@
     "main-customers-activate-account": {
       "name": "Activate account"
     },
+    "quick_order": {
+      "name": "Quick order list",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Quick order list"
+        },
+        "product": {
+          "label": "Product"
+        },
+        "show_image": {
+          "label": "Show variant image"
+        },
+        "show_sku": {
+          "label": "Show SKU"
+        }
+      }
+    },
     "before_after": {
       "name": "Before and after",
       "settings": {

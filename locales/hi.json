@@ -400,6 +400,15 @@
     "before_after": {
       "slider_label": "पहले और बाद की छवियों की तुलना करें"
     },
+    "quick_order": {
+      "col_image": "छवि",
+      "col_variant": "विकल्प",
+      "col_price": "कीमत",
+      "add_all": "मात्राएं कार्ट में जोड़ें",
+      "empty_selection": "कम से कम एक उपलब्ध विकल्प के लिए मात्रा दर्ज करें।",
+      "empty_hint": "वेरिएंट ऑर्डर सूची दिखाने के लिए एक उत्पाद चुनें।",
+      "rule_hint": "न्यूनतम {{ min }}, चरण {{ step }}"
+    },
     "shop_the_room": {
       "pin_label": "उत्पाद हॉटस्पॉट",
       "product_placeholder": "उत्पाद चुनें",

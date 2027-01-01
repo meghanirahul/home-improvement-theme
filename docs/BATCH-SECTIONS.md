@@ -64,7 +64,7 @@ Add only options that visibly do something in that section.
 
 ## Stage 3 - New sections and blocks (all with the standard options and presets)
 - [x] N01 Before and after image comparison; keyboard and touch; phone images.
-- [ ] N02 Quick order list for trade buyers: variants table with images, SKU, price, quantity rules,
+- [x] N02 Quick order list for trade buyers: variants table with images, SKU, price, quantity rules,
       add all in one request.
 - [ ] N03 Product tabs: collections in tabs, loaded on demand, real links without JavaScript.
 - [ ] N04 Promo tiles (2 to 4, phone images) and Image gallery with zoom.
