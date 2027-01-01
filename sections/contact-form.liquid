@@ -102,6 +102,8 @@
           name="contact[email]"
           class="contact-form__input"
           autocomplete="email"
+          inputmode="email"
+          enterkeyhint="next"
           spellcheck="false"
           autocapitalize="off"
           required
@@ -121,6 +123,8 @@
           name="contact[phone]"
           class="contact-form__input"
           autocomplete="tel"
+          inputmode="tel"
+          enterkeyhint="next"
           value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
           {% if form.errors contains 'phone' %}aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif %}
         >

@@ -277,6 +277,47 @@ section.section-margin-y {
       clamp(0px, calc(var(--section-mt, 0px) * 0.55), 40px)
       clamp(0px, calc(var(--section-mb, 0px) * 0.55), 40px);
   }
+
+  /* M03: mobile touch targets & form sizing */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  textarea,
+  select {
+    min-block-size: 48px;
+    font-size: 1rem;
+  }
+
+  .btn,
+  .button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  .btn--primary,
+  .button--primary {
+    min-block-size: 52px;
+  }
+
+  /* Visible pressed state on touch */
+  a:active,
+  button:active,
+  summary:active,
+  .btn:active,
+  .button:active {
+    opacity: 0.78;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active,
+    .button:active {
+      transform: scale(0.985);
+    }
+  }
 }
 
 /* ─────────────────────────────────────────────

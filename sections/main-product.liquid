@@ -143,7 +143,7 @@
                 </div>
                 <div class="coverage-calc__field">
                   <label for="cov-waste-{{ section.id }}-{{ block.id }}" class="coverage-calc__label">{{ 'product.general.coverage.waste' | t }}</label>
-                  <input type="number" id="cov-waste-{{ section.id }}-{{ block.id }}" class="coverage-calc__input" data-coverage-waste min="0" max="100" step="1" value="{{ block.settings.default_waste | default: 10 }}">
+                  <input type="number" id="cov-waste-{{ section.id }}-{{ block.id }}" class="coverage-calc__input" data-coverage-waste min="0" max="100" step="1" inputmode="numeric" value="{{ block.settings.default_waste | default: 10 }}">
                 </div>
                 <output class="coverage-calc__result" data-coverage-result aria-live="polite"></output>
                 <button type="button" class="btn btn--secondary" data-coverage-apply disabled>{{ 'product.general.coverage.apply' | t }}</button>

@@ -44,7 +44,7 @@
 ## Stage 1 - Foundations
 - [x] M02 Mobile spacing and type tokens from section 1; every section uses them (inline padding settings
       must scale through CSS variables, not fixed inline padding).
-- [ ] M03 Touch targets and forms: sizes above, input type, inputmode, autocomplete, enterkeyhint; no
+- [x] M03 Touch targets and forms: sizes above, input type, inputmode, autocomplete, enterkeyhint; no
       hover-only actions; visible pressed state.
 - [ ] M04 viewport-fit=cover, safe-area padding, dvh/svh; no content hidden under the home indicator.
 - [ ] M05 Header 56 high: menu left, logo centered, search and cart right, account inside the menu.

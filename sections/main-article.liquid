@@ -111,6 +111,8 @@
                 id="comment-email-{{ section.id }}"
                 value="{{ form.email | escape }}"
                 autocomplete="email"
+                inputmode="email"
+                enterkeyhint="next"
                 required
                 {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
               >
