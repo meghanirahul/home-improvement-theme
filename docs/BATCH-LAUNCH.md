@@ -44,7 +44,7 @@
 - [x] C03 Editor wording: sentence case, American English, no "&", no questions; "heading" not "title",
       "button label", "slideshow", "home page", "signup", "social media", "main menu", "footer menu".
       Merchant docs use the same words.
-- [ ] C04 Every background color setting has a foreground setting; contrast 4.5:1 for text and 3:1 for
+- [x] C04 Every background color setting has a foreground setting; contrast 4.5:1 for text and 3:1 for
       large text and controls; h1 to h6 visibly different; heading and body fonts load bold, italic and
       bold italic with font_modify.
 

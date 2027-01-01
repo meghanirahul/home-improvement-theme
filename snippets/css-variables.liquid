@@ -5,12 +5,34 @@
 
 {% style %}
   {% comment %} Font face declarations {% endcomment %}
-  {%- assign heading_font = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font -%}
-  {%- assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold' -%}
+  {%- liquid
+    assign heading_font = settings.type_heading_font | font_modify: 'weight', settings.type_heading_weight | default: settings.type_heading_font
+    assign heading_font_bold = settings.type_heading_font | font_modify: 'weight', 'bold'
+    assign heading_font_italic = heading_font | font_modify: 'style', 'italic'
+    assign heading_font_bold_italic = heading_font_bold | font_modify: 'style', 'italic'
+    assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+    assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+    assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+  -%}
   {{ heading_font | font_face: font_display: 'swap' }}
+  {%- if heading_font_bold and heading_font_bold != heading_font -%}
+    {{ heading_font_bold | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if heading_font_italic -%}
+    {{ heading_font_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if heading_font_bold_italic and heading_font_bold_italic != heading_font_italic -%}
+    {{ heading_font_bold_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
   {{ settings.type_body_font | font_face: font_display: 'swap' }}
   {%- if body_font_bold -%}
     {{ body_font_bold | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if body_font_italic -%}
+    {{ body_font_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if body_font_bold_italic -%}
+    {{ body_font_bold_italic | font_face: font_display: 'swap' }}
   {%- endif -%}
 
   :root {
