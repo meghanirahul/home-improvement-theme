@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ and Support - Ironwood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Documentation">
+      <strong>Ironwood Docs</strong>
+      <a href="index.html">Home</a><a href="sections-and-settings.html">Sections and Settings</a><a href="metafields.html">Metafields and Calculator</a><a href="faq-and-support.html" aria-current="page">FAQ and Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>FAQ and Support Policy</h1>
+<h2>Frequently Asked Questions</h2>
+<h3>How do I switch color presets?</h3>
+<p>Ironwood v1.0.0 launches with one preset named <strong>Ironwood</strong>. You can customize all palette, typography, button, input, and spacing tokens directly under <strong>Theme settings</strong>.</p>
+<h3>How do I configure mega menu promotional cards?</h3>
+<p>In the <strong>Header</strong> section, add a <strong>Mega menu promo</strong> block. Set <strong>Menu item</strong> to match the exact title of a top-level menu item, choose a <strong>Layout</strong> (<code>Inherit</code>, <code>Columns</code>, <code>Cards</code>, or <code>Sidebar</code>), and optionally assign up to two images, headings, and links.</p>
+<h3>Does the cart drawer work without JavaScript?</h3>
+<p>When JavaScript is disabled, clicking the cart icon navigates to the standard <code>/cart</code> page where customers can update quantities, edit notes, and proceed to checkout.</p>
+<h3>How do subscriptions work?</h3>
+<p>Ironwood renders native Shopify selling plan markup when a product has selling plans assigned via a compatible subscriptions app (such as the Shopify Subscriptions app).</p>
+<h3>How do I show or hide the coverage calculator on specific products?</h3>
+<p>Connect the <strong>Coverage per unit</strong> setting to a product metafield dynamic source. Leave the metafield blank on products that do not need a calculator; the block hides itself automatically.</p>
+<h3>Why are prices aligned in columns?</h3>
+<p>Ironwood applies <code>tabular-nums</code> typography across prices, totals, SKU/weight rows, and quantity inputs so figures stay vertically aligned.</p>
+<h2>Support Policy</h2>
+<p><strong>Response time:</strong> We reply to all support inquiries within <strong>two business days</strong>.</p>
+<p><strong>Included in theme support:</strong></p>
+<ul>
+<li>Setup guidance for built-in Theme Editor sections, blocks, and global settings.</li>
+<li>Bug fixes for defects in unmodified Ironwood theme code.</li>
+<li>Compatibility guidance for standard Shopify OS 2.0 features.</li>
+</ul>
+<p><strong>Not included in theme support:</strong></p>
+<ul>
+<li>Custom feature development, third-party app customization, or editing custom Liquid snippets.</li>
+<li>Storefront copywriting, photography, or SEO consulting.</li>
+<li>Issues caused by modifications to theme code or unsupported browser versions.</li>
+</ul>
+<h2>Support Form Specification</h2>
+<p>Before launching the live support page, configure your form endpoint (e.g., Formspree, Zendesk, or Help Scout) with these required fields:</p>
+<ul>
+<li><strong>Name</strong> (<code>text</code>, required): merchant or developer contact name.</li>
+<li><strong>Email</strong> (<code>email</code>, required): reply email address.</li>
+<li><strong>Store URL</strong> (<code>url</code>, required, placeholder <code>https://your-store.myshopify.com</code>): Shopify storefront URL so support can reproduce the issue.</li>
+<li><strong>Problem description</strong> (<code>textarea</code>, required): steps to reproduce, affected page or section name, and browser/device details.</li>
+<li><strong>Attachment</strong> (<code>file</code>, optional, accept <code>.png,.jpg,.jpeg,.webp,.pdf,.txt</code>): screenshot or log showing the issue.</li>
+<li><strong>Auto-reply</strong>: immediate confirmation email noting ticket receipt and the two-business-day response window.</li>
+</ul>
+
+<section id="support-form">
+  <h2>Contact Support</h2>
+  <p>Template form specification for GitHub Pages deployment. Connect the form <code>action</code> attribute to your support provider (auto-reply confirms receipt and our two-business-day response window).</p>
+  <form action="#" method="post" enctype="multipart/form-data">
+    <label>Name <input type="text" name="name" required autocomplete="name"></label>
+    <label>Email <input type="email" name="email" required autocomplete="email"></label>
+    <label>Store URL <input type="url" name="store_url" required placeholder="https://your-store.myshopify.com"></label>
+    <label>Problem description <textarea name="description" rows="5" required placeholder="Steps to reproduce, affected section or template, and device details"></textarea></label>
+    <label>File attachment (optional) <input type="file" name="attachment" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt"></label>
+    <button type="submit">Send request</button>
+  </form>
+</section>
+
+  </main>
+  <footer>Ironwood Theme v1.0.0 documentation</footer>
+</body>
+</html>

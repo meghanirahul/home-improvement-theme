@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sections and Settings - Ironwood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Documentation">
+      <strong>Ironwood Docs</strong>
+      <a href="index.html">Home</a><a href="sections-and-settings.html" aria-current="page">Sections and Settings</a><a href="metafields.html">Metafields and Calculator</a><a href="faq-and-support.html">FAQ and Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>Ironwood Theme Editor Reference</h1>
+<p>Generated from <code>config/settings_schema.json</code>, <code>sections/*.liquid</code>, and <code>locales/en.default.schema.json</code>. Labels match the Theme Editor verbatim.</p>
+<h2>Global Theme Settings</h2>
+<h3>Colors</h3>
+<ul>
+<li><strong>Page background</strong> (<code>color</code>)</li>
+<li><strong>Page text</strong> (<code>color</code>)</li>
+<li><strong>Muted text</strong> (<code>color</code>)</li>
+<li><strong>Primary button / link</strong> (<code>color</code>)</li>
+<li><strong>Primary button label</strong> (<code>color</code>)</li>
+<li><strong>Secondary button</strong> (<code>color</code>)</li>
+<li><strong>Secondary button label</strong> (<code>color</code>)</li>
+<li><strong>Accent (copper)</strong> (<code>color</code>)</li>
+<li><strong>Accent hover (copper)</strong> (<code>color</code>)</li>
+<li><strong>Accent on dark</strong> (<code>color</code>)</li>
+<li><strong>Accent text</strong> (<code>color</code>)</li>
+<li><strong>Card surface</strong> (<code>color</code>)</li>
+<li><strong>Alternate surface</strong> (<code>color</code>)</li>
+<li><strong>Border color</strong> (<code>color</code>)</li>
+<li><strong>Strong border / rule</strong> (<code>color</code>)</li>
+<li><strong>Border opacity</strong> (<code>range</code>)</li>
+<li><strong>Dark scheme background</strong> (<code>color</code>)</li>
+<li><strong>Dark scheme text</strong> (<code>color</code>)</li>
+<li><strong>Dark scheme muted text</strong> (<code>color</code>)</li>
+<li><strong>Dark scheme border / rule</strong> (<code>color</code>)</li>
+<li><strong>Dark scheme surface</strong> (<code>color</code>)</li>
+<li><strong>Header accent</strong> (<code>color</code>)</li>
+<li><strong>Header focus ring</strong> (<code>color</code>)</li>
+<li><strong>Success</strong> (<code>color</code>)</li>
+<li><strong>Warning</strong> (<code>color</code>)</li>
+<li><strong>Error</strong> (<code>color</code>)</li>
+</ul>
+<h3>Typography</h3>
+<ul>
+<li><strong>Heading typeface</strong> (<code>font_picker</code>)</li>
+<li><strong>Heading size scale</strong> (<code>range</code>)</li>
+<li><strong>Heading weight</strong> (<code>select</code>)</li>
+<li><strong>Heading capitalization</strong> (<code>select</code>)</li>
+<li><strong>Body typeface</strong> (<code>font_picker</code>)</li>
+<li><strong>Body size scale</strong> (<code>range</code>)</li>
+<li><strong>Body line height</strong> (<code>range</code>)</li>
+</ul>
+<h3>Layout</h3>
+<ul>
+<li><strong>Max page width</strong> (<code>range</code>)</li>
+<li><strong>Content column width</strong> (<code>range</code>)</li>
+<li><strong>Page side padding (desktop)</strong> (<code>range</code>)</li>
+<li><strong>Page side padding (mobile)</strong> (<code>range</code>)</li>
+</ul>
+<h3>Spacing</h3>
+<ul>
+<li><strong>Section vertical padding</strong> (<code>range</code>)</li>
+<li><strong>Grid gap</strong> (<code>range</code>)</li>
+<li><strong>Component gap</strong> (<code>range</code>)</li>
+</ul>
+<h3>Buttons</h3>
+<ul>
+<li><strong>Border radius</strong> (<code>range</code>)</li>
+<li><strong>Horizontal padding</strong> (<code>range</code>)</li>
+<li><strong>Vertical padding</strong> (<code>range</code>)</li>
+<li><strong>Text capitalization</strong> (<code>select</code>)</li>
+<li><strong>Letter spacing</strong> (<code>range</code>)</li>
+</ul>
+<h3>Form inputs</h3>
+<ul>
+<li><strong>Border radius</strong> (<code>range</code>)</li>
+<li><strong>Border thickness</strong> (<code>range</code>)</li>
+</ul>
+<h3>Cards</h3>
+<ul>
+<li><strong>Border radius</strong> (<code>range</code>)</li>
+</ul>
+<h3>Animations</h3>
+<ul>
+<li><strong>Animation speed</strong> (<code>select</code>)</li>
+<li><strong>Enable scroll reveal</strong> (<code>checkbox</code>) - Subtly reveals sections below the fold. Always disabled for reduced motion.</li>
+</ul>
+<h3>Header</h3>
+<ul>
+<li><strong>Height (desktop)</strong> (<code>range</code>)</li>
+<li><strong>Height (mobile)</strong> (<code>range</code>)</li>
+<li><strong>Background</strong> (<code>color</code>)</li>
+<li><strong>Text and icon color</strong> (<code>color</code>)</li>
+</ul>
+<h3>Cart</h3>
+<ul>
+<li><strong>Cart style</strong> (<code>select</code>) - Drawer cart requires JavaScript enabled. Page cart works without JS.</li>
+<li><strong>Show order note</strong> (<code>checkbox</code>)</li>
+</ul>
+<h3>Social media</h3>
+<ul>
+<li><strong>Instagram URL</strong> (<code>text</code>)</li>
+<li><strong>Facebook URL</strong> (<code>text</code>)</li>
+<li><strong>Pinterest URL</strong> (<code>text</code>)</li>
+<li><strong>YouTube URL</strong> (<code>text</code>)</li>
+<li><strong>TikTok URL</strong> (<code>text</code>)</li>
+</ul>
+<h3>Favicon</h3>
+<ul>
+<li><strong>Favicon image</strong> (<code>image_picker</code>) - Will be scaled down to 32x32px. Use a square .png or .svg.</li>
+</ul>
+<h3>Product cards</h3>
+<ul>
+<li><strong>Image shape</strong> (<code>select</code>)</li>
+<li><strong>Show second image on hover</strong> (<code>checkbox</code>)</li>
+<li><strong>Show vendor</strong> (<code>checkbox</code>)</li>
+<li><strong>Show sale percentage</strong> (<code>checkbox</code>)</li>
+<li><strong>Show color swatches</strong> (<code>checkbox</code>)</li>
+</ul>
+<h2>Sections</h2>
+<h3>Announcement bar (<code>announcement-bar</code>)</h3>
+<ul>
+<li><strong>Announcement text</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+<li><strong>Show bottom divider</strong> (<code>checkbox</code>)</li>
+<li><strong>Show country and language selectors</strong> (<code>checkbox</code>)</li>
+</ul>
+<h3>Cart drawer (<code>cart-drawer</code>)</h3>
+<h3>Collage (<code>collage</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Image</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li>Block: <strong>Product</strong></li>
+<li><strong>Product</strong> (<code>product</code>)</li>
+<li>Block: <strong>Collection</strong></li>
+<li><strong>Collection</strong> (<code>collection</code>)</li>
+<li>Block: <strong>Video</strong></li>
+<li><strong>Video</strong> (<code>video</code>)</li>
+</ul>
+<h3>Collapsible content (<code>collapsible-content</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Include FAQ structured data</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>Row</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Answer</strong> (<code>richtext</code>)</li>
+</ul>
+<h3>Collection list (<code>collection-list</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li>Block: <strong>Collection</strong></li>
+<li><strong>Collection</strong> (<code>collection</code>)</li>
+</ul>
+<h3>Complementary products (<code>complementary-products</code>)</h3>
+<h3>Contact form (<code>contact-form</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+</ul>
+<h3>Custom Liquid (<code>custom-liquid</code>)</h3>
+<ul>
+<li><strong>Custom code</strong> (<code>liquid</code>) - Add custom markup or snippets. This content is not sanitized.</li>
+</ul>
+<h3>Blog posts (<code>featured-blog</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Blog</strong> (<code>blog</code>)</li>
+<li><strong>Number of posts</strong> (<code>range</code>)</li>
+<li><strong>Show view all link</strong> (<code>checkbox</code>)</li>
+</ul>
+<h3>Featured collection (<code>featured-collection</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Collection</strong> (<code>collection</code>)</li>
+<li><strong>Products to show</strong> (<code>range</code>)</li>
+<li><strong>Columns on desktop</strong> (<code>select</code>)</li>
+<li><strong>Show view all link</strong> (<code>checkbox</code>)</li>
+<li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
+</ul>
+<h3>Featured product (<code>featured-product</code>)</h3>
+<ul>
+<li><strong>Product</strong> (<code>product</code>)</li>
+<li>Block: <strong>Vendor</strong></li>
+<li>Block: <strong>Title</strong></li>
+<li>Block: <strong>Price</strong></li>
+<li>Block: <strong>Variant picker</strong></li>
+<li>Block: <strong>Quantity selector</strong></li>
+<li>Block: <strong>Buy buttons</strong></li>
+<li><strong>Show dynamic checkout button</strong> (<code>checkbox</code>)</li>
+<li><strong>Show gift card recipient form</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>Description</strong></li>
+<li>Block: <strong>Collapsible row</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Row content</strong> (<code>richtext</code>)</li>
+<li>Block: <strong>Custom code</strong></li>
+<li><strong>Custom code</strong> (<code>liquid</code>) - Add custom markup or snippets.</li>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Footer (<code>footer</code>)</h3>
+<ul>
+<li><strong>Footer menu</strong> (<code>link_list</code>)</li>
+<li><strong>Show payment icons</strong> (<code>checkbox</code>)</li>
+<li><strong>Show social media icons</strong> (<code>checkbox</code>)</li>
+<li><strong>Enable country/region selector</strong> (<code>checkbox</code>)</li>
+<li><strong>Enable language selector</strong> (<code>checkbox</code>)</li>
+<li><strong>Show Follow on Shop button</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>Menu</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Menu</strong> (<code>link_list</code>)</li>
+<li>Block: <strong>Text</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>richtext</code>)</li>
+<li>Block: <strong>Newsletter</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>richtext</code>)</li>
+</ul>
+<h3>Header (<code>header</code>)</h3>
+<ul>
+<li><strong>Logo image</strong> (<code>image_picker</code>)</li>
+<li><strong>Logo width</strong> (<code>range</code>)</li>
+<li><strong>Logo height</strong> (<code>range</code>)</li>
+<li><strong>Main menu</strong> (<code>link_list</code>)</li>
+<li><strong>Enable sticky header</strong> (<code>checkbox</code>)</li>
+<li><strong>Transparent header on home page</strong> (<code>checkbox</code>) - Overlays the first home page banner and turns solid on scroll or hover.</li>
+<li><strong>Transparent header text color</strong> (<code>color</code>)</li>
+<li><strong>Account menu</strong> (<code>link_list</code>)</li>
+<li><strong>Mega menu layout</strong> (<code>select</code>) - Used for every menu item that has sub-menus. Change one item with a Mega menu item block.</li>
+<li><strong>Card image shape</strong> (<code>select</code>)</li>
+<li><strong>Enable predictive search</strong> (<code>checkbox</code>)</li>
+<li><strong>Popular searches</strong> (<code>text</code>) - Comma-separated terms shown when the search box is empty.</li>
+<li>Block: <strong>Mega menu item</strong></li>
+<li><strong>Menu item name</strong> (<code>text</code>) - Type the top-level link exactly as in your menu, for example Shop.</li>
+<li><strong>Layout for this item</strong> (<code>select</code>)</li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Image banner (<code>image-banner</code>)</h3>
+<ul>
+<li><strong>Background image</strong> (<code>image_picker</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>textarea</code>)</li>
+<li><strong>First button label</strong> (<code>text</code>)</li>
+<li><strong>First button link</strong> (<code>url</code>)</li>
+<li><strong>Second button label</strong> (<code>text</code>)</li>
+<li><strong>Second button link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Image with text (<code>image-with-text</code>)</h3>
+<ul>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Image placement</strong> (<code>select</code>)</li>
+<li>Block: <strong>Heading</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Text</strong></li>
+<li><strong>Text</strong> (<code>richtext</code>)</li>
+<li>Block: <strong>Button</strong></li>
+<li><strong>Button label</strong> (<code>text</code>)</li>
+<li><strong>Button link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Logo list (<code>logo-list</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Logo</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Page not found (<code>main-404</code>)</h3>
+<h3>Article (<code>main-article</code>)</h3>
+<ul>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Blog posts (<code>main-blog</code>)</h3>
+<ul>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Cart (<code>main-cart</code>)</h3>
+<ul>
+<li><strong>Show accelerated checkout buttons</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Collection (<code>main-collection</code>)</h3>
+<ul>
+<li><strong>Show breadcrumbs</strong> (<code>checkbox</code>)</li>
+<li><strong>Show collection image</strong> (<code>checkbox</code>)</li>
+<li><strong>Show collection description</strong> (<code>checkbox</code>)</li>
+<li><strong>Subcollection links menu</strong> (<code>link_list</code>)</li>
+<li><strong>Number of columns on desktop</strong> (<code>range</code>)</li>
+<li><strong>Products per page</strong> (<code>range</code>)</li>
+<li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
+<li><strong>Filter layout</strong> (<code>select</code>)</li>
+<li><strong>Open filter groups</strong> (<code>select</code>)</li>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+<li>Block: <strong>Promo tile</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>textarea</code>)</li>
+<li><strong>Link label</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+<li><strong>Position in list</strong> (<code>range</code>) - Shown on page 1 when no filters are active.</li>
+</ul>
+<h3>Account (<code>main-customers-account</code>)</h3>
+<h3>Activate account (<code>main-customers-activate-account</code>)</h3>
+<h3>Addresses (<code>main-customers-addresses</code>)</h3>
+<h3>Login (<code>main-customers-login</code>)</h3>
+<h3>Order (<code>main-customers-order</code>)</h3>
+<h3>Register (<code>main-customers-register</code>)</h3>
+<h3>Reset password (<code>main-customers-reset-password</code>)</h3>
+<h3>Collections list (<code>main-list-collections</code>)</h3>
+<ul>
+<li><strong>Sort collections by</strong> (<code>select</code>)</li>
+</ul>
+<h3>Page (<code>main-page</code>)</h3>
+<ul>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Password page (<code>main-password</code>)</h3>
+<ul>
+<li><strong>Logo</strong> (<code>image_picker</code>)</li>
+<li><strong>Logo width</strong> (<code>range</code>)</li>
+</ul>
+<h3>Product information (<code>main-product</code>)</h3>
+<ul>
+<li><strong>Show breadcrumbs</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>Vendor</strong></li>
+<li>Block: <strong>Title</strong></li>
+<li>Block: <strong>Price</strong></li>
+<li>Block: <strong>Tax note</strong></li>
+<li>Block: <strong>Variant picker</strong></li>
+<li>Block: <strong>Quantity selector</strong></li>
+<li>Block: <strong>Pickup availability</strong></li>
+<li>Block: <strong>Complementary products</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Maximum products to show</strong> (<code>range</code>)</li>
+<li>Block: <strong>Sticky add to cart</strong></li>
+<li>Block: <strong>Specifications table</strong></li>
+<li>Block: <strong>Description</strong></li>
+<li>Block: <strong>Collapsible row</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Row content</strong> (<code>richtext</code>)</li>
+<li>Block: <strong>Custom code</strong></li>
+<li><strong>Custom code</strong> (<code>liquid</code>) - Add custom markup or snippets.</li>
+<li>Block: <strong>Buy buttons</strong></li>
+<li><strong>Show dynamic checkout button</strong> (<code>checkbox</code>)</li>
+<li><strong>Show gift card recipient form</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>Coverage calculator</strong></li>
+<li><strong>Coverage per unit</strong> (<code>text</code>) - Connect a dynamic source with the area covered by one unit.</li>
+<li><strong>Coverage unit</strong> (<code>select</code>)</li>
+<li><strong>Default waste percent</strong> (<code>range</code>)</li>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Search results (<code>main-search</code>)</h3>
+<ul>
+<li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
+<li><strong>Filter layout</strong> (<code>select</code>)</li>
+<li><strong>Open filter groups</strong> (<code>select</code>)</li>
+<li>Block: <strong>App block</strong> (<code>@app</code>)</li>
+</ul>
+<h3>Columns (<code>multicolumn</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Columns per row</strong> (<code>range</code>)</li>
+<li>Block: <strong>Column</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Icon</strong> (<code>select</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>richtext</code>)</li>
+<li><strong>Link label</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Newsletter (<code>newsletter</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>richtext</code>)</li>
+</ul>
+<h3>Pickup availability (<code>pickup-availability</code>)</h3>
+<h3>Predictive search (<code>predictive-search</code>)</h3>
+<h3>Downloads (<code>product-downloads</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Download link</strong></li>
+<li><strong>Label</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+<li><strong>Note</strong> (<code>text</code>)</li>
+</ul>
+<h3>Product recommendations (<code>product-recommendations</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Maximum products to show</strong> (<code>range</code>)</li>
+<li><strong>Show quick add button</strong> (<code>checkbox</code>)</li>
+</ul>
+<h3>Specifications (<code>product-specifications</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Specification row</strong></li>
+<li><strong>Label</strong> (<code>text</code>)</li>
+<li><strong>Value</strong> (<code>text</code>)</li>
+</ul>
+<h3>Project kit (<code>project-kit</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Product</strong></li>
+<li><strong>Product</strong> (<code>product</code>)</li>
+</ul>
+<h3>Quick view (<code>quick-view</code>)</h3>
+<h3>Recently viewed (<code>recently-viewed-card</code>)</h3>
+<h3>Recently viewed (<code>recently-viewed</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Maximum products</strong> (<code>range</code>)</li>
+</ul>
+<h3>Rich text (<code>rich-text</code>)</h3>
+<ul>
+<li>Block: <strong>Heading</strong></li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Text</strong></li>
+<li><strong>Text</strong> (<code>richtext</code>)</li>
+<li>Block: <strong>Button</strong></li>
+<li><strong>Button label</strong> (<code>text</code>)</li>
+<li><strong>Button link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Shop the room (<code>shop-the-room</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Room image</strong> (<code>image_picker</code>)</li>
+<li>Block: <strong>Hotspot</strong></li>
+<li><strong>Product</strong> (<code>product</code>)</li>
+<li><strong>Horizontal position</strong> (<code>range</code>)</li>
+<li><strong>Vertical position</strong> (<code>range</code>)</li>
+</ul>
+<h3>Slideshow (<code>slideshow</code>)</h3>
+<ul>
+<li><strong>Auto-rotate slides</strong> (<code>checkbox</code>)</li>
+<li><strong>Change slides every</strong> (<code>range</code>)</li>
+<li>Block: <strong>Slide</strong></li>
+<li><strong>Image</strong> (<code>image_picker</code>)</li>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Text</strong> (<code>textarea</code>)</li>
+<li><strong>Button label</strong> (<code>text</code>)</li>
+<li><strong>Button link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Testimonials (<code>testimonials</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li>Block: <strong>Testimonial</strong></li>
+<li><strong>Quote</strong> (<code>textarea</code>)</li>
+<li><strong>Author</strong> (<code>text</code>)</li>
+<li><strong>Role or location</strong> (<code>text</code>)</li>
+</ul>
+<h3>Utility bar (<code>utility-bar</code>)</h3>
+<ul>
+<li><strong>Style</strong> (<code>select</code>)</li>
+<li><strong>Show country and language selectors</strong> (<code>checkbox</code>)</li>
+<li>Block: <strong>Link</strong></li>
+<li><strong>Label</strong> (<code>text</code>)</li>
+<li><strong>Link</strong> (<code>url</code>)</li>
+</ul>
+<h3>Video (<code>video</code>)</h3>
+<ul>
+<li><strong>Heading</strong> (<code>text</code>)</li>
+<li><strong>Cover image</strong> (<code>image_picker</code>)</li>
+<li><strong>Video</strong> (<code>video</code>)</li>
+<li><strong>Video URL</strong> (<code>video_url</code>)</li>
+<li><strong>Video alt text</strong> (<code>text</code>)</li>
+</ul>
+  </main>
+  <footer>Ironwood Theme v1.0.0 documentation</footer>
+</body>
+</html>

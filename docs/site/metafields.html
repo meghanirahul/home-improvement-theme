@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metafields and Calculator - Ironwood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Documentation">
+      <strong>Ironwood Docs</strong>
+      <a href="index.html">Home</a><a href="sections-and-settings.html">Sections and Settings</a><a href="metafields.html" aria-current="page">Metafields and Calculator</a><a href="faq-and-support.html">FAQ and Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>Metafields for Specifications and Coverage Calculator</h1>
+<p>Ironwood does not hard-code any private metafield namespace. Instead, attach Shopify product metafields through <strong>dynamic sources</strong> in the Theme Editor so you keep full control over your data model.</p>
+<h2>1. Product Specifications (Collapsible row or Description)</h2>
+<p>You can display technical specifications in two native ways:</p>
+<ul>
+<li><strong>Rich text in Product Description</strong>: Add a <code>&lt;h2&gt;Specifications&lt;/h2&gt;</code> followed by a standard HTML table (<code>Material</code>, <code>Dimensions</code>, <code>Weight</code>, <code>Finish</code>, etc.). Ironwood automatically styles the table with hairline rules.</li>
+<li><strong>Collapsible row blocks</strong> on the <strong>Product</strong> (<code>main-product</code>) section:</li>
+</ul>
+<ol>
+<li>Add a <strong>Collapsible row</strong> block in the Theme Editor.</li>
+<li>Enter a <strong>Heading</strong> (for example <code>Specifications</code> or <code>Dimensions</code>).</li>
+<li>Click the dynamic source icon next to <strong>Content</strong> and link a product metafield (type: <strong>Rich text</strong> or <strong>Multi-line text</strong>).</li>
+</ol>
+<p>Recommended product metafield examples (create under <strong>Settings &gt; Custom data &gt; Products</strong>):</p>
+<table><thead><tr><th>Label</th><th>Recommended key</th><th>Type</th></tr></thead><tbody>
+<tr><td>Material</td><td><code>specs.material</code></td><td>Single line text</td></tr>
+<tr><td>Dimensions</td><td><code>specs.dimensions</code></td><td>Single line text</td></tr>
+<tr><td>Technical sheet</td><td><code>specs.details</code></td><td>Rich text</td></tr>
+</tbody></table>
+<h2>2. Coverage Calculator Block</h2>
+<p>On the <strong>Product</strong> (<code>main-product</code>) section, add the <strong>Coverage calculator</strong> block (limit: 1 per product section).</p>
+<p>Block settings (exact Theme Editor labels):</p>
+<ul>
+<li><strong>Coverage per unit</strong> (<code>text</code>): Numeric coverage supplied by one unit (for example <code>2.5</code>). Connect this field to a product metafield using the dynamic source icon so each product can display its own coverage value.</li>
+<li>Recommended metafield type: <strong>Single line text</strong> or <strong>Number (decimal)</strong> storing a plain numeric value without unit suffixes (e.g., <code>2.5</code>, not <code>2.5 m2</code>).</li>
+<li><strong>Coverage unit</strong> (<code>select</code>): <code>Square meters</code> (<code>m2</code>) or <code>Square feet</code> (<code>ft2</code>).</li>
+<li><strong>Default waste (%)</strong> (<code>range</code>): <code>0%</code> to <code>30%</code>, step <code>5%</code>, default <code>10%</code>.</li>
+</ul>
+<blockquote><p><strong>Note:</strong> When <strong>Coverage per unit</strong> is blank or non-numeric, the calculator stays hidden cleanly so products without coverage data never show an empty or broken widget.</p></blockquote>
+  </main>
+  <footer>Ironwood Theme v1.0.0 documentation</footer>
+</body>
+</html>
