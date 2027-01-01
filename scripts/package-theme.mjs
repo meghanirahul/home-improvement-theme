@@ -70,13 +70,15 @@ function main() {
   }
   fs.writeFileSync(headerGroupPath, JSON.stringify(headerGroup, null, 2) + '\n', 'utf8');
 
-  // 3. Reset config/settings_data.json current preset to Foundry on the copy
+  // 3. Export single launch preset "Ironwood" (from Foundry values) on the dist copy only
   const settingsDataPath = path.join(UNPACKED, 'config', 'settings_data.json');
   const settingsData = JSON.parse(stripJsonCommentHeader(fs.readFileSync(settingsDataPath, 'utf8')));
   if (!settingsData.presets?.Foundry) throw new Error('Preset "Foundry" missing from config/settings_data.json');
   const cleanSettings = {
-    current: 'Foundry',
-    presets: settingsData.presets
+    current: 'Ironwood',
+    presets: {
+      Ironwood: settingsData.presets.Foundry
+    }
   };
   fs.writeFileSync(settingsDataPath, JSON.stringify(cleanSettings, null, 2) + '\n', 'utf8');
 

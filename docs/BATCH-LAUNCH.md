@@ -58,7 +58,7 @@
       choose a variant, add to cart and reach checkout.
 
 ## Stage 3 - Release pack
-- [ ] R01 package-theme: zip holds one preset "Ironwood", generic templates and section groups, no store
+- [x] R01 package-theme: zip holds one preset "Ironwood", generic templates and section groups, no store
       resources or shopify:// URLs, no dev files, version 1.0.0. Theme check the unpacked copy.
 - [ ] R02 docs/site/: static documentation pages built from docs/merchant, ready for GitHub Pages, with
       FAQ and support policy (reply within two business days). Specify the support form: name, email,
