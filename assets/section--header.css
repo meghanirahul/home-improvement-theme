@@ -338,14 +338,11 @@
     display: none;
   }
 
-  .header__account {
-    display: none;
-  }
-
   .header__shop-name {
-    display: inline-flex;
-    align-items: center;
+    display: block;
+    line-height: 44px;
     min-block-size: 44px;
+    max-inline-size: 100%;
   }
 
   .header__cart-count {
@@ -360,24 +357,38 @@
   }
 }
 
-/* Very narrow mobile (<360px): tighten inter-item gaps and text logo scale
-   so menu + logo + 3 utility actions fit at 320px without overlap while
-   keeping every control hit area >= 44x44px. */
-@media (max-width: 359px) {
-  .header__inner {
-    gap: var(--space-2, 0.5rem);
-    padding-inline: var(--space-2, 0.5rem);
+/* Narrow phones (<480px): keep menu left, logo centered between controls,
+   and search + account + cart right (3 x 44px) without squeezing the logo. */
+@media (max-width: 479px) {
+  html.js .header__inner,
+  .section-header:has(ironwood-drawer[data-drawer-upgraded]) .header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .header__icons {
     gap: 0;
   }
 
-  .header__shop-name {
-    font-size: 1rem;
+  .header__logo {
+    max-inline-size: 100%;
+    overflow: hidden;
   }
 
   .header__account {
     --shopify-account-dialog-position-top: var(--header-height-mobile, 60px);
+  }
+}
+
+/* Very narrow mobile (<360px): tighten inter-item gaps and text logo scale
+   so menu + logo + 3 utility actions fit at 320px without overlap while
+   keeping every control hit area >= 44x44px. */
+@media (max-width: 359px) {
+  .header__inner {
+    gap: var(--space-1, 0.25rem);
+    padding-inline: var(--space-2, 0.5rem);
+  }
+
+  .header__shop-name {
+    font-size: 1rem;
   }
 }

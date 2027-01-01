@@ -6,11 +6,11 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-test('M05: header on phones (<750px) is 56px tall, logo centered, account hidden in bar', () => {
+test('M05: header on phones (<750px) is 56px tall, logo centered, account stays visible', () => {
   const css = read('assets/section--header.css');
   assert.match(css, /@media\s*\(\s*max-width:\s*749px\s*\)[\s\S]*?min-block-size:\s*56px/);
   assert.match(css, /grid-template-columns:\s*minmax\(44px,\s*1fr\)\s*auto\s*minmax\(44px,\s*1fr\)|grid-template-columns:\s*1fr\s*auto\s*1fr/);
-  assert.match(css, /\.header__account\s*\{\s*display:\s*none;/);
+  assert.doesNotMatch(css, /\.header__account\s*\{[^}]*display:\s*none/s);
   assert.match(css, /\.header__cart-count[\s\S]*?font-size:\s*0\.75rem/);
   assert.match(css, /\.header__shop-name[\s\S]*?min-block-size:\s*44px/);
 });
