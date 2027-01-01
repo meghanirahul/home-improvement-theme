@@ -312,6 +312,12 @@
         "unit": "px",
         "label": "t:settings_schema.layout.settings.layout_page_padding_mobile.label",
         "default": 16
+      },
+      {
+        "type": "checkbox",
+        "id": "show_back_to_top",
+        "default": false,
+        "label": "t:settings_schema.layout.settings.show_back_to_top.label"
       }
     ]
   },

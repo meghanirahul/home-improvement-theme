@@ -72,7 +72,7 @@ Add only options that visibly do something in that section.
 - [x] N06 Icon features bar (merchant text only) and Map (static image, address, hours, directions link).
 - [x] N07 Product page blocks: popup guide from a page (size or installation) and "Ask about this
       product" using the contact form, prefilled with the product.
-- [ ] N08 Back to top button (setting, never covers the add to cart bar).
+- [x] N08 Back to top button (setting, never covers the add to cart bar).
 
 ## Stage 4 - Proof and release
 - [ ] Q01 Matrix for all new sections; docs/qa-evidence contact sheet of every section at 390 and 1440.

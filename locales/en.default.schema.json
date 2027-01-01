@@ -143,6 +143,9 @@
         },
         "layout_page_padding_mobile": {
           "label": "Page side padding (mobile)"
+        },
+        "show_back_to_top": {
+          "label": "Show back to top button"
         }
       }
     },

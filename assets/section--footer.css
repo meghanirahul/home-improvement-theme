@@ -370,3 +370,33 @@
     transition: none;
   }
 }
+
+/* ── N08: Back to top button (never covers sticky ATC bar) ─────────────────── */
+.back-to-top {
+  position: fixed;
+  inset-block-end: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: var(--space-5);
+  z-index: var(--z-sticky, 200);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: var(--border-width-thin) solid var(--color-structure-line);
+  border-radius: var(--radius-full);
+  background-color: var(--color-structure);
+  color: var(--color-structure-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--color-accent-on-dark);
+  outline-offset: 2px;
+}
+
+body:has(ironwood-sticky-atc[data-sticky-visible]) .back-to-top {
+  inset-block-end: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}

@@ -137,6 +137,7 @@
     }
   },
   "general": {
+    "back_to_top": "ऊपर जाएं",
     "accessibility": {
       "nav_primary": "मुख्य नेविगेशन",
       "nav_footer": "फ़ुटर नेविगेशन",

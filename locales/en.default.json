@@ -137,6 +137,7 @@
     }
   },
   "general": {
+    "back_to_top": "Back to top",
     "accessibility": {
       "nav_primary": "Main navigation",
       "nav_footer": "Footer navigation",
