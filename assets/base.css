@@ -140,6 +140,11 @@ select {
   appearance: none;
 }
 
+select {
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
