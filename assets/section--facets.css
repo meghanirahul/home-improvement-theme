@@ -153,6 +153,7 @@
     overscroll-behavior: contain;
     padding-inline-start: var(--space-2);
     padding-inline-end: var(--space-2);
+    margin-inline-start: calc(-1 * var(--space-2));
   }
 
   .facets-layout--drawer .facets__sidebar {
@@ -173,6 +174,7 @@
     max-block-size: none;
     overflow: visible;
     padding-inline-start: 0;
+    margin-inline-start: 0;
     padding-inline-end: 0;
     border-block-end: var(--border-width-thin) solid var(--color-border);
     padding-block-end: var(--space-3);

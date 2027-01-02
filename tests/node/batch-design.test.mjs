@@ -197,3 +197,62 @@ test('D08: sticky ATC shows whenever main button is off screen (above or below) 
     'main-product should reduce top space above breadcrumbs'
   );
 });
+
+// ─── D09: Desktop filter headings & footer column headings alignment ─────────
+
+test('D09: filter sidebar offsets padding without clipping and footer headings share exact line-height', () => {
+  const facetsCss = read('assets/section--facets.css');
+  assert.match(
+    facetsCss,
+    /\.facets__sidebar\s*\{[\s\S]*?padding-inline-start:\s*var\(--space-2\)[\s\S]*?margin-inline-start:\s*calc\(-1\s*\*\s*var\(--space-2\)\)/,
+    'desktop facets sidebar must pull margin-inline-start back by padding so headings align at 0px without clipping'
+  );
+
+  const footerCss = read('assets/section--footer.css');
+  assert.match(
+    footerCss,
+    /\.footer__heading\s*\{[\s\S]*?line-height:\s*1\.25/,
+    'footer__heading must set explicit line-height so span and h2 headings align identically'
+  );
+  assert.match(
+    footerCss,
+    /\.footer__accordion-summary\s*\{[\s\S]*?padding:\s*0/,
+    'footer__accordion-summary must reset UA padding'
+  );
+});
+
+// ─── D10: Search page spacing & single result count ──────────────────────────
+
+test('D10: search page has equal heading/form spacing and renders result count once', () => {
+  const facetsCss = read('assets/section--facets.css');
+  assert.match(facetsCss, /\.main-search__title\s*\{[\s\S]*?margin-block:\s*0\s+var\(--space-5\)/);
+  assert.match(facetsCss, /\.main-search__form\s*\{[\s\S]*?margin-block-end:\s*var\(--space-5\)/);
+
+  const searchLiquid = read('sections/main-search.liquid');
+  assert.doesNotMatch(searchLiquid, /part:\s*'count'/, 'main-search must not render duplicate toolbar count');
+  assert.match(searchLiquid, /class="main-search__count"\s+data-facets-count/, 'single count must keep data-facets-count for Ajax updates');
+});
+
+// ─── D11: Consistent neutral image placeholder icon everywhere ───────────────
+
+test('D11: products without images use neutral image icon instead of product-1 backpack drawing', () => {
+  for (const rel of [
+    'snippets/product-gallery.liquid',
+    'sections/featured-product.liquid',
+    'snippets/cart-line.liquid',
+    'sections/project-guide.liquid',
+    'sections/project-kit.liquid',
+  ]) {
+    const liquid = read(rel);
+    assert.doesNotMatch(
+      liquid,
+      /'product-1'\s*\|\s*placeholder_svg_tag/,
+      `${rel} must use 'image' placeholder icon instead of 'product-1'`
+    );
+    assert.match(
+      liquid,
+      /'image'\s*\|\s*placeholder_svg_tag/,
+      `${rel} must render neutral 'image' placeholder icon`
+    );
+  }
+});
