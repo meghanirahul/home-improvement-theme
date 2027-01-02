@@ -22,7 +22,7 @@
       store benchmarks unverified (minimum average: performance 60, accessibility 90; internal 80, 95);
       add "Lighthouse only when the owner asks" and "update PROJECT-HANDOFF at the end of every batch".
       Stay within the size caps.
-- [ ] F02 docs/PROJECT-HANDOFF.md, at most 6 KB, for any new planning chat: roles (planner in chat is
+- [x] F02 docs/PROJECT-HANDOFF.md, at most 6 KB, for any new planning chat: roles (planner in chat is
       theme architect and owner's advisor; you are the builder), reply habits (short, audit the report
       first, evidence before claims, end with Done and Next), guarded files, store theme-dev-frptbhox
       and GitHub-synced theme 182271410369, current state, open items, how to verify, next step.
