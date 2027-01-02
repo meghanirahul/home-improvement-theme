@@ -29,7 +29,7 @@
 |BN-i18n-ov|Hindi and Arabic wording|c76ce5d|Owner-verified (manual, BATCH-NEXT Section 0)|
 |BN-sub-ov|Subscriptions with Shopify Subscriptions app|c76ce5d|Owner-verified (manual, BATCH-NEXT Section 0)|
 
-## OPEN Owner Checks (Prior: 3K, 4A, 4A-R, 4B-1, L1, L1-F1/F2, P4-FINAL)
+## OPEN Owner Checks (Prior: 3K, 4A, 4A-R, 4B-1, L1, L1-F1/F2, P4-FINAL, P5-BIG, P6-BIG)
 |Row|Check|Status|
 |-|-|-|
 |3K-ov-*|Panels 320-1024 LTR+RTL, announce above header, footer upward, kbd/Back|OPEN|
@@ -37,61 +37,65 @@
 |L1-B/C-ov-*|Drawer, badge, account, follow, err redraw; PDP layout/variant/gift/media|OPEN|
 |L1-F1/F2-ov-*|Pending variant, lost add, qty clamp, 1 POST; gallery IO, importmap, gift no-JS|OPEN|
 |P4-A1..D1-ov|Variant restore, payment btn hide, schema default, pickup, recs, quick add, sticky ATC, product-block, featured-product, contact|OPEN|
+|P5-A1..E1-ov|Cart JSON, escaped titles, IO recs, selling plans, facets no-JS/AJAX/pagination, search, quick view|OPEN|
+|P6-A1..C4-ov|Cards, collection chrome, predictive search, specs, downloads, recently viewed, banner, featured coll, coll list, iwt/rich text|OPEN|
 
-## OPEN Owner Checks (Batch P5-BIG; base `ff0d3b7`; CODE_WRITTEN)
-|Row|Commit|Check|Status|
-|-|-|-|-|
-|P5-A1-ov|`c041101`|Cart text/javascript JSON ok; 422 msg; FormData sends Accept only|OPEN|
-|P5-A2-ov|`443ca91`|Title with & or quotes renders once in aria/data labels|OPEN|
-|P5-A3-ov|`6509667`|Recs/complementary trigger IO, no empty box/border, hide if empty|OPEN|
-|P5-B1-ov|`d1dd508`|Selling plans main + featured; one-time omits plan unless required|OPEN|
-|P5-C1-ov|`0e880f4`|Collection facets work no-JS; desktop sidebar + mobile drawer|OPEN|
-|P5-C2-ov|`c5240b8`|AJAX facets swap/pushState/popstate/live/focus/open/busy/quick-add|OPEN|
-|P5-C3-ov|`7cd5fd2`|Pagination keeps filters/sort clean hrefs; filtered-empty/empty states|OPEN|
-|P5-D1-ov|`cd4cf53`|Search facets, product/page/article results, term kept, empty/no-result|OPEN|
-|P5-D2-ov|`d552046`|Header search dialog, GET form, combobox keys, live count, disable|OPEN|
-|P5-E1-ov|`ff08aad`|Choose options PDP no-JS; JS dialog, no URL change, close->cart focus|OPEN|
-
-## OPEN Owner Checks (Batch P6-BIG; base `41ac1e6`; CODE_WRITTEN)
-|Row|Commit|Check|Status|
-|-|-|-|-|
-|P6-A1-ov|`93bbf25`|Product cards settings: ratio, hover image (fine pointer), vendor, sale %, unit price, swatches max 4 +N|OPEN|
-|P6-A2-ov|`e0c8bca`|Collection image/desc toggles, subcollection menu, max 2 promo tiles page 1 unfiltered|OPEN|
-|P6-A3-ov|`f8ca377`|Predictive search escaped highlight, popular on empty, 5 recent privacy-gated + Clear, cache hit|OPEN|
-|P6-B1-ov|`7aa43d4`|Product specs table with dynamic sources, empty rows/section hidden (editor hint)|OPEN|
-|P6-B2-ov|`44a39ef`|Product downloads label/url/note, hidden when empty (editor hint)|OPEN|
-|P6-B3-ov|`32d52fe`|Recently viewed max 8 privacy-gated, excludes current, drops failures, Clear button|OPEN|
-|P6-C1-ov|`79cc013`|Image banner heading/text/2 btns/SVG; eager+high only index 1, else lazy|OPEN|
-|P6-C2-ov|`4c06f0d`|Featured collection picker/limit/cols, shared card quick add/view, view all, placeholder|OPEN|
-|P6-C3-ov|`0decb90`|Collection list blocks, responsive grid, placeholder|OPEN|
-|P6-C4-ov|`11f5689`|Image with text (start/end) + rich text blocks; index.json order C1-C4|OPEN|
-
-## BATCH MEGA Stages
+## BATCH MEGA Stages (base `c76ce5d`)
 |Stage|Items|Node|E2E|Theme Check|Status|
 |-|-|-|-|-|-|
-|Stage 0|T01-T02|425/425|baseline 27 checks (0 overflow/Liquid/dup; BOM->B02)|0 offenses|CODE_WRITTEN|
-|Stage 1|B01-B09|434/434|b01(6),b02(2),b03(5),b05(3),b06(5),b08(4),b09(24) pass|0 offenses|CODE_WRITTEN|
+|Stage 0|T01-T02|425/425|baseline 27 checks|0 offenses|CODE_WRITTEN|
+|Stage 1|B01-B09|434/434|b01-b09 pass|0 offenses|CODE_WRITTEN|
 |Stage 2|R01-R20|452/452|r15(2) pass|0 offenses|CODE_WRITTEN|
-|Stage 3|H01-H11|463/463|static+schema+logical+module-graph pass|0 offenses|CODE_WRITTEN|
-|Stage 4|I01-I04|469/469|static+logic+schema+logical+module-graph pass|0 offenses|CODE_WRITTEN|
-|Stage 5|M01-M02|471/471|static+logical pass|0 offenses|CODE_WRITTEN|
-|Stage 6|A01-A03|471/471|a01(14),a02(6),a03(20) pass|0 offenses|CODE_WRITTEN|
-|Stage 7|P01-P03|473/473|p03(5) pass (CLS <= 0.003)|0 offenses|CODE_WRITTEN|
-|Stage 8|L01-L03|475/475|l03-rtl(8) pass (simulated dir=rtl)|0 offenses|CODE_WRITTEN|
-|Stage 9|D01-D03|475/475|debt: logical=0 layout=0 graph=0 schema=10(dev)|0 offenses|CODE_WRITTEN|
-|Stage 10|E01-E06|475/475|e01(5),e02(3),e03(7),e04(4),e05(3),e06(24) pass|0 offenses|CODE_WRITTEN|
+|Stage 3|H01-H11|463/463|static+schema+logical+graph|0 offenses|CODE_WRITTEN|
+|Stage 4|I01-I04|469/469|static+logic+schema+graph|0 offenses|CODE_WRITTEN|
+|Stage 5|M01-M02|471/471|static+logical|0 offenses|CODE_WRITTEN|
+|Stage 6|A01-A03|471/471|a01(14),a02(6),a03(20)|0 offenses|CODE_WRITTEN|
+|Stage 7|P01-P03|473/473|p03(5) CLS<=0.003|0 offenses|CODE_WRITTEN|
+|Stage 8|L01-L03|475/475|l03-rtl(8) simulated|0 offenses|CODE_WRITTEN|
+|Stage 9|D01-D03|475/475|debt cleared (dev schema=10)|0 offenses|CODE_WRITTEN|
+|Stage 10|E01-E06|475/475|e01-e06 (46) pass|0 offenses|CODE_WRITTEN|
 
-## Automated Guardrails (Batch P6-BIG)
-- `encoding`: KNOWN_DEBT=0.
-- `module-graph`: KNOWN_DEBT=2 (`dev--harness.js:36,37` -- guarded).
-- `schema-lint`: KNOWN_DEBT=12 (`custom-liquid`:2, `dev-harness`:10).
-- `css-logical`: KNOWN_DEBT=9 (`base`:1, `drawer`:8).
-- `css-layout`: KNOWN_DEBT=1 (`section--footer.css`:1).
-- `css-tokens`: 0 missing.
+## BATCH-GALLERY (`7d198f5`..`85521c4`)
+|Stage|Items|Evidence|Status|
+|-|-|-|-|
+|Stage 0|B01-B03|Badge z-index, gallery scroll-snap, facets sidebar padding (`24ac81d`)|FUNCTIONALLY_VERIFIED|
+|Stage 1|G01-G07|Embla 8.6.0 + PhotoSwipe 5.4.4 MIT vendor, layouts, zoom, compact QV, edge suite|FUNCTIONALLY_VERIFIED|
+|Stage 2|V01-V02|Variant picker styles (buttons/pills/dropdown/swatch/tile) + card swatches|FUNCTIONALLY_VERIFIED|
+|Stage 3|D01-D05|Buy row gap, toolbar sort/noscript, banner overlay, spacing, `component--media.css`|VISUALLY_VERIFIED|
+|Stage 4|Z01-Z02|390/1440 shots, cross-browser, zip packaged, 0 offenses|FUNCTIONALLY_VERIFIED|
 
-## Deferred TODOs
-- `phase3` tagged; STALE harness rows: `H1-H5,H15,H17` (P5-E1), `H9` (L1-F1.4), `H12` (P5-A1).
-- Pre-existing `config/settings_schema.json:448-464` `cards` group vs P6-A1 `product_cards` group.
-- `section--footer.css:48` `css-layout` debt; `dev--harness.js:36-37` relative imports.
-- Locale files `ar`/`hi` (Phase 9). `cart_type`: inert (`config/settings_schema.json:531-539`).
-- `H6-360`: HARNESS-BUG. `Transparent header`: Phase 7. `Phase 10/12`: `M-ReducedMotion`, `M-Zoom`, `M-WpmGrowth`.
+## BATCH-MOBILE (`9c84586`..`daece90`)
+|Stage|Items|Evidence|Status|
+|-|-|-|-|
+|Stage 0|M00-M01|`.gitattributes` vendor `-text`; `mobile-audit-before.json` + shots|FUNCTIONALLY_VERIFIED|
+|Stage 1|M02-M05|Phone tokens, touch/forms, `viewport-fit=cover` safe area, 56px header|FUNCTIONALLY_VERIFIED|
+|Stage 2|M06-M08|Menu drawer, shared bottom sheets + drag handle, full-height search sheet|FUNCTIONALLY_VERIFIED|
+|Stage 3|M09-M15|Cards 2-col, collection, edge gallery, PDP accordions, sticky ATC, cart, footer|FUNCTIONALLY_VERIFIED|
+|Stage 4|M16-M18|Banner 70svh/phone image, phone slideshow CSS snap, section sweep|FUNCTIONALLY_VERIFIED|
+|Stage 5|M19-M20|`mobile-audit-after.json`, `mobile-proof.json` (320px/RTL/200%), mobile CLS=0|VISUALLY_VERIFIED|
+
+## BATCH-LAUNCH (`66534f2`..`8af9010`)
+|Stage|Items|Evidence|Status|
+|-|-|-|-|
+|Stage 0|L01-L05|Phone account restored, no title clamp, footer resize sync, model-viewer CSS, QV|FUNCTIONALLY_VERIFIED|
+|Stage 1|C01-C04|`COMPLIANCE.md` (PASS=25, FAIL=0, OWNER=4), HTML validate, wording, contrast/fonts|FUNCTIONALLY_VERIFIED|
+|Stage 2|P01-P03|Dev-proxy Lighthouse, `SECURITY.md`, JS failure-mode E2E suite|FUNCTIONALLY_VERIFIED|
+|Stage 3|R01-R05|Single Ironwood zip, `docs/site/`, `DEMO-STORE.md`, `LISTING-DRAFT.md`, `UNIQUENESS.md`|CODE_WRITTEN|
+
+## BATCH-SECTIONS (`c03640b`..`59ceee0`)
+|Stage|Items|Evidence|Status|
+|-|-|-|-|
+|Stage 0|S01-S02|b01 PhotoSwipe selector, noise filter, matrix generator (`page.qa-*.json`)|FUNCTIONALLY_VERIFIED|
+|Stage 1|T01-T04,I01-I03,M01|Shared spacing/color/width/heading contract, `responsive-image`, matrix pass|FUNCTIONALLY_VERIFIED|
+|Stage 2|P01-P03|Project guide section, `article.project-guide`, project cards + mega menu card|CODE_WRITTEN|
+|Stage 3|N01-N08|Before/after, quick order, product tabs, promo tiles, gallery, marquee, icons, map, PDP blocks, back-to-top|CODE_WRITTEN|
+|Stage 4|Q01|`OPTION-MATRIX.md` PASS=592, FAIL=0, NA=54; contact sheets 390/1440|VISUALLY_VERIFIED|
+|Stage 4|Q02|`LIGHTHOUSE.md`: HTML -133.4 KB, CSS -56.5/-77.3 KB; desktop 94/91; mobile 51/55|BLOCKED (dev proxy)|
+|Stage 4|Q03|Merchant docs, `docs/site/`, `LISTING-DRAFT.md`, `UNIQUENESS.md`, zip verified|CODE_WRITTEN|
+
+## Automated Guardrails & Open Debt
+- `encoding`: 0; `module-graph`: 0; `css-logical`: 0; `css-layout`: 0; `css-tokens`: 0.
+- `schema-lint`: 10 dev-only (`dev-harness`).
+- Baseline `npm run test:node` (2027-01-02): 519/520 (1 CRLF checkout mismatch on `vendor--embla-carousel.js`; HEAD blobs match SHA-256).
+- Open owner items: placeholder `theme_documentation_url`/`theme_support_url`, real-store Lighthouse on theme `182271410369`, `hi.json`/`ar.json` native review, `coverage_calculator` review risk, real device QA.
+- Deferred prior debt: STALE harness rows (`H1-H5,H15,H17`, `H9`, `H12`), `H6-360` harness bug, `cart_type` inert option.

@@ -1,10 +1,10 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** BATCH-NEXT complete (C01-C07, O01-O05, V01-V02, P01-P06)
-**Last Updated:** 2026-12-31
-**Last Commit:** `release/P05` (base `c76ce5d`)
+**Current Phase:** BATCH-FOUNDATION in progress (after GALLERY, MOBILE, LAUNCH, SECTIONS)
+**Last Updated:** 2027-01-02
+**Last Commit:** `59ceee0` (base); active batch `docs/BATCH-FOUNDATION.md` (F01-F02 done)
 
-> Batch history: `docs/qa-evidence/MEGA-REPORT.md`, `docs/qa-evidence/O05-OVERLAP-REPORT.md`, `docs/qa-evidence/V02-VISUAL-REVIEW.md`.
+> Details: `docs/PROJECT-HANDOFF.md`, `docs/qa-evidence/VERIFICATION-LEDGER.md`, `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/COMPLIANCE.md`.
 
 ## Status Ladder
 `NOT_STARTED -> IN_PROGRESS -> CODE_WRITTEN -> INTEGRATED -> VISUALLY_VERIFIED -> FUNCTIONALLY_VERIFIED -> REGRESSION_VERIFIED (= DONE)` | `BLOCKED` | `UNVERIFIED(reason)`
@@ -18,21 +18,18 @@
 | 3 | Global Shell & Navigation | IN_PROGRESS | `phase3` tagged; H01-H02 added |
 | 4 | Commerce Foundations | CODE_WRITTEN | R08-R10, R18 verified |
 | 5 | Product Discovery | CODE_WRITTEN | B03-B09 facets/QV/search fixes |
-| 6 | Industry-Specific | CODE_WRITTEN | I01-I04 kit/room/calc/volume |
-| 7 | Page Templates | CODE_WRITTEN | R01-R07, H03-H11 added |
+| 6 | Industry-Specific | CODE_WRITTEN | I01-I04 + Project Guide P01-P03 |
+| 7 | Page Templates | CODE_WRITTEN | R01-R07, H03-H11, N01-N08 |
 | 8-10 | Motion, A11y, Perf, i18n | CODE_WRITTEN | M01-M02, A01-A03, P01-P03, L01-L03 |
 
-## BATCH MEGA Summary (`docs/qa-evidence/MEGA-REPORT.md`)
-- Stage 0 (`T01-T02`): `playwright-core` + `axe-core` E2E harness; baseline sweep recorded.
-- Stage 1 (`B01-B09`): dialog opacity fix, UTF-8 BOM stripped + guarded, closed-by-default facets + chevron + count, >8 Show more/less, sticky scrollable sidebar, fixed mobile drawer footer, `filter_layout` (sidebar/horizontal/drawer), sticky mobile toolbar, search 2nd-Escape close + QA.
-- Stage 2 (`R01-R20`): article comments, blog tags/pagination/`excerpt_or_content`, list-collections sort/pagination/empty, 404 search, gift card copy, quick-view all media + pause, focal points, `twitter:image`, Article JSON-LD, `featured-product` `custom_liquid`, R19 schema copy rules, R20 Skeleton report.
-- Stage 3 (`H01-H11`): transparent home header, breadcrumbs + JSON-LD, slideshow, multicolumn, collage, deferred video, testimonials (no stars), logo-list, collapsible FAQ + JSON-LD, featured-blog, newsletter.
-- Stage 4 (`I01-I04`): project-kit, shop-the-room, coverage calculator block (note: app-like risk), volume pricing table.
-- Stage 5-8: scroll reveal (`M01`), motion tokens (`M02`), axe-core 14/14 (`A01`), keyboard (`A02`), heading fix `h1->h2` (`A03`), loop CSS removed (`P01`), CLS <= 0.003 (`P03`), `hi.json`/`ar.json` (machine-written, needs native review), RTL sweep (`L03`, simulated).
-- Stage 9-10: `KNOWN_DEBT` cleared (`encoding`=0, `module-graph`=0, `css-logical`=0, `css-layout`=0, `schema-lint`=10 dev-only); edge suites `E01-E06` 46/46 pass.
-- Verification: node `475/475` pass; `shopify theme check` `111` files, `0` offenses; E2E `150/150` pass.
+## Completed Batches (after BATCH-NEXT `c76ce5d`)
+- **BATCH-GALLERY (`7d198f5`..`85521c4`, all ticked):** B01-B03 bug fixes (card badge z-index, gallery scroll-snap, sidebar padding); G01-G07 Embla 8.6.0 + PhotoSwipe 5.4.4 MIT vendor, gallery layouts/zoom/lazy load, compact QV; V01-V02 picker styles + card swatches; D01-D05 buy/toolbar/banner/spacing/media CSS; Z01-Z02 screenshots, cross-browser, zip.
+- **BATCH-MOBILE (`9c84586`..`daece90`, all ticked):** M00 `.gitattributes -text` for vendor assets; M01-M20 mobile audit BEFORE/AFTER, tokens/type/touch/safe-area, 56px header, bottom sheets, search sheet, cards/collection/gallery/PDP/sticky ATC/cart/footer/banner, phone slideshow, 320px/RTL/200% proof, mobile CLS=0.
+- **BATCH-LAUNCH (`66534f2`..`8af9010`, all ticked):** L01-L05 phone account restored, no title clamp, footer resize sync, protocol-relative model-viewer CSS, visible QV selector; C01-C04 compliance (`PASS=25, FAIL=0, OWNER=4`), HTML validate, wording/contrast/fonts; P01-P03 Lighthouse/security/JS failure-mode; R01-R05 single Ironwood zip, `docs/site/`, `DEMO-STORE.md`, `LISTING-DRAFT.md`, `UNIQUENESS.md`.
+- **BATCH-SECTIONS (`c03640b`..`59ceee0`, Q02 BLOCKED):** S01-S02 option matrix (`PASS=592, FAIL=0, NA=54`); T01-T04 spacing/color/width/heading contract; I01-I03 `responsive-image` upgrade; M01 matrix clean; P01-P03 Project Guide + `article.project-guide` + Project Cards; N01-N08 Before/After, Quick Order List, Product Tabs, Promo Tiles, Image Gallery, Scrolling Text, Icon Features, Map, PDP popup/ask blocks, Back to top; Q01 contact sheets; Q02 BLOCKED (dev proxy mobile 51/55; desktop 94/91; A11y 100); Q03 docs/listing/uniqueness.
 
-## Open Owner Checks
-- Owner-verified (manual, recorded in `docs/qa-evidence/VERIFICATION-LEDGER.md`): home page content, Hindi and Arabic wording, subscriptions with Shopify Subscriptions app.
-- Before Theme Store submission: replace placeholder `theme_documentation_url` and `theme_support_url` in `config/settings_schema.json` (listed in `CHANGELOG.md`); verify pickup dialog, gift card currency/QR, checkout/payment flows, and `coverage_calculator` review judgement on live store.
-- **NEXT:** Owner reviews `docs/qa-evidence/V02-VISUAL-REVIEW.md`, `docs/qa-evidence/O05-OVERLAP-REPORT.md`, and `dist/ironwood.zip` (never push without owner instruction).
+## Open Issues & Next
+- **INTENT (BATCH-FOUNDATION):** F01-F04 rules/handoff/status/requirements, L01 on-demand Lighthouse script, E01-E03 theme editor, C01-C02 seven color schemes, G01 gaps, V01 contact sheets.
+- **Baseline note:** `npm run test:node` reports 519/520 on Windows working tree (CRLF checkout on `assets/vendor--embla-carousel.js`; HEAD blob matches SHA-256).
+- **Owner items:** replace placeholder `theme_documentation_url`/`theme_support_url` in `config/settings_schema.json`; `hi.json`/`ar.json` native review; `coverage_calculator` review call; real-store Lighthouse on theme `182271410369`; real-device pickup/gift-card/checkout QA.
+- **NEXT:** F04 (`docs/qa-evidence/REQUIREMENTS-STATUS.md`), then L01, E01-E03, C01-C02, G01, V01.
