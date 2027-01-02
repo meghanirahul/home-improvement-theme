@@ -43,28 +43,14 @@ test('D02: base.css enforces [hidden] display none so .btn[hidden] stays hidden'
 
 // ─── D03: Subgrid card grids have row-gap: 0 and item-margin spacing ─────────
 
-test('D03: subgrid card grids do not get overridden row-gap and use item margins', () => {
-  const cardCss = read('assets/component--product-card.css');
-  assert.match(cardCss, /margin-block-end:\s*var\(--space-8\)/, 'desktop subgrid item margin should be 32px');
-  assert.match(cardCss, /margin-block-end:\s*var\(--space-6\)/, 'phone subgrid item margin should be 24px');
-
-  const facetsCss = read('assets/section--facets.css');
-  const productGridBlocks = facetsCss.match(/\.product-grid[^{]*\{[^}]*\}/g) || [];
-  for (const rule of productGridBlocks) {
-    assert.doesNotMatch(
-      rule,
-      /(?<![a-z-])(gap|row-gap)\s*:/,
-      `section--facets.css should not set gap/row-gap outside @supports not(subgrid): ${rule}`
-    );
-  }
-
-  const homeCss = read('assets/section--homepage-grids.css');
-  const fcLines = homeCss.split(/\r?\n/);
-  const insideNotSubgrid = new Set();
+function linesOutsideNotSubgrid(css) {
+  const lines = css.split(/\r?\n/);
+  const out = [];
   let depth = 0;
   let notStart = -1;
-  fcLines.forEach((line, i) => {
+  for (const line of lines) {
     if (/@supports\s+not\s*\(\s*grid-template-rows:\s*subgrid\s*\)/.test(line)) notStart = depth;
+    if (notStart === -1) out.push(line);
     for (const ch of line) {
       if (ch === '{') depth++;
       if (ch === '}') {
@@ -72,31 +58,31 @@ test('D03: subgrid card grids do not get overridden row-gap and use item margins
         if (depth === notStart) notStart = -1;
       }
     }
-    if (notStart !== -1) insideNotSubgrid.add(i);
-  });
-  for (let i = 0; i < fcLines.length; i++) {
-    if (/\.featured-collection__grid/.test(fcLines[i]) && !insideNotSubgrid.has(i)) {
-      const slice = fcLines.slice(i, i + 8).join('\n');
-      assert.doesNotMatch(slice, /row-gap:\s*24px/, 'featured-collection__grid must guard row-gap behind @supports not (subgrid)');
+  }
+  return out.join('\n');
+}
+
+test('D03: subgrid card grids do not get overridden row-gap and use item margins', () => {
+  const cardCss = read('assets/component--product-card.css');
+  assert.match(cardCss, /margin-block-end:\s*var\(--space-8\)/, 'desktop subgrid item margin should be 32px');
+  assert.match(cardCss, /margin-block-end:\s*var\(--space-6\)/, 'phone subgrid item margin should be 24px');
+
+  for (const [rel, selectorRe] of [
+    ['assets/section--facets.css', /\.product-grid[^{]*\{[^}]*\}/g],
+    ['assets/section--homepage-grids.css', /\.featured-collection__grid[^{]*\{[^}]*\}/g],
+    ['assets/section--product-recommendations.css', /\.(product-recommendations|complementary-products)__grid[^{]*\{[^}]*\}/g],
+    ['assets/section--cart-drawer.css', /\.cart-drawer__recs\s+\.complementary-products__grid[^{]*\{[^}]*\}/g],
+  ]) {
+    const filtered = linesOutsideNotSubgrid(read(rel));
+    const blocks = filtered.match(selectorRe) || [];
+    for (const rule of blocks) {
+      assert.doesNotMatch(
+        rule,
+        /(?<![a-z-])(gap|row-gap)\s*:/,
+        `${rel} should not set gap/row-gap outside @supports not (subgrid): ${rule}`
+      );
     }
   }
-  assert.doesNotMatch(
-    homeCss,
-    /\.featured-collection__grid\[data-columns="\d"\],\s*\r?\n\s*\.collection-list__grid\[data-columns="\d"\]\s*\{[^}]*\bgap:/,
-    'featured-collection__grid[data-columns] must use column-gap, not shorthand gap'
-  );
-
-  const recCss = read('assets/section--product-recommendations.css');
-  assert.doesNotMatch(
-    recCss,
-    /\.product-recommendations__grid\s*\{[^}]*(?<![a-z-])gap:/,
-    'product-recommendations__grid must not set shorthand gap'
-  );
-  assert.doesNotMatch(
-    recCss,
-    /\.complementary-products__grid\s*\{[^}]*(?<![a-z-])gap:/,
-    'complementary-products__grid must not set shorthand gap'
-  );
 });
 
 // ─── D04: Native select arrow restored ───────────────────────────────────────

@@ -42,10 +42,20 @@
 .collection-list__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  column-gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.collection-list__grid {
+  row-gap: var(--space-4);
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .featured-collection__grid {
+    row-gap: var(--space-4);
+  }
 }
 
 @media (max-width: 749px) {
@@ -59,7 +69,16 @@
   .collection-list__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
+  }
+
+  .collection-list__grid {
     row-gap: 24px;
+  }
+
+  @supports not (grid-template-rows: subgrid) {
+    .featured-collection__grid {
+      row-gap: 24px;
+    }
   }
 
   .featured-collection__grid[data-mobile-layout="slideshow"],
@@ -67,7 +86,7 @@
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 78%;
-    gap: 12px;
+    column-gap: 12px;
     margin-inline: calc(-1 * var(--layout-page-padding-mobile, 16px));
     padding-inline: var(--layout-page-padding-mobile, 16px);
     overflow-x: auto;
@@ -97,19 +116,42 @@
   .featured-collection__grid[data-columns="2"],
   .collection-list__grid[data-columns="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
+    column-gap: var(--space-6);
+  }
+
+  .collection-list__grid[data-columns="2"] {
+    row-gap: var(--space-6);
   }
 
   .featured-collection__grid[data-columns="3"],
   .collection-list__grid[data-columns="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-5);
+    column-gap: var(--space-5);
+  }
+
+  .collection-list__grid[data-columns="3"] {
+    row-gap: var(--space-5);
   }
 
   .featured-collection__grid[data-columns="4"],
   .collection-list__grid[data-columns="4"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-5);
+    column-gap: var(--space-5);
+  }
+
+  .collection-list__grid[data-columns="4"] {
+    row-gap: var(--space-5);
+  }
+
+  @supports not (grid-template-rows: subgrid) {
+    .featured-collection__grid[data-columns="2"] {
+      row-gap: var(--space-6);
+    }
+
+    .featured-collection__grid[data-columns="3"],
+    .featured-collection__grid[data-columns="4"] {
+      row-gap: var(--space-5);
+    }
   }
 }
 

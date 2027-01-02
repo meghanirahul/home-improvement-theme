@@ -52,31 +52,54 @@
 .product-recommendations__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  column-gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@supports not (grid-template-rows: subgrid) {
+  .product-recommendations__grid {
+    row-gap: var(--space-4);
+  }
+}
+
 @media (max-width: 749px) {
   .product-recommendations__grid {
     column-gap: 12px;
-    row-gap: 24px;
+  }
+
+  @supports not (grid-template-rows: subgrid) {
+    .product-recommendations__grid {
+      row-gap: 24px;
+    }
   }
 }
 
 @media (min-width: 62rem) {
   .product-recommendations__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-5);
+    column-gap: var(--space-5);
+  }
+
+  @supports not (grid-template-rows: subgrid) {
+    .product-recommendations__grid {
+      row-gap: var(--space-5);
+    }
   }
 }
 
 .complementary-products__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  column-gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .complementary-products__grid {
+    row-gap: var(--space-3);
+  }
 }

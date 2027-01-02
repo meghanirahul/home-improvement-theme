@@ -427,7 +427,7 @@
     grid-row: span 6;
     grid-template-rows: subgrid;
     row-gap: 0;
-    margin-block-end: var(--space-5);
+    margin-block-end: var(--space-8);
   }
 
   .product-grid > .product-grid__item > .product-card,
@@ -508,7 +508,7 @@
     .featured-collection__grid > li,
     .product-recommendations__grid > li,
     .complementary-products__grid > li {
-      margin-block-end: 24px;
+      margin-block-end: var(--space-6);
     }
 
     .product-grid .product-card__media,
