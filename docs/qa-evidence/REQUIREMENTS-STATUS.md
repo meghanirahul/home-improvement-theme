@@ -33,8 +33,8 @@ Statuses:
 | PRD-008 | BUILT | `sections/announcement-bar.liquid`, `sections/utility-bar.liquid`, `sections/header.liquid`, `assets/component--mega-menu.js`, `assets/component--predictive-search.js` |
 | PRD-009 | BUILT | `snippets/mobile-nav.liquid`, `assets/component--drawer.js`, `tests/node/mobile-m06-menu-drawer.test.mjs` |
 | PRD-010 | BUILT | `sections/footer.liquid`, `tests/node/mobile-m15-footer.test.mjs` |
-| PRD-011 | PARTIAL | Modular home sections built (`image-banner`, `slideshow`, `image-with-text`, `video`, `featured-collection`, `project-cards`, `promo-tiles`, `testimonials`, `featured-blog`, `newsletter`); no split-editorial hero mode in `image-banner` |
-| PRD-012 | PARTIAL | Multiple hero options (`image-banner`, `slideshow`), video is separate section (`sections/video.liquid`) not a hero layout |
+| PRD-011 | BUILT | Modular home sections including `image-banner` (full-bleed, split-editorial, and native video hero modes added in G01), `slideshow`, `image-with-text`, `video`, `featured-collection`, `project-cards`, `promo-tiles`, `testimonials`, `featured-blog`, `newsletter` |
+| PRD-012 | BUILT | Multiple hero layouts (`image-banner` full-bleed / split-editorial / video + `slideshow`) |
 | PRD-013 | BUILT | `sections/main-collection.liquid`, `snippets/facets.liquid`, `assets/component--facets.js`, `tests/node/facets-b03.test.mjs` |
 | PRD-014 | BUILT | Native Shopify `collection.filters` via `snippets/facets.liquid` |
 | PRD-015 | BUILT | `snippets/product-card.liquid`, `assets/component--card-swatches.js`, `assets/component--product-form.js` |

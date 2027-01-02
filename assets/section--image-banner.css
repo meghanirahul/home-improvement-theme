@@ -136,6 +136,61 @@
   color: var(--color-ink);
 }
 
+.image-banner--layout-split {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  min-block-size: 0;
+  max-block-size: none;
+}
+
+.image-banner--layout-split .image-banner__media {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.image-banner--layout-split .image-banner__content {
+  position: relative;
+  justify-content: center;
+  padding-block: var(--space-6);
+}
+
+.image-banner--layout-split .image-banner__heading,
+.image-banner--layout-split .image-banner__text {
+  color: var(--color-foreground);
+}
+
+.image-banner--layout-split .image-banner__btn--secondary {
+  border-color: var(--color-foreground);
+  color: var(--color-foreground);
+}
+
+.image-banner--layout-split .image-banner__btn--secondary:hover,
+.image-banner--layout-split .image-banner__btn--secondary:focus-visible {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+@media (min-width: 62rem) {
+  .image-banner--layout-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .image-banner--layout-split .image-banner__media {
+    aspect-ratio: auto;
+    min-block-size: clamp(24rem, 52svh, 38rem);
+  }
+
+  .image-banner--layout-split .image-banner__content {
+    padding-inline: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+.image-banner__video {
+  object-fit: cover;
+}
+
 .image-banner__img--mobile {
   display: none;
 }

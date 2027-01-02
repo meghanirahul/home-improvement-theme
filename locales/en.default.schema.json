@@ -1467,11 +1467,21 @@
     "image_banner": {
       "name": "Image banner",
       "settings": {
+        "hero_layout": {
+          "label": "Hero layout",
+          "options": {
+            "full": "Full width image",
+            "split": "Split editorial"
+          }
+        },
         "image": {
           "label": "Background image"
         },
         "image_mobile": {
           "label": "Phone image (optional)"
+        },
+        "video": {
+          "label": "Background video (optional)"
         },
         "heading": {
           "label": "Heading",

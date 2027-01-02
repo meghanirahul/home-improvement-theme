@@ -54,7 +54,7 @@
 - [ ] C02 Contrast test for every scheme in every preset; add the schemes to the option matrix.
 
 ## Stage 4 - Requirement gaps
-- [ ] G01 Build every MISSING or PARTIAL requirement from F04 that is theme-only and allowed, one commit
+- [x] G01 Build every MISSING or PARTIAL requirement from F04 that is theme-only and allowed, one commit
       per id, most customer-facing first. Update REQUIREMENTS-STATUS as you go.
 
 ## Stage 5 - Design review

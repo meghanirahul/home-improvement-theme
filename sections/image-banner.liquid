@@ -11,32 +11,39 @@
   assign img_alt = section.settings.image.alt | default: section.settings.heading | default: ''
   assign overlay_strength = section.settings.overlay_strength | default: 30
   assign content_position = section.settings.content_position | default: 'bottom_left'
+  assign hero_layout = section.settings.hero_layout | default: 'full'
 -%}
 
 {%- assign _banner_extra = '--banner-overlay-opacity: ' | append: overlay_strength | append: '%;' -%}
 <section
-  class="image-banner image-banner--pos-{{ content_position }} section-margin-y"
+  class="image-banner image-banner--pos-{{ content_position }} image-banner--layout-{{ hero_layout }} section-margin-y"
   id="{{ section.id }}-root"
   {% render 'section-attrs', section: section, use_margin: true, extra_style: _banner_extra %} {{ section.shopify_attributes }}
 >
   <div class="image-banner__media">
-    {%- render 'responsive-image',
-      image: section.settings.image,
-      image_mobile: section.settings.image_mobile,
-      ratio: 'adaptive',
-      fit: 'cover',
-      sizes: '100vw',
-      sizes_mobile: '100vw',
-      widths: '640,960,1280,1600,2000',
-      section_index: section.index,
-      class: 'image-banner__picture-wrap',
-      img_class: 'image-banner__img',
-      alt: img_alt,
-      placeholder: 'lifestyle-1'
-    -%}
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: class: 'image-banner__img image-banner__video', autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1600x' }}
+    {%- else -%}
+      {%- render 'responsive-image',
+        image: section.settings.image,
+        image_mobile: section.settings.image_mobile,
+        ratio: 'adaptive',
+        fit: 'cover',
+        sizes: '100vw',
+        sizes_mobile: '100vw',
+        widths: '640,960,1280,1600,2000',
+        section_index: section.index,
+        class: 'image-banner__picture-wrap',
+        img_class: 'image-banner__img',
+        alt: img_alt,
+        placeholder: 'lifestyle-1'
+      -%}
+    {%- endif -%}
   </div>
 
-  <div class="image-banner__scrim" aria-hidden="true"></div>
+  {%- if hero_layout == 'full' -%}
+    <div class="image-banner__scrim" aria-hidden="true"></div>
+  {%- endif -%}
 
   <div class="page-width image-banner__content">
     <div class="image-banner__inner">
@@ -79,6 +86,22 @@
   "class": "section-image-banner",
   "settings": [
     {
+      "type": "select",
+      "id": "hero_layout",
+      "default": "full",
+      "label": "t:sections.image_banner.settings.hero_layout.label",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:sections.image_banner.settings.hero_layout.options.full"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.image_banner.settings.hero_layout.options.split"
+        }
+      ]
+    },
+    {
       "type": "image_picker",
       "id": "image",
       "label": "t:sections.image_banner.settings.image.label"
@@ -87,6 +110,11 @@
       "type": "image_picker",
       "id": "image_mobile",
       "label": "t:sections.image_banner.settings.image_mobile.label"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.image_banner.settings.video.label"
     },
     {
       "type": "text",
