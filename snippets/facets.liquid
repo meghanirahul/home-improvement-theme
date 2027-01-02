@@ -188,7 +188,7 @@
       {%- endif -%}
 
       <div class="facets__scroll">
-      {%- if results.sort_options.size > 0 -%}
+      {%- if results.sort_options.size > 0 and facet_context != 'mobile' -%}
         <div class="facets__sort">
           <label for="sort-by-{{ facet_context }}-{{ section_id }}" class="facets__sort-label">
             {{ 'facets.sort_by' | t }}

@@ -90,6 +90,7 @@ ironwood-dialog[data-state="closing"] .dialog__panel {
 @media (max-width: 749px) {
   ironwood-dialog dialog[open]:has(.quick-view-dialog__panel),
   ironwood-dialog dialog[open]:has(.predictive-search__panel-wrap),
+  ironwood-drawer[data-side] dialog[open]:has(.facets-drawer__panel),
   ironwood-drawer dialog[open]:has(.facets-drawer__panel) {
     align-items: flex-end;
     justify-content: center;
@@ -98,6 +99,7 @@ ironwood-dialog[data-state="closing"] .dialog__panel {
 
   ironwood-dialog .quick-view-dialog__panel,
   ironwood-dialog .predictive-search__panel-wrap,
+  ironwood-drawer[data-side] .facets-drawer__panel,
   ironwood-drawer .facets-drawer__panel {
     inline-size: 100%;
     max-inline-size: 100%;
@@ -114,6 +116,8 @@ ironwood-dialog[data-state="closing"] .dialog__panel {
   ironwood-dialog[data-state="open"] .quick-view-dialog__panel,
   ironwood-dialog[data-state="opening"] .predictive-search__panel-wrap,
   ironwood-dialog[data-state="open"] .predictive-search__panel-wrap,
+  ironwood-drawer[data-side][data-state="opening"] .facets-drawer__panel,
+  ironwood-drawer[data-side][data-state="open"] .facets-drawer__panel,
   ironwood-drawer[data-state="opening"] .facets-drawer__panel,
   ironwood-drawer[data-state="open"] .facets-drawer__panel {
     transform: translateY(0);
@@ -122,6 +126,7 @@ ironwood-dialog[data-state="closing"] .dialog__panel {
 
   ironwood-dialog[data-state="closing"] .quick-view-dialog__panel,
   ironwood-dialog[data-state="closing"] .predictive-search__panel-wrap,
+  ironwood-drawer[data-side][data-state="closing"] .facets-drawer__panel,
   ironwood-drawer[data-state="closing"] .facets-drawer__panel {
     transform: translateY(100%);
     opacity: 1;

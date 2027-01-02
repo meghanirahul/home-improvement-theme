@@ -95,3 +95,105 @@ test('D04: base.css preserves native arrow on select elements', () => {
     'base.css must explicitly restore native select appearance'
   );
 });
+
+// ─── D05: Filters bottom sheet & no duplicate Sort in mobile drawer ──────────
+
+test('D05: facets drawer renders as bottom sheet on phones and omits sort in mobile context', () => {
+  const dialogCss = read('assets/component--dialog.css');
+  assert.match(
+    dialogCss,
+    /ironwood-drawer\[data-side\]\s+dialog\[open\]:has\(\.facets-drawer__panel\)/,
+    'bottom sheet rule must beat component--drawer.css [data-side="end"] specificity'
+  );
+  assert.match(dialogCss, /border-radius:\s*16px\s+16px\s+0\s+0/);
+
+  const facetsCss = read('assets/section--facets.css');
+  assert.match(
+    facetsCss,
+    /@media\s*\(\s*max-width:\s*749px\s*\)[\s\S]*?\.facets-drawer__panel\s*\{[\s\S]*?block-size:\s*auto/,
+    'facets CSS must not force 100dvh height on phone bottom sheet'
+  );
+
+  const facetsLiquid = read('snippets/facets.liquid');
+  assert.match(
+    facetsLiquid,
+    /results\.sort_options\.size\s*>\s*0\s+and\s+facet_context\s*!=\s*'mobile'/,
+    'mobile filter drawer must drop duplicate Sort by control'
+  );
+});
+
+// ─── D06: Menu drawer width/backdrop, short placeholder, panel header style ──
+
+test('D06: mobile menu drawer uses clear 48px backdrop, short placeholder, and shared title style', () => {
+  const css = read('assets/component--mobile-nav.css');
+  assert.match(
+    css,
+    /\.drawer__panel\.mobile-nav__panel\s*\{[\s\S]*?calc\(100dvw\s*-\s*48px\)/,
+    'menu drawer must leave a clear 48px backdrop instead of a 6px strip'
+  );
+  assert.match(
+    css,
+    /\.mobile-nav__title\s*\{[\s\S]*?font-family:\s*var\(--font-heading-family\)[\s\S]*?font-size:\s*var\(--font-size-h4/,
+    'menu drawer title must match shared panel heading style'
+  );
+
+  const nav = read('snippets/mobile-nav-drawer.liquid');
+  assert.match(nav, /search\.placeholder_short/, 'menu search should use short placeholder key');
+});
+
+// ─── D07: Cart polish ────────────────────────────────────────────────────────
+
+test('D07: cart uses single divider, single summary surface, unit price only qty>1, compact stepper, text Remove, sticky bar', () => {
+  const cartCss = read('assets/section--main-cart.css');
+  assert.doesNotMatch(
+    cartCss,
+    /\.main-cart__list\s*\{[^}]*border-block-start:/,
+    'main-cart__list must not duplicate the header bottom divider'
+  );
+  assert.match(
+    cartCss,
+    /\.main-cart\s+\.cart-summary\s*\{[\s\S]*?background-color:\s*transparent/,
+    'mobile cart summary must not render a box inside a box'
+  );
+  assert.match(
+    cartCss,
+    /\.main-cart\s+\.cart-summary__actions\s*\{[\s\S]*?position:\s*sticky/,
+    'mobile cart must keep a sticky checkout bar'
+  );
+  assert.doesNotMatch(
+    cartCss,
+    /@media\s*\(\s*max-width:\s*749px\s*\)[\s\S]*?\.cart-line__remove\s*\{[^}]*border:/,
+    'mobile cart Remove must be a text link, not a bordered button'
+  );
+
+  const qtyCss = read('assets/component--quantity-selector.css');
+  assert.match(
+    qtyCss,
+    /quantity-selector\s+input\[type="number"\]\s*\{[\s\S]*?inline-size:\s*3\.5rem/,
+    'quantity input must be compact instead of inheriting base.css inline-size: 100%'
+  );
+
+  const lineLiquid = read('snippets/cart-line.liquid');
+  assert.match(
+    lineLiquid,
+    /if\s+item\.quantity\s*>\s*1/,
+    'cart line unit price should render only when quantity > 1'
+  );
+});
+
+// ─── D08: Sticky ATC shown off-screen above/below + tight breadcrumb space ───
+
+test('D08: sticky ATC shows whenever main button is off screen (above or below) and breadcrumb top space is reduced', async () => {
+  const { shouldShowStickyAtc } = await import('../../assets/core--ui-logic.js');
+  assert.equal(shouldShowStickyAtc({ targetBottom: -10, isIntersecting: false, overlayOpen: false }), true);
+  assert.equal(shouldShowStickyAtc({ targetBottom: 900, isIntersecting: false, overlayOpen: false }), true);
+  assert.equal(shouldShowStickyAtc({ targetBottom: 400, isIntersecting: true, overlayOpen: false }), false);
+  assert.equal(shouldShowStickyAtc({ targetBottom: 900, isIntersecting: false, overlayOpen: true }), false);
+
+  const productCss = read('assets/section--main-product.css');
+  assert.match(
+    productCss,
+    /\.main-product\.section-pad-y\s*\{[\s\S]*?padding-block-start:/,
+    'main-product should reduce top space above breadcrumbs'
+  );
+});
