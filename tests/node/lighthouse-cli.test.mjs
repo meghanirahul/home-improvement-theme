@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  DEFAULT_PAGES,
+  DEFAULT_RUNS,
+  DEFAULT_THEME_ID,
+  buildPreviewUrl,
+  formatMarkdownReport,
+  median,
+  parseArgs,
+  summarizeRuns
+} from '../../scripts/lighthouse.mjs';
+
+test('L01 parseArgs: defaults', () => {
+  const cfg = parseArgs([]);
+  assert.deepEqual(cfg.pages, DEFAULT_PAGES);
+  assert.deepEqual(cfg.devices, ['mobile', 'desktop']);
+  assert.equal(cfg.runs, DEFAULT_RUNS);
+  assert.equal(cfg.themeId, DEFAULT_THEME_ID);
+});
+
+test('L01 parseArgs: repeatable --page, comma list, --device, --runs, --theme-id', () => {
+  const cfg = parseArgs([
+    '--page', '/,collections/all',
+    '--page=/cart',
+    '--page', '/',
+    '--device', 'mobile',
+    '--runs', '5',
+    '--theme-id=999111'
+  ]);
+  assert.deepEqual(cfg.pages, ['/', '/collections/all', '/cart']);
+  assert.deepEqual(cfg.devices, ['mobile']);
+  assert.equal(cfg.runs, 5);
+  assert.equal(cfg.themeId, '999111');
+});
+
+test('L01 parseArgs: rejects invalid arguments', () => {
+  assert.throws(() => parseArgs(['--device', 'tablet']), /Invalid --device/);
+  assert.throws(() => parseArgs(['--runs', '0']), /Invalid --runs/);
+  assert.throws(() => parseArgs(['--runs', 'abc']), /Invalid --runs/);
+  assert.throws(() => parseArgs(['--theme-id', 'not-a-number']), /Invalid --theme-id/);
+  assert.throws(() => parseArgs(['--bogus']), /Unknown argument/);
+  assert.throws(() => parseArgs(['--runs']), /Missing value/);
+});
+
+test('L01 median: odd, even, unsorted, non-finite, empty', () => {
+  assert.equal(median([9, 1, 5]), 5);
+  assert.equal(median([10, 2, 8, 4]), 6);
+  assert.equal(median([3, NaN, Infinity, 7, null]), 5);
+  assert.equal(median([]), null);
+  assert.equal(median([42]), 42);
+});
+
+test('L01 buildPreviewUrl: sets preview_theme_id and pb=0', () => {
+  const url = buildPreviewUrl('https://theme-dev-frptbhox.myshopify.com/', 'collections/all', '182271410369');
+  assert.equal(url, 'https://theme-dev-frptbhox.myshopify.com/collections/all?preview_theme_id=182271410369&pb=0');
+});
+
+test('L01 summarizeRuns + formatMarkdownReport', () => {
+  const mk = (perf, lcp, cls, bytes) => ({
+    categories: {
+      performance: { score: perf / 100 },
+      accessibility: { score: 0.98 },
+      'best-practices': { score: 0.95 },
+      seo: { score: 1 }
+    },
+    audits: {
+      'largest-contentful-paint': { numericValue: lcp },
+      'first-contentful-paint': { numericValue: lcp / 2 },
+      'total-blocking-time': { numericValue: 120 },
+      'cumulative-layout-shift': { numericValue: cls },
+      'total-byte-weight': { numericValue: bytes }
+    }
+  });
+  const summary = summarizeRuns([mk(72, 2600, 0.01, 512000), mk(80, 2100, 0.0, 491520), mk(76, 2400, 0.02, 501760)]);
+  assert.equal(summary.validRuns, 3);
+  assert.equal(summary.performance, 76);
+  assert.equal(summary.accessibility, 98);
+  assert.equal(summary.lcpMs, 2400);
+  assert.equal(summary.cls, 0.01);
+  assert.equal(summary.totalKb, 490);
+
+  const md = formatMarkdownReport({
+    storeUrl: 'https://example.myshopify.com',
+    themeId: '182271410369',
+    date: '2027-01-02',
+    rows: [{ page: '/', device: 'mobile', summary }]
+  });
+  assert.match(md, /pb=0/);
+  assert.match(md, /76 \(72, 80, 76\)/);
+  assert.match(md, /Shopify min: \*\*60\*\*/);
+  assert.match(md, /Shopify min: \*\*90\*\*/);
+});

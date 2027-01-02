@@ -32,7 +32,7 @@
       docs/specs as BUILT (file or test), PARTIAL, MISSING or NOT ALLOWED (reason).
 
 ## Stage 1 - On-demand Lighthouse
-- [ ] L01 scripts/lighthouse.mjs, never called by tests: measure the real preview (synced theme, preview
+- [x] L01 scripts/lighthouse.mjs, never called by tests: measure the real preview (synced theme, preview
       bar off), not the dev proxy. Password from env STORE_PASSWORD; log in once in a persistent Edge
       profile in a temp folder, reuse it with storage reset disabled, confirm Shopify.theme.id before
       measuring. Flags --page, --device, --runs (default: 3, median). Write docs/qa-evidence/
