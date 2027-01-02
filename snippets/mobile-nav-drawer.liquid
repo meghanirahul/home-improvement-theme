@@ -35,14 +35,14 @@
 
         <form action="{{ routes.search_url }}" method="get" role="search" class="mobile-nav__search">
           <label for="mobile-nav-search-input" class="visually-hidden">
-            {{ 'search.placeholder' | t }}
+            {{ 'search.placeholder_short' | t }}
           </label>
           <input
             type="search"
             id="mobile-nav-search-input"
             name="q"
             class="mobile-nav__search-input"
-            placeholder="{{ 'search.placeholder' | t }}"
+            placeholder="{{ 'search.placeholder_short' | t }}"
             autocomplete="off"
             inputmode="search"
             enterkeyhint="search"

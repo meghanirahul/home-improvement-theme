@@ -306,6 +306,7 @@
   "search": {
     "title": "Search",
     "placeholder": "Search products, pages, or articles",
+    "placeholder_short": "Search products…",
     "submit": "Search",
     "empty_query": "Enter a search term to find products, pages, or articles.",
     "no_results_html": "No results found for “{{ terms }}”",
