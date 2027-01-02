@@ -7,6 +7,16 @@
  * Logical properties only. Existing Ironwood tokens only.
  */
 
+.main-product.section-pad-y {
+  padding-block-start: min(var(--section-pt, 60px), var(--space-5));
+}
+
+@media (max-width: 749px) {
+  .main-product.section-pad-y {
+    padding-block-start: min(var(--section-pt, 60px), var(--space-3));
+  }
+}
+
 .main-product__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

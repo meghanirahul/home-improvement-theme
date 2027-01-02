@@ -490,7 +490,7 @@ export function shouldShowStickyAtc(input) {
   if (opts.isIntersecting) return false;
   const bottom = opts.targetBottom;
   if (typeof bottom !== 'number' || !Number.isFinite(bottom)) return false;
-  return bottom <= 0;
+  return true;
 }
 
 /**

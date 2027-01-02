@@ -13,12 +13,14 @@ function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8');
 }
 
-test('B4: shouldShowStickyAtc shows only when main button scrolled above viewport with no overlay', () => {
+test('B4/D08: shouldShowStickyAtc shows whenever main button is off screen (above or below) with no overlay', () => {
   assert.equal(shouldShowStickyAtc({ targetBottom: -10, isIntersecting: false, overlayOpen: false }), true);
   assert.equal(shouldShowStickyAtc({ targetBottom: 0, isIntersecting: false, overlayOpen: false }), true);
-  assert.equal(shouldShowStickyAtc({ targetBottom: 900, isIntersecting: false, overlayOpen: false }), false);
+  assert.equal(shouldShowStickyAtc({ targetBottom: 900, isIntersecting: false, overlayOpen: false }), true);
   assert.equal(shouldShowStickyAtc({ targetBottom: -10, isIntersecting: true, overlayOpen: false }), false);
+  assert.equal(shouldShowStickyAtc({ targetBottom: 400, isIntersecting: true, overlayOpen: false }), false);
   assert.equal(shouldShowStickyAtc({ targetBottom: -10, isIntersecting: false, overlayOpen: true }), false);
+  assert.equal(shouldShowStickyAtc({ targetBottom: 900, isIntersecting: false, overlayOpen: true }), false);
   assert.equal(shouldShowStickyAtc({ targetBottom: NaN, isIntersecting: false, overlayOpen: false }), false);
   assert.equal(shouldShowStickyAtc(null), false);
 });
