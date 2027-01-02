@@ -43,7 +43,7 @@
       select and deselect: a selected slide, tab, question, hotspot or step is shown; autoplay and
       motion pause; no duplicate listeners after reloads.
 - [x] E02 E2E that simulates design mode and those events, including replacing section HTML twice.
-- [ ] E03 Static test: every block outputs shopify_attributes, every addable section has a preset with
+- [x] E03 Static test: every block outputs shopify_attributes, every addable section has a preset with
       placeholders and renders with no settings chosen.
 
 ## Stage 3 - Seven color schemes (requirements DSN-010 to DSN-012)
