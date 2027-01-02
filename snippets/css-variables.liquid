@@ -64,6 +64,23 @@
     --section-bg-ink: {{ settings.color_foreground }};
     --section-fg-ink: {{ settings.color_background }};
     --color-accent-on-soft: {{ settings.color_accent | color_darken: 12 }};
+    --color-accent-on-technical: {{ settings.color_accent | color_darken: 16 }};
+
+    {% comment %} Seven coordinated section color schemes (optional overrides) {% endcomment %}
+    --scheme-light-editorial-bg: {{ settings.scheme_light_editorial_bg | default: settings.color_background }};
+    --scheme-light-editorial-fg: {{ settings.scheme_light_editorial_fg | default: settings.color_foreground }};
+    --scheme-dark-premium-bg: {{ settings.scheme_dark_premium_bg | default: settings.color_dark_background }};
+    --scheme-dark-premium-fg: {{ settings.scheme_dark_premium_fg | default: settings.color_dark_foreground }};
+    --scheme-product-discovery-bg: {{ settings.scheme_product_discovery_bg | default: settings.color_surface }};
+    --scheme-product-discovery-fg: {{ settings.scheme_product_discovery_fg | default: settings.color_foreground }};
+    --scheme-promotional-bg: {{ settings.scheme_promotional_bg | default: settings.color_foreground }};
+    --scheme-promotional-fg: {{ settings.scheme_promotional_fg | default: settings.color_background }};
+    --scheme-technical-bg: {{ settings.scheme_technical_bg | default: settings.color_surface_alt }};
+    --scheme-technical-fg: {{ settings.scheme_technical_fg | default: settings.color_foreground }};
+    --scheme-interactive-shopping-bg: {{ settings.scheme_interactive_shopping_bg | default: settings.color_background }};
+    --scheme-interactive-shopping-fg: {{ settings.scheme_interactive_shopping_fg | default: settings.color_foreground }};
+    --scheme-footer-navigation-bg: {{ settings.scheme_footer_navigation_bg | default: settings.color_dark_background }};
+    --scheme-footer-navigation-fg: {{ settings.scheme_footer_navigation_fg | default: settings.color_dark_foreground }};
 
     {% comment %} Role aliases (do not remove legacy tokens above) {% endcomment %}
     --color-paper: var(--color-background);

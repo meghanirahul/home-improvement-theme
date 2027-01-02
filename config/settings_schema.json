@@ -193,6 +193,109 @@
     ]
   },
   {
+    "name": "t:settings_schema.color_schemes.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_light_editorial"
+      },
+      {
+        "type": "color",
+        "id": "scheme_light_editorial_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_light_editorial_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_light_editorial_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_light_editorial_fg.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_dark_premium"
+      },
+      {
+        "type": "color",
+        "id": "scheme_dark_premium_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_dark_premium_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_dark_premium_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_dark_premium_fg.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_product_discovery"
+      },
+      {
+        "type": "color",
+        "id": "scheme_product_discovery_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_product_discovery_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_product_discovery_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_product_discovery_fg.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_promotional"
+      },
+      {
+        "type": "color",
+        "id": "scheme_promotional_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_promotional_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_promotional_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_promotional_fg.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_technical"
+      },
+      {
+        "type": "color",
+        "id": "scheme_technical_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_technical_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_technical_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_technical_fg.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_interactive_shopping"
+      },
+      {
+        "type": "color",
+        "id": "scheme_interactive_shopping_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_interactive_shopping_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_interactive_shopping_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_interactive_shopping_fg.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.color_schemes.header_footer_navigation"
+      },
+      {
+        "type": "color",
+        "id": "scheme_footer_navigation_bg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_footer_navigation_bg.label"
+      },
+      {
+        "type": "color",
+        "id": "scheme_footer_navigation_fg",
+        "label": "t:settings_schema.color_schemes.settings.scheme_footer_navigation_fg.label"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.typography.name",
     "settings": [
       {

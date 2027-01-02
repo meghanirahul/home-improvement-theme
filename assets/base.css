@@ -483,81 +483,155 @@ html[data-scroll-locked] {
 }
 
 /* Color schemes built from existing palette tokens (4.5:1 text verified) */
+[data-color-scheme="light_editorial"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="light_editorial"] {
+  --color-paper: var(--scheme-light-editorial-bg, var(--color-background));
+  --color-background: var(--scheme-light-editorial-bg, var(--color-background));
+  --color-ink: var(--scheme-light-editorial-fg, var(--color-foreground));
+  --color-foreground: var(--scheme-light-editorial-fg, var(--color-foreground));
+  --header-bg: var(--scheme-light-editorial-bg, var(--color-background));
+  --header-fg: var(--scheme-light-editorial-fg, var(--color-foreground));
+  --utility-bg: var(--scheme-light-editorial-bg, var(--color-background));
+  --utility-text: var(--scheme-light-editorial-fg, var(--color-foreground));
+  background-color: var(--scheme-light-editorial-bg, var(--color-background));
+  color: var(--scheme-light-editorial-fg, var(--color-foreground));
+}
+
+[data-color-scheme="product_discovery"],
 [data-color-scheme="soft"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="product_discovery"],
 :is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="soft"] {
-  --color-paper: var(--color-surface);
-  --color-background: var(--color-surface);
+  --color-paper: var(--scheme-product-discovery-bg, var(--color-surface));
+  --color-background: var(--scheme-product-discovery-bg, var(--color-surface));
+  --color-ink: var(--scheme-product-discovery-fg, var(--color-foreground));
+  --color-foreground: var(--scheme-product-discovery-fg, var(--color-foreground));
   --color-border: var(--color-surface-alt);
   --color-accent: var(--color-accent-on-soft, #885526);
   --color-copper: var(--color-accent-on-soft, #885526);
-  --header-bg: var(--color-surface);
-  --header-fg: var(--color-foreground);
-  --utility-bg: var(--color-surface);
-  --utility-text: var(--color-foreground);
-  background-color: var(--color-surface);
-  color: var(--color-foreground);
+  --header-bg: var(--scheme-product-discovery-bg, var(--color-surface));
+  --header-fg: var(--scheme-product-discovery-fg, var(--color-foreground));
+  --utility-bg: var(--scheme-product-discovery-bg, var(--color-surface));
+  --utility-text: var(--scheme-product-discovery-fg, var(--color-foreground));
+  background-color: var(--scheme-product-discovery-bg, var(--color-surface));
+  color: var(--scheme-product-discovery-fg, var(--color-foreground));
 }
 
+[data-color-scheme="technical"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="technical"] {
+  --color-paper: var(--scheme-technical-bg, var(--color-surface-alt));
+  --color-background: var(--scheme-technical-bg, var(--color-surface-alt));
+  --color-ink: var(--scheme-technical-fg, var(--color-foreground));
+  --color-foreground: var(--scheme-technical-fg, var(--color-foreground));
+  --color-border: var(--color-line-strong);
+  --color-accent: var(--color-accent-on-technical, #784B21);
+  --color-copper: var(--color-accent-on-technical, #784B21);
+  --header-bg: var(--scheme-technical-bg, var(--color-surface-alt));
+  --header-fg: var(--scheme-technical-fg, var(--color-foreground));
+  --utility-bg: var(--scheme-technical-bg, var(--color-surface-alt));
+  --utility-text: var(--scheme-technical-fg, var(--color-foreground));
+  background-color: var(--scheme-technical-bg, var(--color-surface-alt));
+  color: var(--scheme-technical-fg, var(--color-foreground));
+}
+
+[data-color-scheme="interactive_shopping"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="interactive_shopping"] {
+  --color-paper: var(--scheme-interactive-shopping-bg, var(--color-background));
+  --color-background: var(--scheme-interactive-shopping-bg, var(--color-background));
+  --color-ink: var(--scheme-interactive-shopping-fg, var(--color-foreground));
+  --color-foreground: var(--scheme-interactive-shopping-fg, var(--color-foreground));
+  --color-border: var(--color-line-strong);
+  --header-bg: var(--scheme-interactive-shopping-bg, var(--color-background));
+  --header-fg: var(--scheme-interactive-shopping-fg, var(--color-foreground));
+  --utility-bg: var(--scheme-interactive-shopping-bg, var(--color-background));
+  --utility-text: var(--scheme-interactive-shopping-fg, var(--color-foreground));
+  background-color: var(--scheme-interactive-shopping-bg, var(--color-background));
+  color: var(--scheme-interactive-shopping-fg, var(--color-foreground));
+}
+
+[data-color-scheme="dark_premium"],
 [data-color-scheme="dark"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="dark_premium"],
 :is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="dark"] {
-  --color-paper: var(--color-dark-background);
-  --color-background: var(--color-dark-background);
-  --color-ink: var(--color-dark-foreground);
-  --color-foreground: var(--color-dark-foreground);
+  --color-paper: var(--scheme-dark-premium-bg, var(--color-dark-background));
+  --color-background: var(--scheme-dark-premium-bg, var(--color-dark-background));
+  --color-ink: var(--scheme-dark-premium-fg, var(--color-dark-foreground));
+  --color-foreground: var(--scheme-dark-premium-fg, var(--color-dark-foreground));
   --color-ink-muted: var(--color-structure-muted);
   --color-border: var(--color-structure-line);
   --color-line-strong: var(--color-structure-line);
   --color-accent: var(--color-accent-on-dark);
   --color-copper: var(--color-accent-on-dark);
-  --color-primary: var(--color-dark-foreground);
-  --color-primary-contrast: var(--color-dark-background);
-  --header-bg: var(--color-dark-background);
-  --header-fg: var(--color-dark-foreground);
-  --utility-bg: var(--color-dark-background);
-  --utility-text: var(--color-dark-foreground);
-  background-color: var(--color-dark-background);
-  color: var(--color-dark-foreground);
+  --color-primary: var(--scheme-dark-premium-fg, var(--color-dark-foreground));
+  --color-primary-contrast: var(--scheme-dark-premium-bg, var(--color-dark-background));
+  --header-bg: var(--scheme-dark-premium-bg, var(--color-dark-background));
+  --header-fg: var(--scheme-dark-premium-fg, var(--color-dark-foreground));
+  --utility-bg: var(--scheme-dark-premium-bg, var(--color-dark-background));
+  --utility-text: var(--scheme-dark-premium-fg, var(--color-dark-foreground));
+  background-color: var(--scheme-dark-premium-bg, var(--color-dark-background));
+  color: var(--scheme-dark-premium-fg, var(--color-dark-foreground));
 }
 
+[data-color-scheme="footer_navigation"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="footer_navigation"] {
+  --color-paper: var(--scheme-footer-navigation-bg, var(--color-dark-background));
+  --color-background: var(--scheme-footer-navigation-bg, var(--color-dark-background));
+  --color-ink: var(--scheme-footer-navigation-fg, var(--color-dark-foreground));
+  --color-foreground: var(--scheme-footer-navigation-fg, var(--color-dark-foreground));
+  --color-ink-muted: var(--color-structure-muted);
+  --color-border: var(--color-structure-line);
+  --color-line-strong: var(--color-structure-line);
+  --color-accent: var(--color-accent-on-dark);
+  --color-copper: var(--color-accent-on-dark);
+  --color-primary: var(--scheme-footer-navigation-fg, var(--color-dark-foreground));
+  --color-primary-contrast: var(--scheme-footer-navigation-bg, var(--color-dark-background));
+  --header-bg: var(--scheme-footer-navigation-bg, var(--color-dark-background));
+  --header-fg: var(--scheme-footer-navigation-fg, var(--color-dark-foreground));
+  --utility-bg: var(--scheme-footer-navigation-bg, var(--color-dark-background));
+  --utility-text: var(--scheme-footer-navigation-fg, var(--color-dark-foreground));
+  background-color: var(--scheme-footer-navigation-bg, var(--color-dark-background));
+  color: var(--scheme-footer-navigation-fg, var(--color-dark-foreground));
+}
+
+[data-color-scheme="promotional"],
 [data-color-scheme="ink"],
+:is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="promotional"],
 :is(.footer, .announcement-bar, .utility-bar, .header)[data-color-scheme="ink"] {
-  --color-paper: var(--section-bg-ink, #17191A);
-  --color-background: var(--section-bg-ink, #17191A);
-  --color-ink: var(--section-fg-ink, #F4F1EB);
-  --color-foreground: var(--section-fg-ink, #F4F1EB);
+  --color-paper: var(--scheme-promotional-bg, var(--section-bg-ink, #17191A));
+  --color-background: var(--scheme-promotional-bg, var(--section-bg-ink, #17191A));
+  --color-ink: var(--scheme-promotional-fg, var(--section-fg-ink, #F4F1EB));
+  --color-foreground: var(--scheme-promotional-fg, var(--section-fg-ink, #F4F1EB));
   --color-ink-muted: var(--color-structure-muted);
   --color-border: var(--color-structure-line);
   --color-line-strong: var(--color-structure-line);
   --color-accent: var(--color-accent-on-dark);
   --color-copper: var(--color-accent-on-dark);
-  --color-primary: var(--section-fg-ink, #F4F1EB);
-  --color-primary-contrast: var(--section-bg-ink, #17191A);
-  --header-bg: var(--section-bg-ink, #17191A);
-  --header-fg: var(--section-fg-ink, #F4F1EB);
-  --utility-bg: var(--section-bg-ink, #17191A);
-  --utility-text: var(--section-fg-ink, #F4F1EB);
-  background-color: var(--section-bg-ink, #17191A);
-  color: var(--section-fg-ink, #F4F1EB);
+  --color-primary: var(--scheme-promotional-fg, var(--section-fg-ink, #F4F1EB));
+  --color-primary-contrast: var(--scheme-promotional-bg, var(--section-bg-ink, #17191A));
+  --header-bg: var(--scheme-promotional-bg, var(--section-bg-ink, #17191A));
+  --header-fg: var(--scheme-promotional-fg, var(--section-fg-ink, #F4F1EB));
+  --utility-bg: var(--scheme-promotional-bg, var(--section-bg-ink, #17191A));
+  --utility-text: var(--scheme-promotional-fg, var(--section-fg-ink, #F4F1EB));
+  background-color: var(--scheme-promotional-bg, var(--section-bg-ink, #17191A));
+  color: var(--scheme-promotional-fg, var(--section-fg-ink, #F4F1EB));
 }
 
-[data-color-scheme="dark"] a,
-[data-color-scheme="ink"] a {
+:is([data-color-scheme="dark_premium"], [data-color-scheme="dark"], [data-color-scheme="promotional"], [data-color-scheme="ink"], [data-color-scheme="footer_navigation"]) a {
   color: inherit;
 }
 
-:is([data-color-scheme="dark"], [data-color-scheme="ink"]) :is(input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="tel"], input[type="number"], input[type="url"], textarea, select) {
+:is([data-color-scheme="dark_premium"], [data-color-scheme="dark"], [data-color-scheme="promotional"], [data-color-scheme="ink"], [data-color-scheme="footer_navigation"]) :is(input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="tel"], input[type="number"], input[type="url"], textarea, select) {
   background-color: transparent;
   color: var(--color-foreground);
   border-color: var(--color-structure-line);
 }
 
-:is([data-color-scheme="dark"], [data-color-scheme="ink"]) .btn--secondary,
-:is([data-color-scheme="dark"], [data-color-scheme="ink"]) .button--secondary {
+:is([data-color-scheme="dark_premium"], [data-color-scheme="dark"], [data-color-scheme="promotional"], [data-color-scheme="ink"], [data-color-scheme="footer_navigation"]) .btn--secondary,
+:is([data-color-scheme="dark_premium"], [data-color-scheme="dark"], [data-color-scheme="promotional"], [data-color-scheme="ink"], [data-color-scheme="footer_navigation"]) .button--secondary {
   color: var(--color-foreground);
   border-color: var(--color-foreground);
 }
 
-:is([data-color-scheme="soft"], [data-color-scheme="dark"], [data-color-scheme="ink"]) :is(.testimonials__item, .project-kit__qty, .collection-card, .product-card) {
+:is([data-color-scheme="product_discovery"], [data-color-scheme="soft"], [data-color-scheme="technical"], [data-color-scheme="interactive_shopping"], [data-color-scheme="dark_premium"], [data-color-scheme="dark"], [data-color-scheme="promotional"], [data-color-scheme="ink"], [data-color-scheme="footer_navigation"]) :is(.testimonials__item, .project-kit__qty, .collection-card, .product-card) {
   background-color: var(--color-paper);
   color: var(--color-foreground);
 }

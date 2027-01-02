@@ -47,7 +47,7 @@
       placeholders and renders with no settings chosen.
 
 ## Stage 3 - Seven color schemes (requirements DSN-010 to DSN-012)
-- [ ] C01 Replace the four section colors with seven: light editorial, dark premium, product discovery,
+- [x] C01 Replace the four section colors with seven: light editorial, dark premium, product discovery,
       promotional, technical, interactive shopping, footer and navigation. Derive them from existing
       palette tokens so presets still apply; optional background and text overrides per scheme in theme
       settings. Saved values of the old options keep their look.

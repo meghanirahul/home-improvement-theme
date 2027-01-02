@@ -46,6 +46,6 @@
 {%- if _style != '' %} style="{{ _style }}"{% endif -%}
 {%- if _mobile_spacing != blank and _mobile_spacing != 'auto' %} data-mobile-spacing="{{ _mobile_spacing }}"{% endif -%}
 {%- if _section_width == 'full' %} data-section-width="full"{% endif -%}
-{%- if _color_scheme != blank and _color_scheme != 'default' %} data-color-scheme="{{ _color_scheme }}"{% endif -%}
+{%- if _color_scheme != blank and _color_scheme != 'default' and _color_scheme != 'light_editorial' %} data-color-scheme="{{ _color_scheme }}"{% elsif _color_scheme == 'light_editorial' and settings.scheme_light_editorial_bg != blank %} data-color-scheme="light_editorial"{% elsif _color_scheme == 'light_editorial' and settings.scheme_light_editorial_fg != blank %} data-color-scheme="light_editorial"{% endif -%}
 {%- if _heading_size != blank and _heading_size != 'medium' %} data-heading-size="{{ _heading_size }}"{% endif -%}
 {%- if _heading_align != blank and _heading_align != 'left' %} data-heading-align="{{ _heading_align }}"{% endif -%}

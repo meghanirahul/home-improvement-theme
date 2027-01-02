@@ -88,6 +88,60 @@
         }
       }
     },
+    "color_schemes": {
+      "name": "Color schemes",
+      "header_light_editorial": "Light editorial",
+      "header_dark_premium": "Dark premium",
+      "header_product_discovery": "Product discovery",
+      "header_promotional": "Promotional",
+      "header_technical": "Technical",
+      "header_interactive_shopping": "Interactive shopping",
+      "header_footer_navigation": "Footer and navigation",
+      "settings": {
+        "scheme_light_editorial_bg": {
+          "label": "Background override"
+        },
+        "scheme_light_editorial_fg": {
+          "label": "Text override"
+        },
+        "scheme_dark_premium_bg": {
+          "label": "Background override"
+        },
+        "scheme_dark_premium_fg": {
+          "label": "Text override"
+        },
+        "scheme_product_discovery_bg": {
+          "label": "Background override"
+        },
+        "scheme_product_discovery_fg": {
+          "label": "Text override"
+        },
+        "scheme_promotional_bg": {
+          "label": "Background override"
+        },
+        "scheme_promotional_fg": {
+          "label": "Text override"
+        },
+        "scheme_technical_bg": {
+          "label": "Background override"
+        },
+        "scheme_technical_fg": {
+          "label": "Text override"
+        },
+        "scheme_interactive_shopping_bg": {
+          "label": "Background override"
+        },
+        "scheme_interactive_shopping_fg": {
+          "label": "Text override"
+        },
+        "scheme_footer_navigation_bg": {
+          "label": "Background override"
+        },
+        "scheme_footer_navigation_fg": {
+          "label": "Text override"
+        }
+      }
+    },
     "typography": {
       "name": "Typography",
       "header_heading_font": "Heading font",
@@ -1877,12 +1931,15 @@
           }
         },
         "color_scheme": {
-          "label": "Color",
+          "label": "Color scheme",
           "options": {
-            "default": "Default",
-            "soft": "Soft",
-            "dark": "Dark",
-            "ink": "Ink"
+            "light_editorial": "Light editorial",
+            "dark_premium": "Dark premium",
+            "product_discovery": "Product discovery",
+            "promotional": "Promotional",
+            "technical": "Technical",
+            "interactive_shopping": "Interactive shopping",
+            "footer_navigation": "Footer and navigation"
           }
         },
         "heading_header": {
