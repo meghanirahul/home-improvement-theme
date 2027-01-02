@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** BATCH-VERIFY complete (after BATCH-FOUNDATION)
+**Current Phase:** BATCH-DESIGN Stages 1-3 CODE_WRITTEN (D01-D11 committed; live E2E & Stage 4 D12-D13 blocked on `theme dev`)
 **Last Updated:** 2027-01-02
-**Last Commit:** `BATCH-VERIFY` complete (base `91837c7`)
+**Last Commit:** `fd2ab66` (`design/D11`)
 
 > Details: `docs/PROJECT-HANDOFF.md`, `docs/qa-evidence/VERIFICATION-LEDGER.md`, `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/COMPLIANCE.md`.
 
@@ -31,6 +31,6 @@
 ## Open Issues & Next
 - **BATCH-FOUNDATION (`F01`-`V01`, all ticked):** F01-F04 rules/handoff/status/`REQUIREMENTS-STATUS.md` (`241/9/0/3`); L01 `scripts/lighthouse.mjs`; E01-E03 editor/E2E/static; C01-C02 7 schemes/contrast; G01 drawer/RV/banner; V01 7-vp sheets (`overflows=0`, 4 fixes).
 - **BATCH-VERIFY (`L02`-`D01`, all ticked):** L02-L04 pinned `lighthouse@13.9.1`, `execPath`/`shell:false`, cookie extra-headers, URL/theme checks, defaults + `--quick` + timing; M02 fallback-is-FAIL matrix (`PASS=483, FAIL=200, NA=55`); A01 40-req audit (footer CLS `1.0042->0.0009`, `p03-budget` observer fix, `E02` views updated, `SHP-022` -> `PARTIAL`); S01 journeys (`23 pass, 4 theme-dev fallback`); D01 12-JPG review pack.
-- **Baseline note:** `npm run test:node` reports `533/534` (1 pre-existing Windows CRLF checkout mismatch on `assets/vendor--photoswipe-lightbox.js`; HEAD blob matches SHA-256). `shopify theme check`: 0 offenses. `p03-budget`: 5/5 (`CLS <= 0.001`).
-- **Owner items:** restart `shopify theme dev` to sync `qa-22..29, 31, 33`; upload `tests/e2e/shots/review-pack/`; replace placeholder `theme_documentation_url`/`theme_support_url` in `config/settings_schema.json`; `hi.json`/`ar.json` native review; `coverage_calculator` review call; real-store Lighthouse via `scripts/lighthouse.mjs` on theme `182271410369`; real-device QA.
-- **NEXT:** Owner uploads 12-JPG review pack and restarts `theme dev` to re-run `s02-option-matrix`, `foundation-e02-editor` (`qa-31`), and `s01-shopper-journeys` (`qa-24`/`qa-27`).
+- **BATCH-DESIGN (`939beba..fd2ab66`, UNVERIFIED live E2E):** D01-D11 implemented (1 commit per item) with `tests/node/batch-design.test.mjs` (11/11 pass). `npm run test:node`: `545/545` pass, `0` fail. `shopify theme check`: 160 files, 0 offenses. Live E2E (`?country=IN`, 390/1440), D12 re-runs, and D13 Review Pack 2 wait on `shopify theme dev` (`http://127.0.0.1:9292` offline).
+- **Owner items:** start/restart `shopify theme dev` to verify D01-D11 and unblock D12-D13; replace placeholder `theme_documentation_url`/`theme_support_url` in `config/settings_schema.json`; `hi.json`/`ar.json` native review (including new `search.placeholder_short`); `coverage_calculator` review call; real-store Lighthouse via `scripts/lighthouse.mjs` on theme `182271410369`; real-device QA.
+- **NEXT:** Owner starts/restarts `shopify theme dev` (`http://127.0.0.1:9292`), then run `?country=IN` E2E verification for D01-D11, D12 (`s02-option-matrix`, `foundation-e02-editor`, `s01-shopper-journeys`), and D13 (Review Pack 2, <=16 JPGs).

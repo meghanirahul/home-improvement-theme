@@ -40,8 +40,9 @@
   - `BATCH-SECTIONS` (`c03640b..59ceee0`): matrix (`592/0/54`), contract, `responsive-image`, Guide, N01-N08, Q01-Q03.
   - `BATCH-FOUNDATION` (`59ceee0..91837c7`): F01-F04 (`241/9/0/3`), L01, E01-E03, C01-C02, G01, V01 (`overflows=0`).
   - `BATCH-VERIFY` (`91837c7+`): L02-L04 pinned `lighthouse@13.9.1` (`execPath`, `shell:false`, cookie headers, URL/theme checks, defaults/`--quick`/timing); M02 fallback=FAIL (`483/200/55`); A01 40-req audit (footer CLS `1.0042->0.0009`, `p03-budget` fix, `E02` views, `SHP-022` `PARTIAL`); S01 journeys (`23/4`); D01 12-JPG pack.
-- **Active batch:** None (`docs/BATCH-VERIFY.md` done).
-- **Notes:** Node `533/534` (1 pre-existing Windows CRLF checkout mismatch on `assets/vendor--photoswipe-lightbox.js`; HEAD blob matches SHA-256). `shopify theme check` 0 offenses. `REQUIREMENTS-STATUS.md`: `BUILT=240, PARTIAL=10, MISSING=0, NOT ALLOWED=3`. Matrix `PASS=483, FAIL=200, NA=55` (all 200 FAILs are the 10 unsynced `theme dev` templates: `qa-22..29, 31, 33`). `p03-budget`: 5/5 pass (`CLS <= 0.001`).
+  - `BATCH-DESIGN` (`939beba..fd2ab66`, code + node + theme check done; live E2E blocked on `theme dev`): D01 stacked buy form for recipient/selling plans; D02 global `[hidden]`; D03 subgrid `row-gap: 0` + item margins (24px phone / 32px desktop); D04 native `select` arrow; D05 mobile filter bottom sheet without duplicate sort; D06 menu drawer 48px backdrop, short placeholder (`en`/`hi`/`ar`), shared heading style; D07 cart single divider/surface, compact stepper, text Remove, unit price `qty>1`, sticky checkout bar; D08 sticky ATC off-screen above/below + tight breadcrumb top space; D09 aligned filter/footer headings; D10 equal search spacing + single count; D11 neutral `image` placeholder icon everywhere.
+- **Active batch:** `docs/BATCH-DESIGN.md` (D01-D11 CODE_WRITTEN, awaiting `theme dev` for `?country=IN` E2E + D12/D13).
+- **Notes:** Node `545/545` pass (0 fail; includes 11 new `batch-design.test.mjs` checks and updated `p4-b4.test.mjs` D08 contract). `shopify theme check`: 160 files, 0 offenses. `http://127.0.0.1:9292` is offline, so live E2E and D12-D13 are UNVERIFIED.
 
 ## 6. Open Items
 - Restart `shopify theme dev` (owner) so `qa-22..29, 31, 33` sync instead of falling back to default `page.json`, then re-run `s02-option-matrix`, `foundation-e02-editor` (`shop-the-room` on `qa-31`), and `s01-shopper-journeys` (`qa-24` project guide, `qa-27` quick order list).
@@ -57,4 +58,4 @@
 - Evidence files: `docs/IMPLEMENTATION-STATUS.md`, `docs/qa-evidence/A01-AUDIT-CLAIMS.md`, `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/REQUIREMENTS-STATUS.md`, `docs/qa-evidence/COMPLIANCE.md`, `docs/qa-evidence/LIGHTHOUSE.md`, `docs/qa-evidence/SECURITY.md`.
 
 ## 8. Next Step
-Owner uploads the 12 JPGs in `tests/e2e/shots/review-pack/` to the planning chat, restarts `shopify theme dev` to clear the 10 template-fallback failures (`qa-22..29, 31, 33`), and optionally runs `scripts/lighthouse.mjs` on theme `182271410369`. Never push without explicit owner instruction.
+Owner starts/restarts `shopify theme dev` on `http://127.0.0.1:9292` so D01-D11 can be live-verified at 390/1440 (`?country=IN`), D12 can re-run `s02-option-matrix`, `foundation-e02-editor`, and `s01-shopper-journeys`, and D13 can build Review Pack 2 (<=16 JPGs). Never push without explicit owner instruction.
