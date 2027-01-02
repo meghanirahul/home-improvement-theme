@@ -33,26 +33,28 @@
 ## 5. Current State
 - **Repo:** Original Shopify OS 2.0 theme (not Dawn/Horizon). Branch `main`, never pushed by agent.
 - **Completed batches:**
-  - `BATCH-MEGA` & `BATCH-NEXT` (base `c76ce5d`): core engine, shells, facets, search, I01-I04, H01-H11, R01-R20, a11y, perf, i18n (`en`/`hi`/`ar`), E01-E06.
-  - `BATCH-GALLERY` (`7d198f5`..`85521c4`): Embla 8.6.0 + PhotoSwipe 5.4.4 MIT vendor, gallery layouts/zoom/lazy load, picker styles, card swatches, D01-D05 polish.
-  - `BATCH-MOBILE` (`9c84586`..`daece90`): vendor `-text`, phone tokens/touch/safe-area, 56px header, bottom sheets, search/cards/collection/gallery/PDP/sticky ATC/cart/footer/banner, phone slideshow.
-  - `BATCH-LAUNCH` (`66534f2`..`8af9010`): phone account, no title clamp, footer sync, model-viewer CSS, compliance (`PASS=25, FAIL=0, OWNER=4`), HTML/wording/contrast/fonts, security, JS failure-mode, release pack.
-  - `BATCH-SECTIONS` (`c03640b`..`59ceee0`): matrix (`PASS=592, FAIL=0, NA=54`), shared contract, `responsive-image`, Project Guide, N01-N08 sections, Q01 sheets, Q02 BLOCKED (dev proxy 51/55; desktop 94/91; A11y 100), Q03 docs/zip.
-  - `BATCH-FOUNDATION` (complete from `59ceee0`): F01-F04 rules/handoff/status/`REQUIREMENTS-STATUS.md` (`BUILT=241, PARTIAL=9, MISSING=0, NOT ALLOWED=3`); L01 `scripts/lighthouse.mjs`; E01-E03 editor events/E2E/static; C01-C02 7 color schemes/overrides/contrast; G01 cart drawer/recently-viewed/banner; V01 7-viewport sheets (`overflows=0`, 4 fixes).
-- **Active batch:** None (`docs/BATCH-FOUNDATION.md` done).
-- **Notes:** Node `528/529` (1 CRLF Windows mismatch on `vendor--embla-carousel.js`; HEAD blobs match SHA-256). Matrix `PASS=483, FAIL=0, NA=55` (`qa-22..29, 31, 33` fell back on `theme dev` during burst sync).
+  - `BATCH-MEGA`/`NEXT` (`c76ce5d`): core engine, shells, facets, search, I01-I04, H01-H11, R01-R20, a11y, perf, i18n, E01-E06.
+  - `BATCH-GALLERY` (`7d198f5..85521c4`): Embla 8.6.0 + PhotoSwipe 5.4.4 MIT, gallery/zoom, pickers, swatches, polish.
+  - `BATCH-MOBILE` (`9c84586..daece90`): phone tokens/touch/safe-area, 56px header, sheets, cards, gallery, PDP, cart, footer.
+  - `BATCH-LAUNCH` (`66534f2..8af9010`): compliance (`25/0/4`), HTML/contrast/fonts, security, JS failure-mode, zip.
+  - `BATCH-SECTIONS` (`c03640b..59ceee0`): matrix (`592/0/54`), contract, `responsive-image`, Guide, N01-N08, Q01-Q03.
+  - `BATCH-FOUNDATION` (`59ceee0..91837c7`): F01-F04 (`241/9/0/3`), L01, E01-E03, C01-C02, G01, V01 (`overflows=0`).
+  - `BATCH-VERIFY` (`91837c7+`): L02-L04 pinned `lighthouse@13.9.1` (`execPath`, `shell:false`, cookie headers, URL/theme checks, defaults/`--quick`/timing); M02 fallback=FAIL (`483/200/55`); A01 40-req audit (footer CLS `1.0042->0.0009`, `p03-budget` fix, `E02` views, `SHP-022` `PARTIAL`); S01 journeys (`23/4`); D01 12-JPG pack.
+- **Active batch:** None (`docs/BATCH-VERIFY.md` done).
+- **Notes:** Node `533/534` (1 pre-existing Windows CRLF checkout mismatch on `assets/vendor--photoswipe-lightbox.js`; HEAD blob matches SHA-256). `shopify theme check` 0 offenses. `REQUIREMENTS-STATUS.md`: `BUILT=240, PARTIAL=10, MISSING=0, NOT ALLOWED=3`. Matrix `PASS=483, FAIL=200, NA=55` (all 200 FAILs are the 10 unsynced `theme dev` templates: `qa-22..29, 31, 33`). `p03-budget`: 5/5 pass (`CLS <= 0.001`).
 
 ## 6. Open Items
+- Restart `shopify theme dev` (owner) so `qa-22..29, 31, 33` sync instead of falling back to default `page.json`, then re-run `s02-option-matrix`, `foundation-e02-editor` (`shop-the-room` on `qa-31`), and `s01-shopper-journeys` (`qa-24` project guide, `qa-27` quick order list).
+- Dev-store test data: 38/39 products are sold out (only `a-little-joy-gift-card` is in stock); `brass-tone-leaf-decorative-tray` has selling plans (sold out); `/blogs/news` has 0 published articles.
 - Owner-only Theme Store items (`COMPLIANCE.md` OWNER=4): replace placeholder `theme_documentation_url` and `theme_support_url` in `config/settings_schema.json`, live demo store setup, native review of `hi.json`/`ar.json`, Theme Store review call on `coverage_calculator` (app-like risk).
-- On-demand real-preview Lighthouse via `scripts/lighthouse.mjs` against synced theme `182271410369` (preview bar off, env `STORE_PASSWORD`). Minimum average: Performance 60, Accessibility 90 (internal targets 80, 95).
+- On-demand real-preview Lighthouse via `scripts/lighthouse.mjs --quick` (or full) against synced theme `182271410369` (env `STORE_PASSWORD`).
 - Real iPhone/Android/pickup/gift-card/checkout manual verification.
-- Optional: restart `theme dev` and re-run `s02-option-matrix` to verify the 10 QA templates (`qa-22..29, 31, 33`) that fell back during burst sync.
 
 ## 7. How to Verify
-- `npm run test:node` (pure logic + static contracts; expect 520 baseline).
+- `npm run test:node` (pure logic + static contracts; `533/534` baseline on Windows CRLF checkout).
 - `shopify theme check` (expect 0 offenses).
-- `npm run test:e2e` (against `http://127.0.0.1:9292`, headless Chromium/Edge; do not submit real forms/checkout).
-- Evidence files: `docs/IMPLEMENTATION-STATUS.md`, `docs/qa-evidence/VERIFICATION-LEDGER.md`, `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/COMPLIANCE.md`, `docs/qa-evidence/LIGHTHOUSE.md`, `docs/qa-evidence/SECURITY.md`.
+- `npm run test:e2e` (against `http://127.0.0.1:9292`, headless Chromium/Edge; do not enter checkout).
+- Evidence files: `docs/IMPLEMENTATION-STATUS.md`, `docs/qa-evidence/A01-AUDIT-CLAIMS.md`, `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/REQUIREMENTS-STATUS.md`, `docs/qa-evidence/COMPLIANCE.md`, `docs/qa-evidence/LIGHTHOUSE.md`, `docs/qa-evidence/SECURITY.md`.
 
 ## 8. Next Step
-Owner reviews `docs/qa-evidence/V01-DESIGN-REVIEW.md`, `docs/qa-evidence/REQUIREMENTS-STATUS.md`, and optionally runs on-demand Lighthouse against theme `182271410369`. Never push without explicit owner instruction.
+Owner uploads the 12 JPGs in `tests/e2e/shots/review-pack/` to the planning chat, restarts `shopify theme dev` to clear the 10 template-fallback failures (`qa-22..29, 31, 33`), and optionally runs `scripts/lighthouse.mjs` on theme `182271410369`. Never push without explicit owner instruction.

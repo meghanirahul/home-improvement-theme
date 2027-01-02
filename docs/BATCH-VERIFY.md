@@ -25,7 +25,7 @@
 - [x] S01 Shopper journeys at 390 and 1440, each step asserted and screenshotted: home, menu,
       collection, filter, quick view, add, cart, checkout button (do not enter); search, product,
       variant, subscription option, add; project guide add all; quick order list.
-- [ ] D01 Review pack in tests/e2e/shots/review-pack/: at most 12 JPG images under 1500px wide (home,
+- [x] D01 Review pack in tests/e2e/shots/review-pack/: at most 12 JPG images under 1500px wide (home,
       collection, product, cart, menu, search, quick view, filters, project guide; phone and desktop),
       for the owner to upload to the planning chat. Update PROJECT-HANDOFF (test baseline, open items).
 

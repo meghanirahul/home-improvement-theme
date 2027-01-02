@@ -1,8 +1,8 @@
 # IMPLEMENTATION STATUS
 
-**Current Phase:** BATCH-FOUNDATION complete (after GALLERY, MOBILE, LAUNCH, SECTIONS)
+**Current Phase:** BATCH-VERIFY complete (after BATCH-FOUNDATION)
 **Last Updated:** 2027-01-02
-**Last Commit:** `BATCH-FOUNDATION` complete (base `59ceee0`)
+**Last Commit:** `BATCH-VERIFY` complete (base `91837c7`)
 
 > Details: `docs/PROJECT-HANDOFF.md`, `docs/qa-evidence/VERIFICATION-LEDGER.md`, `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/COMPLIANCE.md`.
 
@@ -30,6 +30,7 @@
 
 ## Open Issues & Next
 - **BATCH-FOUNDATION (`F01`-`V01`, all ticked):** F01-F04 rules/handoff/status/`REQUIREMENTS-STATUS.md` (`241/9/0/3`); L01 `scripts/lighthouse.mjs`; E01-E03 editor/E2E/static; C01-C02 7 schemes/contrast; G01 drawer/RV/banner; V01 7-vp sheets (`overflows=0`, 4 fixes).
-- **Baseline note:** `npm run test:node` reports 528/529 (1 pre-existing Windows CRLF checkout mismatch on `assets/vendor--embla-carousel.js`; HEAD blobs match SHA-256).
-- **Owner items:** replace placeholder `theme_documentation_url`/`theme_support_url` in `config/settings_schema.json`; `hi.json`/`ar.json` native review; `coverage_calculator` review call; real-store Lighthouse via `scripts/lighthouse.mjs` on theme `182271410369`; real-device pickup/gift-card/checkout QA.
-- **NEXT:** Owner reviews `docs/qa-evidence/V01-DESIGN-REVIEW.md` and `REQUIREMENTS-STATUS.md`; optional restart of `theme dev` for full `s02-option-matrix` sync (`qa-22..29, 31, 33`).
+- **BATCH-VERIFY (`L02`-`D01`, all ticked):** L02-L04 pinned `lighthouse@13.9.1`, `execPath`/`shell:false`, cookie extra-headers, URL/theme checks, defaults + `--quick` + timing; M02 fallback-is-FAIL matrix (`PASS=483, FAIL=200, NA=55`); A01 40-req audit (footer CLS `1.0042->0.0009`, `p03-budget` observer fix, `E02` views updated, `SHP-022` -> `PARTIAL`); S01 journeys (`23 pass, 4 theme-dev fallback`); D01 12-JPG review pack.
+- **Baseline note:** `npm run test:node` reports `533/534` (1 pre-existing Windows CRLF checkout mismatch on `assets/vendor--photoswipe-lightbox.js`; HEAD blob matches SHA-256). `shopify theme check`: 0 offenses. `p03-budget`: 5/5 (`CLS <= 0.001`).
+- **Owner items:** restart `shopify theme dev` to sync `qa-22..29, 31, 33`; upload `tests/e2e/shots/review-pack/`; replace placeholder `theme_documentation_url`/`theme_support_url` in `config/settings_schema.json`; `hi.json`/`ar.json` native review; `coverage_calculator` review call; real-store Lighthouse via `scripts/lighthouse.mjs` on theme `182271410369`; real-device QA.
+- **NEXT:** Owner uploads 12-JPG review pack and restarts `theme dev` to re-run `s02-option-matrix`, `foundation-e02-editor` (`qa-31`), and `s01-shopper-journeys` (`qa-24`/`qa-27`).
