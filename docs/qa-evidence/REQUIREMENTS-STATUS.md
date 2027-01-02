@@ -43,7 +43,7 @@ Statuses:
 | PRD-018 | BUILT | `sections/main-product.liquid`, `snippets/product-block.liquid`, `assets/component--sticky-atc.js` |
 | PRD-019 | BUILT | `sections/product-specifications.liquid`, `sections/product-downloads.liquid`, `sections/collapsible-content.liquid`, `sections/product-recommendations.liquid`, `sections/project-guide.liquid` |
 | PRD-020 | BUILT | Dynamic sources across PDP blocks/sections; `docs/merchant/metafields.md` |
-| PRD-021 | PARTIAL | `sections/main-cart.liquid` has all features; `sections/cart-drawer.liquid` lacks complementary recommendations and accelerated checkout buttons (G01 candidate) |
+| PRD-021 | BUILT | `sections/main-cart.liquid` and `sections/cart-drawer.liquid` (recommendations, express checkout, placement options added in G01) |
 | PRD-022 | BUILT | `assets/core--cart.js`, `assets/component--cart-items.js`, `assets/component--cart-drawer.js` |
 | PRD-023 | BUILT | `sections/main-search.liquid`, `sections/predictive-search.liquid`, `assets/component--predictive-search.js` |
 | PRD-024 | BUILT | `config/settings_schema.json`, `snippets/section-attrs.liquid`, `tests/node/section-standards.test.mjs` |
@@ -230,7 +230,7 @@ Statuses:
 | ID | Status | Evidence / Gap |
 | --- | --- | --- |
 | ECM-001 | BUILT | `sections/cart-drawer.liquid`, `assets/component--cart-drawer.js` |
-| ECM-002 | PARTIAL | Visual drawer built; lacks complementary recommendations, express checkout, and configurable left/right placement (G01 candidate) |
+| ECM-002 | BUILT | `sections/cart-drawer.liquid`, `assets/section--cart-drawer.css` (side start/end, complementary recommendations, optional express checkout added in G01) |
 | ECM-003 | BUILT | `assets/core--cart.js`, `snippets/cart-line.liquid`, `snippets/cart-summary.liquid` |
 | ECM-004 | BUILT | Authoritative Shopify `/cart/*.js` endpoints |
 | ECM-005 | NOT ALLOWED | Free-delivery progress bar excluded by owner (`BATCH-SECTIONS` Section 0: app-like/claim risk) |

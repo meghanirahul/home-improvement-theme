@@ -1,31 +1,46 @@
 {%- comment -%}
-  Section: Cart Drawer (Batch L1 / B1)
+  Section: Cart Drawer (Batch L1 / B1, updated BATCH-FOUNDATION G01 / ECM-002)
   Reuses snippets/cart-line.liquid, snippets/cart-summary.liquid, and
   <ironwood-cart-items>. Rendered from layout/theme.liquid only when
   settings.cart_type == 'drawer' and template.name != 'cart'.
-  No express checkout buttons inside the drawer.
 {%- endcomment -%}
+
+{%- liquid
+  assign drawer_side = section.settings.drawer_side | default: 'end'
+  assign show_recs = section.settings.show_recommendations | default: false
+  assign show_express = section.settings.show_accelerated_checkout | default: false
+  assign recs_limit = section.settings.recommendations_limit | default: 4
+-%}
 
 <link rel="stylesheet" href="{{ 'component--dialog.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component--drawer.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component--quantity-selector.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'section--main-cart.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'section--cart-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- if show_recs -%}
+  <link rel="stylesheet" href="{{ 'component--product-card.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
 <noscript>
   {{ 'component--dialog.css' | asset_url | stylesheet_tag }}
   {{ 'component--drawer.css' | asset_url | stylesheet_tag }}
   {{ 'component--quantity-selector.css' | asset_url | stylesheet_tag }}
   {{ 'section--main-cart.css' | asset_url | stylesheet_tag }}
   {{ 'section--cart-drawer.css' | asset_url | stylesheet_tag }}
+  {%- if show_recs -%}
+    {{ 'component--product-card.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
 </noscript>
 <script src="{{ 'component--quantity-selector.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--cart-items.js' | asset_url }}" type="module"></script>
 <script src="{{ 'component--cart-drawer.js' | asset_url }}" type="module"></script>
+{%- if show_recs -%}
+  <script src="{{ 'component--product-recommendations.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
 <ironwood-cart-drawer
   id="cart-drawer"
   class="cart-drawer"
-  data-side="end"
+  data-side="{{ drawer_side }}"
   data-section-id="{{ section.id }}"
   data-cart-url="{{ routes.cart_url }}"
 >
@@ -70,10 +85,29 @@
                     {%- render 'cart-line', item: line_item, id_prefix: section.id -%}
                   {%- endfor -%}
                 </ul>
+
+                {%- if show_recs and cart.items.first.product_id != blank -%}
+                  {%- assign drawer_recs_url = routes.product_recommendations_url | append: '?section_id=complementary-products&product_id=' | append: cart.items.first.product_id | append: '&limit=' | append: recs_limit | append: '&intent=complementary' -%}
+                  <ironwood-product-recommendations
+                    class="cart-drawer__recs"
+                    data-url="{{ drawer_recs_url }}"
+                    hidden
+                  >
+                    {%- if section.settings.recommendations_heading != blank -%}
+                      <h3 class="cart-drawer__recs-heading">{{ section.settings.recommendations_heading | escape }}</h3>
+                    {%- endif -%}
+                    <div data-recommendations-content></div>
+                  </ironwood-product-recommendations>
+                {%- endif -%}
               </div>
 
               <div class="cart-drawer__footer">
                 {%- render 'cart-summary', cart: cart, section_id: section.id -%}
+                {%- if show_express and additional_checkout_buttons -%}
+                  <div class="cart-drawer__express">
+                    {{ content_for_additional_checkout_buttons }}
+                  </div>
+                {%- endif -%}
                 <a href="{{ routes.cart_url }}" class="btn btn--secondary cart-drawer__view-cart">
                   {{ 'cart.view_cart' | t }}
                 </a>
@@ -97,6 +131,50 @@
 {
   "name": "t:sections.cart_drawer.name",
   "class": "section-cart-drawer",
-  "settings": []
+  "settings": [
+    {
+      "type": "select",
+      "id": "drawer_side",
+      "label": "t:sections.cart_drawer.settings.drawer_side.label",
+      "default": "end",
+      "options": [
+        {
+          "value": "end",
+          "label": "t:sections.cart_drawer.settings.drawer_side.options.end"
+        },
+        {
+          "value": "start",
+          "label": "t:sections.cart_drawer.settings.drawer_side.options.start"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "default": false,
+      "label": "t:sections.cart_drawer.settings.show_accelerated_checkout.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommendations",
+      "default": false,
+      "label": "t:sections.cart_drawer.settings.show_recommendations.label"
+    },
+    {
+      "type": "text",
+      "id": "recommendations_heading",
+      "label": "t:sections.cart_drawer.settings.recommendations_heading.label",
+      "default": "t:sections.cart_drawer.settings.recommendations_heading.default"
+    },
+    {
+      "type": "range",
+      "id": "recommendations_limit",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.cart_drawer.settings.recommendations_limit.label"
+    }
+  ]
 }
 {% endschema %}

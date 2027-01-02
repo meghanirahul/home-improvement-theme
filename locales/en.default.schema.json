@@ -738,7 +738,29 @@
       }
     },
     "cart_drawer": {
-      "name": "Cart drawer"
+      "name": "Cart drawer",
+      "settings": {
+        "drawer_side": {
+          "label": "Drawer position",
+          "options": {
+            "end": "Right",
+            "start": "Left"
+          }
+        },
+        "show_accelerated_checkout": {
+          "label": "Show dynamic checkout buttons"
+        },
+        "show_recommendations": {
+          "label": "Show complementary products"
+        },
+        "recommendations_heading": {
+          "label": "Recommendations heading",
+          "default": "Pairs well with"
+        },
+        "recommendations_limit": {
+          "label": "Maximum recommendations"
+        }
+      }
     },
     "footer": {
       "name": "Footer",

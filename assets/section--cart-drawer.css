@@ -170,6 +170,58 @@ ironwood-cart-drawer[data-state="closing"] .cart-drawer__panel {
   background-color: var(--color-mineral-1);
 }
 
+ironwood-cart-drawer[data-side="start"] dialog {
+  justify-content: flex-start;
+}
+
+ironwood-cart-drawer[data-side="start"] .cart-drawer__panel {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  border-inline-start: 0;
+  border-inline-end: var(--border-width-thin) solid var(--color-border);
+  translate: calc(var(--dir, 1) * -100%) 0;
+}
+
+ironwood-cart-drawer[data-side="start"][data-state="opening"] .cart-drawer__panel,
+ironwood-cart-drawer[data-side="start"][data-state="open"] .cart-drawer__panel {
+  translate: 0 0;
+}
+
+ironwood-cart-drawer[data-side="start"][data-state="closing"] .cart-drawer__panel {
+  translate: calc(var(--dir, 1) * -100%) 0;
+}
+
+.cart-drawer__recs {
+  display: block;
+  margin-block: var(--space-5) var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.cart-drawer__recs[hidden] {
+  display: none;
+}
+
+.cart-drawer__recs-heading {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading-family);
+  font-size: var(--font-size-h5);
+  color: var(--color-ink);
+}
+
+.cart-drawer__recs .complementary-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-drawer__express {
+  display: block;
+}
+
 .cart-drawer__view-cart {
   inline-size: 100%;
   min-block-size: 44px;
