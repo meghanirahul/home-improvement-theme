@@ -80,8 +80,8 @@ export default async function run({ browser, base }) {
       JSON.stringify(homeRes)
     );
 
-    // 2) Scrolling text (qa-27): pauses on select, resumes on deselect, single toggle after double reload
-    await page.goto(`${base}/pages/contact?view=qa-27`, { waitUntil: 'domcontentloaded' });
+    // 2) Scrolling text (qa-30): pauses on select, resumes on deselect, single toggle after double reload
+    await page.goto(`${base}/pages/contact?view=qa-30`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(250);
     await doubleReload('ironwood-scrolling-text');
     const marqueeRes = await page.evaluate(() => {
@@ -126,8 +126,8 @@ export default async function run({ browser, base }) {
       JSON.stringify(faqRes)
     );
 
-    // 4) Product tabs (qa-18): activates selected tab after double reload
-    await page.goto(`${base}/pages/contact?view=qa-18`, { waitUntil: 'domcontentloaded' });
+    // 4) Product tabs (qa-21): activates selected tab after double reload
+    await page.goto(`${base}/pages/contact?view=qa-21`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(250);
     await doubleReload('ironwood-product-tabs');
     const tabsRes = await page.evaluate(() => {
@@ -147,55 +147,51 @@ export default async function run({ browser, base }) {
       JSON.stringify(tabsRes)
     );
 
-    // 5) Slideshow + Shop the room (qa-28): slide select/pause and hotspot highlight after double reload
-    await page.goto(`${base}/pages/contact?view=qa-28`, { waitUntil: 'domcontentloaded' });
+    // 5) Slideshow (qa-32): slide select/pause after double reload
+    await page.goto(`${base}/pages/contact?view=qa-32`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(250);
     await doubleReload('ironwood-slideshow');
-    const slideAndHotspotRes = await page.evaluate(() => {
-      const res = { slide: null, hotspot: null };
+    const slideRes = await page.evaluate(() => {
       const show = document.querySelector('ironwood-slideshow');
-      if (show) {
-        const slides = show.querySelectorAll('[data-slideshow-slide]');
-        if (slides.length >= 2) {
-          slides[1].dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true, detail: { blockId: 'slide-2' } }));
-          const dot1 = show.querySelector('[data-slideshow-dot="1"]')?.getAttribute('aria-selected');
-          const paused = show._editorPaused === true;
-          slides[1].dispatchEvent(new CustomEvent('shopify:block:deselect', { bubbles: true, detail: { blockId: 'slide-2' } }));
-          const resumed = show._editorPaused === false;
-          res.slide = { found: true, dot1, paused, resumed };
-        } else {
-          res.slide = { found: true, count: slides.length };
-        }
-      } else {
-        res.slide = { found: false };
+      if (!show) return { found: false };
+      const slides = show.querySelectorAll('[data-slideshow-slide]');
+      if (slides.length >= 2) {
+        slides[1].dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true, detail: { blockId: 'slide-2' } }));
+        const dot1 = show.querySelector('[data-slideshow-dot="1"]')?.getAttribute('aria-selected');
+        const paused = show._editorPaused === true;
+        slides[1].dispatchEvent(new CustomEvent('shopify:block:deselect', { bubbles: true, detail: { blockId: 'slide-2' } }));
+        const resumed = show._editorPaused === false;
+        return { found: true, dot1, paused, resumed };
       }
-
-      const pin = document.querySelector('.shop-the-room__pin');
-      if (pin) {
-        const href = pin.getAttribute('href') || '';
-        const id = href.startsWith('#room-item-') ? href.replace('#room-item-', '') : 'hotspot-probe';
-        pin.setAttribute('data-shopify-editor-block', JSON.stringify({ id, type: 'hotspot' }));
-        pin.dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true, detail: { blockId: id } }));
-        const pinSelected = pin.hasAttribute('data-block-selected');
-        const item = document.getElementById(`room-item-${id}`);
-        const itemSelected = item ? item.hasAttribute('data-block-selected') : true;
-        pin.dispatchEvent(new CustomEvent('shopify:block:deselect', { bubbles: true, detail: { blockId: id } }));
-        const cleared = !pin.hasAttribute('data-block-selected');
-        res.hotspot = { found: true, pinSelected, itemSelected, cleared };
-      } else {
-        res.hotspot = { found: false };
-      }
-      return res;
+      return { found: true, count: slides.length };
     });
     check(
       'E02: slideshow selects slide, pauses on block:select, clears on deselect after double reload',
-      Boolean(slideAndHotspotRes.slide?.found && slideAndHotspotRes.slide?.dot1 === 'true' && slideAndHotspotRes.slide?.paused && slideAndHotspotRes.slide?.resumed),
-      JSON.stringify(slideAndHotspotRes.slide)
+      Boolean(slideRes?.found && slideRes?.dot1 === 'true' && slideRes?.paused && slideRes?.resumed),
+      JSON.stringify(slideRes)
     );
+
+    // 6) Shop the room (qa-31): hotspot highlight on block:select/deselect
+    await page.goto(`${base}/pages/contact?view=qa-31`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(250);
+    const hotspotRes = await page.evaluate(() => {
+      const pin = document.querySelector('.shop-the-room__pin');
+      if (!pin) return { found: false };
+      const href = pin.getAttribute('href') || '';
+      const id = href.startsWith('#room-item-') ? href.replace('#room-item-', '') : 'hotspot-probe';
+      pin.setAttribute('data-shopify-editor-block', JSON.stringify({ id, type: 'hotspot' }));
+      pin.dispatchEvent(new CustomEvent('shopify:block:select', { bubbles: true, detail: { blockId: id } }));
+      const pinSelected = pin.hasAttribute('data-block-selected');
+      const item = document.getElementById(`room-item-${id}`);
+      const itemSelected = item ? item.hasAttribute('data-block-selected') : true;
+      pin.dispatchEvent(new CustomEvent('shopify:block:deselect', { bubbles: true, detail: { blockId: id } }));
+      const cleared = !pin.hasAttribute('data-block-selected');
+      return { found: true, pinSelected, itemSelected, cleared };
+    });
     check(
       'E02: shop-the-room hotspot highlights pin and list item on block:select',
-      Boolean(slideAndHotspotRes.hotspot?.found && slideAndHotspotRes.hotspot?.pinSelected && slideAndHotspotRes.hotspot?.itemSelected && slideAndHotspotRes.hotspot?.cleared),
-      JSON.stringify(slideAndHotspotRes.hotspot)
+      Boolean(hotspotRes?.found && hotspotRes?.pinSelected && hotspotRes?.itemSelected && hotspotRes?.cleared),
+      JSON.stringify(hotspotRes)
     );
 
     check('E02: zero uncaught page errors during editor simulation', pageErrors.length === 0, pageErrors.join('; '));

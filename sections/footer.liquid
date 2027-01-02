@@ -5,8 +5,7 @@
   selectors, legal nav, and copyright. Empty settings render nothing.
 {%- endcomment -%}
 
-<link rel="stylesheet" href="{{ 'section--footer.css' | asset_url }}" media="print" onload="this.media='all'">
-<noscript>{{ 'section--footer.css' | asset_url | stylesheet_tag }}</noscript>
+{{ 'section--footer.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
   assign has_social = false

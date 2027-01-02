@@ -12,8 +12,8 @@ Statuses:
 ## Summary Counts (253 spec IDs)
 | Status | Count |
 | --- | --- |
-| BUILT | 241 |
-| PARTIAL | 9 |
+| BUILT | 240 |
+| PARTIAL | 10 |
 | MISSING | 0 |
 | NOT ALLOWED | 3 |
 | **Total** | **253** |
@@ -120,7 +120,7 @@ Statuses:
 | SHP-019 | BUILT | `locales/en.default.json`, `locales/en.default.schema.json`, `hi.json`, `ar.json` |
 | SHP-020 | BUILT | `tests/node/l01-no-hardcoded-text.test.mjs`, `tests/node/l02-locales.test.mjs` |
 | SHP-021 | BUILT | `data-*` string bridge per ADR-014; `tests/node/c04-unused-locales.test.mjs` |
-| SHP-022 | BUILT | `core--editor.js` + accordion, mega-menu, slideshow, product-tabs, scrolling-text, project-guide, image-gallery, shop-the-room (E01-E02, 8/8 E2E pass) |
+| SHP-022 | PARTIAL | `core--editor.js` + accordion, mega-menu, slideshow, product-tabs, scrolling-text, project-guide, image-gallery, shop-the-room (A01 re-verified 7/8 E2E pass after updating stale QA views; `shop-the-room` pending `qa-31` sync on `theme dev`) |
 | SHP-023 | BUILT | `core--base-element.js` AbortController cleanup, `tests/node/contract-attrs.test.mjs` |
 | SHP-024 | BUILT | `tests/node/editor-e03.test.mjs` verifies block `shopify_attributes`, presets, and placeholders across all addable sections |
 | SHP-025 | BUILT | `COMPLIANCE.md` rows 12-14 |

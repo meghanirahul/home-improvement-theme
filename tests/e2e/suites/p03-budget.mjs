@@ -19,6 +19,19 @@ export default async function runP03({ browser, base, products }) {
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
 
+  await page.addInitScript(() => {
+    window.__ironwoodCls = 0;
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.__ironwoodCls += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {
+      // unsupported
+    }
+  });
+
   try {
     for (const route of routes) {
       let requests = 0;
@@ -32,19 +45,6 @@ export default async function runP03({ browser, base, products }) {
         else if (ct.includes('css')) cssBytes += cl;
       };
       page.on('response', onResp);
-
-      await page.addInitScript(() => {
-        window.__ironwoodCls = 0;
-        try {
-          new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
-              if (!entry.hadRecentInput) window.__ironwoodCls += entry.value;
-            }
-          }).observe({ type: 'layout-shift', buffered: true });
-        } catch {
-          // unsupported
-        }
-      });
 
       await page.goto(`${base}${route.path}`, { waitUntil: 'load' });
       await assertNotPasswordPage(page, base);

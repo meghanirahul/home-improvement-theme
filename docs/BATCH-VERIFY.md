@@ -20,7 +20,7 @@
 ## Stage 1 - Close verification gaps
 - [x] M02 Option matrix: wait until each QA template is really served before asserting; a fallback to
       the default template is a FAIL. Re-run all templates; report PASS, FAIL, NA.
-- [ ] A01 Audit claims: take 40 requirements marked BUILT, customer-facing first. Prove each by behaviour
+- [x] A01 Audit claims: take 40 requirements marked BUILT, customer-facing first. Prove each by behaviour
       (e2e or logic test), not by a file existing. Downgrade what fails, then fix it. List all 40.
 - [ ] S01 Shopper journeys at 390 and 1440, each step asserted and screenshotted: home, menu,
       collection, filter, quick view, add, cart, checkout button (do not enter); search, product,
