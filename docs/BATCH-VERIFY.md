@@ -22,7 +22,7 @@
       the default template is a FAIL. Re-run all templates; report PASS, FAIL, NA.
 - [x] A01 Audit claims: take 40 requirements marked BUILT, customer-facing first. Prove each by behaviour
       (e2e or logic test), not by a file existing. Downgrade what fails, then fix it. List all 40.
-- [ ] S01 Shopper journeys at 390 and 1440, each step asserted and screenshotted: home, menu,
+- [x] S01 Shopper journeys at 390 and 1440, each step asserted and screenshotted: home, menu,
       collection, filter, quick view, add, cart, checkout button (do not enter); search, product,
       variant, subscription option, add; project guide add all; quick order list.
 - [ ] D01 Review pack in tests/e2e/shots/review-pack/: at most 12 JPG images under 1500px wide (home,
