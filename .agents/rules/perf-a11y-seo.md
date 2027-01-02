@@ -8,10 +8,10 @@ description: "Apply when setting performance budgets, optimising images/CSS/JS, 
 **Full spec:** `docs/specs/08-performance-accessibility-seo-privacy.md`
 
 ## Performance Targets [QA-001–002]
-- Lighthouse Performance: 80+ where practical
-- Lighthouse Accessibility: 95+ where practical
+- Internal targets: Lighthouse Performance 80+, Accessibility 95+
+- Shopify mandatory Theme Store minimum averages (ADR-007, verified 2026-11-07): Performance 60 (home, product, collection); Accessibility 90 (home, product, collection, cart)
 - Strong LCP, low CLS, excellent INP, minimal JS execution, no render-blocking resources
-- Shopify mandatory Theme Store benchmarks: UNVERIFIED — check from official docs at Phase 0 (ADR-007)
+- Lighthouse runs only when the owner asks (never in batch gates or automated tests)
 - Never fabricate Lighthouse or test results [QA-028]
 
 ## Images [QA-004]

@@ -10,7 +10,8 @@ description: "Apply when running validation, conducting visual QA, writing test 
 ## Batch Validation (every batch, per AGENTS.md Batch Protocol)
 - `shopify theme check` — zero offenses
 - `npm run test:node` — zero failures
-- `npm run test:e2e` — zero failures (against `http://127.0.0.1:9292`)
+- `npm run test:e2e` — zero failures (against `http://127.0.0.1:9292`; headless terminal scripts allowed, IDE browser off unless batch says `BROWSER`)
+- Lighthouse — only when the owner asks (never in batch gates)
 - Re-run `docs/QA-SMOKE.md` regression flows
 
 ## Visual QA [DSN-029–032]
@@ -39,3 +40,4 @@ Phase is DONE only when: `CODE_WRITTEN → INTEGRATED → VISUALLY_VERIFIED → 
 
 ## Status Tracking
 - Update `docs/IMPLEMENTATION-STATUS.md` every batch (INTENT before editing; results after)
+- Update `docs/PROJECT-HANDOFF.md` at the end of every batch

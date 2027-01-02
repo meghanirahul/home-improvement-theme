@@ -20,7 +20,7 @@ Original Shopify OS 2.0 theme ("Modern Industrial Editorial Commerce", Home & Im
 Mandatory: re-read only source sections assigned by `docs/specs/COVERAGE-MAP.md` for that phase; add missing requirement IDs to specs before coding.
 
 ## BATCH PROTOCOL
-(a) Write INTENT in `docs/IMPLEMENTATION-STATUS.md`. (b) One logical batch (~12 files max). (c) Validate: `shopify theme check`, `npm run test:node`, `npm run test:e2e`. (d) Check integration (settings, tokens, locales, JS). (e) Visual QA via e2e screenshots at 390 and 1440 (no browser -> UNVERIFIED). (f) Real Shopify data tests. (g) Re-run `docs/QA-SMOKE.md`. (h) Update `docs/IMPLEMENTATION-STATUS.md` + ADRs. (i) Commit `phaseN/batch: summary`. (j) Report <=10 lines.
+(a) INTENT in `IMPLEMENTATION-STATUS.md`. (b) <=12 files/batch. (c) Run `shopify theme check`, `npm run test:node`, `npm run test:e2e` (headless OK; IDE browser off unless BROWSER; Lighthouse on request). (d) Integration check. (e) Screenshots 390/1440. (f) Real data tests. (g) `docs/QA-SMOKE.md`. (h) Update status, `PROJECT-HANDOFF.md`, ADRs. (i) Commit `phaseN/batch: summary`. (j) Report <=10 lines.
 
 ## DEFINITION OF DONE
 Code written != complete. Ladder: `NOT_STARTED -> IN_PROGRESS -> CODE_WRITTEN -> INTEGRATED -> VISUALLY_VERIFIED -> FUNCTIONALLY_VERIFIED -> REGRESSION_VERIFIED (= DONE)` | `BLOCKED` | `UNVERIFIED(reason)`.
