@@ -1,0 +1,193 @@
+{
+  "sections": {
+    "slideshow_def": {
+      "type": "slideshow",
+      "settings": {},
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_autoplay_0": {
+      "type": "slideshow",
+      "settings": {
+        "autoplay": true
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_autoplay_speed_1": {
+      "type": "slideshow",
+      "settings": {
+        "autoplay_speed": 10
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_padding_top_2": {
+      "type": "slideshow",
+      "settings": {
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_padding_bottom_3": {
+      "type": "slideshow",
+      "settings": {
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_mobile_spacing_4": {
+      "type": "slideshow",
+      "settings": {
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_mobile_spacing_5": {
+      "type": "slideshow",
+      "settings": {
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_mobile_spacing_6": {
+      "type": "slideshow",
+      "settings": {
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    },
+    "slideshow_section_width_7": {
+      "type": "slideshow",
+      "settings": {
+        "section_width": "full"
+      },
+      "blocks": {
+        "b0_slide": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1_slide": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_slide",
+        "b1_slide"
+      ]
+    }
+  },
+  "order": [
+    "slideshow_def",
+    "slideshow_autoplay_0",
+    "slideshow_autoplay_speed_1",
+    "slideshow_padding_top_2",
+    "slideshow_padding_bottom_3",
+    "slideshow_mobile_spacing_4",
+    "slideshow_mobile_spacing_5",
+    "slideshow_mobile_spacing_6",
+    "slideshow_section_width_7"
+  ]
+}

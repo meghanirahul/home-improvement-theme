@@ -1,688 +1,522 @@
 {
   "sections": {
-    "icon_features_def": {
-      "type": "icon-features",
+    "featured_product_def_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading"
+        "product": "brass-tone-leaf-decorative-tray"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_heading_0": {
-      "type": "icon-features",
+    "featured_product_mobile_spacing_0_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_columns_desktop_1": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "columns_desktop": "2"
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_columns_desktop_2": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "columns_desktop": "4"
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_mobile_layout_3": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "mobile_layout": "slideshow"
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_padding_top_4": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_top": 120
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_padding_top_5": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_top": 0
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_padding_bottom_6": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_padding_bottom_7": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_bottom": 0
-      },
-      "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
-        },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
-        }
-      },
-      "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
-      ]
-    },
-    "icon_features_mobile_spacing_8": {
-      "type": "icon-features",
-      "settings": {
-        "heading": "QA Section Heading",
+        "product": "brass-tone-leaf-decorative-tray",
         "mobile_spacing": "compact"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_mobile_spacing_9": {
-      "type": "icon-features",
+    "featured_product_mobile_spacing_1_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
+        "product": "brass-tone-leaf-decorative-tray",
         "mobile_spacing": "none"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_mobile_spacing_10": {
-      "type": "icon-features",
+    "featured_product_mobile_spacing_2_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
+        "product": "brass-tone-leaf-decorative-tray",
         "mobile_spacing": "desktop"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_section_width_11": {
-      "type": "icon-features",
+    "featured_product_section_width_3_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
+        "product": "brass-tone-leaf-decorative-tray",
         "section_width": "full"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_color_scheme_12": {
-      "type": "icon-features",
+    "featured_product_color_scheme_4_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "soft"
+        "product": "brass-tone-leaf-decorative-tray",
+        "color_scheme": "dark_premium"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_color_scheme_13": {
-      "type": "icon-features",
+    "featured_product_color_scheme_5_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "dark"
+        "product": "brass-tone-leaf-decorative-tray",
+        "color_scheme": "product_discovery"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_color_scheme_14": {
-      "type": "icon-features",
+    "featured_product_color_scheme_6_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "ink"
+        "product": "brass-tone-leaf-decorative-tray",
+        "color_scheme": "promotional"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_heading_size_15": {
-      "type": "icon-features",
+    "featured_product_color_scheme_7_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
-        "heading_size": "small"
+        "product": "brass-tone-leaf-decorative-tray",
+        "color_scheme": "technical"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_heading_size_16": {
-      "type": "icon-features",
+    "featured_product_color_scheme_8_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
-        "heading_size": "large"
+        "product": "brass-tone-leaf-decorative-tray",
+        "color_scheme": "interactive_shopping"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     },
-    "icon_features_heading_align_17": {
-      "type": "icon-features",
+    "featured_product_color_scheme_9_1": {
+      "type": "featured-product",
       "settings": {
-        "heading": "QA Section Heading",
-        "heading_align": "center"
+        "product": "brass-tone-leaf-decorative-tray",
+        "color_scheme": "footer_navigation"
       },
       "blocks": {
-        "b0_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 1",
-            "text": "Short merchant detail text."
-          }
+        "b0_vendor": {
+          "type": "vendor",
+          "settings": {}
         },
-        "b1_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 2",
-            "text": "Short merchant detail text."
-          }
+        "b1_title": {
+          "type": "title",
+          "settings": {}
         },
-        "b2_feature": {
-          "type": "feature",
-          "settings": {
-            "heading": "Feature 3",
-            "text": "Short merchant detail text."
-          }
+        "b2_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3_variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4_quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b5_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b6_description": {
+          "type": "description",
+          "settings": {}
         }
       },
       "block_order": [
-        "b0_feature",
-        "b1_feature",
-        "b2_feature"
+        "b0_vendor",
+        "b1_title",
+        "b2_price",
+        "b3_variant_picker",
+        "b4_quantity_selector",
+        "b5_buy_buttons",
+        "b6_description"
       ]
     }
   },
   "order": [
-    "icon_features_def",
-    "icon_features_heading_0",
-    "icon_features_columns_desktop_1",
-    "icon_features_columns_desktop_2",
-    "icon_features_mobile_layout_3",
-    "icon_features_padding_top_4",
-    "icon_features_padding_top_5",
-    "icon_features_padding_bottom_6",
-    "icon_features_padding_bottom_7",
-    "icon_features_mobile_spacing_8",
-    "icon_features_mobile_spacing_9",
-    "icon_features_mobile_spacing_10",
-    "icon_features_section_width_11",
-    "icon_features_color_scheme_12",
-    "icon_features_color_scheme_13",
-    "icon_features_color_scheme_14",
-    "icon_features_heading_size_15",
-    "icon_features_heading_size_16",
-    "icon_features_heading_align_17"
+    "featured_product_def_1",
+    "featured_product_mobile_spacing_0_1",
+    "featured_product_mobile_spacing_1_1",
+    "featured_product_mobile_spacing_2_1",
+    "featured_product_section_width_3_1",
+    "featured_product_color_scheme_4_1",
+    "featured_product_color_scheme_5_1",
+    "featured_product_color_scheme_6_1",
+    "featured_product_color_scheme_7_1",
+    "featured_product_color_scheme_8_1",
+    "featured_product_color_scheme_9_1"
   ]
 }

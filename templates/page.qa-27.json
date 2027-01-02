@@ -1,329 +1,248 @@
 {
   "sections": {
-    "scrolling_text_def": {
-      "type": "scrolling-text",
-      "settings": {},
+    "promo_tiles_def_2": {
+      "type": "promo-tiles",
+      "settings": {
+        "heading": "QA Section Heading"
+      },
       "blocks": {
-        "b0_item": {
-          "type": "item",
+        "b0_tile": {
+          "type": "tile",
           "settings": {
-            "text": "Workshop grade hardware"
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
           }
         },
-        "b1_item": {
-          "type": "item",
+        "b1_tile": {
+          "type": "tile",
           "settings": {
-            "text": "Measured for lasting fit"
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
           }
         }
       },
       "block_order": [
-        "b0_item",
-        "b1_item"
+        "b0_tile",
+        "b1_tile"
       ]
     },
-    "scrolling_text_speed_0": {
-      "type": "scrolling-text",
+    "promo_tiles_heading_align_0_2": {
+      "type": "promo-tiles",
       "settings": {
-        "speed": 60
+        "heading": "QA Section Heading",
+        "heading_align": "center"
       },
       "blocks": {
-        "b0_item": {
-          "type": "item",
+        "b0_tile": {
+          "type": "tile",
           "settings": {
-            "text": "Workshop grade hardware"
+            "heading": "Tile 1",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
           }
         },
-        "b1_item": {
-          "type": "item",
+        "b1_tile": {
+          "type": "tile",
           "settings": {
-            "text": "Measured for lasting fit"
+            "heading": "Tile 2",
+            "text": "Shop curated hardware sets.",
+            "link_label": "Shop now",
+            "link": "/collections/on-sale"
           }
         }
       },
       "block_order": [
-        "b0_item",
-        "b1_item"
+        "b0_tile",
+        "b1_tile"
       ]
     },
-    "scrolling_text_padding_top_1": {
-      "type": "scrolling-text",
+    "quick_order_list_def": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces"
+      }
+    },
+    "quick_order_list_heading_0": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading": "QA Probe Label"
+      }
+    },
+    "quick_order_list_show_image_1": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "show_image": false
+      }
+    },
+    "quick_order_list_show_sku_2": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "show_sku": false
+      }
+    },
+    "quick_order_list_padding_top_3": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "padding_top": 120
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_padding_top_2": {
-      "type": "scrolling-text",
+    "quick_order_list_padding_top_4": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "padding_top": 0
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_padding_bottom_3": {
-      "type": "scrolling-text",
+    "quick_order_list_padding_bottom_5": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_padding_bottom_4": {
-      "type": "scrolling-text",
+    "quick_order_list_padding_bottom_6": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "padding_bottom": 0
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_mobile_spacing_5": {
-      "type": "scrolling-text",
+    "quick_order_list_mobile_spacing_7": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "mobile_spacing": "compact"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_mobile_spacing_6": {
-      "type": "scrolling-text",
+    "quick_order_list_mobile_spacing_8": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "mobile_spacing": "none"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_mobile_spacing_7": {
-      "type": "scrolling-text",
+    "quick_order_list_mobile_spacing_9": {
+      "type": "quick-order-list",
       "settings": {
+        "product": "cabinet-handle-set-6-pieces",
         "mobile_spacing": "desktop"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+      }
     },
-    "scrolling_text_section_width_8": {
-      "type": "scrolling-text",
+    "quick_order_list_section_width_10": {
+      "type": "quick-order-list",
       "settings": {
-        "section_width": "page"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+        "product": "cabinet-handle-set-6-pieces",
+        "section_width": "full"
+      }
     },
-    "scrolling_text_color_scheme_9": {
-      "type": "scrolling-text",
+    "quick_order_list_color_scheme_11": {
+      "type": "quick-order-list",
       "settings": {
-        "color_scheme": "default"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "dark_premium"
+      }
     },
-    "scrolling_text_color_scheme_10": {
-      "type": "scrolling-text",
+    "quick_order_list_color_scheme_12": {
+      "type": "quick-order-list",
       "settings": {
-        "color_scheme": "soft"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "product_discovery"
+      }
     },
-    "scrolling_text_color_scheme_11": {
-      "type": "scrolling-text",
+    "quick_order_list_color_scheme_13": {
+      "type": "quick-order-list",
       "settings": {
-        "color_scheme": "ink"
-      },
-      "blocks": {
-        "b0_item": {
-          "type": "item",
-          "settings": {
-            "text": "Workshop grade hardware"
-          }
-        },
-        "b1_item": {
-          "type": "item",
-          "settings": {
-            "text": "Measured for lasting fit"
-          }
-        }
-      },
-      "block_order": [
-        "b0_item",
-        "b1_item"
-      ]
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "promotional"
+      }
+    },
+    "quick_order_list_color_scheme_14": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "technical"
+      }
+    },
+    "quick_order_list_color_scheme_15": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "quick_order_list_color_scheme_16": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "color_scheme": "footer_navigation"
+      }
+    },
+    "quick_order_list_heading_size_17": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading_size": "small"
+      }
+    },
+    "quick_order_list_heading_size_18": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading_size": "large"
+      }
+    },
+    "quick_order_list_heading_align_19": {
+      "type": "quick-order-list",
+      "settings": {
+        "product": "cabinet-handle-set-6-pieces",
+        "heading_align": "center"
+      }
+    },
+    "recently_viewed_def": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "recently_viewed_heading_0": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
     }
   },
   "order": [
-    "scrolling_text_def",
-    "scrolling_text_speed_0",
-    "scrolling_text_padding_top_1",
-    "scrolling_text_padding_top_2",
-    "scrolling_text_padding_bottom_3",
-    "scrolling_text_padding_bottom_4",
-    "scrolling_text_mobile_spacing_5",
-    "scrolling_text_mobile_spacing_6",
-    "scrolling_text_mobile_spacing_7",
-    "scrolling_text_section_width_8",
-    "scrolling_text_color_scheme_9",
-    "scrolling_text_color_scheme_10",
-    "scrolling_text_color_scheme_11"
+    "promo_tiles_def_2",
+    "promo_tiles_heading_align_0_2",
+    "quick_order_list_def",
+    "quick_order_list_heading_0",
+    "quick_order_list_show_image_1",
+    "quick_order_list_show_sku_2",
+    "quick_order_list_padding_top_3",
+    "quick_order_list_padding_top_4",
+    "quick_order_list_padding_bottom_5",
+    "quick_order_list_padding_bottom_6",
+    "quick_order_list_mobile_spacing_7",
+    "quick_order_list_mobile_spacing_8",
+    "quick_order_list_mobile_spacing_9",
+    "quick_order_list_section_width_10",
+    "quick_order_list_color_scheme_11",
+    "quick_order_list_color_scheme_12",
+    "quick_order_list_color_scheme_13",
+    "quick_order_list_color_scheme_14",
+    "quick_order_list_color_scheme_15",
+    "quick_order_list_color_scheme_16",
+    "quick_order_list_heading_size_17",
+    "quick_order_list_heading_size_18",
+    "quick_order_list_heading_align_19",
+    "recently_viewed_def",
+    "recently_viewed_heading_0"
   ]
 }

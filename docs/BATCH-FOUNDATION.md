@@ -51,7 +51,7 @@
       promotional, technical, interactive shopping, footer and navigation. Derive them from existing
       palette tokens so presets still apply; optional background and text overrides per scheme in theme
       settings. Saved values of the old options keep their look.
-- [ ] C02 Contrast test for every scheme in every preset; add the schemes to the option matrix.
+- [x] C02 Contrast test for every scheme in every preset; add the schemes to the option matrix.
 
 ## Stage 4 - Requirement gaps
 - [x] G01 Build every MISSING or PARTIAL requirement from F04 that is theme-only and allowed, one commit

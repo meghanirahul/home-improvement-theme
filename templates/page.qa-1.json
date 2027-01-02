@@ -139,13 +139,13 @@
     "before_after_color_scheme_22": {
       "type": "before-after",
       "settings": {
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       }
     },
     "before_after_color_scheme_23": {
       "type": "before-after",
       "settings": {
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       }
     }
   },

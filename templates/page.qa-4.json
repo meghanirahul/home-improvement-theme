@@ -387,7 +387,7 @@
       "type": "collapsible-content",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       },
       "blocks": {
         "b0_row": {
@@ -422,7 +422,7 @@
       "type": "collapsible-content",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       },
       "blocks": {
         "b0_row": {
@@ -457,7 +457,7 @@
       "type": "collapsible-content",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "ink"
+        "color_scheme": "promotional"
       },
       "blocks": {
         "b0_row": {
@@ -488,7 +488,112 @@
         "b2_row"
       ]
     },
-    "collapsible_content_heading_size_13": {
+    "collapsible_content_color_scheme_13": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "technical"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_color_scheme_14": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "interactive_shopping"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_color_scheme_15": {
+      "type": "collapsible-content",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "footer_navigation"
+      },
+      "blocks": {
+        "b0_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b1_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        },
+        "b2_row": {
+          "type": "row",
+          "settings": {
+            "heading": "QA Question",
+            "content": "<p>QA answer copy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0_row",
+        "b1_row",
+        "b2_row"
+      ]
+    },
+    "collapsible_content_heading_size_16": {
       "type": "collapsible-content",
       "settings": {
         "heading": "QA Section Heading",
@@ -523,7 +628,7 @@
         "b2_row"
       ]
     },
-    "collapsible_content_heading_size_14": {
+    "collapsible_content_heading_size_17": {
       "type": "collapsible-content",
       "settings": {
         "heading": "QA Section Heading",
@@ -558,7 +663,7 @@
         "b2_row"
       ]
     },
-    "collapsible_content_heading_align_15": {
+    "collapsible_content_heading_align_18": {
       "type": "collapsible-content",
       "settings": {
         "heading": "QA Section Heading",
@@ -745,99 +850,6 @@
         "b1_featured_collection",
         "b2_featured_collection"
       ]
-    },
-    "collection_list_image_shape_4": {
-      "type": "collection-list",
-      "settings": {
-        "image_shape": "wide"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_image_shape_mobile_5": {
-      "type": "collection-list",
-      "settings": {
-        "image_shape_mobile": "original"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_image_shape_mobile_6": {
-      "type": "collection-list",
-      "settings": {
-        "image_shape_mobile": "square"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
     }
   },
   "order": [
@@ -855,16 +867,16 @@
     "collapsible_content_color_scheme_10",
     "collapsible_content_color_scheme_11",
     "collapsible_content_color_scheme_12",
-    "collapsible_content_heading_size_13",
-    "collapsible_content_heading_size_14",
-    "collapsible_content_heading_align_15",
+    "collapsible_content_color_scheme_13",
+    "collapsible_content_color_scheme_14",
+    "collapsible_content_color_scheme_15",
+    "collapsible_content_heading_size_16",
+    "collapsible_content_heading_size_17",
+    "collapsible_content_heading_align_18",
     "collection_list_def",
     "collection_list_heading_0",
     "collection_list_image_shape_1",
     "collection_list_image_shape_2",
-    "collection_list_image_shape_3",
-    "collection_list_image_shape_4",
-    "collection_list_image_shape_mobile_5",
-    "collection_list_image_shape_mobile_6"
+    "collection_list_image_shape_3"
   ]
 }

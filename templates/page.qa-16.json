@@ -1,257 +1,654 @@
 {
   "sections": {
-    "map_def_1": {
-      "type": "map",
-      "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact"
-      }
+    "image_with_text_def": {
+      "type": "image-with-text",
+      "settings": {},
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_image_shape_0_1": {
-      "type": "map",
+    "image_with_text_image_shape_0": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
+        "image_shape": "original"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
+    },
+    "image_with_text_image_shape_1": {
+      "type": "image-with-text",
+      "settings": {
+        "image_shape": "square"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
+    },
+    "image_with_text_image_shape_2": {
+      "type": "image-with-text",
+      "settings": {
+        "image_shape": "portrait"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
+    },
+    "image_with_text_image_shape_3": {
+      "type": "image-with-text",
+      "settings": {
         "image_shape": "wide"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_image_shape_mobile_1_1": {
-      "type": "map",
+    "image_with_text_image_shape_mobile_4": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "image_shape_mobile": "original"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_image_shape_mobile_2_1": {
-      "type": "map",
+    "image_with_text_image_shape_mobile_5": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "image_shape_mobile": "square"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_image_shape_mobile_3_1": {
-      "type": "map",
+    "image_with_text_image_shape_mobile_6": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "image_shape_mobile": "portrait"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_image_shape_mobile_4_1": {
-      "type": "map",
+    "image_with_text_image_shape_mobile_7": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "image_shape_mobile": "landscape"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_image_shape_mobile_5_1": {
-      "type": "map",
+    "image_with_text_image_shape_mobile_8": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "image_shape_mobile": "wide"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_padding_top_6_1": {
-      "type": "map",
+    "image_with_text_image_side_9": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
+        "image_side": "end"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
+    },
+    "image_with_text_padding_top_10": {
+      "type": "image-with-text",
+      "settings": {
         "padding_top": 120
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_padding_top_7_1": {
-      "type": "map",
+    "image_with_text_padding_top_11": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "padding_top": 0
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_padding_bottom_8_1": {
-      "type": "map",
+    "image_with_text_padding_bottom_12": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "padding_bottom": 120
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_padding_bottom_9_1": {
-      "type": "map",
+    "image_with_text_padding_bottom_13": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "padding_bottom": 0
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_mobile_spacing_10_1": {
-      "type": "map",
+    "image_with_text_mobile_spacing_14": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "mobile_spacing": "compact"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_mobile_spacing_11_1": {
-      "type": "map",
+    "image_with_text_mobile_spacing_15": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "mobile_spacing": "none"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_mobile_spacing_12_1": {
-      "type": "map",
+    "image_with_text_mobile_spacing_16": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "mobile_spacing": "desktop"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_section_width_13_1": {
-      "type": "map",
+    "image_with_text_section_width_17": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
         "section_width": "full"
-      }
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_color_scheme_14_1": {
-      "type": "map",
+    "image_with_text_color_scheme_18": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
-        "color_scheme": "soft"
-      }
+        "color_scheme": "dark_premium"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_color_scheme_15_1": {
-      "type": "map",
+    "image_with_text_color_scheme_19": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
-        "color_scheme": "dark"
-      }
+        "color_scheme": "product_discovery"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_color_scheme_16_1": {
-      "type": "map",
+    "image_with_text_color_scheme_20": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
-        "color_scheme": "ink"
-      }
+        "color_scheme": "promotional"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_heading_size_17_1": {
-      "type": "map",
+    "image_with_text_color_scheme_21": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
-        "heading_size": "small"
-      }
+        "color_scheme": "technical"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_heading_size_18_1": {
-      "type": "map",
+    "image_with_text_color_scheme_22": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
-        "heading_size": "large"
-      }
+        "color_scheme": "interactive_shopping"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     },
-    "map_heading_align_19_1": {
-      "type": "map",
+    "image_with_text_color_scheme_23": {
+      "type": "image-with-text",
       "settings": {
-        "heading": "QA Section Heading",
-        "address": "<p>123 Workshop Ave, Suite 4</p>",
-        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
-        "directions_label": "Get directions",
-        "directions_link": "/pages/contact",
-        "heading_align": "center"
-      }
+        "color_scheme": "footer_navigation"
+      },
+      "blocks": {
+        "b0_heading": {
+          "type": "heading",
+          "settings": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {}
+        },
+        "b2_button": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_heading",
+        "b1_text",
+        "b2_button"
+      ]
     }
   },
   "order": [
-    "map_def_1",
-    "map_image_shape_0_1",
-    "map_image_shape_mobile_1_1",
-    "map_image_shape_mobile_2_1",
-    "map_image_shape_mobile_3_1",
-    "map_image_shape_mobile_4_1",
-    "map_image_shape_mobile_5_1",
-    "map_padding_top_6_1",
-    "map_padding_top_7_1",
-    "map_padding_bottom_8_1",
-    "map_padding_bottom_9_1",
-    "map_mobile_spacing_10_1",
-    "map_mobile_spacing_11_1",
-    "map_mobile_spacing_12_1",
-    "map_section_width_13_1",
-    "map_color_scheme_14_1",
-    "map_color_scheme_15_1",
-    "map_color_scheme_16_1",
-    "map_heading_size_17_1",
-    "map_heading_size_18_1",
-    "map_heading_align_19_1"
+    "image_with_text_def",
+    "image_with_text_image_shape_0",
+    "image_with_text_image_shape_1",
+    "image_with_text_image_shape_2",
+    "image_with_text_image_shape_3",
+    "image_with_text_image_shape_mobile_4",
+    "image_with_text_image_shape_mobile_5",
+    "image_with_text_image_shape_mobile_6",
+    "image_with_text_image_shape_mobile_7",
+    "image_with_text_image_shape_mobile_8",
+    "image_with_text_image_side_9",
+    "image_with_text_padding_top_10",
+    "image_with_text_padding_top_11",
+    "image_with_text_padding_bottom_12",
+    "image_with_text_padding_bottom_13",
+    "image_with_text_mobile_spacing_14",
+    "image_with_text_mobile_spacing_15",
+    "image_with_text_mobile_spacing_16",
+    "image_with_text_section_width_17",
+    "image_with_text_color_scheme_18",
+    "image_with_text_color_scheme_19",
+    "image_with_text_color_scheme_20",
+    "image_with_text_color_scheme_21",
+    "image_with_text_color_scheme_22",
+    "image_with_text_color_scheme_23"
   ]
 }

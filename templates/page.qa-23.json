@@ -1,645 +1,101 @@
 {
   "sections": {
-    "promo_tiles_def_1": {
-      "type": "promo-tiles",
+    "project_cards_def_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+        "blog": "news"
+      }
     },
-    "promo_tiles_image_shape_mobile_0_1": {
-      "type": "promo-tiles",
+    "project_cards_mobile_spacing_0_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
-        "image_shape_mobile": "original"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_image_shape_mobile_1_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "image_shape_mobile": "square"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_image_shape_mobile_2_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "image_shape_mobile": "portrait"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_image_shape_mobile_3_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "image_shape_mobile": "landscape"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_image_shape_mobile_4_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "image_shape_mobile": "wide"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_padding_top_5_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_top": 120
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_padding_top_6_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_top": 0
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_padding_bottom_7_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_bottom": 120
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_padding_bottom_8_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "padding_bottom": 0
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_mobile_spacing_9_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "mobile_spacing": "compact"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_mobile_spacing_10_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
-        "mobile_spacing": "none"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
-    },
-    "promo_tiles_mobile_spacing_11_1": {
-      "type": "promo-tiles",
-      "settings": {
-        "heading": "QA Section Heading",
+        "blog": "news",
         "mobile_spacing": "desktop"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+      }
     },
-    "promo_tiles_section_width_12_1": {
-      "type": "promo-tiles",
+    "project_cards_section_width_1_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
+        "blog": "news",
         "section_width": "full"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+      }
     },
-    "promo_tiles_color_scheme_13_1": {
-      "type": "promo-tiles",
+    "project_cards_color_scheme_2_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "soft"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+        "blog": "news",
+        "color_scheme": "dark_premium"
+      }
     },
-    "promo_tiles_color_scheme_14_1": {
-      "type": "promo-tiles",
+    "project_cards_color_scheme_3_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "dark"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+        "blog": "news",
+        "color_scheme": "product_discovery"
+      }
     },
-    "promo_tiles_color_scheme_15_1": {
-      "type": "promo-tiles",
+    "project_cards_color_scheme_4_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
-        "color_scheme": "ink"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+        "blog": "news",
+        "color_scheme": "promotional"
+      }
     },
-    "promo_tiles_heading_size_16_1": {
-      "type": "promo-tiles",
+    "project_cards_color_scheme_5_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "technical"
+      }
+    },
+    "project_cards_color_scheme_6_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "project_cards_color_scheme_7_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
+        "color_scheme": "footer_navigation"
+      }
+    },
+    "project_cards_heading_size_8_1": {
+      "type": "project-cards",
+      "settings": {
+        "blog": "news",
         "heading_size": "small"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+      }
     },
-    "promo_tiles_heading_size_17_1": {
-      "type": "promo-tiles",
+    "project_cards_heading_size_9_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
+        "blog": "news",
         "heading_size": "large"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+      }
     },
-    "promo_tiles_heading_align_18_1": {
-      "type": "promo-tiles",
+    "project_cards_heading_align_10_1": {
+      "type": "project-cards",
       "settings": {
-        "heading": "QA Section Heading",
+        "blog": "news",
         "heading_align": "center"
-      },
-      "blocks": {
-        "b0_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 1",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        },
-        "b1_tile": {
-          "type": "tile",
-          "settings": {
-            "heading": "Tile 2",
-            "text": "Shop curated hardware sets.",
-            "link_label": "Shop now",
-            "link": "/collections/on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tile",
-        "b1_tile"
-      ]
+      }
     }
   },
   "order": [
-    "promo_tiles_def_1",
-    "promo_tiles_image_shape_mobile_0_1",
-    "promo_tiles_image_shape_mobile_1_1",
-    "promo_tiles_image_shape_mobile_2_1",
-    "promo_tiles_image_shape_mobile_3_1",
-    "promo_tiles_image_shape_mobile_4_1",
-    "promo_tiles_padding_top_5_1",
-    "promo_tiles_padding_top_6_1",
-    "promo_tiles_padding_bottom_7_1",
-    "promo_tiles_padding_bottom_8_1",
-    "promo_tiles_mobile_spacing_9_1",
-    "promo_tiles_mobile_spacing_10_1",
-    "promo_tiles_mobile_spacing_11_1",
-    "promo_tiles_section_width_12_1",
-    "promo_tiles_color_scheme_13_1",
-    "promo_tiles_color_scheme_14_1",
-    "promo_tiles_color_scheme_15_1",
-    "promo_tiles_heading_size_16_1",
-    "promo_tiles_heading_size_17_1",
-    "promo_tiles_heading_align_18_1"
+    "project_cards_def_1",
+    "project_cards_mobile_spacing_0_1",
+    "project_cards_section_width_1_1",
+    "project_cards_color_scheme_2_1",
+    "project_cards_color_scheme_3_1",
+    "project_cards_color_scheme_4_1",
+    "project_cards_color_scheme_5_1",
+    "project_cards_color_scheme_6_1",
+    "project_cards_color_scheme_7_1",
+    "project_cards_heading_size_8_1",
+    "project_cards_heading_size_9_1",
+    "project_cards_heading_align_10_1"
   ]
 }

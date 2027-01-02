@@ -1,5 +1,96 @@
 {
   "sections": {
+    "collection_list_def_2": {
+      "type": "collection-list",
+      "settings": {},
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_heading_size_0_2": {
+      "type": "collection-list",
+      "settings": {
+        "heading_size": "large"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_heading_align_1_2": {
+      "type": "collection-list",
+      "settings": {
+        "heading_align": "center"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
     "contact_form_def": {
       "type": "contact-form",
       "settings": {}
@@ -61,34 +152,52 @@
     "contact_form_color_scheme_9": {
       "type": "contact-form",
       "settings": {
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       }
     },
     "contact_form_color_scheme_10": {
       "type": "contact-form",
       "settings": {
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       }
     },
     "contact_form_color_scheme_11": {
       "type": "contact-form",
       "settings": {
-        "color_scheme": "ink"
+        "color_scheme": "promotional"
       }
     },
-    "contact_form_heading_size_12": {
+    "contact_form_color_scheme_12": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "technical"
+      }
+    },
+    "contact_form_color_scheme_13": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "contact_form_color_scheme_14": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "footer_navigation"
+      }
+    },
+    "contact_form_heading_size_15": {
       "type": "contact-form",
       "settings": {
         "heading_size": "small"
       }
     },
-    "contact_form_heading_size_13": {
+    "contact_form_heading_size_16": {
       "type": "contact-form",
       "settings": {
         "heading_size": "large"
       }
     },
-    "contact_form_heading_align_14": {
+    "contact_form_heading_align_17": {
       "type": "contact-form",
       "settings": {
         "heading_align": "center"
@@ -96,6 +205,9 @@
     }
   },
   "order": [
+    "collection_list_def_2",
+    "collection_list_heading_size_0_2",
+    "collection_list_heading_align_1_2",
     "contact_form_def",
     "contact_form_heading_0",
     "contact_form_padding_top_1",
@@ -109,8 +221,11 @@
     "contact_form_color_scheme_9",
     "contact_form_color_scheme_10",
     "contact_form_color_scheme_11",
-    "contact_form_heading_size_12",
-    "contact_form_heading_size_13",
-    "contact_form_heading_align_14"
+    "contact_form_color_scheme_12",
+    "contact_form_color_scheme_13",
+    "contact_form_color_scheme_14",
+    "contact_form_heading_size_15",
+    "contact_form_heading_size_16",
+    "contact_form_heading_align_17"
   ]
 }

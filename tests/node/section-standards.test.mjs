@@ -47,13 +47,16 @@ export const STANDARD_SETTING_SPECS = {
   },
   color_scheme: {
     type: 'select',
-    default: 'default',
+    default: 'light_editorial',
     label: 't:sections.shared.settings.color_scheme.label',
     options: [
-      { value: 'default', label: 't:sections.shared.settings.color_scheme.options.default' },
-      { value: 'soft', label: 't:sections.shared.settings.color_scheme.options.soft' },
-      { value: 'dark', label: 't:sections.shared.settings.color_scheme.options.dark' },
-      { value: 'ink', label: 't:sections.shared.settings.color_scheme.options.ink' }
+      { value: 'light_editorial', label: 't:sections.shared.settings.color_scheme.options.light_editorial' },
+      { value: 'dark_premium', label: 't:sections.shared.settings.color_scheme.options.dark_premium' },
+      { value: 'product_discovery', label: 't:sections.shared.settings.color_scheme.options.product_discovery' },
+      { value: 'promotional', label: 't:sections.shared.settings.color_scheme.options.promotional' },
+      { value: 'technical', label: 't:sections.shared.settings.color_scheme.options.technical' },
+      { value: 'interactive_shopping', label: 't:sections.shared.settings.color_scheme.options.interactive_shopping' },
+      { value: 'footer_navigation', label: 't:sections.shared.settings.color_scheme.options.footer_navigation' }
     ]
   },
   heading_size: {
@@ -161,6 +164,19 @@ test('T01: shared section-attrs snippet and CSS contract exist', () => {
   const cssVars = fs.readFileSync(path.join(ROOT, 'snippets', 'css-variables.liquid'), 'utf8');
   assert.match(cssVars, /--section-bg-ink:/, 'css-variables.liquid missing --section-bg-ink');
   assert.match(cssVars, /--section-fg-ink:/, 'css-variables.liquid missing --section-fg-ink');
+  assert.match(cssVars, /--color-accent-on-technical:/, 'css-variables.liquid missing --color-accent-on-technical');
+  for (const id of [
+    'light-editorial',
+    'dark-premium',
+    'product-discovery',
+    'promotional',
+    'technical',
+    'interactive-shopping',
+    'footer-navigation'
+  ]) {
+    assert.ok(cssVars.includes(`--scheme-${id}-bg:`), `css-variables.liquid missing --scheme-${id}-bg`);
+    assert.ok(cssVars.includes(`--scheme-${id}-fg:`), `css-variables.liquid missing --scheme-${id}-fg`);
+  }
 
   const baseCss = fs.readFileSync(path.join(ROOT, 'assets', 'base.css'), 'utf8');
   for (const sel of [
@@ -168,6 +184,13 @@ test('T01: shared section-attrs snippet and CSS contract exist', () => {
     '[data-mobile-spacing="none"]',
     '[data-mobile-spacing="desktop"]',
     '[data-section-width="full"]',
+    '[data-color-scheme="light_editorial"]',
+    '[data-color-scheme="dark_premium"]',
+    '[data-color-scheme="product_discovery"]',
+    '[data-color-scheme="promotional"]',
+    '[data-color-scheme="technical"]',
+    '[data-color-scheme="interactive_shopping"]',
+    '[data-color-scheme="footer_navigation"]',
     '[data-color-scheme="soft"]',
     '[data-color-scheme="dark"]',
     '[data-color-scheme="ink"]',
@@ -215,16 +238,20 @@ function darkenHex(hex, percent) {
     .toUpperCase();
 }
 
-test('T01/T03: soft, dark, and ink color schemes pass 4.5:1 text contrast in Foundry, Workshop, and Slate', () => {
+test('T01/T03/C02: all seven color schemes and legacy aliases pass 4.5:1 text contrast in Foundry, Workshop, and Slate', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'config', 'settings_data.json'), 'utf8');
   const data = JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
   for (const [name, p] of Object.entries(data.presets)) {
     const accentOnSoft = darkenHex(p.color_accent, 12);
+    const accentOnTechnical = darkenHex(p.color_accent, 16);
     const schemes = {
-      default: { bg: p.color_background, fg: p.color_foreground, muted: p.color_ink_muted, accent: p.color_accent },
-      soft: { bg: p.color_surface, fg: p.color_foreground, muted: p.color_ink_muted, accent: accentOnSoft },
-      dark: { bg: p.color_dark_background, fg: p.color_dark_foreground, muted: p.color_structure_muted, accent: p.color_accent_on_dark },
-      ink: { bg: p.color_foreground, fg: p.color_background, muted: p.color_structure_muted, accent: p.color_accent_on_dark }
+      light_editorial: { bg: p.color_background, fg: p.color_foreground, muted: p.color_ink_muted, accent: p.color_accent },
+      dark_premium: { bg: p.color_dark_background, fg: p.color_dark_foreground, muted: p.color_structure_muted, accent: p.color_accent_on_dark },
+      product_discovery: { bg: p.color_surface, fg: p.color_foreground, muted: p.color_ink_muted, accent: accentOnSoft },
+      promotional: { bg: p.color_foreground, fg: p.color_background, muted: p.color_structure_muted, accent: p.color_accent_on_dark },
+      technical: { bg: p.color_surface_alt, fg: p.color_foreground, muted: p.color_ink_muted, accent: accentOnTechnical },
+      interactive_shopping: { bg: p.color_background, fg: p.color_foreground, muted: p.color_ink_muted, accent: p.color_accent },
+      footer_navigation: { bg: p.color_dark_background, fg: p.color_dark_foreground, muted: p.color_structure_muted, accent: p.color_accent_on_dark }
     };
     for (const [scheme, c] of Object.entries(schemes)) {
       const fgRatio = contrastRatio(c.fg, c.bg);
@@ -232,7 +259,7 @@ test('T01/T03: soft, dark, and ink color schemes pass 4.5:1 text contrast in Fou
       assert.ok(fgRatio >= 4.5, `${name}/${scheme} fg(${c.fg}) on bg(${c.bg}) = ${fgRatio.toFixed(2)}:1 < 4.5`);
       assert.ok(mutedRatio >= 4.5, `${name}/${scheme} muted(${c.muted}) on bg(${c.bg}) = ${mutedRatio.toFixed(2)}:1 < 4.5`);
       const accentRatio = contrastRatio(c.accent, c.bg);
-      const minAccent = scheme === 'default' ? 3.0 : 4.5;
+      const minAccent = (scheme === 'light_editorial' || scheme === 'interactive_shopping') ? 3.0 : 4.5;
       assert.ok(accentRatio >= minAccent, `${name}/${scheme} accent(${c.accent}) on bg(${c.bg}) = ${accentRatio.toFixed(2)}:1 < ${minAccent}`);
     }
   }

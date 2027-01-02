@@ -1,0 +1,164 @@
+{
+  "sections": {
+    "video_def": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading"
+      }
+    },
+    "video_heading_0": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Probe Label"
+      }
+    },
+    "video_description_1": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "description": "QA Probe Label"
+      }
+    },
+    "video_padding_top_2": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 120
+      }
+    },
+    "video_padding_top_3": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 0
+      }
+    },
+    "video_padding_bottom_4": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 120
+      }
+    },
+    "video_padding_bottom_5": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 0
+      }
+    },
+    "video_mobile_spacing_6": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      }
+    },
+    "video_mobile_spacing_7": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      }
+    },
+    "video_mobile_spacing_8": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      }
+    },
+    "video_section_width_9": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      }
+    },
+    "video_color_scheme_10": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark_premium"
+      }
+    },
+    "video_color_scheme_11": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "product_discovery"
+      }
+    },
+    "video_color_scheme_12": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "promotional"
+      }
+    },
+    "video_color_scheme_13": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "technical"
+      }
+    },
+    "video_color_scheme_14": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "video_color_scheme_15": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "footer_navigation"
+      }
+    },
+    "video_heading_size_16": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      }
+    },
+    "video_heading_size_17": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      }
+    },
+    "video_heading_align_18": {
+      "type": "video",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      }
+    }
+  },
+  "order": [
+    "video_def",
+    "video_heading_0",
+    "video_description_1",
+    "video_padding_top_2",
+    "video_padding_top_3",
+    "video_padding_bottom_4",
+    "video_padding_bottom_5",
+    "video_mobile_spacing_6",
+    "video_mobile_spacing_7",
+    "video_mobile_spacing_8",
+    "video_section_width_9",
+    "video_color_scheme_10",
+    "video_color_scheme_11",
+    "video_color_scheme_12",
+    "video_color_scheme_13",
+    "video_color_scheme_14",
+    "video_color_scheme_15",
+    "video_heading_size_16",
+    "video_heading_size_17",
+    "video_heading_align_18"
+  ]
+}

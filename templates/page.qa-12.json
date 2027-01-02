@@ -1,281 +1,796 @@
 {
   "sections": {
-    "image_banner_def": {
-      "type": "image-banner",
-      "settings": {}
-    },
-    "image_banner_heading_0": {
-      "type": "image-banner",
-      "settings": {
-        "heading": "QA Probe Label"
-      }
-    },
-    "image_banner_text_1": {
-      "type": "image-banner",
-      "settings": {
-        "text": "QA Probe Label"
-      }
-    },
-    "image_banner_button_label_2": {
-      "type": "image-banner",
-      "settings": {
-        "button_label": "QA Probe Label"
-      }
-    },
-    "image_banner_button_link_3": {
-      "type": "image-banner",
-      "settings": {
-        "button_link": "/collections/all"
-      }
-    },
-    "image_banner_secondary_label_4": {
-      "type": "image-banner",
-      "settings": {
-        "secondary_label": "QA Probe Label"
-      }
-    },
-    "image_banner_secondary_link_5": {
-      "type": "image-banner",
-      "settings": {
-        "secondary_link": "/collections/all"
-      }
-    },
-    "image_banner_overlay_strength_6": {
-      "type": "image-banner",
-      "settings": {
-        "overlay_strength": 90
-      }
-    },
-    "image_banner_content_position_7": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "top_left"
-      }
-    },
-    "image_banner_content_position_8": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "top_center"
-      }
-    },
-    "image_banner_content_position_9": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "center"
-      }
-    },
-    "image_banner_content_position_10": {
-      "type": "image-banner",
-      "settings": {
-        "content_position": "bottom_center"
-      }
-    },
-    "image_banner_padding_top_11": {
-      "type": "image-banner",
-      "settings": {
-        "padding_top": 120
-      }
-    },
-    "image_banner_padding_bottom_12": {
-      "type": "image-banner",
-      "settings": {
-        "padding_bottom": 120
-      }
-    },
-    "image_banner_mobile_spacing_13": {
-      "type": "image-banner",
-      "settings": {
-        "mobile_spacing": "compact"
-      }
-    },
-    "image_banner_mobile_spacing_14": {
-      "type": "image-banner",
-      "settings": {
-        "mobile_spacing": "none"
-      }
-    },
-    "image_banner_mobile_spacing_15": {
-      "type": "image-banner",
-      "settings": {
-        "mobile_spacing": "desktop"
-      }
-    },
-    "image_banner_section_width_16": {
-      "type": "image-banner",
-      "settings": {
-        "section_width": "full"
-      }
-    },
-    "image_banner_heading_size_17": {
-      "type": "image-banner",
-      "settings": {
-        "heading_size": "small"
-      }
-    },
-    "image_banner_heading_size_18": {
-      "type": "image-banner",
-      "settings": {
-        "heading_size": "large"
-      }
-    },
-    "image_banner_heading_align_19": {
-      "type": "image-banner",
-      "settings": {
-        "heading_align": "center"
-      }
-    },
-    "image_gallery_def": {
-      "type": "image-gallery",
+    "icon_features_def": {
+      "type": "icon-features",
       "settings": {
         "heading": "QA Section Heading"
       },
       "blocks": {
-        "b0_image": {
-          "type": "image",
+        "b0_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 1"
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
           }
         },
-        "b1_image": {
-          "type": "image",
+        "b1_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 2"
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
           }
         },
-        "b2_image": {
-          "type": "image",
+        "b2_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 3"
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
           }
         }
       },
       "block_order": [
-        "b0_image",
-        "b1_image",
-        "b2_image"
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
       ]
     },
-    "image_gallery_heading_0": {
-      "type": "image-gallery",
+    "icon_features_heading_0": {
+      "type": "icon-features",
       "settings": {
         "heading": "QA Probe Label"
       },
       "blocks": {
-        "b0_image": {
-          "type": "image",
+        "b0_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 1"
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
           }
         },
-        "b1_image": {
-          "type": "image",
+        "b1_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 2"
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
           }
         },
-        "b2_image": {
-          "type": "image",
+        "b2_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 3"
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
           }
         }
       },
       "block_order": [
-        "b0_image",
-        "b1_image",
-        "b2_image"
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
       ]
     },
-    "image_gallery_enable_zoom_1": {
-      "type": "image-gallery",
-      "settings": {
-        "heading": "QA Section Heading",
-        "enable_zoom": false
-      },
-      "blocks": {
-        "b0_image": {
-          "type": "image",
-          "settings": {
-            "caption": "Gallery item 1"
-          }
-        },
-        "b1_image": {
-          "type": "image",
-          "settings": {
-            "caption": "Gallery item 2"
-          }
-        },
-        "b2_image": {
-          "type": "image",
-          "settings": {
-            "caption": "Gallery item 3"
-          }
-        }
-      },
-      "block_order": [
-        "b0_image",
-        "b1_image",
-        "b2_image"
-      ]
-    },
-    "image_gallery_columns_desktop_2": {
-      "type": "image-gallery",
+    "icon_features_columns_desktop_1": {
+      "type": "icon-features",
       "settings": {
         "heading": "QA Section Heading",
         "columns_desktop": "2"
       },
       "blocks": {
-        "b0_image": {
-          "type": "image",
+        "b0_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 1"
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
           }
         },
-        "b1_image": {
-          "type": "image",
+        "b1_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 2"
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
           }
         },
-        "b2_image": {
-          "type": "image",
+        "b2_feature": {
+          "type": "feature",
           "settings": {
-            "caption": "Gallery item 3"
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
           }
         }
       },
       "block_order": [
-        "b0_image",
-        "b1_image",
-        "b2_image"
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_columns_desktop_2": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "columns_desktop": "4"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_mobile_layout_3": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_layout": "slideshow"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_padding_top_4": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 120
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_padding_top_5": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_top": 0
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_padding_bottom_6": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 120
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_padding_bottom_7": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_mobile_spacing_8": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "compact"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_mobile_spacing_9": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "none"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_mobile_spacing_10": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "mobile_spacing": "desktop"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_section_width_11": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "section_width": "full"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_color_scheme_12": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "dark_premium"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_color_scheme_13": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "product_discovery"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_color_scheme_14": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "promotional"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_color_scheme_15": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "technical"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_color_scheme_16": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "interactive_shopping"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_color_scheme_17": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "footer_navigation"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_heading_size_18": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "small"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_heading_size_19": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_size": "large"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
+      ]
+    },
+    "icon_features_heading_align_20": {
+      "type": "icon-features",
+      "settings": {
+        "heading": "QA Section Heading",
+        "heading_align": "center"
+      },
+      "blocks": {
+        "b0_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 1",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b1_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 2",
+            "text": "Short merchant detail text."
+          }
+        },
+        "b2_feature": {
+          "type": "feature",
+          "settings": {
+            "heading": "Feature 3",
+            "text": "Short merchant detail text."
+          }
+        }
+      },
+      "block_order": [
+        "b0_feature",
+        "b1_feature",
+        "b2_feature"
       ]
     }
   },
   "order": [
-    "image_banner_def",
-    "image_banner_heading_0",
-    "image_banner_text_1",
-    "image_banner_button_label_2",
-    "image_banner_button_link_3",
-    "image_banner_secondary_label_4",
-    "image_banner_secondary_link_5",
-    "image_banner_overlay_strength_6",
-    "image_banner_content_position_7",
-    "image_banner_content_position_8",
-    "image_banner_content_position_9",
-    "image_banner_content_position_10",
-    "image_banner_padding_top_11",
-    "image_banner_padding_bottom_12",
-    "image_banner_mobile_spacing_13",
-    "image_banner_mobile_spacing_14",
-    "image_banner_mobile_spacing_15",
-    "image_banner_section_width_16",
-    "image_banner_heading_size_17",
-    "image_banner_heading_size_18",
-    "image_banner_heading_align_19",
-    "image_gallery_def",
-    "image_gallery_heading_0",
-    "image_gallery_enable_zoom_1",
-    "image_gallery_columns_desktop_2"
+    "icon_features_def",
+    "icon_features_heading_0",
+    "icon_features_columns_desktop_1",
+    "icon_features_columns_desktop_2",
+    "icon_features_mobile_layout_3",
+    "icon_features_padding_top_4",
+    "icon_features_padding_top_5",
+    "icon_features_padding_bottom_6",
+    "icon_features_padding_bottom_7",
+    "icon_features_mobile_spacing_8",
+    "icon_features_mobile_spacing_9",
+    "icon_features_mobile_spacing_10",
+    "icon_features_section_width_11",
+    "icon_features_color_scheme_12",
+    "icon_features_color_scheme_13",
+    "icon_features_color_scheme_14",
+    "icon_features_color_scheme_15",
+    "icon_features_color_scheme_16",
+    "icon_features_color_scheme_17",
+    "icon_features_heading_size_18",
+    "icon_features_heading_size_19",
+    "icon_features_heading_align_20"
   ]
 }

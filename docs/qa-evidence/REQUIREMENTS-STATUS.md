@@ -12,8 +12,8 @@ Statuses:
 ## Summary Counts (253 spec IDs)
 | Status | Count |
 | --- | --- |
-| BUILT | 226 |
-| PARTIAL | 24 |
+| BUILT | 239 |
+| PARTIAL | 11 |
 | MISSING | 0 |
 | NOT ALLOWED | 3 |
 | **Total** | **253** |
@@ -68,11 +68,11 @@ Statuses:
 | DSN-007 | BUILT | `config/settings_schema.json` (Foundry/Ironwood palette defaults) |
 | DSN-008 | BUILT | Foundry/Workshop/Slate presets in `config/settings_schema.json` |
 | DSN-009 | BUILT | `assets/tokens.css`, `tests/node/palette-contrast.test.mjs` |
-| DSN-010 | PARTIAL | Currently 4 section colors (`default`/`soft`/`dark`/`ink`) in `snippets/section-attrs.liquid`; needs 7 coordinated schemes (BATCH-FOUNDATION C01-C02) |
-| DSN-011 | PARTIAL | Semantic tokens exist in `assets/tokens.css`; 7-scheme scoped tokens land in C01-C02 |
-| DSN-012 | PARTIAL | Global palette + 4 section options exist; 7 scheme overrides in theme settings land in C01 |
+| DSN-010 | BUILT | 7 coordinated color schemes (`light_editorial`, `dark_premium`, `product_discovery`, `promotional`, `technical`, `interactive_shopping`, `footer_navigation`) in `snippets/section-attrs.liquid`, `assets/base.css`, `sections/*.liquid` (C01-C02) |
+| DSN-011 | BUILT | Semantic + 7-scheme scoped tokens in `assets/tokens.css`, `snippets/css-variables.liquid` (C01-C02) |
+| DSN-012 | BUILT | Global palette + 7 scheme bg/fg overrides in `config/settings_schema.json` (C01) |
 | DSN-013 | BUILT | `config/settings_schema.json` colors group (bg/fg/primary/secondary/accent/surface/border/dark/status) |
-| DSN-014 | PARTIAL | Reusable via `color_scheme` select; 7-scheme expansion lands in C01 |
+| DSN-014 | BUILT | Reusable 7-scheme `color_scheme` select across 44 sections; legacy values preserved (C01-C02) |
 | DSN-015 | BUILT | `assets/tokens.css`, `tests/node/p4-a1.test.mjs`, ADR-018 |
 | DSN-016 | BUILT | Barlow Condensed display + IBM Plex Sans body (ADR-018) |
 | DSN-017 | BUILT | `config/settings_schema.json` typography group |
@@ -120,9 +120,9 @@ Statuses:
 | SHP-019 | BUILT | `locales/en.default.json`, `locales/en.default.schema.json`, `hi.json`, `ar.json` |
 | SHP-020 | BUILT | `tests/node/l01-no-hardcoded-text.test.mjs`, `tests/node/l02-locales.test.mjs` |
 | SHP-021 | BUILT | `data-*` string bridge per ADR-014; `tests/node/c04-unused-locales.test.mjs` |
-| SHP-022 | PARTIAL | `core--editor.js`, `component--accordion.js`, `component--mega-menu.js` listen; slideshow/tabs/scrolling-text/project-guide/gallery/shop-the-room missing editor handlers (E01-E03) |
+| SHP-022 | BUILT | `core--editor.js` + accordion, mega-menu, slideshow, product-tabs, scrolling-text, project-guide, image-gallery, shop-the-room (E01-E02, 8/8 E2E pass) |
 | SHP-023 | BUILT | `core--base-element.js` AbortController cleanup, `tests/node/contract-attrs.test.mjs` |
-| SHP-024 | PARTIAL | Schemas/presets valid; full static preset/placeholder test lands in E03 |
+| SHP-024 | BUILT | `tests/node/editor-e03.test.mjs` verifies block `shopify_attributes`, presets, and placeholders across all addable sections |
 | SHP-025 | BUILT | `COMPLIANCE.md` rows 12-14 |
 | SHP-026 | BUILT | `sections/main-product.liquid`, `snippets/product-block.liquid` |
 | SHP-027 | BUILT | `@app` blocks in 8 sections (`COMPLIANCE.md` row 14) |
@@ -158,7 +158,7 @@ Statuses:
 | CSS-012 | BUILT | `tests/node/css-logical.test.mjs` (0 debt), `tests/node/rtl-direction.test.mjs` |
 | CSS-013 | BUILT | Split into `tokens`, `base`, `critical`, `component--*`, `section--*` (ADR-013) |
 | CSS-014 | BUILT | BEM prefix scoping across component and section stylesheets |
-| CSS-015 | PARTIAL | 4 section color schemes scoped in `base.css`/`section-attrs.liquid`; 7 schemes land in C01-C02 |
+| CSS-015 | BUILT | 7 coordinated section color schemes + 3 legacy aliases scoped in `assets/base.css` and `snippets/css-variables.liquid` (C01-C02) |
 | CSS-016 | BUILT | Global dark/light colors + section schemes + banner overlay setting |
 | CSS-017 | BUILT | `assets/tokens.css`, `tests/node/mobile-m02-tokens.test.mjs` |
 | CSS-018 | BUILT | Deferred non-critical CSS (`sections/Q02`), `assets/critical.css` |
@@ -177,7 +177,7 @@ Statuses:
 | JS-008 | BUILT | Guarded `customElements.get()` across all components |
 | JS-009 | BUILT | `assets/core--events.js`, native DOM & documented custom events |
 | JS-010 | BUILT | `assets/core--cart.js` central cart layer |
-| JS-011 | PARTIAL | `core--editor.js` + accordion + mega-menu; remaining interactive sections land in E01-E02 |
+| JS-011 | BUILT | `core--editor.js` handles load/unload/reorder/select/deselect/block select/deselect; E02 E2E 8/8 pass |
 | JS-012 | BUILT | Importmap + dynamic `import()` for Embla/PhotoSwipe + deferred module scripts |
 | JS-013 | BUILT | Passive listeners, debounce, IO lazy init, `rAF` in carousel/scroll-reveal |
 | JS-014 | BUILT | Equivalent `component--*.js` set (30 modules) |

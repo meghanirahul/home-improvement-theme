@@ -1,490 +1,678 @@
 {
   "sections": {
-    "multicolumn_def": {
-      "type": "multicolumn",
+    "logo_list_def": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_heading_0": {
-      "type": "multicolumn",
+    "logo_list_heading_0": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Probe Label"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_mobile_layout_1": {
-      "type": "multicolumn",
-      "settings": {
-        "heading": "QA Section Heading",
-        "mobile_layout": "slideshow"
-      },
-      "blocks": {
-        "b0_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b1_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b2_column": {
-          "type": "column",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
-      ]
-    },
-    "multicolumn_columns_desktop_2": {
-      "type": "multicolumn",
-      "settings": {
-        "heading": "QA Section Heading",
-        "columns_desktop": 6
-      },
-      "blocks": {
-        "b0_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b1_column": {
-          "type": "column",
-          "settings": {}
-        },
-        "b2_column": {
-          "type": "column",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
-      ]
-    },
-    "multicolumn_padding_top_3": {
-      "type": "multicolumn",
+    "logo_list_padding_top_1": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "padding_top": 120
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_padding_top_4": {
-      "type": "multicolumn",
+    "logo_list_padding_top_2": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "padding_top": 0
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_padding_bottom_5": {
-      "type": "multicolumn",
+    "logo_list_padding_bottom_3": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "padding_bottom": 120
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_padding_bottom_6": {
-      "type": "multicolumn",
+    "logo_list_padding_bottom_4": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "padding_bottom": 0
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_mobile_spacing_7": {
-      "type": "multicolumn",
+    "logo_list_mobile_spacing_5": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "mobile_spacing": "compact"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_mobile_spacing_8": {
-      "type": "multicolumn",
+    "logo_list_mobile_spacing_6": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "mobile_spacing": "none"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_mobile_spacing_9": {
-      "type": "multicolumn",
+    "logo_list_mobile_spacing_7": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "mobile_spacing": "desktop"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_section_width_10": {
-      "type": "multicolumn",
+    "logo_list_section_width_8": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "section_width": "full"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_color_scheme_11": {
-      "type": "multicolumn",
+    "logo_list_color_scheme_9": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_color_scheme_12": {
-      "type": "multicolumn",
+    "logo_list_color_scheme_10": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_color_scheme_13": {
-      "type": "multicolumn",
+    "logo_list_color_scheme_11": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "ink"
+        "color_scheme": "promotional"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_heading_size_14": {
-      "type": "multicolumn",
+    "logo_list_color_scheme_12": {
+      "type": "logo-list",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "technical"
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
+    },
+    "logo_list_color_scheme_13": {
+      "type": "logo-list",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "interactive_shopping"
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
+    },
+    "logo_list_color_scheme_14": {
+      "type": "logo-list",
+      "settings": {
+        "heading": "QA Section Heading",
+        "color_scheme": "footer_navigation"
+      },
+      "blocks": {
+        "b0_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b1_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
+      ]
+    },
+    "logo_list_heading_size_15": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "heading_size": "small"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_heading_size_15": {
-      "type": "multicolumn",
+    "logo_list_heading_size_16": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "heading_size": "large"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
     },
-    "multicolumn_heading_align_16": {
-      "type": "multicolumn",
+    "logo_list_heading_align_17": {
+      "type": "logo-list",
       "settings": {
         "heading": "QA Section Heading",
         "heading_align": "center"
       },
       "blocks": {
-        "b0_column": {
-          "type": "column",
+        "b0_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b1_column": {
-          "type": "column",
+        "b1_logo": {
+          "type": "logo",
           "settings": {}
         },
-        "b2_column": {
-          "type": "column",
+        "b2_logo": {
+          "type": "logo",
+          "settings": {}
+        },
+        "b3_logo": {
+          "type": "logo",
           "settings": {}
         }
       },
       "block_order": [
-        "b0_column",
-        "b1_column",
-        "b2_column"
+        "b0_logo",
+        "b1_logo",
+        "b2_logo",
+        "b3_logo"
       ]
+    },
+    "map_def": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_heading_0": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Probe Label",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_address_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>QA probe copy.</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_hours_2": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>QA probe copy.</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_directions_label_3": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "QA Probe Label",
+        "directions_link": "/pages/contact"
+      }
+    },
+    "map_directions_link_4": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/collections/all"
+      }
     }
   },
   "order": [
-    "multicolumn_def",
-    "multicolumn_heading_0",
-    "multicolumn_mobile_layout_1",
-    "multicolumn_columns_desktop_2",
-    "multicolumn_padding_top_3",
-    "multicolumn_padding_top_4",
-    "multicolumn_padding_bottom_5",
-    "multicolumn_padding_bottom_6",
-    "multicolumn_mobile_spacing_7",
-    "multicolumn_mobile_spacing_8",
-    "multicolumn_mobile_spacing_9",
-    "multicolumn_section_width_10",
-    "multicolumn_color_scheme_11",
-    "multicolumn_color_scheme_12",
-    "multicolumn_color_scheme_13",
-    "multicolumn_heading_size_14",
-    "multicolumn_heading_size_15",
-    "multicolumn_heading_align_16"
+    "logo_list_def",
+    "logo_list_heading_0",
+    "logo_list_padding_top_1",
+    "logo_list_padding_top_2",
+    "logo_list_padding_bottom_3",
+    "logo_list_padding_bottom_4",
+    "logo_list_mobile_spacing_5",
+    "logo_list_mobile_spacing_6",
+    "logo_list_mobile_spacing_7",
+    "logo_list_section_width_8",
+    "logo_list_color_scheme_9",
+    "logo_list_color_scheme_10",
+    "logo_list_color_scheme_11",
+    "logo_list_color_scheme_12",
+    "logo_list_color_scheme_13",
+    "logo_list_color_scheme_14",
+    "logo_list_heading_size_15",
+    "logo_list_heading_size_16",
+    "logo_list_heading_align_17",
+    "map_def",
+    "map_heading_0",
+    "map_address_1",
+    "map_hours_2",
+    "map_directions_label_3",
+    "map_directions_link_4"
   ]
 }

@@ -7,7 +7,31 @@
         "blog": "news"
       }
     },
-    "featured_blog_padding_top_0_1": {
+    "featured_blog_image_shape_mobile_0_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "image_shape_mobile": "wide"
+      }
+    },
+    "featured_blog_mobile_layout_1_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "mobile_layout": "slideshow"
+      }
+    },
+    "featured_blog_padding_top_2_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "padding_top": 120
+      }
+    },
+    "featured_blog_padding_top_3_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -15,7 +39,7 @@
         "padding_top": 0
       }
     },
-    "featured_blog_padding_bottom_1_1": {
+    "featured_blog_padding_bottom_4_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -23,7 +47,7 @@
         "padding_bottom": 120
       }
     },
-    "featured_blog_padding_bottom_2_1": {
+    "featured_blog_padding_bottom_5_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -31,7 +55,7 @@
         "padding_bottom": 0
       }
     },
-    "featured_blog_mobile_spacing_3_1": {
+    "featured_blog_mobile_spacing_6_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -39,7 +63,7 @@
         "mobile_spacing": "compact"
       }
     },
-    "featured_blog_mobile_spacing_4_1": {
+    "featured_blog_mobile_spacing_7_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -47,7 +71,7 @@
         "mobile_spacing": "none"
       }
     },
-    "featured_blog_mobile_spacing_5_1": {
+    "featured_blog_mobile_spacing_8_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -55,7 +79,7 @@
         "mobile_spacing": "desktop"
       }
     },
-    "featured_blog_section_width_6_1": {
+    "featured_blog_section_width_9_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -63,31 +87,55 @@
         "section_width": "full"
       }
     },
-    "featured_blog_color_scheme_7_1": {
+    "featured_blog_color_scheme_10_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
         "blog": "news",
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       }
     },
-    "featured_blog_color_scheme_8_1": {
+    "featured_blog_color_scheme_11_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
         "blog": "news",
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       }
     },
-    "featured_blog_color_scheme_9_1": {
+    "featured_blog_color_scheme_12_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
         "blog": "news",
-        "color_scheme": "ink"
+        "color_scheme": "promotional"
       }
     },
-    "featured_blog_heading_size_10_1": {
+    "featured_blog_color_scheme_13_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "technical"
+      }
+    },
+    "featured_blog_color_scheme_14_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "featured_blog_color_scheme_15_1": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "QA Section Heading",
+        "blog": "news",
+        "color_scheme": "footer_navigation"
+      }
+    },
+    "featured_blog_heading_size_16_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -95,7 +143,7 @@
         "heading_size": "small"
       }
     },
-    "featured_blog_heading_size_11_1": {
+    "featured_blog_heading_size_17_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -103,7 +151,7 @@
         "heading_size": "large"
       }
     },
-    "featured_blog_heading_align_12_1": {
+    "featured_blog_heading_align_18_1": {
       "type": "featured-blog",
       "settings": {
         "heading": "QA Section Heading",
@@ -144,75 +192,33 @@
         "collection": "on-sale",
         "columns_desktop": "3"
       }
-    },
-    "featured_collection_mobile_layout_4": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "on-sale",
-        "mobile_layout": "slideshow"
-      }
-    },
-    "featured_collection_show_view_all_5": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "on-sale",
-        "show_view_all": false
-      }
-    },
-    "featured_collection_show_quick_add_6": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "on-sale",
-        "show_quick_add": false
-      }
-    },
-    "featured_collection_image_shape_7": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "on-sale",
-        "image_shape": "original"
-      }
-    },
-    "featured_collection_image_shape_8": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "on-sale",
-        "image_shape": "portrait"
-      }
-    },
-    "featured_collection_image_shape_9": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "on-sale",
-        "image_shape": "landscape"
-      }
     }
   },
   "order": [
     "featured_blog_def_1",
-    "featured_blog_padding_top_0_1",
-    "featured_blog_padding_bottom_1_1",
-    "featured_blog_padding_bottom_2_1",
-    "featured_blog_mobile_spacing_3_1",
-    "featured_blog_mobile_spacing_4_1",
-    "featured_blog_mobile_spacing_5_1",
-    "featured_blog_section_width_6_1",
-    "featured_blog_color_scheme_7_1",
-    "featured_blog_color_scheme_8_1",
-    "featured_blog_color_scheme_9_1",
-    "featured_blog_heading_size_10_1",
-    "featured_blog_heading_size_11_1",
-    "featured_blog_heading_align_12_1",
+    "featured_blog_image_shape_mobile_0_1",
+    "featured_blog_mobile_layout_1_1",
+    "featured_blog_padding_top_2_1",
+    "featured_blog_padding_top_3_1",
+    "featured_blog_padding_bottom_4_1",
+    "featured_blog_padding_bottom_5_1",
+    "featured_blog_mobile_spacing_6_1",
+    "featured_blog_mobile_spacing_7_1",
+    "featured_blog_mobile_spacing_8_1",
+    "featured_blog_section_width_9_1",
+    "featured_blog_color_scheme_10_1",
+    "featured_blog_color_scheme_11_1",
+    "featured_blog_color_scheme_12_1",
+    "featured_blog_color_scheme_13_1",
+    "featured_blog_color_scheme_14_1",
+    "featured_blog_color_scheme_15_1",
+    "featured_blog_heading_size_16_1",
+    "featured_blog_heading_size_17_1",
+    "featured_blog_heading_align_18_1",
     "featured_collection_def",
     "featured_collection_heading_0",
     "featured_collection_products_to_show_1",
     "featured_collection_columns_desktop_2",
-    "featured_collection_columns_desktop_3",
-    "featured_collection_mobile_layout_4",
-    "featured_collection_show_view_all_5",
-    "featured_collection_show_quick_add_6",
-    "featured_collection_image_shape_7",
-    "featured_collection_image_shape_8",
-    "featured_collection_image_shape_9"
+    "featured_collection_columns_desktop_3"
   ]
 }

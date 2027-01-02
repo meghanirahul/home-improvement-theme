@@ -29,10 +29,10 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_image_shape_mobile_0_1": {
+    "collection_list_image_shape_0_1": {
       "type": "collection-list",
       "settings": {
-        "image_shape_mobile": "portrait"
+        "image_shape": "wide"
       },
       "blocks": {
         "b0_featured_collection": {
@@ -63,7 +63,7 @@
     "collection_list_image_shape_mobile_1_1": {
       "type": "collection-list",
       "settings": {
-        "image_shape_mobile": "landscape"
+        "image_shape_mobile": "original"
       },
       "blocks": {
         "b0_featured_collection": {
@@ -94,6 +94,99 @@
     "collection_list_image_shape_mobile_2_1": {
       "type": "collection-list",
       "settings": {
+        "image_shape_mobile": "square"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_mobile_3_1": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape_mobile": "portrait"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_mobile_4_1": {
+      "type": "collection-list",
+      "settings": {
+        "image_shape_mobile": "landscape"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_image_shape_mobile_5_1": {
+      "type": "collection-list",
+      "settings": {
         "image_shape_mobile": "wide"
       },
       "blocks": {
@@ -122,7 +215,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_columns_desktop_3_1": {
+    "collection_list_columns_desktop_6_1": {
       "type": "collection-list",
       "settings": {
         "columns_desktop": "2"
@@ -153,7 +246,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_columns_desktop_4_1": {
+    "collection_list_columns_desktop_7_1": {
       "type": "collection-list",
       "settings": {
         "columns_desktop": "4"
@@ -184,7 +277,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_mobile_layout_5_1": {
+    "collection_list_mobile_layout_8_1": {
       "type": "collection-list",
       "settings": {
         "mobile_layout": "slideshow"
@@ -215,7 +308,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_padding_top_6_1": {
+    "collection_list_padding_top_9_1": {
       "type": "collection-list",
       "settings": {
         "padding_top": 120
@@ -246,7 +339,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_padding_top_7_1": {
+    "collection_list_padding_top_10_1": {
       "type": "collection-list",
       "settings": {
         "padding_top": 0
@@ -277,7 +370,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_padding_bottom_8_1": {
+    "collection_list_padding_bottom_11_1": {
       "type": "collection-list",
       "settings": {
         "padding_bottom": 120
@@ -308,7 +401,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_padding_bottom_9_1": {
+    "collection_list_padding_bottom_12_1": {
       "type": "collection-list",
       "settings": {
         "padding_bottom": 0
@@ -339,7 +432,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_mobile_spacing_10_1": {
+    "collection_list_mobile_spacing_13_1": {
       "type": "collection-list",
       "settings": {
         "mobile_spacing": "compact"
@@ -370,7 +463,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_mobile_spacing_11_1": {
+    "collection_list_mobile_spacing_14_1": {
       "type": "collection-list",
       "settings": {
         "mobile_spacing": "none"
@@ -401,7 +494,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_mobile_spacing_12_1": {
+    "collection_list_mobile_spacing_15_1": {
       "type": "collection-list",
       "settings": {
         "mobile_spacing": "desktop"
@@ -432,7 +525,7 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_section_width_13_1": {
+    "collection_list_section_width_16_1": {
       "type": "collection-list",
       "settings": {
         "section_width": "full"
@@ -463,10 +556,10 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_color_scheme_14_1": {
+    "collection_list_color_scheme_17_1": {
       "type": "collection-list",
       "settings": {
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       },
       "blocks": {
         "b0_featured_collection": {
@@ -494,10 +587,10 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_color_scheme_15_1": {
+    "collection_list_color_scheme_18_1": {
       "type": "collection-list",
       "settings": {
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       },
       "blocks": {
         "b0_featured_collection": {
@@ -525,10 +618,10 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_color_scheme_16_1": {
+    "collection_list_color_scheme_19_1": {
       "type": "collection-list",
       "settings": {
-        "color_scheme": "ink"
+        "color_scheme": "promotional"
       },
       "blocks": {
         "b0_featured_collection": {
@@ -556,72 +649,103 @@
         "b2_featured_collection"
       ]
     },
-    "collection_list_heading_size_17_1": {
+    "collection_list_color_scheme_20_1": {
+      "type": "collection-list",
+      "settings": {
+        "color_scheme": "technical"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_color_scheme_21_1": {
+      "type": "collection-list",
+      "settings": {
+        "color_scheme": "interactive_shopping"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_color_scheme_22_1": {
+      "type": "collection-list",
+      "settings": {
+        "color_scheme": "footer_navigation"
+      },
+      "blocks": {
+        "b0_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b1_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        },
+        "b2_featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b0_featured_collection",
+        "b1_featured_collection",
+        "b2_featured_collection"
+      ]
+    },
+    "collection_list_heading_size_23_1": {
       "type": "collection-list",
       "settings": {
         "heading_size": "small"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_heading_size_18_1": {
-      "type": "collection-list",
-      "settings": {
-        "heading_size": "large"
-      },
-      "blocks": {
-        "b0_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b1_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        },
-        "b2_featured_collection": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "on-sale"
-          }
-        }
-      },
-      "block_order": [
-        "b0_featured_collection",
-        "b1_featured_collection",
-        "b2_featured_collection"
-      ]
-    },
-    "collection_list_heading_align_19_1": {
-      "type": "collection-list",
-      "settings": {
-        "heading_align": "center"
       },
       "blocks": {
         "b0_featured_collection": {
@@ -652,25 +776,29 @@
   },
   "order": [
     "collection_list_def_1",
-    "collection_list_image_shape_mobile_0_1",
+    "collection_list_image_shape_0_1",
     "collection_list_image_shape_mobile_1_1",
     "collection_list_image_shape_mobile_2_1",
-    "collection_list_columns_desktop_3_1",
-    "collection_list_columns_desktop_4_1",
-    "collection_list_mobile_layout_5_1",
-    "collection_list_padding_top_6_1",
-    "collection_list_padding_top_7_1",
-    "collection_list_padding_bottom_8_1",
-    "collection_list_padding_bottom_9_1",
-    "collection_list_mobile_spacing_10_1",
-    "collection_list_mobile_spacing_11_1",
-    "collection_list_mobile_spacing_12_1",
-    "collection_list_section_width_13_1",
-    "collection_list_color_scheme_14_1",
-    "collection_list_color_scheme_15_1",
-    "collection_list_color_scheme_16_1",
-    "collection_list_heading_size_17_1",
-    "collection_list_heading_size_18_1",
-    "collection_list_heading_align_19_1"
+    "collection_list_image_shape_mobile_3_1",
+    "collection_list_image_shape_mobile_4_1",
+    "collection_list_image_shape_mobile_5_1",
+    "collection_list_columns_desktop_6_1",
+    "collection_list_columns_desktop_7_1",
+    "collection_list_mobile_layout_8_1",
+    "collection_list_padding_top_9_1",
+    "collection_list_padding_top_10_1",
+    "collection_list_padding_bottom_11_1",
+    "collection_list_padding_bottom_12_1",
+    "collection_list_mobile_spacing_13_1",
+    "collection_list_mobile_spacing_14_1",
+    "collection_list_mobile_spacing_15_1",
+    "collection_list_section_width_16_1",
+    "collection_list_color_scheme_17_1",
+    "collection_list_color_scheme_18_1",
+    "collection_list_color_scheme_19_1",
+    "collection_list_color_scheme_20_1",
+    "collection_list_color_scheme_21_1",
+    "collection_list_color_scheme_22_1",
+    "collection_list_heading_size_23_1"
   ]
 }

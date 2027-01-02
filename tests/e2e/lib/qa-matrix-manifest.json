@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T10:33:44.984Z",
+  "generatedAt": "2027-01-02T07:51:45.133Z",
   "maxPerTemplate": 25,
   "templates": [
     {
@@ -262,9 +262,9 @@
           "defaultSectionKey": "before_after_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -273,9 +273,9 @@
           "defaultSectionKey": "before_after_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         }
       ]
     },
@@ -283,7 +283,7 @@
       "view": "qa-2",
       "file": "templates/page.qa-2.json",
       "url": "/pages/contact?view=qa-2",
-      "count": 5,
+      "count": 25,
       "entries": [
         {
           "kind": "default",
@@ -297,14 +297,47 @@
           "defaultSectionKey": "before_after_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "before-after",
-          "sectionKey": "before_after_heading_size_1_1",
+          "sectionKey": "before_after_color_scheme_1_1",
+          "defaultSectionKey": "before_after_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "before-after",
+          "sectionKey": "before_after_color_scheme_2_1",
+          "defaultSectionKey": "before_after_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "before-after",
+          "sectionKey": "before_after_color_scheme_3_1",
+          "defaultSectionKey": "before_after_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "before-after",
+          "sectionKey": "before_after_heading_size_4_1",
           "defaultSectionKey": "before_after_def_1",
           "settingId": "heading_size",
           "settingType": "select",
@@ -315,7 +348,7 @@
         {
           "kind": "variant",
           "sectionType": "before-after",
-          "sectionKey": "before_after_heading_size_2_1",
+          "sectionKey": "before_after_heading_size_5_1",
           "defaultSectionKey": "before_after_def_1",
           "settingId": "heading_size",
           "settingType": "select",
@@ -326,22 +359,14 @@
         {
           "kind": "variant",
           "sectionType": "before-after",
-          "sectionKey": "before_after_heading_align_3_1",
+          "sectionKey": "before_after_heading_align_6_1",
           "defaultSectionKey": "before_after_def_1",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        }
-      ]
-    },
-    {
-      "view": "qa-3",
-      "file": "templates/page.qa-3.json",
-      "url": "/pages/contact?view=qa-3",
-      "count": 25,
-      "entries": [
+        },
         {
           "kind": "default",
           "sectionType": "collage",
@@ -522,12 +547,25 @@
           "defaultValue": "auto",
           "testValue": "none",
           "label": "none"
+        }
+      ]
+    },
+    {
+      "view": "qa-3",
+      "file": "templates/page.qa-3.json",
+      "url": "/pages/contact?view=qa-3",
+      "count": 12,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "collage",
+          "sectionKey": "collage_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_mobile_spacing_16",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_mobile_spacing_0_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
           "defaultValue": "auto",
@@ -537,8 +575,8 @@
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_section_width_17",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_section_width_1_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "section_width",
           "settingType": "select",
           "defaultValue": "page",
@@ -548,41 +586,74 @@
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_color_scheme_18",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_color_scheme_2_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_color_scheme_19",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_color_scheme_3_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_color_scheme_20",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_color_scheme_4_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_heading_size_21",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_color_scheme_5_1",
+          "defaultSectionKey": "collage_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_color_scheme_6_1",
+          "defaultSectionKey": "collage_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_color_scheme_7_1",
+          "defaultSectionKey": "collage_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collage",
+          "sectionKey": "collage_heading_size_8_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -592,8 +663,8 @@
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_heading_size_22",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_heading_size_9_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -603,8 +674,8 @@
         {
           "kind": "variant",
           "sectionType": "collage",
-          "sectionKey": "collage_heading_align_23",
-          "defaultSectionKey": "collage_def",
+          "sectionKey": "collage_heading_align_10_1",
+          "defaultSectionKey": "collage_def_1",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
@@ -741,9 +812,9 @@
           "defaultSectionKey": "collapsible_content_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -752,9 +823,9 @@
           "defaultSectionKey": "collapsible_content_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -763,14 +834,47 @@
           "defaultSectionKey": "collapsible_content_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "collapsible-content",
-          "sectionKey": "collapsible_content_heading_size_13",
+          "sectionKey": "collapsible_content_color_scheme_13",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_color_scheme_14",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_color_scheme_15",
+          "defaultSectionKey": "collapsible_content_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collapsible-content",
+          "sectionKey": "collapsible_content_heading_size_16",
           "defaultSectionKey": "collapsible_content_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -781,7 +885,7 @@
         {
           "kind": "variant",
           "sectionType": "collapsible-content",
-          "sectionKey": "collapsible_content_heading_size_14",
+          "sectionKey": "collapsible_content_heading_size_17",
           "defaultSectionKey": "collapsible_content_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -792,7 +896,7 @@
         {
           "kind": "variant",
           "sectionType": "collapsible-content",
-          "sectionKey": "collapsible_content_heading_align_15",
+          "sectionKey": "collapsible_content_heading_align_18",
           "defaultSectionKey": "collapsible_content_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -848,39 +952,6 @@
           "defaultValue": "landscape",
           "testValue": "portrait",
           "label": "portrait"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "collection-list",
-          "sectionKey": "collection_list_image_shape_4",
-          "defaultSectionKey": "collection_list_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "wide",
-          "label": "wide"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "collection-list",
-          "sectionKey": "collection_list_image_shape_mobile_5",
-          "defaultSectionKey": "collection_list_def",
-          "settingId": "image_shape_mobile",
-          "settingType": "select",
-          "defaultValue": "same",
-          "testValue": "original",
-          "label": "original"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "collection-list",
-          "sectionKey": "collection_list_image_shape_mobile_6",
-          "defaultSectionKey": "collection_list_def",
-          "settingId": "image_shape_mobile",
-          "settingType": "select",
-          "defaultValue": "same",
-          "testValue": "square",
-          "label": "square"
         }
       ]
     },
@@ -888,7 +959,7 @@
       "view": "qa-5",
       "file": "templates/page.qa-5.json",
       "url": "/pages/contact?view=qa-5",
-      "count": 21,
+      "count": 25,
       "entries": [
         {
           "kind": "default",
@@ -898,7 +969,40 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_image_shape_mobile_0_1",
+          "sectionKey": "collection_list_image_shape_0_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_1_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_2_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_image_shape_mobile_3_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -909,7 +1013,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_image_shape_mobile_1_1",
+          "sectionKey": "collection_list_image_shape_mobile_4_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -920,7 +1024,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_image_shape_mobile_2_1",
+          "sectionKey": "collection_list_image_shape_mobile_5_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -931,7 +1035,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_columns_desktop_3_1",
+          "sectionKey": "collection_list_columns_desktop_6_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "columns_desktop",
           "settingType": "select",
@@ -942,7 +1046,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_columns_desktop_4_1",
+          "sectionKey": "collection_list_columns_desktop_7_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "columns_desktop",
           "settingType": "select",
@@ -953,7 +1057,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_mobile_layout_5_1",
+          "sectionKey": "collection_list_mobile_layout_8_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "mobile_layout",
           "settingType": "select",
@@ -964,7 +1068,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_top_6_1",
+          "sectionKey": "collection_list_padding_top_9_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -975,7 +1079,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_top_7_1",
+          "sectionKey": "collection_list_padding_top_10_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -986,7 +1090,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_bottom_8_1",
+          "sectionKey": "collection_list_padding_bottom_11_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -997,7 +1101,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_padding_bottom_9_1",
+          "sectionKey": "collection_list_padding_bottom_12_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -1008,7 +1112,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_mobile_spacing_10_1",
+          "sectionKey": "collection_list_mobile_spacing_13_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1019,7 +1123,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_mobile_spacing_11_1",
+          "sectionKey": "collection_list_mobile_spacing_14_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1030,7 +1134,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_mobile_spacing_12_1",
+          "sectionKey": "collection_list_mobile_spacing_15_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1041,7 +1145,7 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_section_width_13_1",
+          "sectionKey": "collection_list_section_width_16_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -1052,52 +1156,98 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_color_scheme_14_1",
+          "sectionKey": "collection_list_color_scheme_17_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_color_scheme_15_1",
+          "sectionKey": "collection_list_color_scheme_18_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_color_scheme_16_1",
+          "sectionKey": "collection_list_color_scheme_19_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_heading_size_17_1",
+          "sectionKey": "collection_list_color_scheme_20_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_color_scheme_21_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_color_scheme_22_1",
+          "defaultSectionKey": "collection_list_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_heading_size_23_1",
           "defaultSectionKey": "collection_list_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
           "testValue": "small",
           "label": "small"
+        }
+      ]
+    },
+    {
+      "view": "qa-6",
+      "file": "templates/page.qa-6.json",
+      "url": "/pages/contact?view=qa-6",
+      "count": 22,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "collection-list",
+          "sectionKey": "collection_list_def_2"
         },
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_heading_size_18_1",
-          "defaultSectionKey": "collection_list_def_1",
+          "sectionKey": "collection_list_heading_size_0_2",
+          "defaultSectionKey": "collection_list_def_2",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -1107,22 +1257,14 @@
         {
           "kind": "variant",
           "sectionType": "collection-list",
-          "sectionKey": "collection_list_heading_align_19_1",
-          "defaultSectionKey": "collection_list_def_1",
+          "sectionKey": "collection_list_heading_align_1_2",
+          "defaultSectionKey": "collection_list_def_2",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        }
-      ]
-    },
-    {
-      "view": "qa-6",
-      "file": "templates/page.qa-6.json",
-      "url": "/pages/contact?view=qa-6",
-      "count": 16,
-      "entries": [
+        },
         {
           "kind": "default",
           "sectionType": "contact-form",
@@ -1234,9 +1376,9 @@
           "defaultSectionKey": "contact_form_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -1245,9 +1387,9 @@
           "defaultSectionKey": "contact_form_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -1256,14 +1398,47 @@
           "defaultSectionKey": "contact_form_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "contact-form",
-          "sectionKey": "contact_form_heading_size_12",
+          "sectionKey": "contact_form_color_scheme_12",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_color_scheme_13",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_color_scheme_14",
+          "defaultSectionKey": "contact_form_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "contact-form",
+          "sectionKey": "contact_form_heading_size_15",
           "defaultSectionKey": "contact_form_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -1274,7 +1449,7 @@
         {
           "kind": "variant",
           "sectionType": "contact-form",
-          "sectionKey": "contact_form_heading_size_13",
+          "sectionKey": "contact_form_heading_size_16",
           "defaultSectionKey": "contact_form_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -1285,7 +1460,7 @@
         {
           "kind": "variant",
           "sectionType": "contact-form",
-          "sectionKey": "contact_form_heading_align_14",
+          "sectionKey": "contact_form_heading_align_17",
           "defaultSectionKey": "contact_form_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -1379,9 +1554,9 @@
           "defaultSectionKey": "custom_liquid_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -1390,9 +1565,9 @@
           "defaultSectionKey": "custom_liquid_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -1401,9 +1576,42 @@
           "defaultSectionKey": "custom_liquid_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_color_scheme_9",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_color_scheme_10",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "custom-liquid",
+          "sectionKey": "custom_liquid_color_scheme_11",
+          "defaultSectionKey": "custom_liquid_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
         },
         {
           "kind": "default",
@@ -1530,39 +1738,6 @@
           "defaultValue": "same",
           "testValue": "landscape",
           "label": "landscape"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_image_shape_mobile_11",
-          "defaultSectionKey": "featured_blog_def",
-          "settingId": "image_shape_mobile",
-          "settingType": "select",
-          "defaultValue": "same",
-          "testValue": "wide",
-          "label": "wide"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_mobile_layout_12",
-          "defaultSectionKey": "featured_blog_def",
-          "settingId": "mobile_layout",
-          "settingType": "select",
-          "defaultValue": "grid",
-          "testValue": "slideshow",
-          "label": "slideshow"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_padding_top_13",
-          "defaultSectionKey": "featured_blog_def",
-          "settingId": "padding_top",
-          "settingType": "range",
-          "defaultValue": 60,
-          "testValue": 120,
-          "label": "120"
         }
       ]
     },
@@ -1580,7 +1755,40 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_padding_top_0_1",
+          "sectionKey": "featured_blog_image_shape_mobile_0_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "image_shape_mobile",
+          "settingType": "select",
+          "defaultValue": "same",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_mobile_layout_1_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "mobile_layout",
+          "settingType": "select",
+          "defaultValue": "grid",
+          "testValue": "slideshow",
+          "label": "slideshow"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_padding_top_2_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "padding_top",
+          "settingType": "range",
+          "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_padding_top_3_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -1591,7 +1799,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_padding_bottom_1_1",
+          "sectionKey": "featured_blog_padding_bottom_4_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -1602,7 +1810,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_padding_bottom_2_1",
+          "sectionKey": "featured_blog_padding_bottom_5_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -1613,7 +1821,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_mobile_spacing_3_1",
+          "sectionKey": "featured_blog_mobile_spacing_6_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1624,7 +1832,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_mobile_spacing_4_1",
+          "sectionKey": "featured_blog_mobile_spacing_7_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1635,7 +1843,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_mobile_spacing_5_1",
+          "sectionKey": "featured_blog_mobile_spacing_8_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1646,7 +1854,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_section_width_6_1",
+          "sectionKey": "featured_blog_section_width_9_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -1657,40 +1865,73 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_color_scheme_7_1",
+          "sectionKey": "featured_blog_color_scheme_10_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_color_scheme_8_1",
+          "sectionKey": "featured_blog_color_scheme_11_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_color_scheme_9_1",
+          "sectionKey": "featured_blog_color_scheme_12_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_heading_size_10_1",
+          "sectionKey": "featured_blog_color_scheme_13_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_color_scheme_14_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_color_scheme_15_1",
+          "defaultSectionKey": "featured_blog_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-blog",
+          "sectionKey": "featured_blog_heading_size_16_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "heading_size",
           "settingType": "select",
@@ -1701,7 +1942,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_heading_size_11_1",
+          "sectionKey": "featured_blog_heading_size_17_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "heading_size",
           "settingType": "select",
@@ -1712,7 +1953,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-blog",
-          "sectionKey": "featured_blog_heading_align_12_1",
+          "sectionKey": "featured_blog_heading_align_18_1",
           "defaultSectionKey": "featured_blog_def_1",
           "settingId": "heading_align",
           "settingType": "select",
@@ -1768,72 +2009,6 @@
           "defaultValue": "4",
           "testValue": "3",
           "label": "3"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_mobile_layout_4",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "mobile_layout",
-          "settingType": "select",
-          "defaultValue": "grid",
-          "testValue": "slideshow",
-          "label": "slideshow"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_show_view_all_5",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "show_view_all",
-          "settingType": "checkbox",
-          "defaultValue": true,
-          "testValue": false,
-          "label": "false"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_show_quick_add_6",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "show_quick_add",
-          "settingType": "checkbox",
-          "defaultValue": true,
-          "testValue": false,
-          "label": "false"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_7",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "square",
-          "testValue": "original",
-          "label": "original"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_8",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "square",
-          "testValue": "portrait",
-          "label": "portrait"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_9",
-          "defaultSectionKey": "featured_collection_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "square",
-          "testValue": "landscape",
-          "label": "landscape"
         }
       ]
     },
@@ -1851,7 +2026,73 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_0_1",
+          "sectionKey": "featured_collection_mobile_layout_0_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "mobile_layout",
+          "settingType": "select",
+          "defaultValue": "grid",
+          "testValue": "slideshow",
+          "label": "slideshow"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_show_view_all_1_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "show_view_all",
+          "settingType": "checkbox",
+          "defaultValue": true,
+          "testValue": false,
+          "label": "false"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_show_quick_add_2_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "show_quick_add",
+          "settingType": "checkbox",
+          "defaultValue": true,
+          "testValue": false,
+          "label": "false"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_3_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_4_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_5_1",
+          "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_image_shape_6_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -1862,7 +2103,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_mobile_1_1",
+          "sectionKey": "featured_collection_image_shape_mobile_7_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -1873,7 +2114,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_mobile_2_1",
+          "sectionKey": "featured_collection_image_shape_mobile_8_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -1884,7 +2125,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_mobile_3_1",
+          "sectionKey": "featured_collection_image_shape_mobile_9_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -1895,7 +2136,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_mobile_4_1",
+          "sectionKey": "featured_collection_image_shape_mobile_10_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -1906,7 +2147,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_image_shape_mobile_5_1",
+          "sectionKey": "featured_collection_image_shape_mobile_11_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -1917,7 +2158,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_top_6_1",
+          "sectionKey": "featured_collection_padding_top_12_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -1928,7 +2169,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_top_7_1",
+          "sectionKey": "featured_collection_padding_top_13_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -1939,7 +2180,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_bottom_8_1",
+          "sectionKey": "featured_collection_padding_bottom_14_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -1950,7 +2191,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_padding_bottom_9_1",
+          "sectionKey": "featured_collection_padding_bottom_15_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -1961,7 +2202,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_mobile_spacing_10_1",
+          "sectionKey": "featured_collection_mobile_spacing_16_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1972,7 +2213,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_mobile_spacing_11_1",
+          "sectionKey": "featured_collection_mobile_spacing_17_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1983,7 +2224,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_mobile_spacing_12_1",
+          "sectionKey": "featured_collection_mobile_spacing_18_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -1994,7 +2235,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_section_width_13_1",
+          "sectionKey": "featured_collection_section_width_19_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -2005,41 +2246,87 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_color_scheme_14_1",
+          "sectionKey": "featured_collection_color_scheme_20_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_color_scheme_15_1",
+          "sectionKey": "featured_collection_color_scheme_21_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_color_scheme_16_1",
+          "sectionKey": "featured_collection_color_scheme_22_1",
           "defaultSectionKey": "featured_collection_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_heading_size_17_1",
+          "sectionKey": "featured_collection_color_scheme_23_1",
           "defaultSectionKey": "featured_collection_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        }
+      ]
+    },
+    {
+      "view": "qa-10",
+      "file": "templates/page.qa-10.json",
+      "url": "/pages/contact?view=qa-10",
+      "count": 25,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_def_2"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_color_scheme_0_2",
+          "defaultSectionKey": "featured_collection_def_2",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_color_scheme_1_2",
+          "defaultSectionKey": "featured_collection_def_2",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-collection",
+          "sectionKey": "featured_collection_heading_size_2_2",
+          "defaultSectionKey": "featured_collection_def_2",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -2049,8 +2336,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_heading_size_18_1",
-          "defaultSectionKey": "featured_collection_def_1",
+          "sectionKey": "featured_collection_heading_size_3_2",
+          "defaultSectionKey": "featured_collection_def_2",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -2060,8 +2347,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-collection",
-          "sectionKey": "featured_collection_heading_align_19_1",
-          "defaultSectionKey": "featured_collection_def_1",
+          "sectionKey": "featured_collection_heading_align_4_2",
+          "defaultSectionKey": "featured_collection_def_2",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
@@ -2105,25 +2392,12 @@
           "defaultValue": "left",
           "testValue": "bottom",
           "label": "bottom"
-        }
-      ]
-    },
-    {
-      "view": "qa-10",
-      "file": "templates/page.qa-10.json",
-      "url": "/pages/contact?view=qa-10",
-      "count": 23,
-      "entries": [
-        {
-          "kind": "default",
-          "sectionType": "featured-product",
-          "sectionKey": "featured_product_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_thumbnails_0_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_thumbnails_3",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_thumbnails",
           "settingType": "select",
           "defaultValue": "left",
@@ -2133,8 +2407,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_mobile_indicator_1_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_mobile_indicator_4",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_mobile_indicator",
           "settingType": "select",
           "defaultValue": "dots",
@@ -2144,8 +2418,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_mobile_indicator_2_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_mobile_indicator_5",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_mobile_indicator",
           "settingType": "select",
           "defaultValue": "dots",
@@ -2155,8 +2429,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_show_arrows_3_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_show_arrows_6",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_show_arrows",
           "settingType": "checkbox",
           "defaultValue": true,
@@ -2166,8 +2440,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_width_4_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_media_width_7",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_media_width",
           "settingType": "select",
           "defaultValue": "medium",
@@ -2177,8 +2451,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_width_5_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_media_width_8",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_media_width",
           "settingType": "select",
           "defaultValue": "medium",
@@ -2188,8 +2462,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_ratio_6_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_media_ratio_9",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_media_ratio",
           "settingType": "select",
           "defaultValue": "natural",
@@ -2199,8 +2473,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_media_ratio_7_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_media_ratio_10",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_media_ratio",
           "settingType": "select",
           "defaultValue": "natural",
@@ -2210,8 +2484,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_gallery_sticky_media_8_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_gallery_sticky_media_11",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "gallery_sticky_media",
           "settingType": "checkbox",
           "defaultValue": true,
@@ -2221,8 +2495,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_enable_zoom_9_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_enable_zoom_12",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "enable_zoom",
           "settingType": "checkbox",
           "defaultValue": true,
@@ -2232,8 +2506,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_zoom_trigger_10_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_zoom_trigger_13",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "zoom_trigger",
           "settingType": "select",
           "defaultValue": "click",
@@ -2243,8 +2517,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_padding_top_11_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_padding_top_14",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -2254,8 +2528,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_padding_top_12_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_padding_top_15",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -2265,8 +2539,8 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_padding_bottom_13_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_padding_bottom_16",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
@@ -2276,18 +2550,31 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_padding_bottom_14_1",
-          "defaultSectionKey": "featured_product_def_1",
+          "sectionKey": "featured_product_padding_bottom_17",
+          "defaultSectionKey": "featured_product_def",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
           "testValue": 0,
           "label": "0"
+        }
+      ]
+    },
+    {
+      "view": "qa-11",
+      "file": "templates/page.qa-11.json",
+      "url": "/pages/contact?view=qa-11",
+      "count": 11,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_mobile_spacing_15_1",
+          "sectionKey": "featured_product_mobile_spacing_0_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -2298,7 +2585,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_mobile_spacing_16_1",
+          "sectionKey": "featured_product_mobile_spacing_1_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -2309,7 +2596,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_mobile_spacing_17_1",
+          "sectionKey": "featured_product_mobile_spacing_2_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -2320,7 +2607,7 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_section_width_18_1",
+          "sectionKey": "featured_product_section_width_3_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -2331,43 +2618,76 @@
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_color_scheme_19_1",
+          "sectionKey": "featured_product_color_scheme_4_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_color_scheme_20_1",
+          "sectionKey": "featured_product_color_scheme_5_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "featured-product",
-          "sectionKey": "featured_product_color_scheme_21_1",
+          "sectionKey": "featured_product_color_scheme_6_1",
           "defaultSectionKey": "featured_product_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_color_scheme_7_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_color_scheme_8_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "featured-product",
+          "sectionKey": "featured_product_color_scheme_9_1",
+          "defaultSectionKey": "featured_product_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
         }
       ]
     },
     {
-      "view": "qa-11",
-      "file": "templates/page.qa-11.json",
-      "url": "/pages/contact?view=qa-11",
-      "count": 19,
+      "view": "qa-12",
+      "file": "templates/page.qa-12.json",
+      "url": "/pages/contact?view=qa-12",
+      "count": 22,
       "entries": [
         {
           "kind": "default",
@@ -2513,9 +2833,9 @@
           "defaultSectionKey": "icon_features_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -2524,9 +2844,9 @@
           "defaultSectionKey": "icon_features_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -2535,14 +2855,47 @@
           "defaultSectionKey": "icon_features_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "icon-features",
-          "sectionKey": "icon_features_heading_size_15",
+          "sectionKey": "icon_features_color_scheme_15",
+          "defaultSectionKey": "icon_features_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "icon-features",
+          "sectionKey": "icon_features_color_scheme_16",
+          "defaultSectionKey": "icon_features_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "icon-features",
+          "sectionKey": "icon_features_color_scheme_17",
+          "defaultSectionKey": "icon_features_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "icon-features",
+          "sectionKey": "icon_features_heading_size_18",
           "defaultSectionKey": "icon_features_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -2553,7 +2906,7 @@
         {
           "kind": "variant",
           "sectionType": "icon-features",
-          "sectionKey": "icon_features_heading_size_16",
+          "sectionKey": "icon_features_heading_size_19",
           "defaultSectionKey": "icon_features_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -2564,7 +2917,7 @@
         {
           "kind": "variant",
           "sectionType": "icon-features",
-          "sectionKey": "icon_features_heading_align_17",
+          "sectionKey": "icon_features_heading_align_20",
           "defaultSectionKey": "icon_features_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -2575,9 +2928,9 @@
       ]
     },
     {
-      "view": "qa-12",
-      "file": "templates/page.qa-12.json",
-      "url": "/pages/contact?view=qa-12",
+      "view": "qa-13",
+      "file": "templates/page.qa-13.json",
+      "url": "/pages/contact?view=qa-13",
       "count": 25,
       "entries": [
         {
@@ -2588,7 +2941,18 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_heading_0",
+          "sectionKey": "image_banner_hero_layout_0",
+          "defaultSectionKey": "image_banner_def",
+          "settingId": "hero_layout",
+          "settingType": "select",
+          "defaultValue": "full",
+          "testValue": "split",
+          "label": "split"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-banner",
+          "sectionKey": "image_banner_heading_1",
           "defaultSectionKey": "image_banner_def",
           "settingId": "heading",
           "settingType": "text",
@@ -2599,7 +2963,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_text_1",
+          "sectionKey": "image_banner_text_2",
           "defaultSectionKey": "image_banner_def",
           "settingId": "text",
           "settingType": "textarea",
@@ -2610,7 +2974,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_button_label_2",
+          "sectionKey": "image_banner_button_label_3",
           "defaultSectionKey": "image_banner_def",
           "settingId": "button_label",
           "settingType": "text",
@@ -2621,7 +2985,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_button_link_3",
+          "sectionKey": "image_banner_button_link_4",
           "defaultSectionKey": "image_banner_def",
           "settingId": "button_link",
           "settingType": "url",
@@ -2632,7 +2996,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_secondary_label_4",
+          "sectionKey": "image_banner_secondary_label_5",
           "defaultSectionKey": "image_banner_def",
           "settingId": "secondary_label",
           "settingType": "text",
@@ -2643,7 +3007,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_secondary_link_5",
+          "sectionKey": "image_banner_secondary_link_6",
           "defaultSectionKey": "image_banner_def",
           "settingId": "secondary_link",
           "settingType": "url",
@@ -2654,7 +3018,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_overlay_strength_6",
+          "sectionKey": "image_banner_overlay_strength_7",
           "defaultSectionKey": "image_banner_def",
           "settingId": "overlay_strength",
           "settingType": "range",
@@ -2665,7 +3029,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_content_position_7",
+          "sectionKey": "image_banner_content_position_8",
           "defaultSectionKey": "image_banner_def",
           "settingId": "content_position",
           "settingType": "select",
@@ -2676,7 +3040,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_content_position_8",
+          "sectionKey": "image_banner_content_position_9",
           "defaultSectionKey": "image_banner_def",
           "settingId": "content_position",
           "settingType": "select",
@@ -2687,7 +3051,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_content_position_9",
+          "sectionKey": "image_banner_content_position_10",
           "defaultSectionKey": "image_banner_def",
           "settingId": "content_position",
           "settingType": "select",
@@ -2698,7 +3062,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_content_position_10",
+          "sectionKey": "image_banner_content_position_11",
           "defaultSectionKey": "image_banner_def",
           "settingId": "content_position",
           "settingType": "select",
@@ -2709,7 +3073,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_padding_top_11",
+          "sectionKey": "image_banner_padding_top_12",
           "defaultSectionKey": "image_banner_def",
           "settingId": "padding_top",
           "settingType": "range",
@@ -2720,7 +3084,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_padding_bottom_12",
+          "sectionKey": "image_banner_padding_bottom_13",
           "defaultSectionKey": "image_banner_def",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -2731,7 +3095,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_mobile_spacing_13",
+          "sectionKey": "image_banner_mobile_spacing_14",
           "defaultSectionKey": "image_banner_def",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -2742,7 +3106,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_mobile_spacing_14",
+          "sectionKey": "image_banner_mobile_spacing_15",
           "defaultSectionKey": "image_banner_def",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -2753,7 +3117,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_mobile_spacing_15",
+          "sectionKey": "image_banner_mobile_spacing_16",
           "defaultSectionKey": "image_banner_def",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -2764,7 +3128,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_section_width_16",
+          "sectionKey": "image_banner_section_width_17",
           "defaultSectionKey": "image_banner_def",
           "settingId": "section_width",
           "settingType": "select",
@@ -2775,7 +3139,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_heading_size_17",
+          "sectionKey": "image_banner_heading_size_18",
           "defaultSectionKey": "image_banner_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -2786,7 +3150,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_heading_size_18",
+          "sectionKey": "image_banner_heading_size_19",
           "defaultSectionKey": "image_banner_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -2797,7 +3161,7 @@
         {
           "kind": "variant",
           "sectionType": "image-banner",
-          "sectionKey": "image_banner_heading_align_19",
+          "sectionKey": "image_banner_heading_align_20",
           "defaultSectionKey": "image_banner_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -2831,24 +3195,13 @@
           "defaultValue": true,
           "testValue": false,
           "label": "false"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_columns_desktop_2",
-          "defaultSectionKey": "image_gallery_def",
-          "settingId": "columns_desktop",
-          "settingType": "select",
-          "defaultValue": "3",
-          "testValue": "2",
-          "label": "2"
         }
       ]
     },
     {
-      "view": "qa-13",
-      "file": "templates/page.qa-13.json",
-      "url": "/pages/contact?view=qa-13",
+      "view": "qa-14",
+      "file": "templates/page.qa-14.json",
+      "url": "/pages/contact?view=qa-14",
       "count": 25,
       "entries": [
         {
@@ -2864,13 +3217,24 @@
           "settingId": "columns_desktop",
           "settingType": "select",
           "defaultValue": "3",
+          "testValue": "2",
+          "label": "2"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-gallery",
+          "sectionKey": "image_gallery_columns_desktop_1_1",
+          "defaultSectionKey": "image_gallery_def_1",
+          "settingId": "columns_desktop",
+          "settingType": "select",
+          "defaultValue": "3",
           "testValue": "4",
           "label": "4"
         },
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_mobile_layout_1_1",
+          "sectionKey": "image_gallery_mobile_layout_2_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "mobile_layout",
           "settingType": "select",
@@ -2881,7 +3245,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_2_1",
+          "sectionKey": "image_gallery_image_shape_3_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -2892,7 +3256,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_3_1",
+          "sectionKey": "image_gallery_image_shape_4_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -2903,7 +3267,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_4_1",
+          "sectionKey": "image_gallery_image_shape_5_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -2914,7 +3278,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_5_1",
+          "sectionKey": "image_gallery_image_shape_6_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -2925,7 +3289,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_mobile_6_1",
+          "sectionKey": "image_gallery_image_shape_mobile_7_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -2936,7 +3300,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_mobile_7_1",
+          "sectionKey": "image_gallery_image_shape_mobile_8_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -2947,7 +3311,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_mobile_8_1",
+          "sectionKey": "image_gallery_image_shape_mobile_9_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -2958,7 +3322,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_mobile_9_1",
+          "sectionKey": "image_gallery_image_shape_mobile_10_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -2969,7 +3333,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_image_shape_mobile_10_1",
+          "sectionKey": "image_gallery_image_shape_mobile_11_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -2980,7 +3344,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_padding_top_11_1",
+          "sectionKey": "image_gallery_padding_top_12_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -2991,24 +3355,13 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_padding_top_12_1",
+          "sectionKey": "image_gallery_padding_top_13_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
           "testValue": 0,
           "label": "0"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_padding_bottom_13_1",
-          "defaultSectionKey": "image_gallery_def_1",
-          "settingId": "padding_bottom",
-          "settingType": "range",
-          "defaultValue": 60,
-          "testValue": 120,
-          "label": "120"
         },
         {
           "kind": "variant",
@@ -3018,13 +3371,24 @@
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
+          "testValue": 120,
+          "label": "120"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-gallery",
+          "sectionKey": "image_gallery_padding_bottom_15_1",
+          "defaultSectionKey": "image_gallery_def_1",
+          "settingId": "padding_bottom",
+          "settingType": "range",
+          "defaultValue": 60,
           "testValue": 0,
           "label": "0"
         },
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_mobile_spacing_15_1",
+          "sectionKey": "image_gallery_mobile_spacing_16_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -3035,7 +3399,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_mobile_spacing_16_1",
+          "sectionKey": "image_gallery_mobile_spacing_17_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -3046,7 +3410,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_mobile_spacing_17_1",
+          "sectionKey": "image_gallery_mobile_spacing_18_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -3057,7 +3421,7 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_section_width_18_1",
+          "sectionKey": "image_gallery_section_width_19_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -3068,24 +3432,13 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_color_scheme_19_1",
-          "defaultSectionKey": "image_gallery_def_1",
-          "settingId": "color_scheme",
-          "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "image-gallery",
           "sectionKey": "image_gallery_color_scheme_20_1",
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -3094,39 +3447,39 @@
           "defaultSectionKey": "image_gallery_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_heading_size_22_1",
+          "sectionKey": "image_gallery_color_scheme_22_1",
           "defaultSectionKey": "image_gallery_def_1",
-          "settingId": "heading_size",
+          "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "medium",
-          "testValue": "small",
-          "label": "small"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_heading_size_23_1",
+          "sectionKey": "image_gallery_color_scheme_23_1",
           "defaultSectionKey": "image_gallery_def_1",
-          "settingId": "heading_size",
+          "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "medium",
-          "testValue": "large",
-          "label": "large"
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
         }
       ]
     },
     {
-      "view": "qa-14",
-      "file": "templates/page.qa-14.json",
-      "url": "/pages/contact?view=qa-14",
-      "count": 24,
+      "view": "qa-15",
+      "file": "templates/page.qa-15.json",
+      "url": "/pages/contact?view=qa-15",
+      "count": 6,
       "entries": [
         {
           "kind": "default",
@@ -3136,14 +3489,66 @@
         {
           "kind": "variant",
           "sectionType": "image-gallery",
-          "sectionKey": "image_gallery_heading_align_0_2",
+          "sectionKey": "image_gallery_color_scheme_0_2",
+          "defaultSectionKey": "image_gallery_def_2",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-gallery",
+          "sectionKey": "image_gallery_color_scheme_1_2",
+          "defaultSectionKey": "image_gallery_def_2",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-gallery",
+          "sectionKey": "image_gallery_heading_size_2_2",
+          "defaultSectionKey": "image_gallery_def_2",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "small",
+          "label": "small"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-gallery",
+          "sectionKey": "image_gallery_heading_size_3_2",
+          "defaultSectionKey": "image_gallery_def_2",
+          "settingId": "heading_size",
+          "settingType": "select",
+          "defaultValue": "medium",
+          "testValue": "large",
+          "label": "large"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-gallery",
+          "sectionKey": "image_gallery_heading_align_4_2",
           "defaultSectionKey": "image_gallery_def_2",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        },
+        }
+      ]
+    },
+    {
+      "view": "qa-16",
+      "file": "templates/page.qa-16.json",
+      "url": "/pages/contact?view=qa-16",
+      "count": 25,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "image-with-text",
@@ -3354,9 +3759,9 @@
           "defaultSectionKey": "image_with_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -3365,9 +3770,9 @@
           "defaultSectionKey": "image_with_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -3376,16 +3781,49 @@
           "defaultSectionKey": "image_with_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_color_scheme_21",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_color_scheme_22",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "image-with-text",
+          "sectionKey": "image_with_text_color_scheme_23",
+          "defaultSectionKey": "image_with_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
         }
       ]
     },
     {
-      "view": "qa-15",
-      "file": "templates/page.qa-15.json",
-      "url": "/pages/contact?view=qa-15",
+      "view": "qa-17",
+      "file": "templates/page.qa-17.json",
+      "url": "/pages/contact?view=qa-17",
       "count": 25,
       "entries": [
         {
@@ -3499,9 +3937,9 @@
           "defaultSectionKey": "logo_list_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -3510,9 +3948,9 @@
           "defaultSectionKey": "logo_list_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -3521,14 +3959,47 @@
           "defaultSectionKey": "logo_list_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "logo-list",
-          "sectionKey": "logo_list_heading_size_12",
+          "sectionKey": "logo_list_color_scheme_12",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_color_scheme_13",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_color_scheme_14",
+          "defaultSectionKey": "logo_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "logo-list",
+          "sectionKey": "logo_list_heading_size_15",
           "defaultSectionKey": "logo_list_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -3539,7 +4010,7 @@
         {
           "kind": "variant",
           "sectionType": "logo-list",
-          "sectionKey": "logo_list_heading_size_13",
+          "sectionKey": "logo_list_heading_size_16",
           "defaultSectionKey": "logo_list_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -3550,7 +4021,7 @@
         {
           "kind": "variant",
           "sectionType": "logo-list",
-          "sectionKey": "logo_list_heading_align_14",
+          "sectionKey": "logo_list_heading_align_17",
           "defaultSectionKey": "logo_list_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -3617,47 +4088,14 @@
           "defaultValue": null,
           "testValue": "/collections/all",
           "label": "/collections/all"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "map",
-          "sectionKey": "map_image_shape_5",
-          "defaultSectionKey": "map_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "original",
-          "label": "original"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "map",
-          "sectionKey": "map_image_shape_6",
-          "defaultSectionKey": "map_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "square",
-          "label": "square"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "map",
-          "sectionKey": "map_image_shape_7",
-          "defaultSectionKey": "map_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "portrait",
-          "label": "portrait"
         }
       ]
     },
     {
-      "view": "qa-16",
-      "file": "templates/page.qa-16.json",
-      "url": "/pages/contact?view=qa-16",
-      "count": 21,
+      "view": "qa-18",
+      "file": "templates/page.qa-18.json",
+      "url": "/pages/contact?view=qa-18",
+      "count": 25,
       "entries": [
         {
           "kind": "default",
@@ -3672,13 +4110,46 @@
           "settingId": "image_shape",
           "settingType": "select",
           "defaultValue": "landscape",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "map",
+          "sectionKey": "map_image_shape_1_1",
+          "defaultSectionKey": "map_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "map",
+          "sectionKey": "map_image_shape_2_1",
+          "defaultSectionKey": "map_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "map",
+          "sectionKey": "map_image_shape_3_1",
+          "defaultSectionKey": "map_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
           "testValue": "wide",
           "label": "wide"
         },
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_image_shape_mobile_1_1",
+          "sectionKey": "map_image_shape_mobile_4_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -3689,7 +4160,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_image_shape_mobile_2_1",
+          "sectionKey": "map_image_shape_mobile_5_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -3700,7 +4171,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_image_shape_mobile_3_1",
+          "sectionKey": "map_image_shape_mobile_6_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -3711,7 +4182,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_image_shape_mobile_4_1",
+          "sectionKey": "map_image_shape_mobile_7_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -3722,7 +4193,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_image_shape_mobile_5_1",
+          "sectionKey": "map_image_shape_mobile_8_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -3733,7 +4204,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_padding_top_6_1",
+          "sectionKey": "map_padding_top_9_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -3744,7 +4215,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_padding_top_7_1",
+          "sectionKey": "map_padding_top_10_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -3755,7 +4226,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_padding_bottom_8_1",
+          "sectionKey": "map_padding_bottom_11_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -3766,7 +4237,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_padding_bottom_9_1",
+          "sectionKey": "map_padding_bottom_12_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -3777,7 +4248,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_mobile_spacing_10_1",
+          "sectionKey": "map_mobile_spacing_13_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -3788,7 +4259,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_mobile_spacing_11_1",
+          "sectionKey": "map_mobile_spacing_14_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -3799,7 +4270,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_mobile_spacing_12_1",
+          "sectionKey": "map_mobile_spacing_15_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -3810,7 +4281,7 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_section_width_13_1",
+          "sectionKey": "map_section_width_16_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -3821,52 +4292,98 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_color_scheme_14_1",
+          "sectionKey": "map_color_scheme_17_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_color_scheme_15_1",
+          "sectionKey": "map_color_scheme_18_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_color_scheme_16_1",
+          "sectionKey": "map_color_scheme_19_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_heading_size_17_1",
+          "sectionKey": "map_color_scheme_20_1",
+          "defaultSectionKey": "map_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "map",
+          "sectionKey": "map_color_scheme_21_1",
+          "defaultSectionKey": "map_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "map",
+          "sectionKey": "map_color_scheme_22_1",
+          "defaultSectionKey": "map_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "map",
+          "sectionKey": "map_heading_size_23_1",
           "defaultSectionKey": "map_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
           "testValue": "small",
           "label": "small"
+        }
+      ]
+    },
+    {
+      "view": "qa-19",
+      "file": "templates/page.qa-19.json",
+      "url": "/pages/contact?view=qa-19",
+      "count": 24,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "map",
+          "sectionKey": "map_def_2"
         },
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_heading_size_18_1",
-          "defaultSectionKey": "map_def_1",
+          "sectionKey": "map_heading_size_0_2",
+          "defaultSectionKey": "map_def_2",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -3876,22 +4393,14 @@
         {
           "kind": "variant",
           "sectionType": "map",
-          "sectionKey": "map_heading_align_19_1",
-          "defaultSectionKey": "map_def_1",
+          "sectionKey": "map_heading_align_1_2",
+          "defaultSectionKey": "map_def_2",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        }
-      ]
-    },
-    {
-      "view": "qa-17",
-      "file": "templates/page.qa-17.json",
-      "url": "/pages/contact?view=qa-17",
-      "count": 18,
-      "entries": [
+        },
         {
           "kind": "default",
           "sectionType": "multicolumn",
@@ -4025,9 +4534,9 @@
           "defaultSectionKey": "multicolumn_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -4036,9 +4545,9 @@
           "defaultSectionKey": "multicolumn_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -4047,14 +4556,47 @@
           "defaultSectionKey": "multicolumn_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "multicolumn",
-          "sectionKey": "multicolumn_heading_size_14",
+          "sectionKey": "multicolumn_color_scheme_14",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_color_scheme_15",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_color_scheme_16",
+          "defaultSectionKey": "multicolumn_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "multicolumn",
+          "sectionKey": "multicolumn_heading_size_17",
           "defaultSectionKey": "multicolumn_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -4065,7 +4607,7 @@
         {
           "kind": "variant",
           "sectionType": "multicolumn",
-          "sectionKey": "multicolumn_heading_size_15",
+          "sectionKey": "multicolumn_heading_size_18",
           "defaultSectionKey": "multicolumn_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -4076,7 +4618,7 @@
         {
           "kind": "variant",
           "sectionType": "multicolumn",
-          "sectionKey": "multicolumn_heading_align_16",
+          "sectionKey": "multicolumn_heading_align_19",
           "defaultSectionKey": "multicolumn_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -4087,9 +4629,9 @@
       ]
     },
     {
-      "view": "qa-18",
-      "file": "templates/page.qa-18.json",
-      "url": "/pages/contact?view=qa-18",
+      "view": "qa-20",
+      "file": "templates/page.qa-20.json",
+      "url": "/pages/contact?view=qa-20",
       "count": 25,
       "entries": [
         {
@@ -4214,9 +4756,9 @@
           "defaultSectionKey": "newsletter_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -4225,9 +4767,9 @@
           "defaultSectionKey": "newsletter_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -4236,14 +4778,47 @@
           "defaultSectionKey": "newsletter_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "newsletter",
-          "sectionKey": "newsletter_heading_size_13",
+          "sectionKey": "newsletter_color_scheme_13",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_color_scheme_14",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_color_scheme_15",
+          "defaultSectionKey": "newsletter_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "newsletter",
+          "sectionKey": "newsletter_heading_size_16",
           "defaultSectionKey": "newsletter_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -4254,7 +4829,7 @@
         {
           "kind": "variant",
           "sectionType": "newsletter",
-          "sectionKey": "newsletter_heading_size_14",
+          "sectionKey": "newsletter_heading_size_17",
           "defaultSectionKey": "newsletter_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -4265,7 +4840,7 @@
         {
           "kind": "variant",
           "sectionType": "newsletter",
-          "sectionKey": "newsletter_heading_align_15",
+          "sectionKey": "newsletter_heading_align_18",
           "defaultSectionKey": "newsletter_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -4321,46 +4896,13 @@
           "defaultValue": "4",
           "testValue": "3",
           "label": "3"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_mobile_layout_4",
-          "defaultSectionKey": "product_tabs_def",
-          "settingId": "mobile_layout",
-          "settingType": "select",
-          "defaultValue": "grid",
-          "testValue": "slideshow",
-          "label": "slideshow"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_5",
-          "defaultSectionKey": "product_tabs_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "square",
-          "testValue": "original",
-          "label": "original"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_6",
-          "defaultSectionKey": "product_tabs_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "square",
-          "testValue": "portrait",
-          "label": "portrait"
         }
       ]
     },
     {
-      "view": "qa-19",
-      "file": "templates/page.qa-19.json",
-      "url": "/pages/contact?view=qa-19",
+      "view": "qa-21",
+      "file": "templates/page.qa-21.json",
+      "url": "/pages/contact?view=qa-21",
       "count": 25,
       "entries": [
         {
@@ -4371,7 +4913,40 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_0_1",
+          "sectionKey": "product_tabs_mobile_layout_0_1",
+          "defaultSectionKey": "product_tabs_def_1",
+          "settingId": "mobile_layout",
+          "settingType": "select",
+          "defaultValue": "grid",
+          "testValue": "slideshow",
+          "label": "slideshow"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_image_shape_1_1",
+          "defaultSectionKey": "product_tabs_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "original",
+          "label": "original"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_image_shape_2_1",
+          "defaultSectionKey": "product_tabs_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "square",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_image_shape_3_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -4382,7 +4957,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_1_1",
+          "sectionKey": "product_tabs_image_shape_4_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape",
           "settingType": "select",
@@ -4393,7 +4968,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_mobile_2_1",
+          "sectionKey": "product_tabs_image_shape_mobile_5_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -4404,7 +4979,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_mobile_3_1",
+          "sectionKey": "product_tabs_image_shape_mobile_6_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -4415,7 +4990,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_mobile_4_1",
+          "sectionKey": "product_tabs_image_shape_mobile_7_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -4426,7 +5001,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_mobile_5_1",
+          "sectionKey": "product_tabs_image_shape_mobile_8_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -4437,7 +5012,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_image_shape_mobile_6_1",
+          "sectionKey": "product_tabs_image_shape_mobile_9_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -4448,7 +5023,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_padding_top_7_1",
+          "sectionKey": "product_tabs_padding_top_10_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -4459,7 +5034,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_padding_top_8_1",
+          "sectionKey": "product_tabs_padding_top_11_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -4470,7 +5045,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_padding_bottom_9_1",
+          "sectionKey": "product_tabs_padding_bottom_12_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -4481,7 +5056,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_padding_bottom_10_1",
+          "sectionKey": "product_tabs_padding_bottom_13_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -4492,7 +5067,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_mobile_spacing_11_1",
+          "sectionKey": "product_tabs_mobile_spacing_14_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -4503,7 +5078,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_mobile_spacing_12_1",
+          "sectionKey": "product_tabs_mobile_spacing_15_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -4514,7 +5089,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_mobile_spacing_13_1",
+          "sectionKey": "product_tabs_mobile_spacing_16_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -4525,7 +5100,7 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_section_width_14_1",
+          "sectionKey": "product_tabs_section_width_17_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -4536,41 +5111,87 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_color_scheme_15_1",
+          "sectionKey": "product_tabs_color_scheme_18_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_color_scheme_16_1",
+          "sectionKey": "product_tabs_color_scheme_19_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_color_scheme_17_1",
+          "sectionKey": "product_tabs_color_scheme_20_1",
           "defaultSectionKey": "product_tabs_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_heading_size_18_1",
+          "sectionKey": "product_tabs_color_scheme_21_1",
           "defaultSectionKey": "product_tabs_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_color_scheme_22_1",
+          "defaultSectionKey": "product_tabs_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_color_scheme_23_1",
+          "defaultSectionKey": "product_tabs_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        }
+      ]
+    },
+    {
+      "view": "qa-22",
+      "file": "templates/page.qa-22.json",
+      "url": "/pages/contact?view=qa-22",
+      "count": 25,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_def_2"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "product-tabs",
+          "sectionKey": "product_tabs_heading_size_0_2",
+          "defaultSectionKey": "product_tabs_def_2",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -4580,8 +5201,8 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_heading_size_19_1",
-          "defaultSectionKey": "product_tabs_def_1",
+          "sectionKey": "product_tabs_heading_size_1_2",
+          "defaultSectionKey": "product_tabs_def_2",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -4591,8 +5212,8 @@
         {
           "kind": "variant",
           "sectionType": "product-tabs",
-          "sectionKey": "product_tabs_heading_align_20_1",
-          "defaultSectionKey": "product_tabs_def_1",
+          "sectionKey": "product_tabs_heading_align_2_2",
+          "defaultSectionKey": "product_tabs_def_2",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
@@ -4625,25 +5246,12 @@
           "defaultValue": 3,
           "testValue": 8,
           "label": "8"
-        }
-      ]
-    },
-    {
-      "view": "qa-20",
-      "file": "templates/page.qa-20.json",
-      "url": "/pages/contact?view=qa-20",
-      "count": 25,
-      "entries": [
-        {
-          "kind": "default",
-          "sectionType": "project-cards",
-          "sectionKey": "project_cards_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_columns_desktop_0_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_columns_desktop_2",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "columns_desktop",
           "settingType": "select",
           "defaultValue": "3",
@@ -4653,8 +5261,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_columns_desktop_1_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_columns_desktop_3",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "columns_desktop",
           "settingType": "select",
           "defaultValue": "3",
@@ -4664,8 +5272,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_mobile_layout_2_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_mobile_layout_4",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "mobile_layout",
           "settingType": "select",
           "defaultValue": "grid",
@@ -4675,8 +5283,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_3_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_5",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape",
           "settingType": "select",
           "defaultValue": "landscape",
@@ -4686,8 +5294,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_4_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_6",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape",
           "settingType": "select",
           "defaultValue": "landscape",
@@ -4697,8 +5305,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_5_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_7",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape",
           "settingType": "select",
           "defaultValue": "landscape",
@@ -4708,8 +5316,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_6_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_8",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape",
           "settingType": "select",
           "defaultValue": "landscape",
@@ -4719,8 +5327,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_mobile_7_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_mobile_9",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape_mobile",
           "settingType": "select",
           "defaultValue": "same",
@@ -4730,8 +5338,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_mobile_8_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_mobile_10",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape_mobile",
           "settingType": "select",
           "defaultValue": "same",
@@ -4741,8 +5349,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_mobile_9_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_mobile_11",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape_mobile",
           "settingType": "select",
           "defaultValue": "same",
@@ -4752,8 +5360,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_mobile_10_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_mobile_12",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape_mobile",
           "settingType": "select",
           "defaultValue": "same",
@@ -4763,8 +5371,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_image_shape_mobile_11_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_image_shape_mobile_13",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "image_shape_mobile",
           "settingType": "select",
           "defaultValue": "same",
@@ -4774,8 +5382,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_padding_top_12_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_padding_top_14",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -4785,8 +5393,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_padding_top_13_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_padding_top_15",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -4796,8 +5404,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_padding_bottom_14_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_padding_bottom_16",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
@@ -4807,8 +5415,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_padding_bottom_15_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_padding_bottom_17",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
@@ -4818,8 +5426,8 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_mobile_spacing_16_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_mobile_spacing_18",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "mobile_spacing",
           "settingType": "select",
           "defaultValue": "auto",
@@ -4829,18 +5437,31 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_mobile_spacing_17_1",
-          "defaultSectionKey": "project_cards_def_1",
+          "sectionKey": "project_cards_mobile_spacing_19",
+          "defaultSectionKey": "project_cards_def",
           "settingId": "mobile_spacing",
           "settingType": "select",
           "defaultValue": "auto",
           "testValue": "none",
           "label": "none"
+        }
+      ]
+    },
+    {
+      "view": "qa-23",
+      "file": "templates/page.qa-23.json",
+      "url": "/pages/contact?view=qa-23",
+      "count": 12,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "project-cards",
+          "sectionKey": "project_cards_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_mobile_spacing_18_1",
+          "sectionKey": "project_cards_mobile_spacing_0_1",
           "defaultSectionKey": "project_cards_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -4851,7 +5472,7 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_section_width_19_1",
+          "sectionKey": "project_cards_section_width_1_1",
           "defaultSectionKey": "project_cards_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -4862,65 +5483,85 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_color_scheme_20_1",
+          "sectionKey": "project_cards_color_scheme_2_1",
           "defaultSectionKey": "project_cards_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_color_scheme_21_1",
+          "sectionKey": "project_cards_color_scheme_3_1",
           "defaultSectionKey": "project_cards_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_color_scheme_22_1",
+          "sectionKey": "project_cards_color_scheme_4_1",
           "defaultSectionKey": "project_cards_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_heading_size_23_1",
+          "sectionKey": "project_cards_color_scheme_5_1",
+          "defaultSectionKey": "project_cards_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-cards",
+          "sectionKey": "project_cards_color_scheme_6_1",
+          "defaultSectionKey": "project_cards_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-cards",
+          "sectionKey": "project_cards_color_scheme_7_1",
+          "defaultSectionKey": "project_cards_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-cards",
+          "sectionKey": "project_cards_heading_size_8_1",
           "defaultSectionKey": "project_cards_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
           "testValue": "small",
           "label": "small"
-        }
-      ]
-    },
-    {
-      "view": "qa-21",
-      "file": "templates/page.qa-21.json",
-      "url": "/pages/contact?view=qa-21",
-      "count": 23,
-      "entries": [
-        {
-          "kind": "default",
-          "sectionType": "project-cards",
-          "sectionKey": "project_cards_def_2"
         },
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_heading_size_0_2",
-          "defaultSectionKey": "project_cards_def_2",
+          "sectionKey": "project_cards_heading_size_9_1",
+          "defaultSectionKey": "project_cards_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -4930,14 +5571,22 @@
         {
           "kind": "variant",
           "sectionType": "project-cards",
-          "sectionKey": "project_cards_heading_align_1_2",
-          "defaultSectionKey": "project_cards_def_2",
+          "sectionKey": "project_cards_heading_align_10_1",
+          "defaultSectionKey": "project_cards_def_1",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        },
+        }
+      ]
+    },
+    {
+      "view": "qa-24",
+      "file": "templates/page.qa-24.json",
+      "url": "/pages/contact?view=qa-24",
+      "count": 23,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "project-guide",
@@ -5093,9 +5742,9 @@
           "defaultSectionKey": "project_guide_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -5104,9 +5753,9 @@
           "defaultSectionKey": "project_guide_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -5115,14 +5764,47 @@
           "defaultSectionKey": "project_guide_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "project-guide",
-          "sectionKey": "project_guide_heading_size_16",
+          "sectionKey": "project_guide_color_scheme_16",
+          "defaultSectionKey": "project_guide_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-guide",
+          "sectionKey": "project_guide_color_scheme_17",
+          "defaultSectionKey": "project_guide_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-guide",
+          "sectionKey": "project_guide_color_scheme_18",
+          "defaultSectionKey": "project_guide_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-guide",
+          "sectionKey": "project_guide_heading_size_19",
           "defaultSectionKey": "project_guide_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5133,7 +5815,7 @@
         {
           "kind": "variant",
           "sectionType": "project-guide",
-          "sectionKey": "project_guide_heading_size_17",
+          "sectionKey": "project_guide_heading_size_20",
           "defaultSectionKey": "project_guide_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5144,7 +5826,7 @@
         {
           "kind": "variant",
           "sectionType": "project-guide",
-          "sectionKey": "project_guide_heading_align_18",
+          "sectionKey": "project_guide_heading_align_21",
           "defaultSectionKey": "project_guide_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -5155,9 +5837,9 @@
       ]
     },
     {
-      "view": "qa-22",
-      "file": "templates/page.qa-22.json",
-      "url": "/pages/contact?view=qa-22",
+      "view": "qa-25",
+      "file": "templates/page.qa-25.json",
+      "url": "/pages/contact?view=qa-25",
       "count": 25,
       "entries": [
         {
@@ -5271,9 +5953,9 @@
           "defaultSectionKey": "project_kit_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -5282,9 +5964,9 @@
           "defaultSectionKey": "project_kit_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -5293,14 +5975,47 @@
           "defaultSectionKey": "project_kit_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "project-kit",
-          "sectionKey": "project_kit_heading_size_12",
+          "sectionKey": "project_kit_color_scheme_12",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_color_scheme_13",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_color_scheme_14",
+          "defaultSectionKey": "project_kit_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "project-kit",
+          "sectionKey": "project_kit_heading_size_15",
           "defaultSectionKey": "project_kit_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5311,7 +6026,7 @@
         {
           "kind": "variant",
           "sectionType": "project-kit",
-          "sectionKey": "project_kit_heading_size_13",
+          "sectionKey": "project_kit_heading_size_16",
           "defaultSectionKey": "project_kit_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5322,7 +6037,7 @@
         {
           "kind": "variant",
           "sectionType": "project-kit",
-          "sectionKey": "project_kit_heading_align_14",
+          "sectionKey": "project_kit_heading_align_17",
           "defaultSectionKey": "project_kit_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -5389,47 +6104,14 @@
           "defaultValue": "landscape",
           "testValue": "original",
           "label": "original"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_5",
-          "defaultSectionKey": "promo_tiles_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "square",
-          "label": "square"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_6",
-          "defaultSectionKey": "promo_tiles_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "portrait",
-          "label": "portrait"
-        },
-        {
-          "kind": "variant",
-          "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_7",
-          "defaultSectionKey": "promo_tiles_def",
-          "settingId": "image_shape",
-          "settingType": "select",
-          "defaultValue": "landscape",
-          "testValue": "wide",
-          "label": "wide"
         }
       ]
     },
     {
-      "view": "qa-23",
-      "file": "templates/page.qa-23.json",
-      "url": "/pages/contact?view=qa-23",
-      "count": 20,
+      "view": "qa-26",
+      "file": "templates/page.qa-26.json",
+      "url": "/pages/contact?view=qa-26",
+      "count": 25,
       "entries": [
         {
           "kind": "default",
@@ -5439,7 +6121,40 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_mobile_0_1",
+          "sectionKey": "promo_tiles_image_shape_0_1",
+          "defaultSectionKey": "promo_tiles_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_image_shape_1_1",
+          "defaultSectionKey": "promo_tiles_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_image_shape_2_1",
+          "defaultSectionKey": "promo_tiles_def_1",
+          "settingId": "image_shape",
+          "settingType": "select",
+          "defaultValue": "landscape",
+          "testValue": "wide",
+          "label": "wide"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_image_shape_mobile_3_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -5450,7 +6165,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_mobile_1_1",
+          "sectionKey": "promo_tiles_image_shape_mobile_4_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -5461,7 +6176,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_mobile_2_1",
+          "sectionKey": "promo_tiles_image_shape_mobile_5_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -5472,7 +6187,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_mobile_3_1",
+          "sectionKey": "promo_tiles_image_shape_mobile_6_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -5483,7 +6198,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_image_shape_mobile_4_1",
+          "sectionKey": "promo_tiles_image_shape_mobile_7_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "image_shape_mobile",
           "settingType": "select",
@@ -5494,7 +6209,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_padding_top_5_1",
+          "sectionKey": "promo_tiles_padding_top_8_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -5505,7 +6220,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_padding_top_6_1",
+          "sectionKey": "promo_tiles_padding_top_9_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "padding_top",
           "settingType": "range",
@@ -5516,7 +6231,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_padding_bottom_7_1",
+          "sectionKey": "promo_tiles_padding_bottom_10_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -5527,7 +6242,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_padding_bottom_8_1",
+          "sectionKey": "promo_tiles_padding_bottom_11_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
@@ -5538,7 +6253,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_mobile_spacing_9_1",
+          "sectionKey": "promo_tiles_mobile_spacing_12_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -5549,7 +6264,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_mobile_spacing_10_1",
+          "sectionKey": "promo_tiles_mobile_spacing_13_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -5560,7 +6275,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_mobile_spacing_11_1",
+          "sectionKey": "promo_tiles_mobile_spacing_14_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
@@ -5571,7 +6286,7 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_section_width_12_1",
+          "sectionKey": "promo_tiles_section_width_15_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "section_width",
           "settingType": "select",
@@ -5582,40 +6297,73 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_color_scheme_13_1",
+          "sectionKey": "promo_tiles_color_scheme_16_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_color_scheme_14_1",
+          "sectionKey": "promo_tiles_color_scheme_17_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_color_scheme_15_1",
+          "sectionKey": "promo_tiles_color_scheme_18_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_heading_size_16_1",
+          "sectionKey": "promo_tiles_color_scheme_19_1",
+          "defaultSectionKey": "promo_tiles_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_color_scheme_20_1",
+          "defaultSectionKey": "promo_tiles_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_color_scheme_21_1",
+          "defaultSectionKey": "promo_tiles_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_heading_size_22_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5626,33 +6374,38 @@
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_heading_size_17_1",
+          "sectionKey": "promo_tiles_heading_size_23_1",
           "defaultSectionKey": "promo_tiles_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
           "testValue": "large",
           "label": "large"
+        }
+      ]
+    },
+    {
+      "view": "qa-27",
+      "file": "templates/page.qa-27.json",
+      "url": "/pages/contact?view=qa-27",
+      "count": 25,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "promo-tiles",
+          "sectionKey": "promo_tiles_def_2"
         },
         {
           "kind": "variant",
           "sectionType": "promo-tiles",
-          "sectionKey": "promo_tiles_heading_align_18_1",
-          "defaultSectionKey": "promo_tiles_def_1",
+          "sectionKey": "promo_tiles_heading_align_0_2",
+          "defaultSectionKey": "promo_tiles_def_2",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        }
-      ]
-    },
-    {
-      "view": "qa-24",
-      "file": "templates/page.qa-24.json",
-      "url": "/pages/contact?view=qa-24",
-      "count": 18,
-      "entries": [
+        },
         {
           "kind": "default",
           "sectionType": "quick-order-list",
@@ -5786,9 +6539,9 @@
           "defaultSectionKey": "quick_order_list_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -5797,9 +6550,9 @@
           "defaultSectionKey": "quick_order_list_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -5808,14 +6561,47 @@
           "defaultSectionKey": "quick_order_list_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "quick-order-list",
-          "sectionKey": "quick_order_list_heading_size_14",
+          "sectionKey": "quick_order_list_color_scheme_14",
+          "defaultSectionKey": "quick_order_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "quick-order-list",
+          "sectionKey": "quick_order_list_color_scheme_15",
+          "defaultSectionKey": "quick_order_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "quick-order-list",
+          "sectionKey": "quick_order_list_color_scheme_16",
+          "defaultSectionKey": "quick_order_list_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "quick-order-list",
+          "sectionKey": "quick_order_list_heading_size_17",
           "defaultSectionKey": "quick_order_list_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5826,7 +6612,7 @@
         {
           "kind": "variant",
           "sectionType": "quick-order-list",
-          "sectionKey": "quick_order_list_heading_size_15",
+          "sectionKey": "quick_order_list_heading_size_18",
           "defaultSectionKey": "quick_order_list_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -5837,22 +6623,14 @@
         {
           "kind": "variant",
           "sectionType": "quick-order-list",
-          "sectionKey": "quick_order_list_heading_align_16",
+          "sectionKey": "quick_order_list_heading_align_19",
           "defaultSectionKey": "quick_order_list_def",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        }
-      ]
-    },
-    {
-      "view": "qa-25",
-      "file": "templates/page.qa-25.json",
-      "url": "/pages/contact?view=qa-25",
-      "count": 17,
-      "entries": [
+        },
         {
           "kind": "default",
           "sectionType": "recently-viewed",
@@ -5868,12 +6646,25 @@
           "defaultValue": "t:sections.recently_viewed.settings.heading.default",
           "testValue": "QA Probe Label",
           "label": "probe-text"
+        }
+      ]
+    },
+    {
+      "view": "qa-28",
+      "file": "templates/page.qa-28.json",
+      "url": "/pages/contact?view=qa-28",
+      "count": 25,
+      "entries": [
+        {
+          "kind": "default",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_def_1"
         },
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_products_to_show_1",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_products_to_show_0_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "products_to_show",
           "settingType": "range",
           "defaultValue": 4,
@@ -5883,8 +6674,74 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_padding_top_2",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_layout_1_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "layout",
+          "settingType": "select",
+          "defaultValue": "grid",
+          "testValue": "carousel",
+          "label": "carousel"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_columns_desktop_2_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "columns_desktop",
+          "settingType": "range",
+          "defaultValue": 4,
+          "testValue": 6,
+          "label": "6"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_columns_mobile_3_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "columns_mobile",
+          "settingType": "select",
+          "defaultValue": "2",
+          "testValue": "1",
+          "label": "1"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_image_ratio_4_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "image_ratio",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "square",
+          "label": "square"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_image_ratio_5_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "image_ratio",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "portrait",
+          "label": "portrait"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_image_ratio_6_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "image_ratio",
+          "settingType": "select",
+          "defaultValue": "default",
+          "testValue": "landscape",
+          "label": "landscape"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_padding_top_7_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -5894,8 +6751,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_padding_top_3",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_padding_top_8_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "padding_top",
           "settingType": "range",
           "defaultValue": 60,
@@ -5905,8 +6762,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_padding_bottom_4",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_padding_bottom_9_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
@@ -5916,8 +6773,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_padding_bottom_5",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_padding_bottom_10_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "padding_bottom",
           "settingType": "range",
           "defaultValue": 60,
@@ -5927,8 +6784,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_mobile_spacing_6",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_mobile_spacing_11_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
           "defaultValue": "auto",
@@ -5938,8 +6795,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_mobile_spacing_7",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_mobile_spacing_12_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
           "defaultValue": "auto",
@@ -5949,8 +6806,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_mobile_spacing_8",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_mobile_spacing_13_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "mobile_spacing",
           "settingType": "select",
           "defaultValue": "auto",
@@ -5960,8 +6817,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_section_width_9",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_section_width_14_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "section_width",
           "settingType": "select",
           "defaultValue": "page",
@@ -5971,41 +6828,74 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_color_scheme_10",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_color_scheme_15_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_color_scheme_11",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_color_scheme_16_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_color_scheme_12",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_color_scheme_17_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_heading_size_13",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_color_scheme_18_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_color_scheme_19_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_color_scheme_20_1",
+          "defaultSectionKey": "recently_viewed_def_1",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "recently-viewed",
+          "sectionKey": "recently_viewed_heading_size_21_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -6015,8 +6905,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_heading_size_14",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_heading_size_22_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "heading_size",
           "settingType": "select",
           "defaultValue": "medium",
@@ -6026,8 +6916,8 @@
         {
           "kind": "variant",
           "sectionType": "recently-viewed",
-          "sectionKey": "recently_viewed_heading_align_15",
-          "defaultSectionKey": "recently_viewed_def",
+          "sectionKey": "recently_viewed_heading_align_23_1",
+          "defaultSectionKey": "recently_viewed_def_1",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
@@ -6037,10 +6927,10 @@
       ]
     },
     {
-      "view": "qa-26",
-      "file": "templates/page.qa-26.json",
-      "url": "/pages/contact?view=qa-26",
-      "count": 13,
+      "view": "qa-29",
+      "file": "templates/page.qa-29.json",
+      "url": "/pages/contact?view=qa-29",
+      "count": 16,
       "entries": [
         {
           "kind": "default",
@@ -6153,9 +7043,9 @@
           "defaultSectionKey": "rich_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -6164,9 +7054,9 @@
           "defaultSectionKey": "rich_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -6175,17 +7065,50 @@
           "defaultSectionKey": "rich_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_color_scheme_12",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_color_scheme_13",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "rich-text",
+          "sectionKey": "rich_text_color_scheme_14",
+          "defaultSectionKey": "rich_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
         }
       ]
     },
     {
-      "view": "qa-27",
-      "file": "templates/page.qa-27.json",
-      "url": "/pages/contact?view=qa-27",
-      "count": 13,
+      "view": "qa-30",
+      "file": "templates/page.qa-30.json",
+      "url": "/pages/contact?view=qa-30",
+      "count": 16,
       "entries": [
         {
           "kind": "default",
@@ -6298,9 +7221,9 @@
           "defaultSectionKey": "scrolling_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "dark",
-          "testValue": "default",
-          "label": "default"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -6309,9 +7232,9 @@
           "defaultSectionKey": "scrolling_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "dark",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -6320,17 +7243,50 @@
           "defaultSectionKey": "scrolling_text_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "dark",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "scrolling-text",
+          "sectionKey": "scrolling_text_color_scheme_12",
+          "defaultSectionKey": "scrolling_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "scrolling-text",
+          "sectionKey": "scrolling_text_color_scheme_13",
+          "defaultSectionKey": "scrolling_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "scrolling-text",
+          "sectionKey": "scrolling_text_color_scheme_14",
+          "defaultSectionKey": "scrolling_text_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
         }
       ]
     },
     {
-      "view": "qa-28",
-      "file": "templates/page.qa-28.json",
-      "url": "/pages/contact?view=qa-28",
-      "count": 25,
+      "view": "qa-31",
+      "file": "templates/page.qa-31.json",
+      "url": "/pages/contact?view=qa-31",
+      "count": 19,
       "entries": [
         {
           "kind": "default",
@@ -6443,9 +7399,9 @@
           "defaultSectionKey": "shop_the_room_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -6454,9 +7410,9 @@
           "defaultSectionKey": "shop_the_room_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -6465,14 +7421,47 @@
           "defaultSectionKey": "shop_the_room_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "shop-the-room",
-          "sectionKey": "shop_the_room_heading_size_12",
+          "sectionKey": "shop_the_room_color_scheme_12",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_color_scheme_13",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_color_scheme_14",
+          "defaultSectionKey": "shop_the_room_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "shop-the-room",
+          "sectionKey": "shop_the_room_heading_size_15",
           "defaultSectionKey": "shop_the_room_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -6483,7 +7472,7 @@
         {
           "kind": "variant",
           "sectionType": "shop-the-room",
-          "sectionKey": "shop_the_room_heading_size_13",
+          "sectionKey": "shop_the_room_heading_size_16",
           "defaultSectionKey": "shop_the_room_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -6494,14 +7483,22 @@
         {
           "kind": "variant",
           "sectionType": "shop-the-room",
-          "sectionKey": "shop_the_room_heading_align_14",
+          "sectionKey": "shop_the_room_heading_align_17",
           "defaultSectionKey": "shop_the_room_def",
           "settingId": "heading_align",
           "settingType": "select",
           "defaultValue": "left",
           "testValue": "center",
           "label": "center"
-        },
+        }
+      ]
+    },
+    {
+      "view": "qa-32",
+      "file": "templates/page.qa-32.json",
+      "url": "/pages/contact?view=qa-32",
+      "count": 9,
+      "entries": [
         {
           "kind": "default",
           "sectionType": "slideshow",
@@ -6598,10 +7595,10 @@
       ]
     },
     {
-      "view": "qa-29",
-      "file": "templates/page.qa-29.json",
-      "url": "/pages/contact?view=qa-29",
-      "count": 16,
+      "view": "qa-33",
+      "file": "templates/page.qa-33.json",
+      "url": "/pages/contact?view=qa-33",
+      "count": 19,
       "entries": [
         {
           "kind": "default",
@@ -6714,9 +7711,9 @@
           "defaultSectionKey": "testimonials_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -6725,9 +7722,9 @@
           "defaultSectionKey": "testimonials_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -6736,14 +7733,47 @@
           "defaultSectionKey": "testimonials_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "testimonials",
-          "sectionKey": "testimonials_heading_size_12",
+          "sectionKey": "testimonials_color_scheme_12",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_color_scheme_13",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_color_scheme_14",
+          "defaultSectionKey": "testimonials_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "testimonials",
+          "sectionKey": "testimonials_heading_size_15",
           "defaultSectionKey": "testimonials_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -6754,7 +7784,7 @@
         {
           "kind": "variant",
           "sectionType": "testimonials",
-          "sectionKey": "testimonials_heading_size_13",
+          "sectionKey": "testimonials_heading_size_16",
           "defaultSectionKey": "testimonials_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -6765,7 +7795,7 @@
         {
           "kind": "variant",
           "sectionType": "testimonials",
-          "sectionKey": "testimonials_heading_align_14",
+          "sectionKey": "testimonials_heading_align_17",
           "defaultSectionKey": "testimonials_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -6776,10 +7806,10 @@
       ]
     },
     {
-      "view": "qa-30",
-      "file": "templates/page.qa-30.json",
-      "url": "/pages/contact?view=qa-30",
-      "count": 17,
+      "view": "qa-34",
+      "file": "templates/page.qa-34.json",
+      "url": "/pages/contact?view=qa-34",
+      "count": 20,
       "entries": [
         {
           "kind": "default",
@@ -6903,9 +7933,9 @@
           "defaultSectionKey": "video_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "soft",
-          "label": "soft"
+          "defaultValue": "light_editorial",
+          "testValue": "dark_premium",
+          "label": "dark_premium"
         },
         {
           "kind": "variant",
@@ -6914,9 +7944,9 @@
           "defaultSectionKey": "video_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "dark",
-          "label": "dark"
+          "defaultValue": "light_editorial",
+          "testValue": "product_discovery",
+          "label": "product_discovery"
         },
         {
           "kind": "variant",
@@ -6925,14 +7955,47 @@
           "defaultSectionKey": "video_def",
           "settingId": "color_scheme",
           "settingType": "select",
-          "defaultValue": "default",
-          "testValue": "ink",
-          "label": "ink"
+          "defaultValue": "light_editorial",
+          "testValue": "promotional",
+          "label": "promotional"
         },
         {
           "kind": "variant",
           "sectionType": "video",
-          "sectionKey": "video_heading_size_13",
+          "sectionKey": "video_color_scheme_13",
+          "defaultSectionKey": "video_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "technical",
+          "label": "technical"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_color_scheme_14",
+          "defaultSectionKey": "video_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "interactive_shopping",
+          "label": "interactive_shopping"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_color_scheme_15",
+          "defaultSectionKey": "video_def",
+          "settingId": "color_scheme",
+          "settingType": "select",
+          "defaultValue": "light_editorial",
+          "testValue": "footer_navigation",
+          "label": "footer_navigation"
+        },
+        {
+          "kind": "variant",
+          "sectionType": "video",
+          "sectionKey": "video_heading_size_16",
           "defaultSectionKey": "video_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -6943,7 +8006,7 @@
         {
           "kind": "variant",
           "sectionType": "video",
-          "sectionKey": "video_heading_size_14",
+          "sectionKey": "video_heading_size_17",
           "defaultSectionKey": "video_def",
           "settingId": "heading_size",
           "settingType": "select",
@@ -6954,7 +8017,7 @@
         {
           "kind": "variant",
           "sectionType": "video",
-          "sectionKey": "video_heading_align_15",
+          "sectionKey": "video_heading_align_18",
           "defaultSectionKey": "video_def",
           "settingId": "heading_align",
           "settingType": "select",
@@ -7147,6 +8210,11 @@
         "id": "image_mobile",
         "type": "image_picker",
         "reason": "image_picker picker requires store media/reference"
+      },
+      {
+        "id": "video",
+        "type": "video",
+        "reason": "video picker requires store media/reference"
       }
     ],
     "image-gallery": [],

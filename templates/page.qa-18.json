@@ -1,354 +1,305 @@
 {
   "sections": {
-    "newsletter_def": {
-      "type": "newsletter",
-      "settings": {
-        "heading": "QA Section Heading"
-      }
-    },
-    "newsletter_heading_0": {
-      "type": "newsletter",
-      "settings": {
-        "heading": "QA Probe Label"
-      }
-    },
-    "newsletter_text_1": {
-      "type": "newsletter",
+    "map_def_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
-        "text": "<p>QA probe copy.</p>"
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact"
       }
     },
-    "newsletter_padding_top_2": {
-      "type": "newsletter",
+    "map_image_shape_0_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "original"
+      }
+    },
+    "map_image_shape_1_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "square"
+      }
+    },
+    "map_image_shape_2_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "portrait"
+      }
+    },
+    "map_image_shape_3_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape": "wide"
+      }
+    },
+    "map_image_shape_mobile_4_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "original"
+      }
+    },
+    "map_image_shape_mobile_5_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "square"
+      }
+    },
+    "map_image_shape_mobile_6_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "portrait"
+      }
+    },
+    "map_image_shape_mobile_7_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "landscape"
+      }
+    },
+    "map_image_shape_mobile_8_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "image_shape_mobile": "wide"
+      }
+    },
+    "map_padding_top_9_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_top": 120
       }
     },
-    "newsletter_padding_top_3": {
-      "type": "newsletter",
+    "map_padding_top_10_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_top": 0
       }
     },
-    "newsletter_padding_bottom_4": {
-      "type": "newsletter",
+    "map_padding_bottom_11_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_bottom": 120
       }
     },
-    "newsletter_padding_bottom_5": {
-      "type": "newsletter",
+    "map_padding_bottom_12_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "padding_bottom": 0
       }
     },
-    "newsletter_mobile_spacing_6": {
-      "type": "newsletter",
+    "map_mobile_spacing_13_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "mobile_spacing": "compact"
       }
     },
-    "newsletter_mobile_spacing_7": {
-      "type": "newsletter",
+    "map_mobile_spacing_14_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "mobile_spacing": "none"
       }
     },
-    "newsletter_mobile_spacing_8": {
-      "type": "newsletter",
+    "map_mobile_spacing_15_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "mobile_spacing": "desktop"
       }
     },
-    "newsletter_section_width_9": {
-      "type": "newsletter",
+    "map_section_width_16_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "section_width": "full"
       }
     },
-    "newsletter_color_scheme_10": {
-      "type": "newsletter",
+    "map_color_scheme_17_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "soft"
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "color_scheme": "dark_premium"
       }
     },
-    "newsletter_color_scheme_11": {
-      "type": "newsletter",
+    "map_color_scheme_18_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "dark"
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "color_scheme": "product_discovery"
       }
     },
-    "newsletter_color_scheme_12": {
-      "type": "newsletter",
+    "map_color_scheme_19_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
-        "color_scheme": "ink"
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "color_scheme": "promotional"
       }
     },
-    "newsletter_heading_size_13": {
-      "type": "newsletter",
+    "map_color_scheme_20_1": {
+      "type": "map",
       "settings": {
         "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "color_scheme": "technical"
+      }
+    },
+    "map_color_scheme_21_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "map_color_scheme_22_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
+        "color_scheme": "footer_navigation"
+      }
+    },
+    "map_heading_size_23_1": {
+      "type": "map",
+      "settings": {
+        "heading": "QA Section Heading",
+        "address": "<p>123 Workshop Ave, Suite 4</p>",
+        "hours": "<p>Mon-Fri 9:00 AM - 5:00 PM</p>",
+        "directions_label": "Get directions",
+        "directions_link": "/pages/contact",
         "heading_size": "small"
       }
-    },
-    "newsletter_heading_size_14": {
-      "type": "newsletter",
-      "settings": {
-        "heading": "QA Section Heading",
-        "heading_size": "large"
-      }
-    },
-    "newsletter_heading_align_15": {
-      "type": "newsletter",
-      "settings": {
-        "heading": "QA Section Heading",
-        "heading_align": "center"
-      }
-    },
-    "product_tabs_def": {
-      "type": "product-tabs",
-      "settings": {},
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_heading_0": {
-      "type": "product-tabs",
-      "settings": {
-        "heading": "QA Probe Label"
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_products_to_show_1": {
-      "type": "product-tabs",
-      "settings": {
-        "products_to_show": 8
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_columns_desktop_2": {
-      "type": "product-tabs",
-      "settings": {
-        "columns_desktop": "2"
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_columns_desktop_3": {
-      "type": "product-tabs",
-      "settings": {
-        "columns_desktop": "3"
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_mobile_layout_4": {
-      "type": "product-tabs",
-      "settings": {
-        "mobile_layout": "slideshow"
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_image_shape_5": {
-      "type": "product-tabs",
-      "settings": {
-        "image_shape": "original"
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
-    },
-    "product_tabs_image_shape_6": {
-      "type": "product-tabs",
-      "settings": {
-        "image_shape": "portrait"
-      },
-      "blocks": {
-        "b0_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "on-sale",
-            "label": "On sale"
-          }
-        },
-        "b1_tab": {
-          "type": "tab",
-          "settings": {
-            "collection": "automated-collection",
-            "label": "Featured"
-          }
-        }
-      },
-      "block_order": [
-        "b0_tab",
-        "b1_tab"
-      ]
     }
   },
   "order": [
-    "newsletter_def",
-    "newsletter_heading_0",
-    "newsletter_text_1",
-    "newsletter_padding_top_2",
-    "newsletter_padding_top_3",
-    "newsletter_padding_bottom_4",
-    "newsletter_padding_bottom_5",
-    "newsletter_mobile_spacing_6",
-    "newsletter_mobile_spacing_7",
-    "newsletter_mobile_spacing_8",
-    "newsletter_section_width_9",
-    "newsletter_color_scheme_10",
-    "newsletter_color_scheme_11",
-    "newsletter_color_scheme_12",
-    "newsletter_heading_size_13",
-    "newsletter_heading_size_14",
-    "newsletter_heading_align_15",
-    "product_tabs_def",
-    "product_tabs_heading_0",
-    "product_tabs_products_to_show_1",
-    "product_tabs_columns_desktop_2",
-    "product_tabs_columns_desktop_3",
-    "product_tabs_mobile_layout_4",
-    "product_tabs_image_shape_5",
-    "product_tabs_image_shape_6"
+    "map_def_1",
+    "map_image_shape_0_1",
+    "map_image_shape_1_1",
+    "map_image_shape_2_1",
+    "map_image_shape_3_1",
+    "map_image_shape_mobile_4_1",
+    "map_image_shape_mobile_5_1",
+    "map_image_shape_mobile_6_1",
+    "map_image_shape_mobile_7_1",
+    "map_image_shape_mobile_8_1",
+    "map_padding_top_9_1",
+    "map_padding_top_10_1",
+    "map_padding_bottom_11_1",
+    "map_padding_bottom_12_1",
+    "map_mobile_spacing_13_1",
+    "map_mobile_spacing_14_1",
+    "map_mobile_spacing_15_1",
+    "map_section_width_16_1",
+    "map_color_scheme_17_1",
+    "map_color_scheme_18_1",
+    "map_color_scheme_19_1",
+    "map_color_scheme_20_1",
+    "map_color_scheme_21_1",
+    "map_color_scheme_22_1",
+    "map_heading_size_23_1"
   ]
 }

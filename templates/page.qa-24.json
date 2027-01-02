@@ -1,149 +1,922 @@
 {
   "sections": {
-    "quick_order_list_def": {
-      "type": "quick-order-list",
+    "project_guide_def": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces"
-      }
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_heading_0": {
-      "type": "quick-order-list",
+    "project_guide_heading_0": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "heading": "QA Probe Label"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_show_image_1": {
-      "type": "quick-order-list",
+    "project_guide_intro_1": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
-        "show_image": false
-      }
+        "intro": "<p>QA probe copy.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_show_sku_2": {
-      "type": "quick-order-list",
+    "project_guide_skill_level_2": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
-        "show_sku": false
-      }
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "QA Probe Label",
+        "estimated_time": "1 hour"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_padding_top_3": {
-      "type": "quick-order-list",
+    "project_guide_estimated_time_3": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "QA Probe Label"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
+    },
+    "project_guide_enable_calculator_4": {
+      "type": "project-guide",
+      "settings": {
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "enable_calculator": true
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
+    },
+    "project_guide_padding_top_5": {
+      "type": "project-guide",
+      "settings": {
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "padding_top": 120
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_padding_top_4": {
-      "type": "quick-order-list",
+    "project_guide_padding_top_6": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "padding_top": 0
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_padding_bottom_5": {
-      "type": "quick-order-list",
+    "project_guide_padding_bottom_7": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "padding_bottom": 120
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_padding_bottom_6": {
-      "type": "quick-order-list",
+    "project_guide_padding_bottom_8": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "padding_bottom": 0
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_mobile_spacing_7": {
-      "type": "quick-order-list",
+    "project_guide_mobile_spacing_9": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "mobile_spacing": "compact"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_mobile_spacing_8": {
-      "type": "quick-order-list",
+    "project_guide_mobile_spacing_10": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "mobile_spacing": "none"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_mobile_spacing_9": {
-      "type": "quick-order-list",
+    "project_guide_mobile_spacing_11": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "mobile_spacing": "desktop"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_section_width_10": {
-      "type": "quick-order-list",
+    "project_guide_section_width_12": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "section_width": "full"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_color_scheme_11": {
-      "type": "quick-order-list",
+    "project_guide_color_scheme_13": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
-        "color_scheme": "soft"
-      }
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "color_scheme": "dark_premium"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_color_scheme_12": {
-      "type": "quick-order-list",
+    "project_guide_color_scheme_14": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
-        "color_scheme": "dark"
-      }
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "color_scheme": "product_discovery"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_color_scheme_13": {
-      "type": "quick-order-list",
+    "project_guide_color_scheme_15": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
-        "color_scheme": "ink"
-      }
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "color_scheme": "promotional"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_heading_size_14": {
-      "type": "quick-order-list",
+    "project_guide_color_scheme_16": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "color_scheme": "technical"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
+    },
+    "project_guide_color_scheme_17": {
+      "type": "project-guide",
+      "settings": {
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "color_scheme": "interactive_shopping"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
+    },
+    "project_guide_color_scheme_18": {
+      "type": "project-guide",
+      "settings": {
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
+        "color_scheme": "footer_navigation"
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
+    },
+    "project_guide_heading_size_19": {
+      "type": "project-guide",
+      "settings": {
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "heading_size": "small"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_heading_size_15": {
-      "type": "quick-order-list",
+    "project_guide_heading_size_20": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "heading_size": "large"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     },
-    "quick_order_list_heading_align_16": {
-      "type": "quick-order-list",
+    "project_guide_heading_align_21": {
+      "type": "project-guide",
       "settings": {
-        "product": "cabinet-handle-set-6-pieces",
+        "intro": "<p>Prepare your tools and workspace before starting.</p>",
+        "skill_level": "Beginner",
+        "estimated_time": "1 hour",
         "heading_align": "center"
-      }
+      },
+      "blocks": {
+        "b0_step": {
+          "type": "step",
+          "settings": {
+            "title": "Measure and mark",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b1_step": {
+          "type": "step",
+          "settings": {
+            "title": "Install hardware",
+            "text": "<p>Follow clearances carefully before drilling.</p>"
+          }
+        },
+        "b2_material": {
+          "type": "material",
+          "settings": {
+            "product": "cabinet-handle-set-6-pieces",
+            "note": "One set per cabinet run.",
+            "uses_coverage": true,
+            "coverage_per_unit": "2.5"
+          }
+        }
+      },
+      "block_order": [
+        "b0_step",
+        "b1_step",
+        "b2_material"
+      ]
     }
   },
   "order": [
-    "quick_order_list_def",
-    "quick_order_list_heading_0",
-    "quick_order_list_show_image_1",
-    "quick_order_list_show_sku_2",
-    "quick_order_list_padding_top_3",
-    "quick_order_list_padding_top_4",
-    "quick_order_list_padding_bottom_5",
-    "quick_order_list_padding_bottom_6",
-    "quick_order_list_mobile_spacing_7",
-    "quick_order_list_mobile_spacing_8",
-    "quick_order_list_mobile_spacing_9",
-    "quick_order_list_section_width_10",
-    "quick_order_list_color_scheme_11",
-    "quick_order_list_color_scheme_12",
-    "quick_order_list_color_scheme_13",
-    "quick_order_list_heading_size_14",
-    "quick_order_list_heading_size_15",
-    "quick_order_list_heading_align_16"
+    "project_guide_def",
+    "project_guide_heading_0",
+    "project_guide_intro_1",
+    "project_guide_skill_level_2",
+    "project_guide_estimated_time_3",
+    "project_guide_enable_calculator_4",
+    "project_guide_padding_top_5",
+    "project_guide_padding_top_6",
+    "project_guide_padding_bottom_7",
+    "project_guide_padding_bottom_8",
+    "project_guide_mobile_spacing_9",
+    "project_guide_mobile_spacing_10",
+    "project_guide_mobile_spacing_11",
+    "project_guide_section_width_12",
+    "project_guide_color_scheme_13",
+    "project_guide_color_scheme_14",
+    "project_guide_color_scheme_15",
+    "project_guide_color_scheme_16",
+    "project_guide_color_scheme_17",
+    "project_guide_color_scheme_18",
+    "project_guide_heading_size_19",
+    "project_guide_heading_size_20",
+    "project_guide_heading_align_21"
   ]
 }

@@ -51,21 +51,42 @@
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<p>QA custom block</p>",
-        "color_scheme": "soft"
+        "color_scheme": "dark_premium"
       }
     },
     "custom_liquid_color_scheme_7": {
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<p>QA custom block</p>",
-        "color_scheme": "dark"
+        "color_scheme": "product_discovery"
       }
     },
     "custom_liquid_color_scheme_8": {
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<p>QA custom block</p>",
-        "color_scheme": "ink"
+        "color_scheme": "promotional"
+      }
+    },
+    "custom_liquid_color_scheme_9": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "color_scheme": "technical"
+      }
+    },
+    "custom_liquid_color_scheme_10": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "color_scheme": "interactive_shopping"
+      }
+    },
+    "custom_liquid_color_scheme_11": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<p>QA custom block</p>",
+        "color_scheme": "footer_navigation"
       }
     },
     "featured_blog_def": {
@@ -161,30 +182,6 @@
         "blog": "news",
         "image_shape_mobile": "landscape"
       }
-    },
-    "featured_blog_image_shape_mobile_11": {
-      "type": "featured-blog",
-      "settings": {
-        "heading": "QA Section Heading",
-        "blog": "news",
-        "image_shape_mobile": "wide"
-      }
-    },
-    "featured_blog_mobile_layout_12": {
-      "type": "featured-blog",
-      "settings": {
-        "heading": "QA Section Heading",
-        "blog": "news",
-        "mobile_layout": "slideshow"
-      }
-    },
-    "featured_blog_padding_top_13": {
-      "type": "featured-blog",
-      "settings": {
-        "heading": "QA Section Heading",
-        "blog": "news",
-        "padding_top": 120
-      }
     }
   },
   "order": [
@@ -198,6 +195,9 @@
     "custom_liquid_color_scheme_6",
     "custom_liquid_color_scheme_7",
     "custom_liquid_color_scheme_8",
+    "custom_liquid_color_scheme_9",
+    "custom_liquid_color_scheme_10",
+    "custom_liquid_color_scheme_11",
     "featured_blog_def",
     "featured_blog_heading_0",
     "featured_blog_post_limit_1",
@@ -209,9 +209,6 @@
     "featured_blog_image_shape_mobile_7",
     "featured_blog_image_shape_mobile_8",
     "featured_blog_image_shape_mobile_9",
-    "featured_blog_image_shape_mobile_10",
-    "featured_blog_image_shape_mobile_11",
-    "featured_blog_mobile_layout_12",
-    "featured_blog_padding_top_13"
+    "featured_blog_image_shape_mobile_10"
   ]
 }
