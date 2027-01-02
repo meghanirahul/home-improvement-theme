@@ -26,7 +26,7 @@ const require = createRequire(import.meta.url);
 
 export const DEFAULT_STORE_URL = 'https://theme-dev-frptbhox.myshopify.com';
 export const DEFAULT_THEME_ID = '182271410369';
-export const DEFAULT_PAGES = ['/', '/collections/all', '/products/cabinet-handle-set-6-pieces', '/cart'];
+export const DEFAULT_PAGES = ['/', '/collections/all', '/products/cabinet-handle-set-6-pieces'];
 export const DEFAULT_RUNS = 3;
 export const DEFAULT_OUT = 'docs/qa-evidence/LIGHTHOUSE.md';
 
@@ -79,6 +79,9 @@ export function parseArgs(argv = []) {
         throw new Error(`Invalid --theme-id "${raw}". Expected a numeric theme ID.`);
       }
       themeId = raw;
+    } else if (flag === '--quick') {
+      device = 'mobile';
+      runs = 1;
     } else if (flag === '--out') {
       out = readVal();
     } else {
@@ -367,6 +370,11 @@ async function main() {
     });
     extraHeadersPath = writeExtraHeadersFile(outDir, cookieHeader);
 
+    const totalRuns = config.pages.length * config.devices.length * config.runs;
+    console.log(
+      `Starting ${totalRuns} Lighthouse run(s): ${config.pages.length} page(s) x ${config.devices.length} device(s) x ${config.runs} run(s).`
+    );
+
     const rows = [];
     for (const pagePath of config.pages) {
       const url = buildPreviewUrl(config.storeUrl, pagePath, config.themeId);
@@ -375,6 +383,7 @@ async function main() {
         for (let r = 1; r <= config.runs; r++) {
           console.log(`Running Lighthouse ${r}/${config.runs}: ${device} ${pagePath}`);
           const outJson = path.join(outDir, `run-${rows.length}-${device}-${r}.json`);
+          const t0 = Date.now();
           results.push(runSingleLighthouse({
             url,
             device,
@@ -384,6 +393,8 @@ async function main() {
             extraHeadersPath,
             themeId: config.themeId
           }));
+          const elapsedSec = ((Date.now() - t0) / 1000).toFixed(1);
+          console.log(`Completed Lighthouse ${r}/${config.runs}: ${device} ${pagePath} in ${elapsedSec}s`);
         }
         rows.push({ page: pagePath, device, summary: summarizeRuns(results) });
       }

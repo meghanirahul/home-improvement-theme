@@ -14,7 +14,7 @@
 - [x] L03 Measure the real page every time: pass the storefront cookies from the logged-in context to
       Lighthouse (temp extra-headers file, deleted afterwards), and fail a run whose final URL is
       /password or whose theme id differs. Test with a fake report object.
-- [ ] L04 Defaults: home, collection, product (the three Shopify measures). --quick = phone, one run.
+- [x] L04 Defaults: home, collection, product (the three Shopify measures). --quick = phone, one run.
       Print the number of runs before starting and the time taken per run.
 
 ## Stage 1 - Close verification gaps

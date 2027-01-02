@@ -188,3 +188,15 @@ test('L03 validateLighthouseReport passes valid preview report and fails /passwo
     /missing finalDisplayedUrl/
   );
 });
+
+test('L04 defaults cover home/collection/product and --quick sets mobile x 1', () => {
+  assert.deepEqual(DEFAULT_PAGES, ['/', '/collections/all', '/products/cabinet-handle-set-6-pieces']);
+  const quick = parseArgs(['--quick']);
+  assert.deepEqual(quick.pages, DEFAULT_PAGES);
+  assert.deepEqual(quick.devices, ['mobile']);
+  assert.equal(quick.runs, 1);
+
+  const src = fs.readFileSync(new URL('../../scripts/lighthouse.mjs', import.meta.url), 'utf8');
+  assert.match(src, /Starting \$\{totalRuns\} Lighthouse run\(s\)/);
+  assert.match(src, /Completed Lighthouse \$\{r\}\/\$\{config\.runs\}: \$\{device\} \$\{pagePath\} in \$\{elapsedSec\}s/);
+});
