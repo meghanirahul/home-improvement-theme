@@ -58,7 +58,7 @@
       per id, most customer-facing first. Update REQUIREMENTS-STATUS as you go.
 
 ## Stage 5 - Design review
-- [ ] V01 Contact sheets of every template and section at 360, 390, 430, 768, 1024, 1440 and 1920 wide.
+- [x] V01 Contact sheets of every template and section at 360, 390, 430, 768, 1024, 1440 and 1920 wide.
       Open each one; fix large empty areas, crowding, clipped text, weak hierarchy and repeated layouts.
       List each fix with before and after image names.
 

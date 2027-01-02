@@ -658,7 +658,7 @@
   gap: var(--space-3);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 72rem) {
   .main-product__qty-buy-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -694,6 +694,7 @@
 .main-product__submit {
   inline-size: 100%;
   min-block-size: 48px;
+  white-space: nowrap;
 }
 
 .main-product__submit[aria-busy="true"] {

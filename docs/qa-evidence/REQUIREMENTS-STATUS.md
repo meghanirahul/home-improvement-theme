@@ -12,8 +12,8 @@ Statuses:
 ## Summary Counts (253 spec IDs)
 | Status | Count |
 | --- | --- |
-| BUILT | 239 |
-| PARTIAL | 11 |
+| BUILT | 241 |
+| PARTIAL | 9 |
 | MISSING | 0 |
 | NOT ALLOWED | 3 |
 | **Total** | **253** |
@@ -52,7 +52,7 @@ Statuses:
 | PRD-027 | BUILT | `docs/DEMO-STORE.md`, `docs/merchant/metafields.md` |
 | PRD-028 | PARTIAL | Theme built and audited; real-store Lighthouse (L01) and owner URLs pending |
 | PRD-029 | BUILT | `docs/qa-evidence/VERIFICATION-LEDGER.md`, `docs/qa-evidence/REQUIREMENTS-STATUS.md` |
-| PRD-030 | PARTIAL | `docs/UNIQUENESS.md`, `docs/qa-evidence/V02-VISUAL-REVIEW.md`; full 7-viewport sheet pending (V01) |
+| PRD-030 | BUILT | `docs/UNIQUENESS.md`, `docs/qa-evidence/V02-VISUAL-REVIEW.md`, `docs/qa-evidence/V01-DESIGN-REVIEW.md` (7-viewport sheets, 4 fixes verified) |
 | PRD-031 | BUILT | `tests/node/*.test.mjs`, `docs/qa-evidence/SECURITY.md`, `docs/WEB-COMPONENTS.md` |
 | PRD-032 | PARTIAL | `docs/qa-evidence/COMPLIANCE.md` (PASS=25, FAIL=0, OWNER=4); owner submission items open |
 
@@ -87,7 +87,7 @@ Statuses:
 | DSN-026 | BUILT | `docs/DESIGN-BRIEF.md`, `docs/UNIQUENESS.md` |
 | DSN-027 | BUILT | `docs/DESIGN-BRIEF.md`, `assets/tokens.css`, `snippets/icon.liquid` |
 | DSN-028 | BUILT | `docs/qa-evidence/V02-VISUAL-REVIEW.md`, `docs/UNIQUENESS.md` |
-| DSN-029 | PARTIAL | 390/1440 contact sheets exist; 7-viewport sheets (360/390/430/768/1024/1440/1920) land in V01 |
+| DSN-029 | BUILT | 7-viewport contact sheets captured and reviewed at 360/390/430/768/1024/1440/1920 (`docs/qa-evidence/v01-after-*.png`, `V01-DESIGN-REVIEW.md`) |
 | DSN-030 | BUILT | `docs/qa-evidence/OPTION-MATRIX.md`, `docs/qa-evidence/mobile-audit-after.json` |
 | DSN-031 | BUILT | `docs/qa-evidence/O05-OVERLAP-REPORT.md`, `docs/qa-evidence/mobile-proof.json` |
 | DSN-032 | BUILT | Actual screenshots captured in `docs/qa-evidence/contact-sheet-*.png`; gaps marked |

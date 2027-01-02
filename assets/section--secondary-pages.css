@@ -97,6 +97,17 @@
 .main-404__search-input {
   flex: 1 1 14rem;
   min-inline-size: 0;
+  padding-inline: var(--space-3, 0.75rem);
+}
+
+@media (max-width: 749px) {
+  .main-404__search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .main-404__search-input {
+    flex: 1 1 auto;
+  }
 }
 
 /* ── Blog & Article ──────────────────────────────────────────────────────── */

@@ -5,7 +5,8 @@
  */
 
 .contact-form__inner {
-  max-inline-size: 40rem;
+  max-inline-size: min(100%, 46rem);
+  margin-inline: auto;
 }
 
 .contact-form__heading {

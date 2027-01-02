@@ -21,7 +21,8 @@
   id="{{ section.id }}-root"
   {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
 >
-  <div class="page-width contact-form__inner">
+  <div class="page-width">
+    <div class="contact-form__inner">
     {%- if section.settings.heading != blank -%}
       <h2 class="contact-form__heading">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
@@ -148,6 +149,7 @@
         {{ 'contact.form.send' | t }}
       </button>
     {%- endform -%}
+    </div>
   </div>
 </section>
 
