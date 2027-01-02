@@ -18,6 +18,7 @@
   @param {boolean} [update_url] - Optional. Allow variant picker to call replaceState. Default: true.
   @param {string} [picker_style] - Optional. Override variant picker style when block is omitted.
   @param {string} [swatch_shape] - Optional. Override swatch shape when block is omitted.
+  @param {string} [quantity_html] - Optional. Pre-rendered quantity selector placed after recipient/selling plan fields before submit.
   @param {string} [swatch_size] - Optional. Override swatch size when block is omitted.
   @param {boolean} [hide_vendor_in_specs] - Optional. Hide vendor row in sku_weight table when vendor block is shown. Default: false.
 
@@ -258,20 +259,30 @@
 
           <p class="main-product__form-error" role="alert" data-product-form-error hidden></p>
 
-          <button
-            type="submit"
-            name="add"
-            class="btn btn--primary btn--full-width main-product__submit"
-            {%- if current_variant == nil %} disabled data-unavailable{% elsif current_variant.available == false %} disabled data-sold-out{% endif %}
-          >
-            {%- if current_variant == nil -%}
-              {{ 'product.buy_buttons.unavailable' | t }}
-            {%- elsif current_variant.available -%}
-              {{ 'product.buy_buttons.add_to_cart' | t }}
-            {%- else -%}
-              {{ 'product.buy_buttons.sold_out' | t }}
-            {%- endif -%}
-          </button>
+          {%- capture submit_button_html -%}
+            <button
+              type="submit"
+              name="add"
+              class="btn btn--primary btn--full-width main-product__submit"
+              {%- if current_variant == nil %} disabled data-unavailable{% elsif current_variant.available == false %} disabled data-sold-out{% endif %}
+            >
+              {%- if current_variant == nil -%}
+                {{ 'product.buy_buttons.unavailable' | t }}
+              {%- elsif current_variant.available -%}
+                {{ 'product.buy_buttons.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'product.buy_buttons.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          {%- endcapture -%}
+          {%- if quantity_html != blank -%}
+            <div class="main-product__qty-buy-pair">
+              {{ quantity_html }}
+              {{ submit_button_html }}
+            </div>
+          {%- else -%}
+            {{ submit_button_html }}
+          {%- endif -%}
 
           {%- if show_dyn_checkout -%}
             {%- unless product.gift_card? and show_recipient -%}

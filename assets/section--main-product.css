@@ -652,18 +652,26 @@
   color: var(--color-ink-muted);
 }
 
-.main-product__qty-buy-row {
+.main-product__qty-buy-row,
+.main-product__qty-buy-pair {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
 @media (min-width: 72rem) {
-  .main-product__qty-buy-row {
+  .main-product__qty-buy-row:not(.main-product__qty-buy-row--stacked),
+  .main-product__qty-buy-pair {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-3);
     align-items: end;
+  }
+
+  .main-product__qty-buy-row--stacked {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .main-product__qty-buy-row quantity-selector {
@@ -703,7 +711,10 @@
 
 .main-product__submit[data-sold-out] ~ .shopify-payment-button,
 .main-product__submit[data-unavailable] ~ .shopify-payment-button,
-.main-product__submit[data-pending] ~ .shopify-payment-button {
+.main-product__submit[data-pending] ~ .shopify-payment-button,
+.main-product__qty-buy-pair:has(.main-product__submit[data-sold-out]) ~ .shopify-payment-button,
+.main-product__qty-buy-pair:has(.main-product__submit[data-unavailable]) ~ .shopify-payment-button,
+.main-product__qty-buy-pair:has(.main-product__submit[data-pending]) ~ .shopify-payment-button {
   display: none;
 }
 

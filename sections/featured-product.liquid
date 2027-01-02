@@ -88,34 +88,76 @@
             {%- endif -%}
             {%- assign next_block = section.blocks[forloop.index] -%}
             {%- if block.type == 'quantity_selector' and next_block.type == 'buy_buttons' -%}
-              <div class="main-product__qty-buy-row">
-                {%- render 'product-block',
-                  block: block,
-                  product: featured_product,
-                  section_id: section.id,
-                  current_variant: current_variant,
-                  product_form_id: product_form_id,
-                  qty_min: qty_min,
-                  qty_step: qty_step,
-                  qty_max: qty_max,
-                  title_tag: 'h2',
-                  link_title: true,
-                  update_url: false
-                -%}
-                {%- render 'product-block',
-                  block: next_block,
-                  product: featured_product,
-                  section_id: section.id,
-                  current_variant: current_variant,
-                  product_form_id: product_form_id,
-                  qty_min: qty_min,
-                  qty_step: qty_step,
-                  qty_max: qty_max,
-                  title_tag: 'h2',
-                  link_title: true,
-                  update_url: false
-                -%}
-              </div>
+              {%- liquid
+                assign has_buy_extras = false
+                if featured_product.gift_card? and next_block.settings.show_gift_card_recipient
+                  assign has_buy_extras = true
+                elsif featured_product.selling_plan_groups.size > 0
+                  assign has_buy_extras = true
+                endif
+              -%}
+              {%- if has_buy_extras -%}
+                {%- capture quantity_block_html -%}
+                  {%- render 'product-block',
+                    block: block,
+                    product: featured_product,
+                    section_id: section.id,
+                    current_variant: current_variant,
+                    product_form_id: product_form_id,
+                    qty_min: qty_min,
+                    qty_step: qty_step,
+                    qty_max: qty_max,
+                    title_tag: 'h2',
+                    link_title: true,
+                    update_url: false
+                  -%}
+                {%- endcapture -%}
+                <div class="main-product__qty-buy-row main-product__qty-buy-row--stacked">
+                  {%- render 'product-block',
+                    block: next_block,
+                    product: featured_product,
+                    section_id: section.id,
+                    current_variant: current_variant,
+                    product_form_id: product_form_id,
+                    qty_min: qty_min,
+                    qty_step: qty_step,
+                    qty_max: qty_max,
+                    title_tag: 'h2',
+                    link_title: true,
+                    update_url: false,
+                    quantity_html: quantity_block_html
+                  -%}
+                </div>
+              {%- else -%}
+                <div class="main-product__qty-buy-row">
+                  {%- render 'product-block',
+                    block: block,
+                    product: featured_product,
+                    section_id: section.id,
+                    current_variant: current_variant,
+                    product_form_id: product_form_id,
+                    qty_min: qty_min,
+                    qty_step: qty_step,
+                    qty_max: qty_max,
+                    title_tag: 'h2',
+                    link_title: true,
+                    update_url: false
+                  -%}
+                  {%- render 'product-block',
+                    block: next_block,
+                    product: featured_product,
+                    section_id: section.id,
+                    current_variant: current_variant,
+                    product_form_id: product_form_id,
+                    qty_min: qty_min,
+                    qty_step: qty_step,
+                    qty_max: qty_max,
+                    title_tag: 'h2',
+                    link_title: true,
+                    update_url: false
+                  -%}
+                </div>
+              {%- endif -%}
               {%- assign skip_next_buy_block = true -%}
               {%- continue -%}
             {%- endif -%}
