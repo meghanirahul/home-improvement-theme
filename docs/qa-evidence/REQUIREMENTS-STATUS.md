@@ -248,7 +248,7 @@ Statuses:
 | ECM-017 | BUILT | `URLSearchParams`, `pushState`/`popstate`, Section Rendering swap |
 | ECM-018 | BUILT | `assets/component--recently-viewed.js`, `tests/node/p6-b3.test.mjs` |
 | ECM-019 | BUILT | Revalidated via `/products/{handle}.js`, bounded concurrency |
-| ECM-020 | PARTIAL | Enable/disable, max count, heading, shared spacing/color/width exist; lacks layout (carousel/grid), image ratio, and column count settings (G01 candidate) |
+| ECM-020 | BUILT | `sections/recently-viewed.liquid`, `assets/section--recently-viewed.css` (limit, heading, layout grid/slideshow, desktop/phone columns, image shape added in G01) |
 | ECM-021 | BUILT | `sections/product-recommendations.liquid`, `sections/complementary-products.liquid` |
 | ECM-022 | BUILT | Native Search & Discovery intents (`related`, `complementary`), graceful empty hide |
 | ECM-023 | BUILT | `assets/tokens.css`, `tests/node/m01-scroll-reveal.test.mjs`, `m02-motion-consistency.test.mjs` |

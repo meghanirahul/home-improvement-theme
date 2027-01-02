@@ -1565,6 +1565,32 @@
         },
         "products_to_show": {
           "label": "Maximum products"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "grid": "Grid",
+            "carousel": "Slideshow"
+          }
+        },
+        "columns_desktop": {
+          "label": "Desktop columns"
+        },
+        "columns_mobile": {
+          "label": "Phone columns",
+          "options": {
+            "one": "1 column",
+            "two": "2 columns"
+          }
+        },
+        "image_ratio": {
+          "label": "Image shape",
+          "options": {
+            "default": "Use theme setting",
+            "square": "Square (1:1)",
+            "portrait": "Portrait (4:5)",
+            "landscape": "Landscape (4:3)"
+          }
         }
       }
     },

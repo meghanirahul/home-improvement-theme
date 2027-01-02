@@ -13,14 +13,24 @@
 </noscript>
 <script src="{{ 'component--recently-viewed.js' | asset_url }}" type="module"></script>
 
+{%- liquid
+  assign rv_layout = section.settings.layout | default: 'grid'
+  assign rv_cols_desktop = section.settings.columns_desktop | default: 4
+  assign rv_cols_mobile = section.settings.columns_mobile | default: '2'
+  assign rv_ratio = section.settings.image_ratio | default: 'default'
+  assign _rv_extra = '--recent-cols-desktop: ' | append: rv_cols_desktop | append: '; --recent-cols-mobile: ' | append: rv_cols_mobile | append: ';'
+-%}
+
 <ironwood-recently-viewed
   class="recently-viewed section-pad-y"
   id="{{ section.id }}-root"
   data-root-url="{{ routes.root_url }}"
   data-current-handle="{{ product.handle | escape_once }}"
   data-limit="{{ section.settings.products_to_show }}"
+  data-recent-layout="{{ rv_layout }}"
+  data-recent-ratio="{{ rv_ratio }}"
   hidden
-  {% render 'section-attrs', section: section %} {{ section.shopify_attributes }}
+  {% render 'section-attrs', section: section, extra_style: _rv_extra %} {{ section.shopify_attributes }}
 >
   <div class="page-width">
     <div class="recently-viewed__header">
@@ -55,6 +65,71 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.recently_viewed.settings.products_to_show.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "default": "grid",
+      "label": "t:sections.recently_viewed.settings.layout.label",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.recently_viewed.settings.layout.options.grid"
+        },
+        {
+          "value": "carousel",
+          "label": "t:sections.recently_viewed.settings.layout.options.carousel"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.recently_viewed.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.recently_viewed.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.recently_viewed.settings.columns_mobile.options.one"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.recently_viewed.settings.columns_mobile.options.two"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "default": "default",
+      "label": "t:sections.recently_viewed.settings.image_ratio.label",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.recently_viewed.settings.image_ratio.options.default"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.recently_viewed.settings.image_ratio.options.square"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.recently_viewed.settings.image_ratio.options.portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.recently_viewed.settings.image_ratio.options.landscape"
+        }
+      ]
     },
     {
       "type": "header",
