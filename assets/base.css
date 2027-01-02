@@ -324,6 +324,10 @@ section.section-margin-y {
    ACCESSIBILITY UTILITIES
    ───────────────────────────────────────────── */
 
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
