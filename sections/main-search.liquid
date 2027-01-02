@@ -86,9 +86,8 @@
     {%- if search.performed == false or search.terms == blank -%}
       <p class="main-search__empty">{{ 'search.empty_query' | t }}</p>
     {%- elsif show_facets -%}
-      <p class="main-search__count">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-
       <ironwood-facets data-section-id="{{ section.id }}">
+        <p class="main-search__count" data-facets-count>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
         <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-facets-live></div>
         {%- assign filter_layout = section.settings.filter_layout | default: 'sidebar' -%}
         <div class="facets-layout facets-layout--{{ filter_layout }}{% if filter_layout == 'sidebar' %} facets-layout--with-sidebar{% endif %}" data-filter-layout="{{ filter_layout }}">
@@ -132,13 +131,6 @@
                   sort_by: active_sort
                 -%}
               </div>
-              {%- render 'facets',
-                results: search,
-                section_id: section.id,
-                clear_url: clear_url,
-                part: 'count',
-                results_count: search.results_count
-              -%}
             </div>
 
             {%- render 'facets',

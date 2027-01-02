@@ -113,7 +113,7 @@
 
 .main-collection__title,
 .main-search__title {
-  margin-block: 0 var(--space-2);
+  margin-block: 0 var(--space-5);
   font-family: var(--font-heading-family);
   font-size: var(--font-size-h1);
   line-height: var(--line-height-heading-tight);
@@ -871,7 +871,7 @@ ironwood-drawer .facets-drawer__panel {
   flex-wrap: wrap;
   gap: var(--space-2);
   max-inline-size: 40rem;
-  margin-block-end: var(--space-6);
+  margin-block-end: var(--space-5);
 }
 
 .main-search__input {
