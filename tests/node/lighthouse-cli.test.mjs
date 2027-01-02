@@ -1,17 +1,22 @@
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_PAGES,
   DEFAULT_RUNS,
   DEFAULT_THEME_ID,
+  buildCookieHeader,
   buildLighthouseCommand,
   buildPreviewUrl,
   formatMarkdownReport,
   median,
   parseArgs,
   resolveLighthouseCli,
-  summarizeRuns
+  summarizeRuns,
+  validateLighthouseReport,
+  writeExtraHeadersFile
 } from '../../scripts/lighthouse.mjs';
 
 test('L01 parseArgs: defaults', () => {
@@ -125,4 +130,61 @@ test('L02 buildLighthouseCommand: uses process.execPath, shell:false, local CLI,
 test('L02 package.json pins exact lighthouse devDependency', () => {
   const pkg = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
   assert.match(pkg.devDependencies?.lighthouse ?? '', /^\d+\.\d+\.\d+$/);
+});
+
+test('L03 buildCookieHeader filters to store domain and writeExtraHeadersFile writes Cookie JSON', () => {
+  const header = buildCookieHeader([
+    { name: 'storefront_digest', value: 'abc123', domain: 'theme-dev-frptbhox.myshopify.com' },
+    { name: '_shopify_y', value: 'xyz', domain: '.myshopify.com' },
+    { name: 'other', value: 'ignored', domain: 'example.com' }
+  ], 'https://theme-dev-frptbhox.myshopify.com');
+  assert.equal(header, 'storefront_digest=abc123; _shopify_y=xyz');
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lh-hdr-test-'));
+  try {
+    const file = writeExtraHeadersFile(tmpDir, header);
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.deepEqual(parsed, { Cookie: header });
+
+    const cmd = buildLighthouseCommand({
+      cliPath: resolveLighthouseCli(),
+      url: buildPreviewUrl('https://theme-dev-frptbhox.myshopify.com', '/', '182271410369'),
+      device: 'mobile',
+      profileDir: tmpDir,
+      outJson: path.join(tmpDir, 'out.json'),
+      extraHeadersPath: file
+    });
+    assert.equal(cmd.args.includes(`--extra-headers=${file}`), true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('L03 validateLighthouseReport passes valid preview report and fails /password or theme mismatch', () => {
+  const ok = validateLighthouseReport(
+    { finalDisplayedUrl: 'https://theme-dev-frptbhox.myshopify.com/collections/all?preview_theme_id=182271410369&pb=0' },
+    { expectedThemeId: '182271410369', expectedUrl: 'https://theme-dev-frptbhox.myshopify.com/collections/all?preview_theme_id=182271410369&pb=0' }
+  );
+  assert.equal(ok.pathname, '/collections/all');
+
+  assert.throws(
+    () => validateLighthouseReport(
+      { finalUrl: 'https://theme-dev-frptbhox.myshopify.com/password?preview_theme_id=182271410369' },
+      { expectedThemeId: '182271410369' }
+    ),
+    /password page/
+  );
+
+  assert.throws(
+    () => validateLighthouseReport(
+      { finalDisplayedUrl: 'https://theme-dev-frptbhox.myshopify.com/?preview_theme_id=999999999999&pb=0' },
+      { expectedThemeId: '182271410369' }
+    ),
+    /theme ID mismatch/
+  );
+
+  assert.throws(
+    () => validateLighthouseReport({}, { expectedThemeId: '182271410369' }),
+    /missing finalDisplayedUrl/
+  );
 });

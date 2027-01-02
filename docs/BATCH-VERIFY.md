@@ -11,7 +11,7 @@
 - [x] L02 With shell:true the "&" in the preview URL splits the command, so the output flags are lost.
       Start the installed Lighthouse CLI with process.execPath and shell:false. Pin lighthouse in
       devDependencies (no npx download per run). Unit test: the argument list keeps the full URL.
-- [ ] L03 Measure the real page every time: pass the storefront cookies from the logged-in context to
+- [x] L03 Measure the real page every time: pass the storefront cookies from the logged-in context to
       Lighthouse (temp extra-headers file, deleted afterwards), and fail a run whose final URL is
       /password or whose theme id differs. Test with a fake report object.
 - [ ] L04 Defaults: home, collection, product (the three Shopify measures). --quick = phone, one run.

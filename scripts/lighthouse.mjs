@@ -239,6 +239,9 @@ async function authenticateProfile({ profileDir, edgePath, storeUrl, themeId, pa
     if (String(activeThemeId) !== String(themeId)) {
       throw new Error(`Theme ID mismatch: expected ${themeId}, got ${activeThemeId}`);
     }
+
+    const cookies = await context.cookies();
+    return buildCookieHeader(cookies, storeUrl);
   } finally {
     await context.close();
   }
@@ -248,7 +251,62 @@ export function resolveLighthouseCli() {
   return require.resolve('lighthouse/cli/index.js');
 }
 
-export function buildLighthouseCommand({ cliPath = resolveLighthouseCli(), url, device, profileDir, outJson }) {
+export function buildCookieHeader(cookies, storeUrl) {
+  const host = new URL(storeUrl).hostname.toLowerCase();
+  const pairs = [];
+  for (const c of Array.isArray(cookies) ? cookies : []) {
+    if (!c || typeof c.name !== 'string' || typeof c.value !== 'string' || !c.name) continue;
+    const rawDomain = typeof c.domain === 'string' ? c.domain.toLowerCase().replace(/^\./, '') : '';
+    if (rawDomain && host !== rawDomain && !host.endsWith(`.${rawDomain}`)) continue;
+    pairs.push(`${c.name}=${c.value}`);
+  }
+  return pairs.join('; ');
+}
+
+export function writeExtraHeadersFile(dir, cookieHeader) {
+  if (!cookieHeader) {
+    throw new Error('Cannot write extra-headers file: no storefront cookies captured.');
+  }
+  const filePath = path.join(dir, 'extra-headers.json');
+  fs.writeFileSync(filePath, JSON.stringify({ Cookie: cookieHeader }), { encoding: 'utf8', mode: 0o600 });
+  return filePath;
+}
+
+export function validateLighthouseReport(report, { expectedThemeId, expectedUrl } = {}) {
+  const finalUrlStr = report?.finalDisplayedUrl || report?.finalUrl;
+  if (!finalUrlStr || typeof finalUrlStr !== 'string') {
+    throw new Error('Lighthouse report missing finalDisplayedUrl/finalUrl.');
+  }
+  let finalUrl;
+  try {
+    finalUrl = new URL(finalUrlStr);
+  } catch {
+    throw new Error(`Lighthouse report has invalid final URL: ${finalUrlStr}`);
+  }
+
+  const normPath = finalUrl.pathname.replace(/\/+$/, '') || '/';
+  if (normPath === '/password' || normPath.startsWith('/password/')) {
+    throw new Error(`Lighthouse landed on password page (${finalUrl.pathname}) instead of ${expectedUrl || 'target page'}.`);
+  }
+
+  if (expectedThemeId !== undefined && expectedThemeId !== null && String(expectedThemeId) !== '') {
+    const actualThemeId = finalUrl.searchParams.get('preview_theme_id');
+    if (actualThemeId !== null && actualThemeId !== String(expectedThemeId)) {
+      throw new Error(`Lighthouse theme ID mismatch: expected ${expectedThemeId}, got ${actualThemeId} (${finalUrlStr}).`);
+    }
+  }
+
+  return { finalUrl: finalUrlStr, pathname: normPath };
+}
+
+export function buildLighthouseCommand({
+  cliPath = resolveLighthouseCli(),
+  url,
+  device,
+  profileDir,
+  outJson,
+  extraHeadersPath
+}) {
   const chromeFlags = `--user-data-dir=${profileDir} --headless=new --no-first-run --no-default-browser-check`;
   const args = [
     cliPath,
@@ -259,6 +317,7 @@ export function buildLighthouseCommand({ cliPath = resolveLighthouseCli(), url, 
     `--chrome-flags=${chromeFlags}`,
     '--quiet'
   ];
+  if (extraHeadersPath) args.push(`--extra-headers=${extraHeadersPath}`);
   if (device === 'desktop') args.push('--preset=desktop');
   return {
     command: process.execPath,
@@ -267,8 +326,8 @@ export function buildLighthouseCommand({ cliPath = resolveLighthouseCli(), url, 
   };
 }
 
-function runSingleLighthouse({ url, device, profileDir, edgePath, outJson }) {
-  const { command, args, shell } = buildLighthouseCommand({ url, device, profileDir, outJson });
+function runSingleLighthouse({ url, device, profileDir, edgePath, outJson, extraHeadersPath, themeId }) {
+  const { command, args, shell } = buildLighthouseCommand({ url, device, profileDir, outJson, extraHeadersPath });
   const env = { ...process.env, CHROME_PATH: edgePath };
   delete env.STORE_PASSWORD;
 
@@ -279,7 +338,9 @@ function runSingleLighthouse({ url, device, profileDir, edgePath, outJson }) {
   if (res.status !== 0 || !fs.existsSync(outJson)) {
     throw new Error(`Lighthouse failed for ${device} ${url} (exit ${res.status})`);
   }
-  return JSON.parse(fs.readFileSync(outJson, 'utf8'));
+  const report = JSON.parse(fs.readFileSync(outJson, 'utf8'));
+  validateLighthouseReport(report, { expectedThemeId: themeId, expectedUrl: url });
+  return report;
 }
 
 async function main() {
@@ -294,15 +355,17 @@ async function main() {
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ironwood-lh-profile-'));
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ironwood-lh-out-'));
 
+  let extraHeadersPath = null;
   try {
     console.log(`Authenticating Edge profile against theme ${config.themeId}...`);
-    await authenticateProfile({
+    const cookieHeader = await authenticateProfile({
       profileDir,
       edgePath,
       storeUrl: config.storeUrl,
       themeId: config.themeId,
       password
     });
+    extraHeadersPath = writeExtraHeadersFile(outDir, cookieHeader);
 
     const rows = [];
     for (const pagePath of config.pages) {
@@ -312,7 +375,15 @@ async function main() {
         for (let r = 1; r <= config.runs; r++) {
           console.log(`Running Lighthouse ${r}/${config.runs}: ${device} ${pagePath}`);
           const outJson = path.join(outDir, `run-${rows.length}-${device}-${r}.json`);
-          results.push(runSingleLighthouse({ url, device, profileDir, edgePath, outJson }));
+          results.push(runSingleLighthouse({
+            url,
+            device,
+            profileDir,
+            edgePath,
+            outJson,
+            extraHeadersPath,
+            themeId: config.themeId
+          }));
         }
         rows.push({ page: pagePath, device, summary: summarizeRuns(results) });
       }
@@ -328,6 +399,7 @@ async function main() {
     fs.writeFileSync(config.out, md, 'utf8');
     console.log(`Wrote ${config.out}`);
   } finally {
+    if (extraHeadersPath) fs.rmSync(extraHeadersPath, { force: true });
     fs.rmSync(profileDir, { recursive: true, force: true });
     fs.rmSync(outDir, { recursive: true, force: true });
   }
