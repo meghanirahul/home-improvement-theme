@@ -62,7 +62,8 @@ quantity-selector [data-quantity-action][aria-disabled="true"] {
 
 quantity-selector input[type="number"] {
   /* Base (no-JS) */
-  min-inline-size: 56px;
+  inline-size: 3.5rem;
+  min-inline-size: 3.5rem;
   block-size: 44px;
   padding-inline: var(--space-2, 0.5rem);
   border: none;

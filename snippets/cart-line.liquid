@@ -76,27 +76,31 @@
       <p class="cart-line__selling-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
     {%- endif -%}
 
-    <div class="cart-line__unit-prices">
-      {%- if item.original_price != item.final_price -%}
-        <span class="visually-hidden">{{ 'cart.sale_price' | t }}</span>
-        <span class="cart-line__price cart-line__price--sale">{{ item.final_price | money }}</span>
-        <span class="visually-hidden">{{ 'cart.regular_price' | t }}</span>
-        <s class="cart-line__price cart-line__price--compare">{{ item.original_price | money }}</s>
-      {%- else -%}
-        <span class="cart-line__price">{{ item.final_price | money }}</span>
-      {%- endif -%}
-
-      {%- if item.unit_price_measurement -%}
-        <span class="cart-line__unit-price">
-          <span class="visually-hidden">{{ 'cart.unit_price' | t }}</span>
-          {{ item.unit_price | money }}&#47;
-          {%- if item.unit_price_measurement.reference_value != 1 -%}
-            {{- item.unit_price_measurement.reference_value -}}
+    {%- if item.quantity > 1 or item.unit_price_measurement -%}
+      <div class="cart-line__unit-prices">
+        {%- if item.quantity > 1 -%}
+          {%- if item.original_price != item.final_price -%}
+            <span class="visually-hidden">{{ 'cart.sale_price' | t }}</span>
+            <span class="cart-line__price cart-line__price--sale">{{ item.final_price | money }}</span>
+            <span class="visually-hidden">{{ 'cart.regular_price' | t }}</span>
+            <s class="cart-line__price cart-line__price--compare">{{ item.original_price | money }}</s>
+          {%- else -%}
+            <span class="cart-line__price">{{ item.final_price | money }}</span>
           {%- endif -%}
-          {{ item.unit_price_measurement.reference_unit }}
-        </span>
-      {%- endif -%}
-    </div>
+        {%- endif -%}
+
+        {%- if item.unit_price_measurement -%}
+          <span class="cart-line__unit-price">
+            <span class="visually-hidden">{{ 'cart.unit_price' | t }}</span>
+            {{ item.unit_price | money }}&#47;
+            {%- if item.unit_price_measurement.reference_value != 1 -%}
+              {{- item.unit_price_measurement.reference_value -}}
+            {%- endif -%}
+            {{ item.unit_price_measurement.reference_unit }}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
     {%- if item.line_level_discount_allocations.size > 0 -%}
       <ul class="cart-line__discounts" role="list">
