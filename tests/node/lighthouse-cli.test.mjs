@@ -1,13 +1,16 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_PAGES,
   DEFAULT_RUNS,
   DEFAULT_THEME_ID,
+  buildLighthouseCommand,
   buildPreviewUrl,
   formatMarkdownReport,
   median,
   parseArgs,
+  resolveLighthouseCli,
   summarizeRuns
 } from '../../scripts/lighthouse.mjs';
 
@@ -90,4 +93,36 @@ test('L01 summarizeRuns + formatMarkdownReport', () => {
   assert.match(md, /76 \(72, 80, 76\)/);
   assert.match(md, /Shopify min: \*\*60\*\*/);
   assert.match(md, /Shopify min: \*\*90\*\*/);
+});
+
+test('L02 buildLighthouseCommand: uses process.execPath, shell:false, local CLI, and preserves full URL with &', () => {
+  const cliPath = resolveLighthouseCli();
+  assert.equal(fs.existsSync(cliPath), true);
+  assert.match(cliPath.replace(/\\/g, '/'), /node_modules\/lighthouse\/cli\/index\.js$/);
+
+  const url = buildPreviewUrl('https://theme-dev-frptbhox.myshopify.com', '/collections/all', '182271410369');
+  assert.equal(url.includes('&pb=0'), true);
+
+  const cmd = buildLighthouseCommand({
+    cliPath,
+    url,
+    device: 'desktop',
+    profileDir: 'C:\\tmp\\lh-profile',
+    outJson: 'C:\\tmp\\out.json'
+  });
+
+  assert.equal(cmd.command, process.execPath);
+  assert.equal(cmd.shell, false);
+  assert.equal(cmd.args[0], cliPath);
+  assert.equal(cmd.args[1], url);
+  assert.equal(cmd.args.includes('--output=json'), true);
+  assert.equal(cmd.args.includes('--output-path=C:\\tmp\\out.json'), true);
+  assert.equal(cmd.args.includes('--preset=desktop'), true);
+  assert.equal(cmd.args.includes('npx'), false);
+  assert.equal(cmd.args.includes('--yes'), false);
+});
+
+test('L02 package.json pins exact lighthouse devDependency', () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+  assert.match(pkg.devDependencies?.lighthouse ?? '', /^\d+\.\d+\.\d+$/);
 });

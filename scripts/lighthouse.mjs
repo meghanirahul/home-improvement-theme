@@ -17,9 +17,12 @@
 
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+const require = createRequire(import.meta.url);
 
 export const DEFAULT_STORE_URL = 'https://theme-dev-frptbhox.myshopify.com';
 export const DEFAULT_THEME_ID = '182271410369';
@@ -241,11 +244,14 @@ async function authenticateProfile({ profileDir, edgePath, storeUrl, themeId, pa
   }
 }
 
-function runSingleLighthouse({ url, device, profileDir, edgePath, outJson }) {
+export function resolveLighthouseCli() {
+  return require.resolve('lighthouse/cli/index.js');
+}
+
+export function buildLighthouseCommand({ cliPath = resolveLighthouseCli(), url, device, profileDir, outJson }) {
   const chromeFlags = `--user-data-dir=${profileDir} --headless=new --no-first-run --no-default-browser-check`;
   const args = [
-    '--yes',
-    'lighthouse',
+    cliPath,
     url,
     '--disable-storage-reset',
     '--output=json',
@@ -254,12 +260,22 @@ function runSingleLighthouse({ url, device, profileDir, edgePath, outJson }) {
     '--quiet'
   ];
   if (device === 'desktop') args.push('--preset=desktop');
+  return {
+    command: process.execPath,
+    args,
+    shell: false
+  };
+}
 
+function runSingleLighthouse({ url, device, profileDir, edgePath, outJson }) {
+  const { command, args, shell } = buildLighthouseCommand({ url, device, profileDir, outJson });
   const env = { ...process.env, CHROME_PATH: edgePath };
   delete env.STORE_PASSWORD;
 
-  const cmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  const res = spawnSync(cmd, args, { env, stdio: 'inherit', shell: process.platform === 'win32' });
+  const res = spawnSync(command, args, { env, stdio: 'inherit', shell });
+  if (res.error) {
+    throw new Error(`Lighthouse spawn failed for ${device} ${url}: ${res.error.message}`);
+  }
   if (res.status !== 0 || !fs.existsSync(outJson)) {
     throw new Error(`Lighthouse failed for ${device} ${url} (exit ${res.status})`);
   }
