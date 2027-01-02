@@ -28,7 +28,7 @@
       and GitHub-synced theme 182271410369, current state, open items, how to verify, next step.
 - [x] F03 Bring IMPLEMENTATION-STATUS (<= 4 KB) and VERIFICATION-LEDGER (<= 9.5 KB) up to date for the
       GALLERY, MOBILE, LAUNCH and SECTIONS batches.
-- [ ] F04 Reconcile per AGENTS.md: docs/qa-evidence/REQUIREMENTS-STATUS.md lists every requirement id in
+- [x] F04 Reconcile per AGENTS.md: docs/qa-evidence/REQUIREMENTS-STATUS.md lists every requirement id in
       docs/specs as BUILT (file or test), PARTIAL, MISSING or NOT ALLOWED (reason).
 
 ## Stage 1 - On-demand Lighthouse
