@@ -18,7 +18,7 @@
       Print the number of runs before starting and the time taken per run.
 
 ## Stage 1 - Close verification gaps
-- [ ] M02 Option matrix: wait until each QA template is really served before asserting; a fallback to
+- [x] M02 Option matrix: wait until each QA template is really served before asserting; a fallback to
       the default template is a FAIL. Re-run all templates; report PASS, FAIL, NA.
 - [ ] A01 Audit claims: take 40 requirements marked BUILT, customer-facing first. Prove each by behaviour
       (e2e or logic test), not by a file existing. Downgrade what fails, then fix it. List all 40.

@@ -180,6 +180,54 @@ async function scrollAllSections(page, sectionKeys) {
   await page.waitForTimeout(300);
 }
 
+async function findMissingSectionKeys(page, sectionKeys) {
+  return page.evaluate((keys) => {
+    const missing = [];
+    for (const key of keys) {
+      const el =
+        document.getElementById(`shopify-section-${key}`) ||
+        document.querySelector(`[id^="shopify-section-"][id$="__${key}"]`);
+      if (!el) missing.push(key);
+    }
+    return missing;
+  }, sectionKeys);
+}
+
+async function waitForQaTemplate(page, base, tpl, { maxAttempts = 3, retryDelayMs = 1000 } = {}) {
+  const url = `${base}${tpl.url}`;
+  const allKeys = tpl.entries.map((e) => e.sectionKey);
+  let lastStatus = 0;
+  let lastMissing = allKeys;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await assertNotPasswordPage(page, base);
+    lastStatus = resp ? resp.status() : 0;
+
+    if (lastStatus >= 200 && lastStatus < 400) {
+      lastMissing = await findMissingSectionKeys(page, allKeys);
+      if (lastMissing.length === 0) {
+        return { ok: true, status: lastStatus, attempt, missing: [] };
+      }
+    }
+
+    if (attempt < maxAttempts) {
+      await page.waitForTimeout(retryDelayMs * attempt);
+    }
+  }
+
+  return {
+    ok: false,
+    status: lastStatus,
+    attempt: maxAttempts,
+    missing: lastMissing,
+    reason:
+      lastStatus < 200 || lastStatus >= 400
+        ? `HTTP ${lastStatus}`
+        : `template fallback (missing ${lastMissing.length}/${allKeys.length} sections: ${lastMissing.slice(0, 3).join(', ')})`
+  };
+}
+
 export default async function runS02OptionMatrix({ browser, base, products, helpers }) {
   const manifest = JSON.parse(await fs.readFile(MANIFEST_PATH, 'utf8'));
   let passed = 0;
@@ -222,21 +270,39 @@ export default async function runS02OptionMatrix({ browser, base, products, help
       }
 
       for (const tpl of manifest.templates) {
-        const url = `${base}${tpl.url}`;
-        let resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
-        await assertNotPasswordPage(page, base);
-        if (!resp || [401, 429, 502, 503].includes(resp.status())) {
-          await page.waitForTimeout(1500);
-          resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
-          await assertNotPasswordPage(page, base);
-        }
-        if (!resp || resp.status() >= 400) {
-          const msg = `${tpl.view}@${vp.label}: HTTP ${resp ? resp.status() : 0}`;
+        const allKeys = tpl.entries.map((e) => e.sectionKey);
+        const loadResult = await waitForQaTemplate(page, base, tpl);
+        if (!loadResult.ok) {
+          const msg = `${tpl.view}@${vp.label}: ${loadResult.reason}`;
           pageErrors.push(msg);
           failed += 1;
           failures.push(msg);
           console.log(`  FAIL ${msg}`);
+          for (const entry of tpl.entries) {
+            if (entry.kind !== 'variant') continue;
+            const rowKey = `${entry.sectionType}|${entry.settingId}|${entry.label}`;
+            if (!matrix.has(rowKey)) {
+              matrix.set(rowKey, {
+                sectionType: entry.sectionType,
+                settingId: entry.settingId,
+                settingType: entry.settingType,
+                defaultValue: entry.defaultValue,
+                testValue: entry.testValue,
+                label: entry.label,
+                results: {}
+              });
+            }
+            matrix.get(rowKey).results[vp.label] = {
+              ok: false,
+              diffs: [],
+              issues: [loadResult.reason],
+              height: 0
+            };
+          }
           continue;
+        }
+        if (loadResult.attempt > 1) {
+          console.log(`  INFO ${tpl.view}@${vp.label}: served on attempt ${loadResult.attempt}`);
         }
         if (tpl.entries.some((e) => e.sectionType === 'recently-viewed')) {
           await page
@@ -252,7 +318,6 @@ export default async function runS02OptionMatrix({ browser, base, products, help
         } else {
           await page.waitForTimeout(350);
         }
-        const allKeys = tpl.entries.map((e) => e.sectionKey);
         await scrollAllSections(page, allKeys);
 
         const overflow = await helpers.noOverflowX(page);
