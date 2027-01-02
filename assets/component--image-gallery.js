@@ -85,6 +85,11 @@ export class IronwoodImageGallery extends BaseElement {
     this._lightbox.loadAndOpen(index);
   }
 
+  disconnectedCallback() {
+    this.cleanup();
+    super.disconnectedCallback();
+  }
+
   cleanup() {
     if (this._lightbox) {
       this._lightbox.destroy();

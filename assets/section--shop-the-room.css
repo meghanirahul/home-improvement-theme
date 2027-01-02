@@ -56,9 +56,16 @@
   text-decoration: none;
 }
 
-.shop-the-room__pin:focus-visible {
+.shop-the-room__pin:focus-visible,
+.shop-the-room__pin[data-block-selected] {
   outline: 2px solid var(--color-copper);
   outline-offset: 2px;
+}
+
+.shop-the-room__item[data-block-selected] {
+  background-color: var(--color-surface);
+  outline: 2px solid var(--color-copper);
+  outline-offset: -2px;
 }
 
 .shop-the-room__list {

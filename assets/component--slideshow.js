@@ -20,6 +20,8 @@ export class IronwoodSlideshow extends BaseElement {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._playing = !reduced && this.getAttribute('data-autoplay') === 'true' && this._slides.length > 1;
+    this._editorPaused = false;
+    this._sectionSelected = false;
 
     if (!this._track || this._slides.length <= 1) return;
 
@@ -39,16 +41,43 @@ export class IronwoodSlideshow extends BaseElement {
       this.on(this._pauseBtn, 'click', () => {
         this._playing = !this._playing;
         this._syncPauseBtn();
-        this._playing ? this._startAutoplay() : this._stopAutoplay();
+        this._shouldAutoplay() ? this._startAutoplay() : this._stopAutoplay();
       });
     }
 
     this.on(this, 'mouseenter', () => this._stopAutoplay());
-    this.on(this, 'mouseleave', () => { if (this._playing) this._startAutoplay(); });
+    this.on(this, 'mouseleave', () => { if (this._shouldAutoplay()) this._startAutoplay(); });
     this.on(this, 'focusin', () => this._stopAutoplay());
     this.on(document, 'visibilitychange', () => {
       if (document.hidden) this._stopAutoplay();
-      else if (this._playing) this._startAutoplay();
+      else if (this._shouldAutoplay()) this._startAutoplay();
+    });
+
+    this.on(document, 'shopify:section:select', (e) => {
+      if (this._matchesSectionEvent(e)) {
+        this._sectionSelected = true;
+        this._stopAutoplay();
+      }
+    });
+    this.on(document, 'shopify:section:deselect', (e) => {
+      if (this._matchesSectionEvent(e)) {
+        this._sectionSelected = false;
+        if (this._shouldAutoplay()) this._startAutoplay();
+      }
+    });
+    this.on(document, 'shopify:block:select', (e) => {
+      const slide = e.target?.closest?.('[data-slideshow-slide]');
+      if (!slide || !this.contains(slide)) return;
+      const idx = this._slides.indexOf(slide);
+      this._editorPaused = true;
+      this._stopAutoplay();
+      if (idx >= 0) this.goTo(idx, true);
+    });
+    this.on(document, 'shopify:block:deselect', (e) => {
+      const slide = e.target?.closest?.('[data-slideshow-slide]');
+      if (!slide || !this.contains(slide)) return;
+      this._editorPaused = false;
+      if (this._shouldAutoplay()) this._startAutoplay();
     });
 
     this.on(this._track, 'scroll', () => {
@@ -61,10 +90,23 @@ export class IronwoodSlideshow extends BaseElement {
     }, { passive: true });
 
     this._syncPauseBtn();
-    if (this._playing) this._startAutoplay();
+    if (this._shouldAutoplay()) this._startAutoplay();
   }
 
-  goTo(rawIndex) {
+  _matchesSectionEvent(event) {
+    const owner = this.closest('[id^="shopify-section-"]');
+    if (owner && event.target instanceof Element && (owner === event.target || owner.contains(event.target))) {
+      return true;
+    }
+    const id = event.detail?.sectionId;
+    return Boolean(owner && id && owner.id === `shopify-section-${id}`);
+  }
+
+  _shouldAutoplay() {
+    return this._playing && !this._editorPaused && !this._sectionSelected && this._slides.length > 1;
+  }
+
+  goTo(rawIndex, instant = false) {
     const count = this._slides.length;
     if (count === 0) return;
     const nextIdx = ((rawIndex % count) + count) % count;
@@ -72,7 +114,7 @@ export class IronwoodSlideshow extends BaseElement {
     const slide = this._slides[nextIdx];
     if (slide && this._track) {
       const delta = slide.getBoundingClientRect().left - this._track.getBoundingClientRect().left;
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      const behavior = instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
       this._track.scrollBy({ left: delta, behavior });
     }
     this._syncDots();
@@ -94,7 +136,7 @@ export class IronwoodSlideshow extends BaseElement {
 
   _startAutoplay() {
     this._stopAutoplay();
-    if (!this._playing || this._slides.length <= 1) return;
+    if (!this._shouldAutoplay()) return;
     this._timer = setInterval(() => this.goTo(this._index + 1), this._intervalMs);
   }
 

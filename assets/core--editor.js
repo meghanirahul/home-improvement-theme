@@ -59,27 +59,73 @@ export function initEditorBridge() {
   }, { passive: true });
 
   // ── shopify:section:reorder ─────────────────────────────────────────────────
-  // No-op: components are self-contained and manage their own state.
-  // The DOM order change does not trigger duplicate inits because
-  // connectedCallback / disconnectedCallback handle that cycle.
-  document.addEventListener('shopify:section:reorder', () => {
-    // Intentional no-op — see JSDoc above.
+  // Refresh layout hooks without duplicating component listeners.
+  document.addEventListener('shopify:section:reorder', (event) => {
+    const sectionEl = _getSectionEl(event.detail?.sectionId);
+    if (sectionEl) {
+      sectionEl.dispatchEvent(new CustomEvent('ironwood:section:reorder', {
+        bubbles: true,
+        detail: { sectionId: event.detail?.sectionId },
+      }));
+    }
+  }, { passive: true });
+
+  // ── shopify:section:select / deselect ──────────────────────────────────────
+  document.addEventListener('shopify:section:select', (event) => {
+    const sectionEl = _getSectionEl(event.detail?.sectionId) || event.target?.closest?.('[id^="shopify-section-"]');
+    if (sectionEl) {
+      sectionEl.setAttribute('data-section-selected', '');
+      sectionEl.dispatchEvent(new CustomEvent('ironwood:section:select', {
+        bubbles: true,
+        detail: { sectionId: event.detail?.sectionId },
+      }));
+    }
+  }, { passive: true });
+
+  document.addEventListener('shopify:section:deselect', (event) => {
+    const sectionEl = _getSectionEl(event.detail?.sectionId) || event.target?.closest?.('[id^="shopify-section-"]');
+    if (sectionEl) {
+      sectionEl.removeAttribute('data-section-selected');
+      sectionEl.dispatchEvent(new CustomEvent('ironwood:section:deselect', {
+        bubbles: true,
+        detail: { sectionId: event.detail?.sectionId },
+      }));
+    }
   }, { passive: true });
 
   // ── shopify:block:select ────────────────────────────────────────────────────
-  // Marks the selected block so CSS can highlight it in the editor.
+  // Marks the selected block, opens FAQ <details>, and highlights hotspot items.
   document.addEventListener('shopify:block:select', (event) => {
-    const blockEl = _getBlockEl(event.detail?.blockId);
+    const blockId = event.detail?.blockId;
+    const blockEl = _getBlockEl(blockId, event.target);
     if (blockEl) {
       blockEl.setAttribute('data-block-selected', '');
+      if (blockEl.tagName === 'DETAILS') {
+        blockEl.__editorWasOpen = blockEl.open;
+        blockEl.open = true;
+      }
+      if (blockEl.classList.contains('shop-the-room__pin') && blockId) {
+        const item = document.getElementById(`room-item-${blockId}`);
+        if (item) {
+          item.setAttribute('data-block-selected', '');
+          item.scrollIntoView?.({ block: 'nearest' });
+        }
+      }
     }
   }, { passive: true });
 
   // ── shopify:block:deselect ──────────────────────────────────────────────────
   document.addEventListener('shopify:block:deselect', (event) => {
-    const blockEl = _getBlockEl(event.detail?.blockId);
+    const blockId = event.detail?.blockId;
+    const blockEl = _getBlockEl(blockId, event.target);
     if (blockEl) {
       blockEl.removeAttribute('data-block-selected');
+      if (blockEl.tagName === 'DETAILS') {
+        blockEl.open = blockEl.__editorWasOpen ?? false;
+      }
+      if (blockId) {
+        document.getElementById(`room-item-${blockId}`)?.removeAttribute('data-block-selected');
+      }
     }
   }, { passive: true });
 }
@@ -98,24 +144,40 @@ function _getSectionEl(sectionId) {
 }
 
 /**
- * Find a block element by its blockId.
- * Shopify renders blocks with data-shopify-editor-block attributes.
+ * Find a block element by its event target or Shopify editor block metadata.
+ * Shopify renders blocks with data-shopify-editor-block='{"id":"...","type":"..."}'.
  *
  * @param {string|undefined} blockId
+ * @param {EventTarget|null} [target]
  * @returns {Element|null}
  */
-function _getBlockEl(blockId) {
+function _getBlockEl(blockId, target = null) {
+  if (target instanceof Element) {
+    const direct = target.closest('[data-shopify-editor-block]');
+    if (direct) return direct;
+  }
   if (!blockId) return null;
-  return document.querySelector(`[data-shopify-editor-block][id="${blockId}"]`)
+  const legacy = document.querySelector(`[data-shopify-editor-block][id="${blockId}"]`)
     || document.getElementById(blockId);
+  if (legacy) return legacy;
+  const candidates = document.querySelectorAll('[data-shopify-editor-block]');
+  for (const el of candidates) {
+    try {
+      const meta = JSON.parse(el.getAttribute('data-shopify-editor-block') || '{}');
+      if (meta.id === blockId) return el;
+    } catch {
+      // ignore malformed editor JSON
+    }
+  }
+  return null;
 }
 
 // ─── Component lifecycle orchestration ───────────────────────────────────────
 
 /**
  * Re-initialise all custom elements (Web Components) inside a section element.
- * Calls connectedCallback() on each — which re-creates the AbortController
- * and re-runs init() — so components pick up any new DOM from the section reload.
+ * Calls disconnectedCallback() first when available so BaseElement resets
+ * _initialised and aborts old listeners before connectedCallback() re-runs init().
  *
  * Errors per element are caught individually so one broken component cannot
  * prevent others from reinitialising.
@@ -128,6 +190,9 @@ export function reinitSectionComponents(sectionEl) {
   for (const el of components) {
     if (typeof el.connectedCallback === 'function') {
       try {
+        if (typeof el.disconnectedCallback === 'function') {
+          el.disconnectedCallback();
+        }
         el.connectedCallback();
       } catch (e) {
         console.error(`[Ironwood] reinitSectionComponents: error on <${el.tagName.toLowerCase()}>:`, e.message);

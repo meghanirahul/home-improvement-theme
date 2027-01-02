@@ -57,6 +57,13 @@ export class IronwoodProjectGuide extends BaseElement {
       });
     }
 
+    this.on(document, 'shopify:block:select', (e) => {
+      const target = e.target?.closest?.('.project-guide__step, [data-guide-row]');
+      if (target && this.contains(target)) {
+        target.scrollIntoView?.({ block: 'nearest' });
+      }
+    });
+
     this._updateTotal();
   }
 

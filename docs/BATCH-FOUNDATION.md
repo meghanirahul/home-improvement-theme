@@ -39,7 +39,7 @@
       LIGHTHOUSE.md, delete the profile after. Node test for the median and argument parsing.
 
 ## Stage 2 - Theme editor
-- [ ] E01 Every section and component handles section load, unload, reorder, select, deselect and block
+- [x] E01 Every section and component handles section load, unload, reorder, select, deselect and block
       select and deselect: a selected slide, tab, question, hotspot or step is shown; autoplay and
       motion pause; no duplicate listeners after reloads.
 - [ ] E02 E2E that simulates design mode and those events, including replacing section HTML twice.

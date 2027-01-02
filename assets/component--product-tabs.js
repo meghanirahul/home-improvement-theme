@@ -41,6 +41,12 @@ export class IronwoodProductTabs extends BaseElement {
         target.focus();
       }
     });
+
+    this.on(document, 'shopify:block:select', (e) => {
+      const tab = e.target?.closest?.('[data-tab-trigger]');
+      if (!tab || !this.contains(tab)) return;
+      this._activate(tab.getAttribute('data-tab-trigger'));
+    });
   }
 
   _activate(tabId) {
